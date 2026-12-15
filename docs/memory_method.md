@@ -3,12 +3,13 @@
 Tested in D0 on WSL2 with driver 621.47. **Chosen method: the `cudaMemGetInfo` difference.** `docs/protocol.md`
 defines when the two readings are taken.
 
-Data: `results/memory_methods_D0_20261216-000837.json`, written by `scripts/memory_probe.py`. The table comes from `scripts/memory_table.py`.
+Data: `results/memory_methods_D0_20261216-004625.json`, written by `scripts/memory_probe.py`. The table comes from
+`scripts/memory_table.py`.
 
 | Stage (MiB) | NVML used, immediate | NVML used, after wait | nvidia-smi | cudaMemGetInfo used | torch allocated | torch max allocated | torch reserved |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `before_cuda` | 4.7 | 4.7 | 5.0 |  |  |  |  |
-| `cuda_context` | 244.0 | 244.0 | 244.0 | 1333.5 | 0.0 | 0.0 | 2.0 |
+| `cuda_context` | 242.0 | 244.0 | 244.0 | 1333.5 | 0.0 | 0.0 | 2.0 |
 | `known_1000mib` | 500.0 | 1244.0 | 1244.0 | 2333.5 | 1000.0 | 1000.0 | 1002.0 |
 | `released` | 242.0 | 242.0 | 242.0 | 1331.5 | 0.0 | 0.0 | 0.0 |
 | `known_1000mib_outside_torch` | 498.0 | 1242.0 | 1242.0 | 2331.5 | 0.0 | 0.0 | 0.0 |
