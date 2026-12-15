@@ -1,0 +1,7 @@
+# conda create -p ./.condaenv, conda-forge only. Pip packages are pinned in requirements.lock.
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11.9
+  - pip
