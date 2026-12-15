@@ -4,7 +4,7 @@ import argparse
 import json
 
 COLUMNS = [
-    "run_id", "precision", "batch", "map50_95", "map50", "ap_small", "ap_medium", "ap_large",
+    "run_id", "precision", "tf32", "batch", "eval_batch", "map50_95", "map50", "ap_small", "ap_medium", "ap_large",
     "lat_model_median_ms", "lat_model_p95_ms", "lat_e2e_median_ms", "lat_e2e_p95_ms",
     "throughput", "gpu_mem_mb", "status",
 ]
