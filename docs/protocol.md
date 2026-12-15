@@ -1,6 +1,7 @@
 # Measurement protocol
 
-Written in D0. Any later change must be approved by the project owner and noted in the phase report.
+Written in D0, updated at the D0 closing step with the project owner's decisions. Any later change must be approved
+by the project owner and noted in the phase report.
 
 ## Input and batch
 
@@ -16,7 +17,19 @@ Written in D0. Any later change must be approved by the project owner and noted 
 ## Calibration
 
 - Calibration images come from train2017 only, drawn with a fixed seed. The file list is saved.
-- Set sizes: 128, 300, 500 and 1000 images.
+- INT8 calibration methods: `entropy` and `max` only. The grid is 2 methods × 128, 300, 500 and 1000 images.
+- A script that gets any other method name, `percentile` included, stops with an error. ModelOpt's Python API would
+  silently run `max` instead, so names go through `check_calib_method` in `scripts/common.py` first.
+
+## FP32 and TF32
+
+- The TensorRT FP32 step is two separate runs, each with its own engine: **strict FP32** (`BuilderFlag.TF32` off) and
+  **default** (`BuilderFlag.TF32` on). The `tf32` field says which one a row is.
+- PyTorch has separate TF32 switches for convolutions and matrix products, so its rows leave `tf32` empty and record
+  the settings in `note`.
+- The D0 PyTorch runs used PyTorch's defaults: `torch.backends.cudnn.allow_tf32=True`,
+  `torch.backends.cuda.matmul.allow_tf32=False`, float32 matmul precision `highest`. Convolutions could therefore use
+  TF32 and matrix products could not.
 
 ## Latency
 
@@ -24,8 +37,25 @@ Written in D0. Any later change must be approved by the project owner and noted 
 - Timing is CUDA-synchronized.
 - Report the median and p95.
 - Model-only and end-to-end latency are measured and reported separately.
+- **Model-only:** the input tensor is already on the GPU. Time covers the model or engine call.
+- **End-to-end:** from the decoded image in RAM to the final result on the CPU. It covers pre-processing, upload, the
+  model or engine call, post-processing and the copy of the results to the CPU. JPEG decoding is not included.
+- GPU clock, temperature and power (NVML) are recorded at the start and end of every repeat.
 - Every measurement is repeated 3 times.
 - Nothing else runs on the GPU during a measurement.
+
+## GPU memory
+
+Method: the `cudaMemGetInfo` difference. `gpu_mem_method` is `cudaMemGetInfo_delta`.
+
+1. **First reading:** in a new process, after the CUDA context exists and the input tensors are on the GPU, right before
+   the model or engine is loaded.
+2. **Second reading:** right after the last timed model-only inference of the repeat, with the model or engine still
+   loaded.
+
+`gpu_mem_mb` is the increase in used memory between the two, in MiB. It includes weights, activations and, for PyTorch,
+the allocator's cache. It leaves out the CUDA context and the input tensors. In PyTorch, repeats after the first can be
+higher, because the cache also holds memory from the end-to-end runs before them.
 
 ## Engines
 
@@ -44,8 +74,10 @@ Bad runs are kept, with `status` set to `invalid` and the reason in `note`.
 | `experiment` | phase or experiment, e.g. `D0` |
 | `model` | model name |
 | `precision` | e.g. `fp32`, `fp16`, `int8`, `mixed` |
+| `tf32` | `on` or `off`, the TF32 flag a TensorRT engine was built with |
 | `quant_method`, `calib_method`, `calib_images` | quantization settings |
-| `batch` | batch size |
+| `batch` | inference batch size of a latency and memory run |
+| `eval_batch` | batch size of an accuracy run |
 | `map50_95`, `map50`, `ap_small`, `ap_medium`, `ap_large` | COCO metrics, 0–1 |
 | `lat_model_median_ms`, `lat_model_p95_ms` | model-only latency |
 | `lat_e2e_median_ms`, `lat_e2e_p95_ms` | end-to-end latency |
@@ -61,8 +93,9 @@ Bad runs are kept, with `status` set to `invalid` and the reason in `note`.
 | `status` | `valid` or `invalid` |
 | `note` | free text |
 
-## Open points
+## `repo_commit` of early runs
 
-Not fixed yet. The project owner decides.
+16 Aralık 2026 öncesi koşuların repo_commit değerleri, .git-archive-20261216 içindeki eski geçmişe aittir.
 
-- GPU memory method: see `docs/memory_method.md`.
+The same is true of the D0 runs made on 16 December 2026 before the history was restarted, up to and including
+`D0_dfine-m_fp32_torch-latency_20261216-001758_r3`. The archive is local and not committed.

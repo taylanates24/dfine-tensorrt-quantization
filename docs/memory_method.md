@@ -1,6 +1,7 @@
 # GPU memory measurement on WSL2
 
-Tested in D0 on WSL2 with driver 621.47. **No method is fixed yet. The project owner decides.**
+Tested in D0 on WSL2 with driver 621.47. **Chosen method: the `cudaMemGetInfo` difference.** `docs/protocol.md`
+defines when the two readings are taken.
 
 Data: `results/memory_methods_D0_20261216-000837.json`, written by `scripts/memory_probe.py`. The table comes from `scripts/memory_table.py`.
 
@@ -42,15 +43,7 @@ The NVML v1 call also counts memory reserved by the driver, 328 MiB here. The v2
 `cudaMemGetInfo` starts from a higher base than NVML. We did not find out what the extra memory is. The base stayed
 constant, so differences are not affected.
 
-## Recommendation
-
-Use the **`cudaMemGetInfo` difference**:
-
-1. Start a new process and create the CUDA context. Read the used memory.
-2. Load the model or engine, run the warm-up and the timed inferences at the target batch size, then read it again.
-3. Report the difference as `gpu_mem_mb`, with `gpu_mem_method` set to `cuda_mem_get_info_delta`.
-
-Why:
+## Why the `cudaMemGetInfo` difference
 
 - It counts torch and TensorRT memory the same way, so FP32, FP16 and INT8 can be compared.
 - It was exact for both known allocations, with no delay.

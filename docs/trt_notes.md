@@ -29,8 +29,8 @@ development version, so the code was used wherever the two could differ.
 "Enabled by default". [code]
 
 An engine built from the FP32 model can therefore run convolutions and matrix products in TF32 on this GPU. [inferred]
-PyTorch also allows TF32 in cuDNN convolutions by default. The value used is in `note` in our latency rows
-(`cudnn.allow_tf32`). Whether the FP32 steps should allow TF32 has to be decided before D1.
+PyTorch also allows TF32 in cuDNN convolutions by default. `docs/protocol.md` says how the FP32 steps handle TF32: one
+TensorRT run with it off and one with it on.
 
 ### Which nodes AutoCast keeps in FP32
 
@@ -81,7 +81,7 @@ For INT8, ModelOpt offers **`entropy` (default) and `max`**. **There is no perce
 
 - **Silent fallback in Python:** `int8.py` uses entropy for `"entropy"` and MinMax for any other value. Calling
   `quantize(calibration_method="percentile")` would run max calibration without an error. The command line rejects
-  unknown names. [code]
+  unknown names. Our scripts must call `check_calib_method` first, which stops on any other name. [code]
 - **Percentile exists lower down:** ModelOpt's patched ONNX Runtime code
   ([`ort_quantization.py`](https://github.com/NVIDIA/Model-Optimizer/blob/0.49.0/modelopt/onnx/quantization/ort_quantization.py))
   can create percentile (default 99.999) and distribution calibrators, but `quantize()` does not expose them. [code]
