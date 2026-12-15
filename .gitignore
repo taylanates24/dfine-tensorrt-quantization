@@ -1,0 +1,16 @@
+# Local only
+CLAUDE.md
+.git-archive-20261216/
+.condaenv/
+
+# Datasets, weights and built engines
+data/
+engines/
+
+# Third-party checkouts (pinned by commit, see docs/baseline.md)
+third_party/*/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
