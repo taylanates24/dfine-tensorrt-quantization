@@ -15,7 +15,7 @@ def main():
     p.add_argument("--experiment", required=True)
     p.add_argument("--config", default="configs/dfine/dfine_hgnetv2_m_coco.yml")
     p.add_argument("--checkpoint", default=str(ROOT / "data/weights/dfine_m_coco.pth"))
-    p.add_argument("--batch", type=int, default=64, help="repo default is 64")
+    p.add_argument("--eval-batch", type=int, default=64, help="repo default is 64")
     args = p.parse_args()
 
     run_id = make_run_id(args.experiment, "dfine-m", "fp32", "repo-eval")
@@ -27,14 +27,14 @@ def main():
         "--output-dir", str(out_dir), "-u",
         f"val_dataloader.dataset.img_folder={COCO_DIR}/val2017/",
         f"val_dataloader.dataset.ann_file={COCO_DIR}/annotations/instances_val2017.json",
-        f"val_dataloader.total_batch_size={args.batch}",
+        f"val_dataloader.total_batch_size={args.eval_batch}",
     ]
     with open(log, "w") as f:
         f.write(" ".join(cmd) + "\n")
         f.flush()
         rc = subprocess.run(cmd, cwd=DFINE_DIR, stdout=f, stderr=subprocess.STDOUT).returncode
     row = base_row()
-    row.update(run_id=run_id, experiment=args.experiment, model="dfine-m", precision="fp32", batch=args.batch)
+    row.update(run_id=run_id, experiment=args.experiment, model="dfine-m", precision="fp32", eval_batch=args.eval_batch)
     if rc:
         last = log.read_text().strip().splitlines()[-1]
         row.update(status="invalid", note=f"train.py failed: {last}. Log {log.relative_to(ROOT)}")

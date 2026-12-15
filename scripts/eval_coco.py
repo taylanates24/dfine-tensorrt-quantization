@@ -9,7 +9,7 @@ from pycocotools.coco import COCO
 from pycocotools.cocoeval import COCOeval
 
 from common import COCO_DIR, RESULTS_DIR, append_result, base_row, make_run_id
-from pipeline import COCO_IDS, add_backend_args, make_backend, postprocess, preprocess
+from pipeline import COCO_IDS, add_backend_args, backend_note, make_backend, postprocess, preprocess
 
 
 class ValSet(torch.utils.data.Dataset):
@@ -28,7 +28,7 @@ class ValSet(torch.utils.data.Dataset):
 def main():
     p = argparse.ArgumentParser()
     add_backend_args(p)
-    p.add_argument("--batch", type=int, default=1)
+    p.add_argument("--eval-batch", type=int, default=1)
     p.add_argument("--workers", type=int, default=8)
     p.add_argument("--out", default=None, help="results file, default results/<experiment>.jsonl")
     args = p.parse_args()
@@ -37,7 +37,7 @@ def main():
     data = ValSet(coco)
     if len(data) != 5000:
         raise SystemExit(f"expected 5000 val images, found {len(data)}")
-    loader = torch.utils.data.DataLoader(data, batch_size=args.batch, num_workers=args.workers)
+    loader = torch.utils.data.DataLoader(data, batch_size=args.eval_batch, num_workers=args.workers)
 
     backend = make_backend(args)
     dets = []
@@ -67,9 +67,9 @@ def main():
     row = base_row()
     row.update(
         run_id=run_id, experiment=args.experiment, model=args.model, precision=args.precision,
-        batch=args.batch, map50_95=ev.stats[0], map50=ev.stats[1], ap_small=ev.stats[3],
+        tf32=args.tf32, eval_batch=args.eval_batch, map50_95=ev.stats[0], map50=ev.stats[1], ap_small=ev.stats[3],
         ap_medium=ev.stats[4], ap_large=ev.stats[5],
-        note=f"pycocotools, val2017 full. {args.note}".strip(),
+        note=f"pycocotools, val2017 full. {backend_note(args)}{args.note}".strip(),
     )
     append_result(row, args.out or RESULTS_DIR / f"{args.experiment}.jsonl")
     print(run_id)

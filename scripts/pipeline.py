@@ -9,7 +9,7 @@ import sys
 import torch
 import torchvision.transforms.v2.functional as F
 
-from common import DFINE_DIR
+from common import DFINE_DIR, torch_tf32_settings
 
 INPUT_SIZE = 640
 NUM_TOP = 300
@@ -119,10 +119,19 @@ def add_backend_args(parser):
     parser.add_argument("--experiment", required=True)
     parser.add_argument("--model", default="dfine-m")
     parser.add_argument("--precision", default="fp32")
+    parser.add_argument("--tf32", choices=["on", "off"], help="TF32 flag the engine was built with")
     parser.add_argument("--note", default="")
 
 
+def backend_note(args):
+    return f"{torch_tf32_settings()}. " if args.backend == "torch" else ""
+
+
 def make_backend(args):
+    if args.backend == "torch" and args.tf32:
+        raise SystemExit("--tf32 is for TensorRT engines, PyTorch settings are recorded in the note")
+    if args.backend == "tensorrt" and not args.tf32:
+        raise SystemExit("--tf32 on|off is required for TensorRT engines")
     if args.backend == "tensorrt":
         return TrtBackend(args.engine)
     return TorchBackend(args.config, args.checkpoint)
