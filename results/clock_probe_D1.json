@@ -1,0 +1,128 @@
+{
+ "date": "2026-12-16T08:35:26+03:00",
+ "repo_commit": "afc8aa0a93119a2548a8d0c7650a1ca4cd878563-dirty",
+ "limits": {
+  "max_gr_mhz": 3180,
+  "max_mem_mhz": 11201,
+  "power_limit_w": 340.0,
+  "event_reasons": 0,
+  "pstate": 2,
+  "current_freqs": "nvclock=2505, nvclockmin=285, nvclockmax=3180, nvclockeditable=1, memclock=11201, memclockmin=10801, memclockmax=10801, memclockeditable=1, memTransferRate=22402, memTransferRatemin=21602, memTransferRatemax=21602, memTransferRateeditable=1",
+  "p0_min_max_gr_mhz": [
+   285,
+   3180
+  ],
+  "app_clock_gr_mhz": "not available: Not Supported"
+ },
+ "loads": {
+  "idle": {
+   "seconds": 45,
+   "samples": 450,
+   "gr_mhz_min_median_max": [
+    2505.0,
+    2505.0,
+    2505.0
+   ],
+   "mem_mhz_min_median_max": [
+    10801.0,
+    10801.0,
+    10801.0
+   ],
+   "power_w_min_median_max": [
+    44.805,
+    45.594,
+    46.966
+   ],
+   "temp_c_min_median_max": [
+    42.0,
+    42.0,
+    43.0
+   ],
+   "event_reasons_seen": [
+    0,
+    1
+   ]
+  },
+  "light": {
+   "seconds": 45,
+   "samples": 450,
+   "gr_mhz_min_median_max": [
+    2505.0,
+    2505.0,
+    2505.0
+   ],
+   "mem_mhz_min_median_max": [
+    10801.0,
+    10801.0,
+    10801.0
+   ],
+   "power_w_min_median_max": [
+    44.605,
+    45.071,
+    45.908
+   ],
+   "temp_c_min_median_max": [
+    43.0,
+    43.0,
+    44.0
+   ],
+   "event_reasons_seen": [
+    1
+   ]
+  },
+  "dfine_torch_batch16": {
+   "seconds": 120,
+   "samples": 1200,
+   "gr_mhz_min_median_max": [
+    2505.0,
+    2505.0,
+    2505.0
+   ],
+   "mem_mhz_min_median_max": [
+    10801.0,
+    10801.0,
+    10801.0
+   ],
+   "power_w_min_median_max": [
+    45.161,
+    192.9755,
+    195.313
+   ],
+   "temp_c_min_median_max": [
+    44.0,
+    58.0,
+    59.0
+   ],
+   "event_reasons_seen": [
+    1
+   ]
+  },
+  "matmul_fp32_8192": {
+   "seconds": 120,
+   "samples": 1200,
+   "gr_mhz_min_median_max": [
+    2505.0,
+    2505.0,
+    2505.0
+   ],
+   "mem_mhz_min_median_max": [
+    10801.0,
+    10801.0,
+    10801.0
+   ],
+   "power_w_min_median_max": [
+    176.884,
+    323.5855,
+    327.892
+   ],
+   "temp_c_min_median_max": [
+    58.0,
+    75.0,
+    76.0
+   ],
+   "event_reasons_seen": [
+    1
+   ]
+  }
+ }
+}

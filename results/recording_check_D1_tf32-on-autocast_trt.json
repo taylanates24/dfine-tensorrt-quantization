@@ -1,0 +1,133 @@
+{
+ "date": "2026-12-16T09:00:53+03:00",
+ "kind": "tf32-on-autocast_trt-recording-check",
+ "repo_commit": "afc8aa0a93119a2548a8d0c7650a1ca4cd878563-dirty",
+ "pairs": 8,
+ "iters_per_block": 1000,
+ "median_of_block_medians_on_ms": 2.894517500863003,
+ "median_of_block_medians_off_ms": 2.893776250857627,
+ "paired_diff_on_minus_off_ms": {
+  "median": 0.00409099902753951,
+  "min": -0.024046501494012773,
+  "max": 0.041248000343330204
+ },
+ "off_block_spread_ms": [
+  2.8721399994537933,
+  2.935931996034924
+ ],
+ "nvml_read_ms_median": 24.376450001000194,
+ "blocks": [
+  {
+   "pair": 0,
+   "recording": true,
+   "median_ms": 2.9242674991110107,
+   "p95_ms": 4.394510650308803,
+   "samples": 40
+  },
+  {
+   "pair": 0,
+   "recording": false,
+   "median_ms": 2.915261500675115,
+   "p95_ms": 4.3429121493318235,
+   "samples": 0
+  },
+  {
+   "pair": 1,
+   "recording": false,
+   "median_ms": 2.88020200059691,
+   "p95_ms": 3.5825741499138513,
+   "samples": 0
+  },
+  {
+   "pair": 1,
+   "recording": true,
+   "median_ms": 2.92145000094024,
+   "p95_ms": 4.390210148994811,
+   "samples": 40
+  },
+  {
+   "pair": 2,
+   "recording": true,
+   "median_ms": 2.8894525003124727,
+   "p95_ms": 4.358443400451506,
+   "samples": 38
+  },
+  {
+   "pair": 2,
+   "recording": false,
+   "median_ms": 2.8768385000148555,
+   "p95_ms": 4.2507471993303625,
+   "samples": 0
+  },
+  {
+   "pair": 3,
+   "recording": false,
+   "median_ms": 2.8930150019732537,
+   "p95_ms": 4.194326650394942,
+   "samples": 0
+  },
+  {
+   "pair": 3,
+   "recording": true,
+   "median_ms": 2.893332499297685,
+   "p95_ms": 4.342844750681252,
+   "samples": 39
+  },
+  {
+   "pair": 4,
+   "recording": true,
+   "median_ms": 2.881076999983634,
+   "p95_ms": 4.281680199346738,
+   "samples": 38
+  },
+  {
+   "pair": 4,
+   "recording": false,
+   "median_ms": 2.8945374997420004,
+   "p95_ms": 4.355058149849356,
+   "samples": 0
+  },
+  {
+   "pair": 5,
+   "recording": false,
+   "median_ms": 2.8721399994537933,
+   "p95_ms": 3.6527372985801776,
+   "samples": 0
+  },
+  {
+   "pair": 5,
+   "recording": true,
+   "median_ms": 2.877148497645976,
+   "p95_ms": 4.222427100830828,
+   "samples": 38
+  },
+  {
+   "pair": 6,
+   "recording": true,
+   "median_ms": 2.895702502428321,
+   "p95_ms": 4.215927245240891,
+   "samples": 38
+  },
+  {
+   "pair": 6,
+   "recording": false,
+   "median_ms": 2.919749003922334,
+   "p95_ms": 3.807051102194236,
+   "samples": 0
+  },
+  {
+   "pair": 7,
+   "recording": false,
+   "median_ms": 2.935931996034924,
+   "p95_ms": 4.348227500668145,
+   "samples": 0
+  },
+  {
+   "pair": 7,
+   "recording": true,
+   "median_ms": 2.93910549589782,
+   "p95_ms": 4.464603949236334,
+   "samples": 39
+  }
+ ]
+}
