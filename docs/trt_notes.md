@@ -1,13 +1,14 @@
 # TensorRT and ModelOpt notes
 
 For the versions pinned in `requirements.lock`: TensorRT 11.5.0.63 (CUDA 13), ModelOpt 0.49.0, ONNX Runtime 1.30.0.
-Checked in D0, December 2026.
+Checked in D0, December 2026. Corrected and extended in D1.
 
 Each statement is marked with its source:
 
 - **[doc]** official documentation
 - **[code]** installed package source or docstring. The ModelOpt files linked here match the GitHub tag `0.49.0`.
 - **[inferred]** our conclusion, not stated by a source
+- **[measured]** seen in our own engines or runs
 
 The TensorRT links point to `latest`, which was 11.5.0 when this was written. The ModelOpt guides are built from a
 development version, so the code was used wherever the two could differ.
@@ -28,7 +29,15 @@ development version, so the code was used wherever the two could differ.
 `BuilderFlag.TF32` lets FP32 layers compute inner products with inputs rounded to 10-bit mantissas. Its docstring says
 "Enabled by default". [code]
 
-An engine built from the FP32 model can therefore run convolutions and matrix products in TF32 on this GPU. [inferred]
+To turn it off, call `config.clear_flag(trt.BuilderFlag.TF32)` before the build. `clear_flag` "clears the builder mode
+flag from the enabled flags"
+([BuilderConfig](https://docs.nvidia.com/deeplearning/tensorrt/latest/_static/python-api/infer/Core/BuilderConfig.html)).
+The flag is still valid in strongly typed networks, because it "controls TF32 Tensor Core usage for FP32 types"
+([precision control](https://docs.nvidia.com/deeplearning/tensorrt/latest/inference-library/precision-control.html)). [doc]
+
+An engine built from the FP32 model therefore runs some matrix products and convolutions in TF32 by default. In D1, 93
+layers of the default D-FINE-M engine used a kernel with `tf32` in its name. The strict FP32 engine had none.
+[measured, `results/layers/`]
 PyTorch also allows TF32 in cuDNN convolutions by default. `docs/protocol.md` says how the FP32 steps handle TF32: one
 TensorRT run with it off and one with it on.
 
@@ -128,9 +137,10 @@ Fields of each layer in the detailed output
 | `LayerType`, `Name` | Layer kind and name |
 | `Metadata` | The ONNX nodes fused into the layer |
 
-There is no single "precision" field. `scripts/layer_precision.py` takes the type of the first output and marks layers
-whose input and output types differ as `mixed`. [inferred] TF32 cannot be seen in `Datatype`, because the tensors are
-still FP32. [inferred]
+There is no single "precision" field. `scripts/layer_precision.py` takes it from the types of all inputs and outputs, and
+counts stream synchronization and `NoOp` layers separately. TF32 cannot be seen in `Datatype`, because the tensors are
+still FP32, but it is part of the kernel name, e.g. `sm80_xmma_gemm_f32f32_tf32f32_f32_…`. The script counts these as
+`tf32_kernels`. [measured in D1]
 
 **Time per layer:** subclass `trt.IProfiler`, implement `report_layer_time(layer_name, ms)` and assign it to
 `context.profiler`. The profiler may slow down inference, so profiled runs must not be used as latency results. [code]
