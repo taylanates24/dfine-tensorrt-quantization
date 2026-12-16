@@ -1,0 +1,49 @@
+{
+ "date": "2026-12-16T09:13:38+03:00",
+ "repo_commit": "afc8aa0a93119a2548a8d0c7650a1ca4cd878563-dirty",
+ "engine": "engines/D1_dfine-m_fp16_tf32-on-autocast_trt-build_20261216-084515.engine",
+ "rows": [
+  {
+   "step": "engine loaded",
+   "cudaMemGetInfo_delta_mib": 156.0,
+   "torch_reserved_delta_mib": 0.0,
+   "outside_torch_mib": 156.0
+  },
+  {
+   "step": "after model-only",
+   "cudaMemGetInfo_delta_mib": 178.0,
+   "torch_reserved_delta_mib": 22.0,
+   "outside_torch_mib": 156.0
+  },
+  {
+   "step": "e2e: upload and engine",
+   "cudaMemGetInfo_delta_mib": 178.0,
+   "torch_reserved_delta_mib": 22.0,
+   "outside_torch_mib": 156.0
+  },
+  {
+   "step": "e2e: first post-processing",
+   "cudaMemGetInfo_delta_mib": 178.0,
+   "torch_reserved_delta_mib": 22.0,
+   "outside_torch_mib": 156.0
+  },
+  {
+   "step": "after end-to-end",
+   "cudaMemGetInfo_delta_mib": 178.0,
+   "torch_reserved_delta_mib": 22.0,
+   "outside_torch_mib": 156.0
+  },
+  {
+   "step": "after second model-only",
+   "cudaMemGetInfo_delta_mib": 178.0,
+   "torch_reserved_delta_mib": 22.0,
+   "outside_torch_mib": 156.0
+  },
+  {
+   "step": "after empty_cache",
+   "cudaMemGetInfo_delta_mib": 158.0,
+   "torch_reserved_delta_mib": 2.0,
+   "outside_torch_mib": 156.0
+  }
+ ]
+}

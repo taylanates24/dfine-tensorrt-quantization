@@ -1,0 +1,138 @@
+{
+ "date": "2026-12-16T09:11:42+03:00",
+ "repo_commit": "afc8aa0a93119a2548a8d0c7650a1ca4cd878563-dirty",
+ "limits": {
+  "max_gr_mhz": 3180,
+  "max_mem_mhz": 11201,
+  "power_limit_w": 340.0,
+  "event_reasons": 0,
+  "pstate": 2,
+  "current_freqs": "nvclock=2505, nvclockmin=285, nvclockmax=3180, nvclockeditable=1, memclock=10801, memclockmin=10801, memclockmax=10801, memclockeditable=1, memTransferRate=21602, memTransferRatemin=21602, memTransferRatemax=21602, memTransferRateeditable=1",
+  "p0_min_max_gr_mhz": [
+   285,
+   3180
+  ],
+  "app_clock_gr_mhz": "not available: Not Supported"
+ },
+ "loads": {
+  "idle": {
+   "seconds": 15.0,
+   "samples": 150,
+   "gr_mhz_min_median_max": [
+    0.0,
+    2505.0,
+    2505.0
+   ],
+   "mem_mhz_min_median_max": [
+    10801.0,
+    10801.0,
+    10801.0
+   ],
+   "power_w_min_median_max": [
+    45.522,
+    45.702,
+    46.317
+   ],
+   "temp_c_min_median_max": [
+    45.0,
+    46.0,
+    46.0
+   ],
+   "event_reasons_seen": [
+    0,
+    1
+   ]
+  },
+  "light": {
+   "seconds": 15.0,
+   "samples": 150,
+   "gr_mhz_min_median_max": [
+    2505.0,
+    2505.0,
+    2505.0
+   ],
+   "mem_mhz_min_median_max": [
+    10801.0,
+    10801.0,
+    10801.0
+   ],
+   "power_w_min_median_max": [
+    45.757,
+    46.37,
+    46.839
+   ],
+   "temp_c_min_median_max": [
+    46.0,
+    46.0,
+    46.0
+   ],
+   "event_reasons_seen": [
+    1
+   ]
+  },
+  "dfine_torch_batch16": {
+   "seconds": 20.0,
+   "samples": 200,
+   "gr_mhz_min_median_max": [
+    2505.0,
+    2505.0,
+    2505.0
+   ],
+   "mem_mhz_min_median_max": [
+    10801.0,
+    10801.0,
+    10801.0
+   ],
+   "power_w_min_median_max": [
+    46.473,
+    193.054,
+    197.022
+   ],
+   "temp_c_min_median_max": [
+    46.0,
+    57.0,
+    59.0
+   ],
+   "event_reasons_seen": [
+    1
+   ]
+  },
+  "matmul_fp32_8192": {
+   "seconds": 20.0,
+   "samples": 200,
+   "gr_mhz_min_median_max": [
+    2505.0,
+    2505.0,
+    2505.0
+   ],
+   "mem_mhz_min_median_max": [
+    10801.0,
+    10801.0,
+    10801.0
+   ],
+   "power_w_min_median_max": [
+    183.066,
+    323.6345,
+    324.523
+   ],
+   "temp_c_min_median_max": [
+    59.0,
+    76.0,
+    76.0
+   ],
+   "event_reasons_seen": [
+    1
+   ]
+  }
+ },
+ "no_cuda": {
+  "seconds": 90.0,
+  "samples": 901,
+  "gr_mhz_seen": [
+   2505
+  ],
+  "mem_mhz_seen": [
+   11201
+  ]
+ }
+}

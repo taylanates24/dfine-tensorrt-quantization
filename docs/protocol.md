@@ -1,7 +1,11 @@
 # Measurement protocol
 
-Written in D0, updated at the D0 closing step with the project owner's decisions. Any later change must be approved
-by the project owner and noted in the phase report.
+Written in D0, updated at the D0 closing step and in D1 with the project owner's decisions. Any later change must be
+approved by the project owner and noted in the phase report.
+
+D1 changes: the GPU clock section, the `clock_mode`, `lock_gr_mhz` and `lock_mem_mhz` fields, the per-inference and
+GPU clock records, the first-repeat rule for GPU memory, the FP16 reference, the number of engine builds
+and the clock lock for engine builds.
 
 ## Input and batch
 
@@ -43,6 +47,25 @@ by the project owner and noted in the phase report.
 - GPU clock, temperature and power (NVML) are recorded at the start and end of every repeat.
 - Every measurement is repeated 3 times.
 - Nothing else runs on the GPU during a measurement.
+- Each repeat also writes two record files. They add information and do not change the measurement:
+  - `results/timings/<run_id>.csv`: the time of every timed inference, model-only and end-to-end.
+  - `results/timings/<run_id>_gpu.csv`: GPU clock, temperature and power every 100 ms (NVML), from a separate process.
+
+## GPU clock
+
+Every latency row has a `clock_mode`:
+
+- **`locked`:** the main measurement. The GPU core clock is fixed at 2505 MHz, the official boost clock of the RTX 4080.
+  The project owner sets the lock on Windows as administrator. It cannot be set from WSL. `lock_gr_mhz` and
+  `lock_mem_mhz` hold the locked values. `lock_mem_mhz` is empty when the memory clock is not really locked.
+- **`default`:** the driver chooses the clock. This is the reference for real use and is reported in its own table.
+
+Before every repeat the script reads the clock limits NVML offers and the current clocks, and writes them to `note`. NVML has no call that returns
+the applied lock. With `--clock-mode locked` the script therefore also runs a light and a heavy load first. Every clock
+sample must be within 15 MHz of `--lock-mhz`, one step of the supported clock list. Otherwise the script stops and
+measures nothing. After the run, the number of samples off the locked value goes to `note` too.
+
+The D0 latency rows have no `clock_mode`. They were measured at the default clock.
 
 ## GPU memory
 
@@ -54,12 +77,31 @@ Method: the `cudaMemGetInfo` difference. `gpu_mem_method` is `cudaMemGetInfo_del
    loaded.
 
 `gpu_mem_mb` is the increase in used memory between the two, in MiB. It includes weights, activations and, for PyTorch,
-the allocator's cache. It leaves out the CUDA context and the input tensors. In PyTorch, repeats after the first can be
-higher, because the cache also holds memory from the end-to-end runs before them.
+the allocator's cache. It leaves out the CUDA context and the input tensors.
+
+**The reported value is the one from repeat 1.** Repeats 2 and 3 can be higher, because torch's cache then also holds
+memory from the end-to-end runs before them. Their values stay in the results file but are not used in tables.
+
+## FP16 reference
+
+From D2 on, "FP16" means one configuration: ModelOpt AutoCast with real images, the first 128 train2017 images of the
+seed 0 list (`results/image_lists/train2017_seed0_n128.json`), made by `scripts/autocast_fp16.py --data real`. The
+`autocast_random` variant belongs to D1 only and is not repeated.
 
 ## Engines
 
 - The engine is rebuilt for every configuration, and the versions that built it are recorded.
+- **From D2 on, every configuration gets 3 engine builds,** because TensorRT does not build the same engine twice. D1 used
+  one build per configuration.
+  - **Latency** is measured on all 3 builds, each with the full protocol (3 repeats). A build's value is the median of its
+    repeats. Reports give the median of the 3 builds, with the smallest and largest build value.
+  - **GPU memory** is repeat 1 of each build, summarized over the builds in the same way.
+  - **mAP** is measured on the first build only. For the final configurations chosen at the end of a phase, it is measured
+    on all 3 builds.
+- **Every engine whose latency is reported is built at the locked clock.** TensorRT picks kernels by timing them during
+  the build, so the clock can change the choice. The build row records the clock state during the build in `clock_mode`.
+  An engine built without the lock is used only for accuracy (mAP). The rule was set after D1 was measured: of the D1
+  engines, the four main ones follow it, and the two earlier FP32 builds do not.
 - Every TensorRT engine has a layer dump in `results/layers/<run_id>.json`, and its results row has a
   `layer_precision_summary`.
 
@@ -76,6 +118,8 @@ Bad runs are kept, with `status` set to `invalid` and the reason in `note`.
 | `precision` | e.g. `fp32`, `fp16`, `int8`, `mixed` |
 | `tf32` | `on` or `off`, the TF32 flag a TensorRT engine was built with |
 | `quant_method`, `calib_method`, `calib_images` | quantization settings |
+| `clock_mode` | `locked` or `default`, the GPU clock setting of a latency run or an engine build |
+| `lock_gr_mhz`, `lock_mem_mhz` | locked core and memory clock, empty if not locked |
 | `batch` | inference batch size of a latency and memory run |
 | `eval_batch` | batch size of an accuracy run |
 | `map50_95`, `map50`, `ap_small`, `ap_medium`, `ap_large` | COCO metrics, 0–1 |

@@ -1,9 +1,13 @@
 """Dump a TensorRT engine's layers to results/layers/<run_id>.json and summarize their precision.
 
 Build the engine with ProfilingVerbosity.DETAILED, otherwise the inspector only returns layer names.
-A layer's precision is taken from the tensor types the inspector reports: the first output's type, or
-"mixed(<in>-><out>)" when input and output types differ. With --profile, IProfiler times are added
-and the summary also gives each precision's share of the time. Not tested until D1 (no engine in D0).
+The summary sorts every layer into one class, from the tensor types the inspector reports:
+  Float, Half, Int8, ...   all its floating-point and INT8 tensors have this type
+  Float+Half, ...          it reads or writes more than one of these types, e.g. a cast
+  other                    it only touches integer or bool tensors
+  sync, noop               stream signal/wait layers and NoOp layers, which run no kernel
+tf32_kernels counts the layers whose kernel name contains "tf32". Their tensors are still Float.
+With --profile, IProfiler times are added, with each class's share of the time.
 """
 
 import argparse
@@ -13,18 +17,20 @@ from collections import Counter, defaultdict
 from common import LAYERS_DIR
 
 
+INDEX_TYPES = ("Int64", "Int32", "Bool", "UInt8")
+
+
 def tensor_type(t):
-    return t.get("Datatype") or t.get("DataType") or t.get("Format/Datatype") or "unknown"
+    return t.get("Datatype") or "unknown"
 
 
 def layer_precision(layer):
-    outs = [tensor_type(t) for t in layer.get("Outputs", [])]
-    ins = [tensor_type(t) for t in layer.get("Inputs", [])]
-    if not outs:
-        return "none"
-    if ins and ins[0] != outs[0]:
-        return f"mixed({ins[0]}->{outs[0]})"
-    return outs[0]
+    if layer["LayerType"] in ("signal", "wait"):
+        return "sync"
+    if layer["LayerType"] == "NoOp":
+        return "noop"
+    types = {tensor_type(t) for t in layer.get("Inputs", []) + layer.get("Outputs", [])}
+    return "+".join(sorted(types.difference(INDEX_TYPES))) or "other"
 
 
 def inspect(engine):
@@ -72,7 +78,10 @@ def profile(engine, iters, warmup):
 
 def summarize(layers, times=None):
     prec = {layer["Name"]: layer_precision(layer) for layer in layers}
-    out = {"layers": dict(Counter(prec.values()))}
+    out = {
+        "layers": dict(Counter(prec.values()).most_common()),
+        "tf32_kernels": sum("tf32" in (layer.get("TacticName") or "").lower() for layer in layers),
+    }
     if times:
         total = sum(times.values())
         share = defaultdict(float)
@@ -80,6 +89,21 @@ def summarize(layers, times=None):
             share[prec.get(name, "unmatched")] += ms / total
         out["time_share"] = {k: round(v, 4) for k, v in share.items()}
     return out
+
+
+def dump(engine, run_id, iters=0, warmup=50):
+    """Write results/layers/<run_id>.json and return the summary. iters > 0 also profiles the layers."""
+    info = inspect(engine)
+    layers = info["Layers"]
+    if layers and isinstance(layers[0], str):
+        raise SystemExit("engine has layer names only, rebuild it with ProfilingVerbosity.DETAILED")
+    times = profile(engine, iters, warmup) if iters else None
+    summary = summarize(layers, times)
+    LAYERS_DIR.mkdir(parents=True, exist_ok=True)
+    path = LAYERS_DIR / f"{run_id}.json"
+    path.write_text(json.dumps({"run_id": run_id, "summary": summary, "layer_time_ms": times, **info}, indent=1))
+    print(path, json.dumps(summary))
+    return summary
 
 
 def main():
@@ -95,18 +119,7 @@ def main():
 
     with open(args.engine, "rb") as f:
         engine = trt.Runtime(trt.Logger(trt.Logger.WARNING)).deserialize_cuda_engine(f.read())
-    info = inspect(engine)
-    layers = info["Layers"]
-    if layers and isinstance(layers[0], str):
-        raise SystemExit("engine has layer names only, rebuild it with ProfilingVerbosity.DETAILED")
-    times = profile(engine, args.iters, args.warmup) if args.profile else None
-    summary = summarize(layers, times)
-    LAYERS_DIR.mkdir(parents=True, exist_ok=True)
-    path = LAYERS_DIR / f"{args.run_id}.json"
-    path.write_text(
-        json.dumps({"run_id": args.run_id, "summary": summary, "layer_time_ms": times, **info}, indent=1)
-    )
-    print(path, json.dumps(summary))
+    dump(engine, args.run_id, args.iters if args.profile else 0, args.warmup)
 
 
 if __name__ == "__main__":

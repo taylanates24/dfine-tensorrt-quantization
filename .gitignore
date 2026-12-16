@@ -7,6 +7,9 @@ CLAUDE.md
 data/
 engines/
 
+# GPU lock shared by parallel agents (scripts/gpu_run.sh)
+.gpu.lock
+
 # Third-party checkouts (pinned by commit, see docs/baseline.md)
 third_party/*/
 

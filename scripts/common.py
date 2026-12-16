@@ -18,7 +18,8 @@ LAYERS_DIR = RESULTS_DIR / "layers"
 # Schema documented in docs/protocol.md. Unmeasured fields stay null.
 FIELDS = [
     "run_id", "experiment", "model", "precision", "tf32", "quant_method", "calib_method",
-    "calib_images", "batch", "eval_batch", "map50_95", "map50", "ap_small", "ap_medium", "ap_large",
+    "calib_images", "clock_mode", "lock_gr_mhz", "lock_mem_mhz",
+    "batch", "eval_batch", "map50_95", "map50", "ap_small", "ap_medium", "ap_large",
     "lat_model_median_ms", "lat_model_p95_ms", "lat_e2e_median_ms", "lat_e2e_p95_ms",
     "throughput", "gpu_mem_mb", "gpu_mem_method", "engine_size_mb", "build_time_s",
     "layer_precision_summary", "env", "gpu", "driver", "cuda", "tensorrt", "torch", "onnx_opset",
@@ -34,6 +35,11 @@ def check_calib_method(name):
     if name not in CALIB_METHODS:
         raise ValueError(f"unsupported calibration method {name!r}, use one of {CALIB_METHODS}")
     return name
+
+
+def reported_memory(row):
+    """gpu_mem_mb if it is the value the protocol reports, the one from repeat 1. None for later repeats."""
+    return row.get("gpu_mem_mb") if row["run_id"].endswith("_r1") else None
 
 
 def run(cmd, cwd=None):
@@ -100,6 +106,12 @@ def append_result(row, path):
         check_calib_method(row["calib_method"])
     if row.get("tf32") not in (None, "on", "off"):
         raise ValueError(f"tf32 must be on, off or empty, not {row['tf32']!r}")
+    if row.get("clock_mode") not in (None, "default", "locked"):
+        raise ValueError(f"clock_mode must be default, locked or empty, not {row['clock_mode']!r}")
+    if row.get("lat_model_median_ms") is not None and row.get("clock_mode") is None:
+        raise ValueError("a latency row needs clock_mode")
+    if (row.get("clock_mode") == "locked") != (row.get("lock_gr_mhz") is not None):
+        raise ValueError("lock_gr_mhz goes with clock_mode locked, and only with it")
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "a") as f:
@@ -124,7 +136,9 @@ def nvml_state():
     nv.nvmlInit()
     h = nv.nvmlDeviceGetHandleByIndex(0)
     state = {
+        "gr_mhz": nv.nvmlDeviceGetClockInfo(h, nv.NVML_CLOCK_GRAPHICS),
         "sm_mhz": nv.nvmlDeviceGetClockInfo(h, nv.NVML_CLOCK_SM),
+        "mem_mhz": nv.nvmlDeviceGetClockInfo(h, nv.NVML_CLOCK_MEM),
         "temp_c": nv.nvmlDeviceGetTemperature(h, nv.NVML_TEMPERATURE_GPU),
         "power_w": nv.nvmlDeviceGetPowerUsage(h) / 1000,
     }
