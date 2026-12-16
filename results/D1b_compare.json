@@ -1,0 +1,7178 @@
+{
+ "date": "2026-12-16T19:54:49+03:00",
+ "repo_commit": "1f3ef24599640529a6ab547b063f2ef398ee2ba1-dirty",
+ "confident_threshold": 0.3,
+ "boxes_unit": "normalized cxcywh, 1.0 is the full image side",
+ "pairs": [
+  {
+   "precision": "fp32",
+   "env": "wsl2",
+   "reference": "D1_dfine-m_fp32_tf32-off_trt-build_20261216-084215",
+   "engine": "D1b_dfine-m_fp32_tf32-off-wsl2-b1_trt-build_20261216-193927",
+   "images": 100,
+   "images_with_identical_input": 100,
+   "non_finite_values": 0,
+   "max_confident_logit_diff": 0.00014781951904296875,
+   "max_confident_score_diff": 2.503243692847379e-05,
+   "max_confident_box_diff": 8.344650268554688e-07,
+   "median_image_box_diff": 1.1920928955078125e-07,
+   "images_with_box_diff_over_0.01": 0,
+   "confident_queries": 1703,
+   "per_image": [
+    {
+     "image": "000000015338.jpg",
+     "confident_queries": 8,
+     "logits": 9.298324584960938e-06,
+     "scores": 5.493737960521328e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000017714.jpg",
+     "confident_queries": 15,
+     "logits": 1.33514404296875e-05,
+     "scores": 1.1179994869187082e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000039477.jpg",
+     "confident_queries": 26,
+     "logits": 1.049041748046875e-05,
+     "scores": 1.1858446488099972e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000055150.jpg",
+     "confident_queries": 29,
+     "logits": 8.130073547363281e-05,
+     "scores": 1.8567801472413326e-05,
+     "boxes": 2.086162567138672e-07
+    },
+    {
+     "image": "000000060507.jpg",
+     "confident_queries": 49,
+     "logits": 7.152557373046875e-06,
+     "scores": 1.010170996629256e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000066135.jpg",
+     "confident_queries": 1,
+     "logits": 1.9073486328125e-06,
+     "scores": 7.54609845721177e-08,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000068078.jpg",
+     "confident_queries": 5,
+     "logits": 8.106231689453125e-06,
+     "scores": 3.370384895617917e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000068093.jpg",
+     "confident_queries": 16,
+     "logits": 1.1026859283447266e-05,
+     "scores": 2.599888909382564e-06,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000073153.jpg",
+     "confident_queries": 2,
+     "logits": 2.384185791015625e-06,
+     "scores": 1.7777273841890207e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000076468.jpg",
+     "confident_queries": 118,
+     "logits": 2.7477741241455078e-05,
+     "scores": 6.210060121025762e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000082085.jpg",
+     "confident_queries": 17,
+     "logits": 8.106231689453125e-06,
+     "scores": 1.1182372504636717e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000088250.jpg",
+     "confident_queries": 2,
+     "logits": 5.245208740234375e-06,
+     "scores": 6.888054454590176e-08,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000091500.jpg",
+     "confident_queries": 28,
+     "logits": 1.71661376953125e-05,
+     "scores": 2.219350775989337e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000098392.jpg",
+     "confident_queries": 22,
+     "logits": 1.52587890625e-05,
+     "scores": 1.5468454063749526e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000098853.jpg",
+     "confident_queries": 54,
+     "logits": 0.00014781951904296875,
+     "scores": 1.1344691137116225e-05,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000099242.jpg",
+     "confident_queries": 2,
+     "logits": 2.86102294921875e-06,
+     "scores": 4.370005364864871e-08,
+     "boxes": 2.9802322387695312e-08
+    },
+    {
+     "image": "000000106757.jpg",
+     "confident_queries": 2,
+     "logits": 4.76837158203125e-06,
+     "scores": 1.548602849288372e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000107851.jpg",
+     "confident_queries": 52,
+     "logits": 1.621246337890625e-05,
+     "scores": 2.342907122809823e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000111207.jpg",
+     "confident_queries": 10,
+     "logits": 7.62939453125e-06,
+     "scores": 9.752528198903043e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000127517.jpg",
+     "confident_queries": 14,
+     "logits": 1.621246337890625e-05,
+     "scores": 6.385502241412766e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000130613.jpg",
+     "confident_queries": 7,
+     "logits": 4.291534423828125e-06,
+     "scores": 6.599657332295727e-07,
+     "boxes": 2.9802322387695312e-08
+    },
+    {
+     "image": "000000131131.jpg",
+     "confident_queries": 5,
+     "logits": 5.7220458984375e-06,
+     "scores": 5.216757032744379e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000133631.jpg",
+     "confident_queries": 2,
+     "logits": 3.814697265625e-06,
+     "scores": 3.2945134464945625e-07,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000133969.jpg",
+     "confident_queries": 25,
+     "logits": 1.33514404296875e-05,
+     "scores": 1.2990540087520763e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000140583.jpg",
+     "confident_queries": 29,
+     "logits": 9.5367431640625e-06,
+     "scores": 1.227917787172128e-06,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000154425.jpg",
+     "confident_queries": 4,
+     "logits": 5.066394805908203e-06,
+     "scores": 1.1409371872272978e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000154431.jpg",
+     "confident_queries": 18,
+     "logits": 8.106231689453125e-06,
+     "scores": 8.307275218277788e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000156071.jpg",
+     "confident_queries": 36,
+     "logits": 1.049041748046875e-05,
+     "scores": 1.920379306630249e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000157098.jpg",
+     "confident_queries": 3,
+     "logits": 8.58306884765625e-06,
+     "scores": 1.4208604504073463e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000163118.jpg",
+     "confident_queries": 3,
+     "logits": 5.245208740234375e-06,
+     "scores": 1.2442622245728563e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000166277.jpg",
+     "confident_queries": 9,
+     "logits": 3.4809112548828125e-05,
+     "scores": 4.337836639833892e-06,
+     "boxes": 2.384185791015625e-07
+    },
+    {
+     "image": "000000171050.jpg",
+     "confident_queries": 1,
+     "logits": 4.291534423828125e-06,
+     "scores": 5.588416485124981e-08,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000173091.jpg",
+     "confident_queries": 6,
+     "logits": 1.0967254638671875e-05,
+     "scores": 6.36744124926647e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000177213.jpg",
+     "confident_queries": 12,
+     "logits": 1.2874603271484375e-05,
+     "scores": 9.916040402124793e-07,
+     "boxes": 8.940696716308594e-08
+    },
+    {
+     "image": "000000177935.jpg",
+     "confident_queries": 34,
+     "logits": 6.4373016357421875e-06,
+     "scores": 9.265025286420148e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000179487.jpg",
+     "confident_queries": 24,
+     "logits": 1.0013580322265625e-05,
+     "scores": 5.795430856325723e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000182417.jpg",
+     "confident_queries": 14,
+     "logits": 1.8596649169921875e-05,
+     "scores": 1.2614637310282006e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000200421.jpg",
+     "confident_queries": 10,
+     "logits": 5.245208740234375e-06,
+     "scores": 4.740059289520815e-07,
+     "boxes": 5.960464477539062e-07
+    },
+    {
+     "image": "000000206027.jpg",
+     "confident_queries": 7,
+     "logits": 6.318092346191406e-06,
+     "scores": 1.1916600332062544e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000206135.jpg",
+     "confident_queries": 7,
+     "logits": 4.76837158203125e-06,
+     "scores": 2.4726954783726995e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000212800.jpg",
+     "confident_queries": 44,
+     "logits": 7.104873657226562e-05,
+     "scores": 1.345810785946533e-05,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000217872.jpg",
+     "confident_queries": 2,
+     "logits": 1.049041748046875e-05,
+     "scores": 3.925198598375701e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000228144.jpg",
+     "confident_queries": 11,
+     "logits": 5.4836273193359375e-06,
+     "scores": 7.744459371572532e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000229311.jpg",
+     "confident_queries": 20,
+     "logits": 0.00010669231414794922,
+     "scores": 2.503243692847379e-05,
+     "boxes": 1.7881393432617188e-07
+    },
+    {
+     "image": "000000231879.jpg",
+     "confident_queries": 17,
+     "logits": 9.5367431640625e-06,
+     "scores": 9.623002187875151e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000232244.jpg",
+     "confident_queries": 1,
+     "logits": 3.814697265625e-06,
+     "scores": 6.048312022749469e-08,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000251065.jpg",
+     "confident_queries": 1,
+     "logits": 2.384185791015625e-06,
+     "scores": 4.924519392268678e-08,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000254016.jpg",
+     "confident_queries": 38,
+     "logits": 1.4781951904296875e-05,
+     "scores": 1.609418978087973e-06,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000273715.jpg",
+     "confident_queries": 8,
+     "logits": 1.1444091796875e-05,
+     "scores": 6.215596617398234e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000274219.jpg",
+     "confident_queries": 2,
+     "logits": 3.5762786865234375e-06,
+     "scores": 1.7459952028620052e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000280891.jpg",
+     "confident_queries": 50,
+     "logits": 1.239776611328125e-05,
+     "scores": 9.392693663956564e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000288062.jpg",
+     "confident_queries": 2,
+     "logits": 2.86102294921875e-06,
+     "scores": 3.9533627183008235e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000298904.jpg",
+     "confident_queries": 3,
+     "logits": 1.239776611328125e-05,
+     "scores": 8.859217355827731e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000309655.jpg",
+     "confident_queries": 26,
+     "logits": 2.0503997802734375e-05,
+     "scores": 1.201018807905907e-06,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000318138.jpg",
+     "confident_queries": 11,
+     "logits": 8.58306884765625e-06,
+     "scores": 1.049465377378489e-06,
+     "boxes": 1.7881393432617188e-07
+    },
+    {
+     "image": "000000321214.jpg",
+     "confident_queries": 14,
+     "logits": 5.7220458984375e-06,
+     "scores": 8.284308433137433e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000323496.jpg",
+     "confident_queries": 22,
+     "logits": 3.516674041748047e-05,
+     "scores": 7.545792860774725e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000326082.jpg",
+     "confident_queries": 28,
+     "logits": 2.2172927856445312e-05,
+     "scores": 2.9222867480860337e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000338428.jpg",
+     "confident_queries": 10,
+     "logits": 8.58306884765625e-06,
+     "scores": 1.236614323107954e-06,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000340451.jpg",
+     "confident_queries": 4,
+     "logits": 9.5367431640625e-06,
+     "scores": 5.345768245845761e-07,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000343937.jpg",
+     "confident_queries": 5,
+     "logits": 1.71661376953125e-05,
+     "scores": 3.85031967170546e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000344611.jpg",
+     "confident_queries": 7,
+     "logits": 1.0013580322265625e-05,
+     "scores": 1.2669933955877788e-06,
+     "boxes": 2.9802322387695312e-08
+    },
+    {
+     "image": "000000356248.jpg",
+     "confident_queries": 44,
+     "logits": 1.9550323486328125e-05,
+     "scores": 3.1861919193021393e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000376310.jpg",
+     "confident_queries": 10,
+     "logits": 8.106231689453125e-06,
+     "scores": 1.1105297134106351e-06,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000378244.jpg",
+     "confident_queries": 5,
+     "logits": 5.245208740234375e-06,
+     "scores": 4.045785084727527e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000378605.jpg",
+     "confident_queries": 4,
+     "logits": 4.291534423828125e-06,
+     "scores": 6.572582614272626e-07,
+     "boxes": 8.940696716308594e-08
+    },
+    {
+     "image": "000000380203.jpg",
+     "confident_queries": 1,
+     "logits": 3.814697265625e-06,
+     "scores": 3.0778621283589214e-08,
+     "boxes": 8.940696716308594e-08
+    },
+    {
+     "image": "000000382111.jpg",
+     "confident_queries": 32,
+     "logits": 2.0503997802734375e-05,
+     "scores": 1.7023880456712437e-06,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000382743.jpg",
+     "confident_queries": 7,
+     "logits": 7.62939453125e-06,
+     "scores": 4.225744859587266e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000383842.jpg",
+     "confident_queries": 30,
+     "logits": 1.0013580322265625e-05,
+     "scores": 1.398154318654754e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000391648.jpg",
+     "confident_queries": 2,
+     "logits": 3.337860107421875e-06,
+     "scores": 7.240810134812037e-07,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000397133.jpg",
+     "confident_queries": 35,
+     "logits": 1.3113021850585938e-05,
+     "scores": 1.588336116575828e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000397303.jpg",
+     "confident_queries": 66,
+     "logits": 1.33514404296875e-05,
+     "scores": 1.3261470306891177e-06,
+     "boxes": 1.4901161193847656e-07
+    },
+    {
+     "image": "000000403353.jpg",
+     "confident_queries": 2,
+     "logits": 8.58306884765625e-06,
+     "scores": 2.3722195657827072e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000410878.jpg",
+     "confident_queries": 3,
+     "logits": 2.86102294921875e-06,
+     "scores": 2.4159874567608597e-07,
+     "boxes": 8.940696716308594e-08
+    },
+    {
+     "image": "000000411530.jpg",
+     "confident_queries": 44,
+     "logits": 2.956390380859375e-05,
+     "scores": 8.353963323326496e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000411665.jpg",
+     "confident_queries": 6,
+     "logits": 5.555152893066406e-05,
+     "scores": 6.139145210748431e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000412531.jpg",
+     "confident_queries": 7,
+     "logits": 8.106231689453125e-06,
+     "scores": 7.366686212706419e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000421455.jpg",
+     "confident_queries": 12,
+     "logits": 7.3909759521484375e-06,
+     "scores": 8.422166901667083e-07,
+     "boxes": 4.172325134277344e-07
+    },
+    {
+     "image": "000000427649.jpg",
+     "confident_queries": 1,
+     "logits": 8.106231689453125e-06,
+     "scores": 2.9002910162390094e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000455157.jpg",
+     "confident_queries": 18,
+     "logits": 5.364418029785156e-06,
+     "scores": 7.755359678895957e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000468245.jpg",
+     "confident_queries": 2,
+     "logits": 1.2874603271484375e-05,
+     "scores": 5.061156261171318e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000479155.jpg",
+     "confident_queries": 42,
+     "logits": 5.7220458984375e-06,
+     "scores": 7.61896486511926e-07,
+     "boxes": 2.682209014892578e-07
+    },
+    {
+     "image": "000000484760.jpg",
+     "confident_queries": 1,
+     "logits": 2.384185791015625e-06,
+     "scores": 3.80451828929651e-08,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000485844.jpg",
+     "confident_queries": 25,
+     "logits": 1.4215707778930664e-05,
+     "scores": 3.5099132040805614e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000513688.jpg",
+     "confident_queries": 9,
+     "logits": 1.2874603271484375e-05,
+     "scores": 1.1081827245851272e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000514914.jpg",
+     "confident_queries": 3,
+     "logits": 5.245208740234375e-06,
+     "scores": 1.4284468041747544e-07,
+     "boxes": 8.940696716308594e-08
+    },
+    {
+     "image": "000000519208.jpg",
+     "confident_queries": 5,
+     "logits": 4.291534423828125e-06,
+     "scores": 7.141132567500819e-07,
+     "boxes": 1.7881393432617188e-07
+    },
+    {
+     "image": "000000524108.jpg",
+     "confident_queries": 42,
+     "logits": 2.9087066650390625e-05,
+     "scores": 6.632453293298202e-06,
+     "boxes": 8.344650268554688e-07
+    },
+    {
+     "image": "000000531135.jpg",
+     "confident_queries": 19,
+     "logits": 1.1444091796875e-05,
+     "scores": 1.6249534690593315e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000534639.jpg",
+     "confident_queries": 10,
+     "logits": 8.344650268554688e-06,
+     "scores": 7.466114256837741e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000542856.jpg",
+     "confident_queries": 8,
+     "logits": 6.198883056640625e-06,
+     "scores": 6.513561385812494e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000545730.jpg",
+     "confident_queries": 10,
+     "logits": 9.5367431640625e-06,
+     "scores": 3.584633071485044e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000546823.jpg",
+     "confident_queries": 59,
+     "logits": 3.695487976074219e-05,
+     "scores": 4.2532451890453515e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000550939.jpg",
+     "confident_queries": 1,
+     "logits": 6.67572021484375e-06,
+     "scores": 7.46470646961761e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000555050.jpg",
+     "confident_queries": 27,
+     "logits": 1.9550323486328125e-05,
+     "scores": 2.572592488925274e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000563349.jpg",
+     "confident_queries": 2,
+     "logits": 2.384185791015625e-06,
+     "scores": 1.9134551712540748e-07,
+     "boxes": 2.9802322387695312e-08
+    },
+    {
+     "image": "000000567197.jpg",
+     "confident_queries": 18,
+     "logits": 1.1205673217773438e-05,
+     "scores": 2.1067705769373113e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000571313.jpg",
+     "confident_queries": 32,
+     "logits": 1.621246337890625e-05,
+     "scores": 2.2185349690118095e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000577584.jpg",
+     "confident_queries": 5,
+     "logits": 6.67572021484375e-06,
+     "scores": 7.429723600793636e-07,
+     "boxes": 5.960464477539063e-08
+    }
+   ]
+  },
+  {
+   "precision": "fp32",
+   "env": "wsl2",
+   "reference": "D1_dfine-m_fp32_tf32-off_trt-build_20261216-084215",
+   "engine": "D1b_dfine-m_fp32_tf32-off-wsl2-b2_trt-build_20261216-194032",
+   "images": 100,
+   "images_with_identical_input": 100,
+   "non_finite_values": 0,
+   "max_confident_logit_diff": 0.0006998777389526367,
+   "max_confident_score_diff": 0.00016422360946399817,
+   "max_confident_box_diff": 7.748603820800781e-07,
+   "median_image_box_diff": 1.1920928955078125e-07,
+   "images_with_box_diff_over_0.01": 0,
+   "confident_queries": 1703,
+   "per_image": [
+    {
+     "image": "000000015338.jpg",
+     "confident_queries": 8,
+     "logits": 4.00543212890625e-05,
+     "scores": 3.201643261785403e-06,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000017714.jpg",
+     "confident_queries": 15,
+     "logits": 1.1920928955078125e-05,
+     "scores": 1.3658016098094805e-06,
+     "boxes": 8.940696716308594e-08
+    },
+    {
+     "image": "000000039477.jpg",
+     "confident_queries": 26,
+     "logits": 1.0013580322265625e-05,
+     "scores": 1.3257375590658427e-06,
+     "boxes": 8.940696716308594e-08
+    },
+    {
+     "image": "000000055150.jpg",
+     "confident_queries": 29,
+     "logits": 4.32133674621582e-05,
+     "scores": 9.869304581466842e-06,
+     "boxes": 1.4901161193847656e-07
+    },
+    {
+     "image": "000000060507.jpg",
+     "confident_queries": 49,
+     "logits": 7.152557373046875e-06,
+     "scores": 1.007159519839096e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000066135.jpg",
+     "confident_queries": 1,
+     "logits": 2.86102294921875e-06,
+     "scores": 8.803782458599585e-08,
+     "boxes": 1.7881393432617188e-07
+    },
+    {
+     "image": "000000068078.jpg",
+     "confident_queries": 5,
+     "logits": 8.58306884765625e-06,
+     "scores": 7.302506180861812e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000068093.jpg",
+     "confident_queries": 16,
+     "logits": 8.106231689453125e-06,
+     "scores": 7.873496533639113e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000073153.jpg",
+     "confident_queries": 2,
+     "logits": 3.0994415283203125e-06,
+     "scores": 1.740442091557881e-07,
+     "boxes": 2.9802322387695312e-08
+    },
+    {
+     "image": "000000076468.jpg",
+     "confident_queries": 118,
+     "logits": 2.2411346435546875e-05,
+     "scores": 5.065034214712938e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000082085.jpg",
+     "confident_queries": 17,
+     "logits": 9.059906005859375e-06,
+     "scores": 1.9097930183398226e-06,
+     "boxes": 8.940696716308594e-08
+    },
+    {
+     "image": "000000088250.jpg",
+     "confident_queries": 2,
+     "logits": 5.7220458984375e-06,
+     "scores": 5.995114579597505e-08,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000091500.jpg",
+     "confident_queries": 28,
+     "logits": 3.147125244140625e-05,
+     "scores": 2.7835910123008567e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000098392.jpg",
+     "confident_queries": 22,
+     "logits": 2.6226043701171875e-05,
+     "scores": 1.36574719278304e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000098853.jpg",
+     "confident_queries": 54,
+     "logits": 5.8650970458984375e-05,
+     "scores": 4.297011919229821e-06,
+     "boxes": 8.940696716308594e-08
+    },
+    {
+     "image": "000000099242.jpg",
+     "confident_queries": 2,
+     "logits": 5.245208740234375e-06,
+     "scores": 7.491441993134895e-08,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000106757.jpg",
+     "confident_queries": 2,
+     "logits": 6.198883056640625e-06,
+     "scores": 1.770124862243705e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000107851.jpg",
+     "confident_queries": 52,
+     "logits": 2.187490463256836e-05,
+     "scores": 4.913419896390714e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000111207.jpg",
+     "confident_queries": 10,
+     "logits": 7.62939453125e-06,
+     "scores": 6.212087476087369e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000127517.jpg",
+     "confident_queries": 14,
+     "logits": 1.9550323486328125e-05,
+     "scores": 7.562833970187199e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000130613.jpg",
+     "confident_queries": 7,
+     "logits": 1.430511474609375e-05,
+     "scores": 7.072706109667593e-07,
+     "boxes": 8.940696716308594e-08
+    },
+    {
+     "image": "000000131131.jpg",
+     "confident_queries": 5,
+     "logits": 4.76837158203125e-06,
+     "scores": 6.019335857809782e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000133631.jpg",
+     "confident_queries": 2,
+     "logits": 4.291534423828125e-06,
+     "scores": 4.3240481822914845e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000133969.jpg",
+     "confident_queries": 25,
+     "logits": 7.62939453125e-06,
+     "scores": 6.244202732652582e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000140583.jpg",
+     "confident_queries": 29,
+     "logits": 2.2977590560913086e-05,
+     "scores": 5.440957181523931e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000154425.jpg",
+     "confident_queries": 4,
+     "logits": 5.364418029785156e-06,
+     "scores": 1.2080510827239266e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000154431.jpg",
+     "confident_queries": 18,
+     "logits": 1.1920928955078125e-05,
+     "scores": 1.0782160085875958e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000156071.jpg",
+     "confident_queries": 36,
+     "logits": 1.1682510375976562e-05,
+     "scores": 1.4894475876547908e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000157098.jpg",
+     "confident_queries": 3,
+     "logits": 7.62939453125e-06,
+     "scores": 2.712548906602663e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000163118.jpg",
+     "confident_queries": 3,
+     "logits": 5.0067901611328125e-06,
+     "scores": 2.1514099823871646e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000166277.jpg",
+     "confident_queries": 9,
+     "logits": 1.2874603271484375e-05,
+     "scores": 1.0975201575336158e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000171050.jpg",
+     "confident_queries": 1,
+     "logits": 4.291534423828125e-06,
+     "scores": 7.185105310725248e-08,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000173091.jpg",
+     "confident_queries": 6,
+     "logits": 7.3909759521484375e-06,
+     "scores": 5.165306865007047e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000177213.jpg",
+     "confident_queries": 12,
+     "logits": 7.867813110351562e-06,
+     "scores": 5.362007621245723e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000177935.jpg",
+     "confident_queries": 34,
+     "logits": 1.2546777725219727e-05,
+     "scores": 3.0004400928262953e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000179487.jpg",
+     "confident_queries": 24,
+     "logits": 9.059906005859375e-06,
+     "scores": 6.960614390982833e-07,
+     "boxes": 7.450580596923828e-08
+    },
+    {
+     "image": "000000182417.jpg",
+     "confident_queries": 14,
+     "logits": 1.33514404296875e-05,
+     "scores": 1.7018218221309667e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000200421.jpg",
+     "confident_queries": 10,
+     "logits": 6.67572021484375e-06,
+     "scores": 4.32181886278471e-07,
+     "boxes": 4.76837158203125e-07
+    },
+    {
+     "image": "000000206027.jpg",
+     "confident_queries": 7,
+     "logits": 6.67572021484375e-06,
+     "scores": 1.1916600332062544e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000206135.jpg",
+     "confident_queries": 7,
+     "logits": 6.67572021484375e-06,
+     "scores": 2.480952850936191e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000212800.jpg",
+     "confident_queries": 44,
+     "logits": 0.0001392364501953125,
+     "scores": 2.6688090587256852e-05,
+     "boxes": 2.086162567138672e-07
+    },
+    {
+     "image": "000000217872.jpg",
+     "confident_queries": 2,
+     "logits": 6.67572021484375e-06,
+     "scores": 2.078044766262721e-07,
+     "boxes": 8.940696716308594e-08
+    },
+    {
+     "image": "000000228144.jpg",
+     "confident_queries": 11,
+     "logits": 8.58306884765625e-06,
+     "scores": 5.883788958271907e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000229311.jpg",
+     "confident_queries": 20,
+     "logits": 0.0006998777389526367,
+     "scores": 0.00016422360946399817,
+     "boxes": 2.384185791015625e-07
+    },
+    {
+     "image": "000000231879.jpg",
+     "confident_queries": 17,
+     "logits": 1.1682510375976562e-05,
+     "scores": 1.2533889210963878e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000232244.jpg",
+     "confident_queries": 1,
+     "logits": 4.76837158203125e-06,
+     "scores": 5.670409508433394e-08,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000251065.jpg",
+     "confident_queries": 1,
+     "logits": 2.384185791015625e-06,
+     "scores": 2.0466224463430716e-08,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000254016.jpg",
+     "confident_queries": 38,
+     "logits": 2.4318695068359375e-05,
+     "scores": 1.7199895543384969e-06,
+     "boxes": 2.384185791015625e-07
+    },
+    {
+     "image": "000000273715.jpg",
+     "confident_queries": 8,
+     "logits": 1.049041748046875e-05,
+     "scores": 6.853092592296051e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000274219.jpg",
+     "confident_queries": 2,
+     "logits": 1.0967254638671875e-05,
+     "scores": 2.4443923052341887e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000280891.jpg",
+     "confident_queries": 50,
+     "logits": 1.0967254638671875e-05,
+     "scores": 1.1149077953076514e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000288062.jpg",
+     "confident_queries": 2,
+     "logits": 3.5762786865234375e-06,
+     "scores": 5.499539743603066e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000298904.jpg",
+     "confident_queries": 3,
+     "logits": 4.76837158203125e-06,
+     "scores": 4.359294530908997e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000309655.jpg",
+     "confident_queries": 26,
+     "logits": 1.3828277587890625e-05,
+     "scores": 9.217122460269955e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000318138.jpg",
+     "confident_queries": 11,
+     "logits": 7.152557373046875e-06,
+     "scores": 6.80069758174362e-07,
+     "boxes": 1.7881393432617188e-07
+    },
+    {
+     "image": "000000321214.jpg",
+     "confident_queries": 14,
+     "logits": 6.67572021484375e-06,
+     "scores": 7.816604599697463e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000323496.jpg",
+     "confident_queries": 22,
+     "logits": 1.6689300537109375e-05,
+     "scores": 1.3428880326626924e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000326082.jpg",
+     "confident_queries": 28,
+     "logits": 1.0967254638671875e-05,
+     "scores": 1.6183684605763915e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000338428.jpg",
+     "confident_queries": 10,
+     "logits": 6.67572021484375e-06,
+     "scores": 1.2557798547696564e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000340451.jpg",
+     "confident_queries": 4,
+     "logits": 8.106231689453125e-06,
+     "scores": 7.08314380704067e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000343937.jpg",
+     "confident_queries": 5,
+     "logits": 1.239776611328125e-05,
+     "scores": 7.000566052406398e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000344611.jpg",
+     "confident_queries": 7,
+     "logits": 6.67572021484375e-06,
+     "scores": 5.134453355815083e-07,
+     "boxes": 7.450580596923828e-09
+    },
+    {
+     "image": "000000356248.jpg",
+     "confident_queries": 44,
+     "logits": 1.811981201171875e-05,
+     "scores": 3.425700380366159e-06,
+     "boxes": 3.5762786865234375e-07
+    },
+    {
+     "image": "000000376310.jpg",
+     "confident_queries": 10,
+     "logits": 0.0002580881118774414,
+     "scores": 6.0109486836212866e-05,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000378244.jpg",
+     "confident_queries": 5,
+     "logits": 1.33514404296875e-05,
+     "scores": 3.6395553615342635e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000378605.jpg",
+     "confident_queries": 4,
+     "logits": 4.291534423828125e-06,
+     "scores": 6.066999054255007e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000380203.jpg",
+     "confident_queries": 1,
+     "logits": 2.86102294921875e-06,
+     "scores": 5.988825096947537e-08,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000382111.jpg",
+     "confident_queries": 32,
+     "logits": 9.5367431640625e-06,
+     "scores": 1.345470492353229e-06,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000382743.jpg",
+     "confident_queries": 7,
+     "logits": 5.245208740234375e-06,
+     "scores": 5.32538621644818e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000383842.jpg",
+     "confident_queries": 30,
+     "logits": 1.5020370483398438e-05,
+     "scores": 1.287189665966082e-06,
+     "boxes": 2.682209014892578e-07
+    },
+    {
+     "image": "000000391648.jpg",
+     "confident_queries": 2,
+     "logits": 1.9073486328125e-06,
+     "scores": 2.2279421918458553e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000397133.jpg",
+     "confident_queries": 35,
+     "logits": 1.3113021850585938e-05,
+     "scores": 2.7385124983236864e-06,
+     "boxes": 1.7881393432617188e-07
+    },
+    {
+     "image": "000000397303.jpg",
+     "confident_queries": 66,
+     "logits": 8.58306884765625e-06,
+     "scores": 9.983354093412444e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000403353.jpg",
+     "confident_queries": 2,
+     "logits": 3.814697265625e-06,
+     "scores": 2.3722195657827072e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000410878.jpg",
+     "confident_queries": 3,
+     "logits": 3.337860107421875e-06,
+     "scores": 2.903856829994389e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000411530.jpg",
+     "confident_queries": 44,
+     "logits": 3.0994415283203125e-05,
+     "scores": 1.2466679319977914e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000411665.jpg",
+     "confident_queries": 6,
+     "logits": 7.104873657226562e-05,
+     "scores": 7.851827732330285e-06,
+     "boxes": 2.384185791015625e-07
+    },
+    {
+     "image": "000000412531.jpg",
+     "confident_queries": 7,
+     "logits": 2.1457672119140625e-05,
+     "scores": 2.1681930378880665e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000421455.jpg",
+     "confident_queries": 12,
+     "logits": 1.33514404296875e-05,
+     "scores": 1.1928417339157615e-06,
+     "boxes": 4.172325134277344e-07
+    },
+    {
+     "image": "000000427649.jpg",
+     "confident_queries": 1,
+     "logits": 1.0013580322265625e-05,
+     "scores": 1.5616942783402976e-07,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000455157.jpg",
+     "confident_queries": 18,
+     "logits": 4.76837158203125e-06,
+     "scores": 9.109824044006842e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000468245.jpg",
+     "confident_queries": 2,
+     "logits": 4.887580871582031e-06,
+     "scores": 5.610144095391512e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000479155.jpg",
+     "confident_queries": 42,
+     "logits": 7.62939453125e-06,
+     "scores": 9.18019129547698e-07,
+     "boxes": 2.980232238769531e-07
+    },
+    {
+     "image": "000000484760.jpg",
+     "confident_queries": 1,
+     "logits": 7.152557373046875e-06,
+     "scores": 2.4729378556020976e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000485844.jpg",
+     "confident_queries": 25,
+     "logits": 1.2874603271484375e-05,
+     "scores": 2.3625998978871188e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000513688.jpg",
+     "confident_queries": 9,
+     "logits": 1.621246337890625e-05,
+     "scores": 1.4257971646669532e-06,
+     "boxes": 2.384185791015625e-07
+    },
+    {
+     "image": "000000514914.jpg",
+     "confident_queries": 3,
+     "logits": 5.7220458984375e-06,
+     "scores": 5.908088420714108e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000519208.jpg",
+     "confident_queries": 5,
+     "logits": 5.245208740234375e-06,
+     "scores": 3.610954187882598e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000524108.jpg",
+     "confident_queries": 42,
+     "logits": 2.4318695068359375e-05,
+     "scores": 5.3223346449526865e-06,
+     "boxes": 7.748603820800781e-07
+    },
+    {
+     "image": "000000531135.jpg",
+     "confident_queries": 19,
+     "logits": 1.1920928955078125e-05,
+     "scores": 1.1521720185703188e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000534639.jpg",
+     "confident_queries": 10,
+     "logits": 6.198883056640625e-06,
+     "scores": 6.515881939561652e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000542856.jpg",
+     "confident_queries": 8,
+     "logits": 4.291534423828125e-06,
+     "scores": 3.9969582865673203e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000545730.jpg",
+     "confident_queries": 10,
+     "logits": 8.106231689453125e-06,
+     "scores": 6.798342821467962e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000546823.jpg",
+     "confident_queries": 59,
+     "logits": 1.239776611328125e-05,
+     "scores": 2.030517085416239e-06,
+     "boxes": 1.7881393432617188e-07
+    },
+    {
+     "image": "000000550939.jpg",
+     "confident_queries": 1,
+     "logits": 6.198883056640625e-06,
+     "scores": 2.7940398399095567e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000555050.jpg",
+     "confident_queries": 27,
+     "logits": 1.0967254638671875e-05,
+     "scores": 8.608349729155584e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000563349.jpg",
+     "confident_queries": 2,
+     "logits": 2.86102294921875e-06,
+     "scores": 2.3386669840974594e-07,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000567197.jpg",
+     "confident_queries": 18,
+     "logits": 2.384185791015625e-05,
+     "scores": 4.162134026208797e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000571313.jpg",
+     "confident_queries": 32,
+     "logits": 1.2874603271484375e-05,
+     "scores": 1.3364676929583652e-06,
+     "boxes": 8.940696716308594e-08
+    },
+    {
+     "image": "000000577584.jpg",
+     "confident_queries": 5,
+     "logits": 3.4570693969726562e-06,
+     "scores": 7.42330162506466e-07,
+     "boxes": 5.960464477539063e-08
+    }
+   ]
+  },
+  {
+   "precision": "fp32",
+   "env": "windows",
+   "reference": "D1_dfine-m_fp32_tf32-off_trt-build_20261216-084215",
+   "engine": "D1b_dfine-m_fp32_tf32-off-windows-b1_trt-build_20261216-194149",
+   "images": 100,
+   "images_with_identical_input": 100,
+   "non_finite_values": 0,
+   "max_confident_logit_diff": 0.0003485679626464844,
+   "max_confident_score_diff": 8.178656632534809e-05,
+   "max_confident_box_diff": 7.152557373046875e-07,
+   "median_image_box_diff": 1.1920928955078125e-07,
+   "images_with_box_diff_over_0.01": 0,
+   "confident_queries": 1703,
+   "per_image": [
+    {
+     "image": "000000015338.jpg",
+     "confident_queries": 8,
+     "logits": 3.6716461181640625e-05,
+     "scores": 2.8274246168247252e-06,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000017714.jpg",
+     "confident_queries": 15,
+     "logits": 2.205371856689453e-05,
+     "scores": 3.363421984592385e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000039477.jpg",
+     "confident_queries": 26,
+     "logits": 1.33514404296875e-05,
+     "scores": 1.0742358054205425e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000055150.jpg",
+     "confident_queries": 29,
+     "logits": 6.204843521118164e-05,
+     "scores": 1.4170920853984192e-05,
+     "boxes": 1.7881393432617188e-07
+    },
+    {
+     "image": "000000060507.jpg",
+     "confident_queries": 49,
+     "logits": 9.5367431640625e-06,
+     "scores": 5.666810377613629e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000066135.jpg",
+     "confident_queries": 1,
+     "logits": 9.5367431640625e-07,
+     "scores": 2.5153640059727422e-08,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000068078.jpg",
+     "confident_queries": 5,
+     "logits": 3.337860107421875e-06,
+     "scores": 4.4146836275515966e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000068093.jpg",
+     "confident_queries": 16,
+     "logits": 8.106231689453125e-06,
+     "scores": 8.374579516523539e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000073153.jpg",
+     "confident_queries": 2,
+     "logits": 2.384185791015625e-06,
+     "scores": 1.5042311718449497e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000076468.jpg",
+     "confident_queries": 118,
+     "logits": 2.372264862060547e-05,
+     "scores": 5.361393688618765e-06,
+     "boxes": 8.940696716308594e-08
+    },
+    {
+     "image": "000000082085.jpg",
+     "confident_queries": 17,
+     "logits": 2.5987625122070312e-05,
+     "scores": 5.478128514369018e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000088250.jpg",
+     "confident_queries": 2,
+     "logits": 5.7220458984375e-06,
+     "scores": 6.261866232655511e-08,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000091500.jpg",
+     "confident_queries": 28,
+     "logits": 9.298324584960938e-06,
+     "scores": 7.385306407536874e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000098392.jpg",
+     "confident_queries": 22,
+     "logits": 1.2874603271484375e-05,
+     "scores": 8.915351912275327e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000098853.jpg",
+     "confident_queries": 54,
+     "logits": 1.9550323486328125e-05,
+     "scores": 1.1914984678895735e-06,
+     "boxes": 6.705522537231445e-08
+    },
+    {
+     "image": "000000099242.jpg",
+     "confident_queries": 2,
+     "logits": 2.384185791015625e-06,
+     "scores": 6.134047869643666e-08,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000106757.jpg",
+     "confident_queries": 2,
+     "logits": 4.76837158203125e-06,
+     "scores": 4.8173860074662844e-08,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000107851.jpg",
+     "confident_queries": 52,
+     "logits": 2.2411346435546875e-05,
+     "scores": 5.033912912677518e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000111207.jpg",
+     "confident_queries": 10,
+     "logits": 7.152557373046875e-06,
+     "scores": 6.212087476087369e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000127517.jpg",
+     "confident_queries": 14,
+     "logits": 1.1444091796875e-05,
+     "scores": 6.110190196861875e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000130613.jpg",
+     "confident_queries": 7,
+     "logits": 5.7220458984375e-06,
+     "scores": 6.388135352919377e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000131131.jpg",
+     "confident_queries": 5,
+     "logits": 5.7220458984375e-06,
+     "scores": 2.8950437533370454e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000133631.jpg",
+     "confident_queries": 2,
+     "logits": 5.7220458984375e-06,
+     "scores": 5.353591801815494e-07,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000133969.jpg",
+     "confident_queries": 25,
+     "logits": 6.67572021484375e-06,
+     "scores": 9.115099500189849e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000140583.jpg",
+     "confident_queries": 29,
+     "logits": 1.2874603271484375e-05,
+     "scores": 2.766345585880625e-06,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000154425.jpg",
+     "confident_queries": 4,
+     "logits": 6.198883056640625e-06,
+     "scores": 1.476507973663388e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000154431.jpg",
+     "confident_queries": 18,
+     "logits": 1.0013580322265625e-05,
+     "scores": 9.458613565160867e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000156071.jpg",
+     "confident_queries": 36,
+     "logits": 1.1444091796875e-05,
+     "scores": 1.3935920772922827e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000157098.jpg",
+     "confident_queries": 3,
+     "logits": 4.76837158203125e-06,
+     "scores": 7.750151997942822e-08,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000163118.jpg",
+     "confident_queries": 3,
+     "logits": 4.76837158203125e-06,
+     "scores": 8.19585910249998e-08,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000166277.jpg",
+     "confident_queries": 9,
+     "logits": 8.058547973632812e-05,
+     "scores": 9.276735514540668e-06,
+     "boxes": 2.980232238769531e-07
+    },
+    {
+     "image": "000000171050.jpg",
+     "confident_queries": 1,
+     "logits": 3.814697265625e-06,
+     "scores": 3.757517357330653e-08,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000173091.jpg",
+     "confident_queries": 6,
+     "logits": 1.0013580322265625e-05,
+     "scores": 7.68173696430452e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000177213.jpg",
+     "confident_queries": 12,
+     "logits": 7.62939453125e-06,
+     "scores": 1.6893991916511197e-06,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000177935.jpg",
+     "confident_queries": 34,
+     "logits": 8.821487426757812e-06,
+     "scores": 2.109573900732631e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000179487.jpg",
+     "confident_queries": 24,
+     "logits": 8.106231689453125e-06,
+     "scores": 5.694190201577243e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000182417.jpg",
+     "confident_queries": 14,
+     "logits": 1.2159347534179688e-05,
+     "scores": 9.79269379197678e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000200421.jpg",
+     "confident_queries": 10,
+     "logits": 8.106231689453125e-06,
+     "scores": 1.4246062713940688e-06,
+     "boxes": 7.152557373046875e-07
+    },
+    {
+     "image": "000000206027.jpg",
+     "confident_queries": 7,
+     "logits": 8.106231689453125e-06,
+     "scores": 7.419751171244826e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000206135.jpg",
+     "confident_queries": 7,
+     "logits": 6.67572021484375e-06,
+     "scores": 3.4181385050180424e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000212800.jpg",
+     "confident_queries": 44,
+     "logits": 0.00010013580322265625,
+     "scores": 1.8980683835878587e-05,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000217872.jpg",
+     "confident_queries": 2,
+     "logits": 9.5367431640625e-06,
+     "scores": 2.770896552484192e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000228144.jpg",
+     "confident_queries": 11,
+     "logits": 9.5367431640625e-06,
+     "scores": 5.060023943181946e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000229311.jpg",
+     "confident_queries": 20,
+     "logits": 0.0003485679626464844,
+     "scores": 8.178656632534809e-05,
+     "boxes": 3.5762786865234375e-07
+    },
+    {
+     "image": "000000231879.jpg",
+     "confident_queries": 17,
+     "logits": 1.049041748046875e-05,
+     "scores": 6.34441814750808e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000232244.jpg",
+     "confident_queries": 1,
+     "logits": 2.86102294921875e-06,
+     "scores": 4.25280909776421e-08,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000251065.jpg",
+     "confident_queries": 1,
+     "logits": 1.9073486328125e-06,
+     "scores": 3.8030606198946604e-08,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000254016.jpg",
+     "confident_queries": 38,
+     "logits": 4.863739013671875e-05,
+     "scores": 1.8007499101857505e-06,
+     "boxes": 2.384185791015625e-07
+    },
+    {
+     "image": "000000273715.jpg",
+     "confident_queries": 8,
+     "logits": 1.621246337890625e-05,
+     "scores": 8.876560694259794e-07,
+     "boxes": 8.940696716308594e-08
+    },
+    {
+     "image": "000000274219.jpg",
+     "confident_queries": 2,
+     "logits": 3.337860107421875e-06,
+     "scores": 6.604649385386074e-08,
+     "boxes": 8.940696716308594e-08
+    },
+    {
+     "image": "000000280891.jpg",
+     "confident_queries": 50,
+     "logits": 1.049041748046875e-05,
+     "scores": 1.1211406789057854e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000288062.jpg",
+     "confident_queries": 2,
+     "logits": 2.86102294921875e-06,
+     "scores": 5.899969904299418e-08,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000298904.jpg",
+     "confident_queries": 3,
+     "logits": 4.291534423828125e-06,
+     "scores": 3.808991406173412e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000309655.jpg",
+     "confident_queries": 26,
+     "logits": 1.1444091796875e-05,
+     "scores": 8.079869150967589e-07,
+     "boxes": 8.940696716308594e-08
+    },
+    {
+     "image": "000000318138.jpg",
+     "confident_queries": 11,
+     "logits": 1.0967254638671875e-05,
+     "scores": 1.37742366279614e-06,
+     "boxes": 2.086162567138672e-07
+    },
+    {
+     "image": "000000321214.jpg",
+     "confident_queries": 14,
+     "logits": 8.106231689453125e-06,
+     "scores": 5.862452834293208e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000323496.jpg",
+     "confident_queries": 22,
+     "logits": 1.609325408935547e-05,
+     "scores": 3.453126127206385e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000326082.jpg",
+     "confident_queries": 28,
+     "logits": 2.4318695068359375e-05,
+     "scores": 2.79143797088377e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000338428.jpg",
+     "confident_queries": 10,
+     "logits": 8.106231689453125e-06,
+     "scores": 1.582728402338418e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000340451.jpg",
+     "confident_queries": 4,
+     "logits": 1.5735626220703125e-05,
+     "scores": 9.622385789276322e-07,
+     "boxes": 8.940696716308594e-08
+    },
+    {
+     "image": "000000343937.jpg",
+     "confident_queries": 5,
+     "logits": 8.106231689453125e-06,
+     "scores": 5.519672326981251e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000344611.jpg",
+     "confident_queries": 7,
+     "logits": 9.5367431640625e-06,
+     "scores": 6.637221139915717e-07,
+     "boxes": 2.9802322387695312e-08
+    },
+    {
+     "image": "000000356248.jpg",
+     "confident_queries": 44,
+     "logits": 2.7418136596679688e-05,
+     "scores": 5.153063310725514e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000376310.jpg",
+     "confident_queries": 10,
+     "logits": 0.00020384788513183594,
+     "scores": 4.7476440428795286e-05,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000378244.jpg",
+     "confident_queries": 5,
+     "logits": 1.1920928955078125e-05,
+     "scores": 1.883129693402985e-06,
+     "boxes": 8.940696716308594e-08
+    },
+    {
+     "image": "000000378605.jpg",
+     "confident_queries": 4,
+     "logits": 3.814697265625e-06,
+     "scores": 4.6766445072066176e-07,
+     "boxes": 8.940696716308594e-08
+    },
+    {
+     "image": "000000380203.jpg",
+     "confident_queries": 1,
+     "logits": 2.384185791015625e-06,
+     "scores": 3.32712355895215e-08,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000382111.jpg",
+     "confident_queries": 32,
+     "logits": 1.71661376953125e-05,
+     "scores": 1.1412950671196853e-06,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000382743.jpg",
+     "confident_queries": 7,
+     "logits": 5.245208740234375e-06,
+     "scores": 3.169875182340576e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000383842.jpg",
+     "confident_queries": 30,
+     "logits": 1.0013580322265625e-05,
+     "scores": 9.181758502396775e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000391648.jpg",
+     "confident_queries": 2,
+     "logits": 4.291534423828125e-06,
+     "scores": 1.6709566952322064e-07,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000397133.jpg",
+     "confident_queries": 35,
+     "logits": 1.049041748046875e-05,
+     "scores": 2.314042452211673e-06,
+     "boxes": 1.2665987014770508e-07
+    },
+    {
+     "image": "000000397303.jpg",
+     "confident_queries": 66,
+     "logits": 1.239776611328125e-05,
+     "scores": 1.4449442299058202e-06,
+     "boxes": 1.4901161193847656e-07
+    },
+    {
+     "image": "000000403353.jpg",
+     "confident_queries": 2,
+     "logits": 6.198883056640625e-06,
+     "scores": 1.2174198928821545e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000410878.jpg",
+     "confident_queries": 3,
+     "logits": 3.337860107421875e-06,
+     "scores": 2.3758829564846096e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000411530.jpg",
+     "confident_queries": 44,
+     "logits": 2.956390380859375e-05,
+     "scores": 1.2209634655535595e-06,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000411665.jpg",
+     "confident_queries": 6,
+     "logits": 8.58306884765625e-06,
+     "scores": 8.694771846673444e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000412531.jpg",
+     "confident_queries": 7,
+     "logits": 2.2411346435546875e-05,
+     "scores": 1.5248013593982535e-06,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000421455.jpg",
+     "confident_queries": 12,
+     "logits": 5.7220458984375e-06,
+     "scores": 1.2751290121570946e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000427649.jpg",
+     "confident_queries": 1,
+     "logits": 9.5367431640625e-06,
+     "scores": 3.123390619474975e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000455157.jpg",
+     "confident_queries": 18,
+     "logits": 5.7220458984375e-06,
+     "scores": 5.808889136371675e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000468245.jpg",
+     "confident_queries": 2,
+     "logits": 1.049041748046875e-05,
+     "scores": 1.0249427656594534e-06,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000479155.jpg",
+     "confident_queries": 42,
+     "logits": 9.298324584960938e-06,
+     "scores": 8.067636194653005e-07,
+     "boxes": 2.086162567138672e-07
+    },
+    {
+     "image": "000000484760.jpg",
+     "confident_queries": 1,
+     "logits": 2.384185791015625e-06,
+     "scores": 1.902259685326868e-07,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000485844.jpg",
+     "confident_queries": 25,
+     "logits": 1.2814998626708984e-05,
+     "scores": 2.9506813782331776e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000513688.jpg",
+     "confident_queries": 9,
+     "logits": 1.1444091796875e-05,
+     "scores": 1.0936013776774445e-06,
+     "boxes": 8.940696716308594e-08
+    },
+    {
+     "image": "000000514914.jpg",
+     "confident_queries": 3,
+     "logits": 3.814697265625e-06,
+     "scores": 1.9552514607390492e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000519208.jpg",
+     "confident_queries": 5,
+     "logits": 3.814697265625e-06,
+     "scores": 6.264159344571141e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000524108.jpg",
+     "confident_queries": 42,
+     "logits": 3.349781036376953e-05,
+     "scores": 7.067372409463868e-06,
+     "boxes": 3.2782554626464844e-07
+    },
+    {
+     "image": "000000531135.jpg",
+     "confident_queries": 19,
+     "logits": 1.621246337890625e-05,
+     "scores": 1.6015351549381052e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000534639.jpg",
+     "confident_queries": 10,
+     "logits": 5.7220458984375e-06,
+     "scores": 3.624777598076889e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000542856.jpg",
+     "confident_queries": 8,
+     "logits": 1.1444091796875e-05,
+     "scores": 6.351359500555986e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000545730.jpg",
+     "confident_queries": 10,
+     "logits": 1.049041748046875e-05,
+     "scores": 2.855304715443374e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000546823.jpg",
+     "confident_queries": 59,
+     "logits": 1.239776611328125e-05,
+     "scores": 1.2291882171555635e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000550939.jpg",
+     "confident_queries": 1,
+     "logits": 5.7220458984375e-06,
+     "scores": 2.3668606130566872e-07,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000555050.jpg",
+     "confident_queries": 27,
+     "logits": 1.1205673217773438e-05,
+     "scores": 1.630851788503307e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000563349.jpg",
+     "confident_queries": 2,
+     "logits": 5.7220458984375e-06,
+     "scores": 2.7638855053246925e-07,
+     "boxes": 2.9802322387695312e-08
+    },
+    {
+     "image": "000000567197.jpg",
+     "confident_queries": 18,
+     "logits": 2.7894973754882812e-05,
+     "scores": 4.971476984749756e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000571313.jpg",
+     "confident_queries": 32,
+     "logits": 1.3113021850585938e-05,
+     "scores": 2.9402255479760164e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000577584.jpg",
+     "confident_queries": 5,
+     "logits": 4.291534423828125e-06,
+     "scores": 5.247505322492074e-07,
+     "boxes": 5.960464477539063e-08
+    }
+   ]
+  },
+  {
+   "precision": "fp32",
+   "env": "windows",
+   "reference": "D1_dfine-m_fp32_tf32-off_trt-build_20261216-084215",
+   "engine": "D1b_dfine-m_fp32_tf32-off-windows-b2_trt-build_20261216-194257",
+   "images": 100,
+   "images_with_identical_input": 100,
+   "non_finite_values": 0,
+   "max_confident_logit_diff": 0.0001220703125,
+   "max_confident_score_diff": 1.3298502293812575e-05,
+   "max_confident_box_diff": 8.940696716308594e-07,
+   "median_image_box_diff": 1.1920928955078125e-07,
+   "images_with_box_diff_over_0.01": 0,
+   "confident_queries": 1703,
+   "per_image": [
+    {
+     "image": "000000015338.jpg",
+     "confident_queries": 8,
+     "logits": 7.915496826171875e-05,
+     "scores": 6.3755781702368175e-06,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000017714.jpg",
+     "confident_queries": 15,
+     "logits": 2.0503997802734375e-05,
+     "scores": 1.0969267665306148e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000039477.jpg",
+     "confident_queries": 26,
+     "logits": 1.8596649169921875e-05,
+     "scores": 2.9379540404939064e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000055150.jpg",
+     "confident_queries": 29,
+     "logits": 0.0001220703125,
+     "scores": 1.2496560389985145e-05,
+     "boxes": 1.7881393432617188e-07
+    },
+    {
+     "image": "000000060507.jpg",
+     "confident_queries": 49,
+     "logits": 7.62939453125e-06,
+     "scores": 6.941169263807723e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000066135.jpg",
+     "confident_queries": 1,
+     "logits": 1.430511474609375e-06,
+     "scores": 2.2891066656788306e-08,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000068078.jpg",
+     "confident_queries": 5,
+     "logits": 5.245208740234375e-06,
+     "scores": 6.209884985119984e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000068093.jpg",
+     "confident_queries": 16,
+     "logits": 8.463859558105469e-06,
+     "scores": 1.7496542162875883e-06,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000073153.jpg",
+     "confident_queries": 2,
+     "logits": 3.814697265625e-06,
+     "scores": 1.3674826382370497e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000076468.jpg",
+     "confident_queries": 118,
+     "logits": 2.2709369659423828e-05,
+     "scores": 5.132388629980333e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000082085.jpg",
+     "confident_queries": 17,
+     "logits": 3.3736228942871094e-05,
+     "scores": 7.111526367120646e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000088250.jpg",
+     "confident_queries": 2,
+     "logits": 2.86102294921875e-06,
+     "scores": 4.610602877958003e-08,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000091500.jpg",
+     "confident_queries": 28,
+     "logits": 1.7642974853515625e-05,
+     "scores": 1.981115828664226e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000098392.jpg",
+     "confident_queries": 22,
+     "logits": 1.049041748046875e-05,
+     "scores": 8.082618886406934e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000098853.jpg",
+     "confident_queries": 54,
+     "logits": 1.33514404296875e-05,
+     "scores": 8.435623140568005e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000099242.jpg",
+     "confident_queries": 2,
+     "logits": 5.245208740234375e-06,
+     "scores": 8.434390141864867e-08,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000106757.jpg",
+     "confident_queries": 2,
+     "logits": 2.384185791015625e-06,
+     "scores": 4.1295990960144024e-08,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000107851.jpg",
+     "confident_queries": 52,
+     "logits": 2.1576881408691406e-05,
+     "scores": 4.846479340736565e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000111207.jpg",
+     "confident_queries": 10,
+     "logits": 7.152557373046875e-06,
+     "scores": 5.451429477276726e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000127517.jpg",
+     "confident_queries": 14,
+     "logits": 1.71661376953125e-05,
+     "scores": 1.2289601277193363e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000130613.jpg",
+     "confident_queries": 7,
+     "logits": 1.239776611328125e-05,
+     "scores": 3.777621829792466e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000131131.jpg",
+     "confident_queries": 5,
+     "logits": 6.198883056640625e-06,
+     "scores": 5.489435455918734e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000133631.jpg",
+     "confident_queries": 2,
+     "logits": 5.7220458984375e-06,
+     "scores": 5.445528775127606e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000133969.jpg",
+     "confident_queries": 25,
+     "logits": 1.4781951904296875e-05,
+     "scores": 1.581310218212728e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000140583.jpg",
+     "confident_queries": 29,
+     "logits": 1.7642974853515625e-05,
+     "scores": 3.909582410366319e-06,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000154425.jpg",
+     "confident_queries": 4,
+     "logits": 9.059906005859375e-06,
+     "scores": 1.3154333023956966e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000154431.jpg",
+     "confident_queries": 18,
+     "logits": 2.8133392333984375e-05,
+     "scores": 4.44314854064487e-06,
+     "boxes": 1.4901161193847656e-07
+    },
+    {
+     "image": "000000156071.jpg",
+     "confident_queries": 36,
+     "logits": 8.58306884765625e-06,
+     "scores": 1.73407398290637e-06,
+     "boxes": 1.4901161193847656e-07
+    },
+    {
+     "image": "000000157098.jpg",
+     "confident_queries": 3,
+     "logits": 4.76837158203125e-06,
+     "scores": 9.041843052060017e-08,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000163118.jpg",
+     "confident_queries": 3,
+     "logits": 4.76837158203125e-06,
+     "scores": 6.146895670244845e-08,
+     "boxes": 2.9802322387695312e-08
+    },
+    {
+     "image": "000000166277.jpg",
+     "confident_queries": 9,
+     "logits": 5.0067901611328125e-05,
+     "scores": 5.448384662209982e-06,
+     "boxes": 2.384185791015625e-07
+    },
+    {
+     "image": "000000171050.jpg",
+     "confident_queries": 1,
+     "logits": 3.814697265625e-06,
+     "scores": 6.467699025652918e-08,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000173091.jpg",
+     "confident_queries": 6,
+     "logits": 1.0967254638671875e-05,
+     "scores": 7.583693688584248e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000177213.jpg",
+     "confident_queries": 12,
+     "logits": 1.9550323486328125e-05,
+     "scores": 9.842588268860197e-07,
+     "boxes": 1.7881393432617188e-07
+    },
+    {
+     "image": "000000177935.jpg",
+     "confident_queries": 34,
+     "logits": 5.066394805908203e-06,
+     "scores": 1.0747308702985237e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000179487.jpg",
+     "confident_queries": 24,
+     "logits": 8.106231689453125e-06,
+     "scores": 5.40364939904947e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000182417.jpg",
+     "confident_queries": 14,
+     "logits": 8.58306884765625e-06,
+     "scores": 1.3233355392328061e-06,
+     "boxes": 2.086162567138672e-07
+    },
+    {
+     "image": "000000200421.jpg",
+     "confident_queries": 10,
+     "logits": 4.76837158203125e-06,
+     "scores": 2.648857724274478e-07,
+     "boxes": 4.172325134277344e-07
+    },
+    {
+     "image": "000000206027.jpg",
+     "confident_queries": 7,
+     "logits": 9.298324584960938e-06,
+     "scores": 1.3040809836439848e-06,
+     "boxes": 1.7881393432617188e-07
+    },
+    {
+     "image": "000000206135.jpg",
+     "confident_queries": 7,
+     "logits": 6.67572021484375e-06,
+     "scores": 3.6363175848208584e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000212800.jpg",
+     "confident_queries": 44,
+     "logits": 6.532669067382812e-05,
+     "scores": 1.2251714183175721e-05,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000217872.jpg",
+     "confident_queries": 2,
+     "logits": 9.059906005859375e-06,
+     "scores": 1.9792135468738037e-07,
+     "boxes": 8.940696716308594e-08
+    },
+    {
+     "image": "000000228144.jpg",
+     "confident_queries": 11,
+     "logits": 6.198883056640625e-06,
+     "scores": 7.69548838597256e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000229311.jpg",
+     "confident_queries": 20,
+     "logits": 3.3736228942871094e-05,
+     "scores": 7.915356134313711e-06,
+     "boxes": 1.7881393432617188e-07
+    },
+    {
+     "image": "000000231879.jpg",
+     "confident_queries": 17,
+     "logits": 1.5735626220703125e-05,
+     "scores": 7.687106205467309e-07,
+     "boxes": 2.384185791015625e-07
+    },
+    {
+     "image": "000000232244.jpg",
+     "confident_queries": 1,
+     "logits": 2.86102294921875e-06,
+     "scores": 4.25280909776421e-08,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000251065.jpg",
+     "confident_queries": 1,
+     "logits": 1.9073486328125e-06,
+     "scores": 2.3346989796307893e-08,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000254016.jpg",
+     "confident_queries": 38,
+     "logits": 1.52587890625e-05,
+     "scores": 2.2359852481779185e-06,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000273715.jpg",
+     "confident_queries": 8,
+     "logits": 1.430511474609375e-05,
+     "scores": 4.741001028221725e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000274219.jpg",
+     "confident_queries": 2,
+     "logits": 2.384185791015625e-06,
+     "scores": 3.901083065957489e-08,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000280891.jpg",
+     "confident_queries": 50,
+     "logits": 9.5367431640625e-06,
+     "scores": 8.093024147504124e-07,
+     "boxes": 1.7881393432617188e-07
+    },
+    {
+     "image": "000000288062.jpg",
+     "confident_queries": 2,
+     "logits": 3.337860107421875e-06,
+     "scores": 2.9284162872400543e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000298904.jpg",
+     "confident_queries": 3,
+     "logits": 1.33514404296875e-05,
+     "scores": 9.984197902324077e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000309655.jpg",
+     "confident_queries": 26,
+     "logits": 1.6689300537109375e-05,
+     "scores": 7.780615392527501e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000318138.jpg",
+     "confident_queries": 11,
+     "logits": 1.0967254638671875e-05,
+     "scores": 1.4167786684393668e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000321214.jpg",
+     "confident_queries": 14,
+     "logits": 6.198883056640625e-06,
+     "scores": 5.632682776313125e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000323496.jpg",
+     "confident_queries": 22,
+     "logits": 1.2874603271484375e-05,
+     "scores": 1.8672485775916847e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000326082.jpg",
+     "confident_queries": 28,
+     "logits": 1.1920928955078125e-05,
+     "scores": 7.49765796781432e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000338428.jpg",
+     "confident_queries": 10,
+     "logits": 1.4781951904296875e-05,
+     "scores": 2.199472193153973e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000340451.jpg",
+     "confident_queries": 4,
+     "logits": 9.5367431640625e-06,
+     "scores": 3.581598730095781e-07,
+     "boxes": 8.940696716308594e-08
+    },
+    {
+     "image": "000000343937.jpg",
+     "confident_queries": 5,
+     "logits": 1.239776611328125e-05,
+     "scores": 2.8002304660601496e-06,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000344611.jpg",
+     "confident_queries": 7,
+     "logits": 8.58306884765625e-06,
+     "scores": 5.134453355815083e-07,
+     "boxes": 2.9802322387695312e-08
+    },
+    {
+     "image": "000000356248.jpg",
+     "confident_queries": 44,
+     "logits": 2.384185791015625e-05,
+     "scores": 4.572437335537138e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000376310.jpg",
+     "confident_queries": 10,
+     "logits": 5.710124969482422e-05,
+     "scores": 1.3298502293812575e-05,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000378244.jpg",
+     "confident_queries": 5,
+     "logits": 6.67572021484375e-06,
+     "scores": 5.459333564106217e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000378605.jpg",
+     "confident_queries": 4,
+     "logits": 4.76837158203125e-06,
+     "scores": 9.858876897639313e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000380203.jpg",
+     "confident_queries": 1,
+     "logits": 2.384185791015625e-06,
+     "scores": 5.386265316403849e-08,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000382111.jpg",
+     "confident_queries": 32,
+     "logits": 9.5367431640625e-06,
+     "scores": 1.605883537175723e-06,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000382743.jpg",
+     "confident_queries": 7,
+     "logits": 6.198883056640625e-06,
+     "scores": 5.578975531550512e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000383842.jpg",
+     "confident_queries": 30,
+     "logits": 1.0967254638671875e-05,
+     "scores": 9.050932999743466e-07,
+     "boxes": 4.172325134277344e-07
+    },
+    {
+     "image": "000000391648.jpg",
+     "confident_queries": 2,
+     "logits": 3.337860107421875e-06,
+     "scores": 1.8102034304856573e-07,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000397133.jpg",
+     "confident_queries": 35,
+     "logits": 1.239776611328125e-05,
+     "scores": 8.113267913056887e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000397303.jpg",
+     "confident_queries": 66,
+     "logits": 1.3828277587890625e-05,
+     "scores": 1.0683948409306865e-06,
+     "boxes": 1.4901161193847656e-07
+    },
+    {
+     "image": "000000403353.jpg",
+     "confident_queries": 2,
+     "logits": 5.7220458984375e-06,
+     "scores": 2.846662952443735e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000410878.jpg",
+     "confident_queries": 3,
+     "logits": 7.62939453125e-06,
+     "scores": 3.877315817302218e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000411530.jpg",
+     "confident_queries": 44,
+     "logits": 2.9087066650390625e-05,
+     "scores": 1.1309978239504304e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000411665.jpg",
+     "confident_queries": 6,
+     "logits": 7.557868957519531e-05,
+     "scores": 8.351990229693573e-06,
+     "boxes": 2.384185791015625e-07
+    },
+    {
+     "image": "000000412531.jpg",
+     "confident_queries": 7,
+     "logits": 2.4318695068359375e-05,
+     "scores": 1.5508345500014897e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000421455.jpg",
+     "confident_queries": 12,
+     "logits": 1.0013580322265625e-05,
+     "scores": 9.418565494745401e-07,
+     "boxes": 1.7881393432617188e-07
+    },
+    {
+     "image": "000000427649.jpg",
+     "confident_queries": 1,
+     "logits": 9.5367431640625e-06,
+     "scores": 2.45409193522228e-07,
+     "boxes": 2.9802322387695312e-08
+    },
+    {
+     "image": "000000455157.jpg",
+     "confident_queries": 18,
+     "logits": 5.7220458984375e-06,
+     "scores": 7.261112224266064e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000468245.jpg",
+     "confident_queries": 2,
+     "logits": 4.291534423828125e-06,
+     "scores": 8.764003505135065e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000479155.jpg",
+     "confident_queries": 42,
+     "logits": 6.198883056640625e-06,
+     "scores": 6.450429488324971e-07,
+     "boxes": 2.086162567138672e-07
+    },
+    {
+     "image": "000000484760.jpg",
+     "confident_queries": 1,
+     "logits": 2.86102294921875e-06,
+     "scores": 1.3315816371761713e-07,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000485844.jpg",
+     "confident_queries": 25,
+     "logits": 1.0013580322265625e-05,
+     "scores": 1.206761984673399e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000513688.jpg",
+     "confident_queries": 9,
+     "logits": 1.2874603271484375e-05,
+     "scores": 1.1446360912437115e-06,
+     "boxes": 1.7881393432617188e-07
+    },
+    {
+     "image": "000000514914.jpg",
+     "confident_queries": 3,
+     "logits": 3.337860107421875e-06,
+     "scores": 2.0924487886819776e-07,
+     "boxes": 2.9802322387695312e-08
+    },
+    {
+     "image": "000000519208.jpg",
+     "confident_queries": 5,
+     "logits": 5.245208740234375e-06,
+     "scores": 5.098935290659412e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000524108.jpg",
+     "confident_queries": 42,
+     "logits": 3.8623809814453125e-05,
+     "scores": 7.915279910508666e-06,
+     "boxes": 8.940696716308594e-07
+    },
+    {
+     "image": "000000531135.jpg",
+     "confident_queries": 19,
+     "logits": 1.0013580322265625e-05,
+     "scores": 1.9730248670413175e-06,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000534639.jpg",
+     "confident_queries": 10,
+     "logits": 7.62939453125e-06,
+     "scores": 4.3924174664145e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000542856.jpg",
+     "confident_queries": 8,
+     "logits": 1.1920928955078125e-05,
+     "scores": 7.315433135923755e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000545730.jpg",
+     "confident_queries": 10,
+     "logits": 7.867813110351562e-06,
+     "scores": 6.240836494253443e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000546823.jpg",
+     "confident_queries": 59,
+     "logits": 2.1457672119140625e-05,
+     "scores": 1.979434983812034e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000550939.jpg",
+     "confident_queries": 1,
+     "logits": 3.337860107421875e-06,
+     "scores": 3.8233890842231943e-07,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000555050.jpg",
+     "confident_queries": 27,
+     "logits": 1.5735626220703125e-05,
+     "scores": 2.5053690290155473e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000563349.jpg",
+     "confident_queries": 2,
+     "logits": 4.76837158203125e-06,
+     "scores": 4.039527286697764e-07,
+     "boxes": 2.9802322387695312e-08
+    },
+    {
+     "image": "000000567197.jpg",
+     "confident_queries": 18,
+     "logits": 1.3113021850585938e-05,
+     "scores": 2.7710642108158545e-06,
+     "boxes": 1.7881393432617188e-07
+    },
+    {
+     "image": "000000571313.jpg",
+     "confident_queries": 32,
+     "logits": 1.2874603271484375e-05,
+     "scores": 1.6171255834973586e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000577584.jpg",
+     "confident_queries": 5,
+     "logits": 6.67572021484375e-06,
+     "scores": 3.2690785289890556e-07,
+     "boxes": 5.960464477539063e-08
+    }
+   ]
+  },
+  {
+   "precision": "fp32",
+   "env": "windows",
+   "reference": "D1_dfine-m_fp32_tf32-off_trt-build_20261216-084215",
+   "engine": "D1b_dfine-m_fp32_tf32-off-windows-b3_trt-build_20261216-194401",
+   "images": 100,
+   "images_with_identical_input": 100,
+   "non_finite_values": 0,
+   "max_confident_logit_diff": 0.00013208389282226562,
+   "max_confident_score_diff": 2.3480748136461838e-05,
+   "max_confident_box_diff": 1.0728836059570312e-06,
+   "median_image_box_diff": 1.1920928955078125e-07,
+   "images_with_box_diff_over_0.01": 0,
+   "confident_queries": 1703,
+   "per_image": [
+    {
+     "image": "000000015338.jpg",
+     "confident_queries": 8,
+     "logits": 6.67572021484375e-05,
+     "scores": 5.557838386904823e-06,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000017714.jpg",
+     "confident_queries": 15,
+     "logits": 2.1457672119140625e-05,
+     "scores": 2.3130927164355386e-06,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000039477.jpg",
+     "confident_queries": 26,
+     "logits": 6.67572021484375e-06,
+     "scores": 1.0605903066340794e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000055150.jpg",
+     "confident_queries": 29,
+     "logits": 0.00013208389282226562,
+     "scores": 2.014686088247508e-05,
+     "boxes": 2.086162567138672e-07
+    },
+    {
+     "image": "000000060507.jpg",
+     "confident_queries": 49,
+     "logits": 7.152557373046875e-06,
+     "scores": 8.005628346907656e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000066135.jpg",
+     "confident_queries": 1,
+     "logits": 2.384185791015625e-06,
+     "scores": 2.533812673566338e-08,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000068078.jpg",
+     "confident_queries": 5,
+     "logits": 4.291534423828125e-06,
+     "scores": 7.035900945195905e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000068093.jpg",
+     "confident_queries": 16,
+     "logits": 8.195638656616211e-06,
+     "scores": 1.9323492126410713e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000073153.jpg",
+     "confident_queries": 2,
+     "logits": 2.86102294921875e-06,
+     "scores": 1.6409794734162375e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000076468.jpg",
+     "confident_queries": 118,
+     "logits": 1.722574234008789e-05,
+     "scores": 3.8930683834426105e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000082085.jpg",
+     "confident_queries": 17,
+     "logits": 1.0967254638671875e-05,
+     "scores": 6.98442583990655e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000088250.jpg",
+     "confident_queries": 2,
+     "logits": 5.7220458984375e-06,
+     "scores": 5.995114579597505e-08,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000091500.jpg",
+     "confident_queries": 28,
+     "logits": 1.6689300537109375e-05,
+     "scores": 2.520278977014012e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000098392.jpg",
+     "confident_queries": 22,
+     "logits": 1.430511474609375e-05,
+     "scores": 7.070730018154947e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000098853.jpg",
+     "confident_queries": 54,
+     "logits": 1.71661376953125e-05,
+     "scores": 8.112327191112101e-07,
+     "boxes": 8.940696716308594e-08
+    },
+    {
+     "image": "000000099242.jpg",
+     "confident_queries": 2,
+     "logits": 2.86102294921875e-06,
+     "scores": 6.242866919595191e-08,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000106757.jpg",
+     "confident_queries": 2,
+     "logits": 2.86102294921875e-06,
+     "scores": 4.129602670932542e-08,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000107851.jpg",
+     "confident_queries": 52,
+     "logits": 2.104043960571289e-05,
+     "scores": 4.725986356535206e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000111207.jpg",
+     "confident_queries": 10,
+     "logits": 6.198883056640625e-06,
+     "scores": 7.860202360654434e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000127517.jpg",
+     "confident_queries": 14,
+     "logits": 2.288818359375e-05,
+     "scores": 5.807176772787415e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000130613.jpg",
+     "confident_queries": 7,
+     "logits": 1.2874603271484375e-05,
+     "scores": 4.358793675995898e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000131131.jpg",
+     "confident_queries": 5,
+     "logits": 7.62939453125e-06,
+     "scores": 2.8950437533370454e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000133631.jpg",
+     "confident_queries": 2,
+     "logits": 5.245208740234375e-06,
+     "scores": 4.012494652649856e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000133969.jpg",
+     "confident_queries": 25,
+     "logits": 1.621246337890625e-05,
+     "scores": 1.938378677485142e-06,
+     "boxes": 1.7881393432617188e-07
+    },
+    {
+     "image": "000000140583.jpg",
+     "confident_queries": 29,
+     "logits": 2.0325183868408203e-05,
+     "scores": 4.81288153925119e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000154425.jpg",
+     "confident_queries": 4,
+     "logits": 3.337860107421875e-06,
+     "scores": 7.516764691239963e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000154431.jpg",
+     "confident_queries": 18,
+     "logits": 2.09808349609375e-05,
+     "scores": 3.1215282696450686e-06,
+     "boxes": 1.4901161193847656e-07
+    },
+    {
+     "image": "000000156071.jpg",
+     "confident_queries": 36,
+     "logits": 9.5367431640625e-06,
+     "scores": 1.9418760729972284e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000157098.jpg",
+     "confident_queries": 3,
+     "logits": 5.245208740234375e-06,
+     "scores": 9.041843052060017e-08,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000163118.jpg",
+     "confident_queries": 3,
+     "logits": 4.76837158203125e-06,
+     "scores": 4.225164754005639e-08,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000166277.jpg",
+     "confident_queries": 9,
+     "logits": 8.58306884765625e-06,
+     "scores": 5.035263796471234e-07,
+     "boxes": 2.384185791015625e-07
+    },
+    {
+     "image": "000000171050.jpg",
+     "confident_queries": 1,
+     "logits": 4.291534423828125e-06,
+     "scores": 5.442781256595475e-08,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000173091.jpg",
+     "confident_queries": 6,
+     "logits": 7.62939453125e-06,
+     "scores": 1.0874729086118862e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000177213.jpg",
+     "confident_queries": 12,
+     "logits": 4.291534423828125e-06,
+     "scores": 4.333677501300315e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000177935.jpg",
+     "confident_queries": 34,
+     "logits": 5.7220458984375e-06,
+     "scores": 1.0120266940027989e-06,
+     "boxes": 2.384185791015625e-07
+    },
+    {
+     "image": "000000179487.jpg",
+     "confident_queries": 24,
+     "logits": 8.106231689453125e-06,
+     "scores": 6.268232519701655e-07,
+     "boxes": 7.450580596923828e-08
+    },
+    {
+     "image": "000000182417.jpg",
+     "confident_queries": 14,
+     "logits": 1.049041748046875e-05,
+     "scores": 1.367446640782033e-06,
+     "boxes": 2.086162567138672e-07
+    },
+    {
+     "image": "000000200421.jpg",
+     "confident_queries": 10,
+     "logits": 4.291534423828125e-06,
+     "scores": 3.523670321636807e-07,
+     "boxes": 4.172325134277344e-07
+    },
+    {
+     "image": "000000206027.jpg",
+     "confident_queries": 7,
+     "logits": 1.0013580322265625e-05,
+     "scores": 1.6413440342422092e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000206135.jpg",
+     "confident_queries": 7,
+     "logits": 6.4373016357421875e-06,
+     "scores": 2.7636012872589433e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000212800.jpg",
+     "confident_queries": 44,
+     "logits": 7.390975952148438e-05,
+     "scores": 1.3525129670233227e-05,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000217872.jpg",
+     "confident_queries": 2,
+     "logits": 1.0013580322265625e-05,
+     "scores": 1.5833715270169302e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000228144.jpg",
+     "confident_queries": 11,
+     "logits": 7.152557373046875e-06,
+     "scores": 6.345402124297017e-07,
+     "boxes": 2.384185791015625e-07
+    },
+    {
+     "image": "000000229311.jpg",
+     "confident_queries": 20,
+     "logits": 0.00010007619857788086,
+     "scores": 2.3480748136461838e-05,
+     "boxes": 2.980232238769531e-07
+    },
+    {
+     "image": "000000231879.jpg",
+     "confident_queries": 17,
+     "logits": 1.239776611328125e-05,
+     "scores": 6.772131604382281e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000232244.jpg",
+     "confident_queries": 1,
+     "logits": 3.814697265625e-06,
+     "scores": 6.912358184452128e-08,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000251065.jpg",
+     "confident_queries": 1,
+     "logits": 1.430511474609375e-06,
+     "scores": 2.2012364091217318e-08,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000254016.jpg",
+     "confident_queries": 38,
+     "logits": 1.4781951904296875e-05,
+     "scores": 2.1868428243809745e-06,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000273715.jpg",
+     "confident_queries": 8,
+     "logits": 6.67572021484375e-06,
+     "scores": 1.73266474591538e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000274219.jpg",
+     "confident_queries": 2,
+     "logits": 4.5299530029296875e-06,
+     "scores": 8.224917069990512e-08,
+     "boxes": 2.9802322387695312e-08
+    },
+    {
+     "image": "000000280891.jpg",
+     "confident_queries": 50,
+     "logits": 1.0967254638671875e-05,
+     "scores": 7.735158740196368e-07,
+     "boxes": 1.7881393432617188e-07
+    },
+    {
+     "image": "000000288062.jpg",
+     "confident_queries": 2,
+     "logits": 3.337860107421875e-06,
+     "scores": 5.563990553847376e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000298904.jpg",
+     "confident_queries": 3,
+     "logits": 7.3909759521484375e-06,
+     "scores": 2.0405313438942585e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000309655.jpg",
+     "confident_queries": 26,
+     "logits": 1.0967254638671875e-05,
+     "scores": 4.873847818664956e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000318138.jpg",
+     "confident_queries": 11,
+     "logits": 1.0013580322265625e-05,
+     "scores": 1.469252012997746e-06,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000321214.jpg",
+     "confident_queries": 14,
+     "logits": 6.198883056640625e-06,
+     "scores": 4.775534976353413e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000323496.jpg",
+     "confident_queries": 22,
+     "logits": 3.2901763916015625e-05,
+     "scores": 7.059702190725936e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000326082.jpg",
+     "confident_queries": 28,
+     "logits": 2.5987625122070312e-05,
+     "scores": 2.784168594782699e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000338428.jpg",
+     "confident_queries": 10,
+     "logits": 1.049041748046875e-05,
+     "scores": 2.4261570917838426e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000340451.jpg",
+     "confident_queries": 4,
+     "logits": 8.106231689453125e-06,
+     "scores": 4.543902747955464e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000343937.jpg",
+     "confident_queries": 5,
+     "logits": 1.627206802368164e-05,
+     "scores": 3.6753046988580174e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000344611.jpg",
+     "confident_queries": 7,
+     "logits": 5.245208740234375e-06,
+     "scores": 6.511990474633578e-07,
+     "boxes": 2.9802322387695312e-08
+    },
+    {
+     "image": "000000356248.jpg",
+     "confident_queries": 44,
+     "logits": 3.719329833984375e-05,
+     "scores": 7.054611820711543e-06,
+     "boxes": 2.384185791015625e-07
+    },
+    {
+     "image": "000000376310.jpg",
+     "confident_queries": 10,
+     "logits": 7.152557373046875e-06,
+     "scores": 3.400356303195906e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000378244.jpg",
+     "confident_queries": 5,
+     "logits": 6.67572021484375e-06,
+     "scores": 6.019265388346184e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000378605.jpg",
+     "confident_queries": 4,
+     "logits": 3.814697265625e-06,
+     "scores": 5.561415541421866e-07,
+     "boxes": 8.940696716308594e-08
+    },
+    {
+     "image": "000000380203.jpg",
+     "confident_queries": 1,
+     "logits": 2.384185791015625e-06,
+     "scores": 4.6167983290545944e-08,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000382111.jpg",
+     "confident_queries": 32,
+     "logits": 1.0013580322265625e-05,
+     "scores": 1.5841824574924779e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000382743.jpg",
+     "confident_queries": 7,
+     "logits": 1.2874603271484375e-05,
+     "scores": 4.564617993585429e-07,
+     "boxes": 1.7881393432617188e-07
+    },
+    {
+     "image": "000000383842.jpg",
+     "confident_queries": 30,
+     "logits": 1.1920928955078125e-05,
+     "scores": 6.898864133852989e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000391648.jpg",
+     "confident_queries": 2,
+     "logits": 2.384185791015625e-06,
+     "scores": 1.2532177218194107e-07,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000397133.jpg",
+     "confident_queries": 35,
+     "logits": 1.1444091796875e-05,
+     "scores": 9.369699926486952e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000397303.jpg",
+     "confident_queries": 66,
+     "logits": 1.4603137969970703e-05,
+     "scores": 3.523305987462866e-06,
+     "boxes": 1.4901161193847656e-07
+    },
+    {
+     "image": "000000403353.jpg",
+     "confident_queries": 2,
+     "logits": 3.814697265625e-06,
+     "scores": 2.846662952443735e-07,
+     "boxes": 2.9802322387695312e-08
+    },
+    {
+     "image": "000000410878.jpg",
+     "confident_queries": 3,
+     "logits": 3.337860107421875e-06,
+     "scores": 3.0358502917104957e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000411530.jpg",
+     "confident_queries": 44,
+     "logits": 2.956390380859375e-05,
+     "scores": 1.2466679319977914e-06,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000411665.jpg",
+     "confident_queries": 6,
+     "logits": 2.0742416381835938e-05,
+     "scores": 2.292269054487983e-06,
+     "boxes": 1.7881393432617188e-07
+    },
+    {
+     "image": "000000412531.jpg",
+     "confident_queries": 7,
+     "logits": 2.4318695068359375e-05,
+     "scores": 1.85207574765478e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000421455.jpg",
+     "confident_queries": 12,
+     "logits": 6.67572021484375e-06,
+     "scores": 6.174265533287482e-07,
+     "boxes": 1.7881393432617188e-07
+    },
+    {
+     "image": "000000427649.jpg",
+     "confident_queries": 1,
+     "logits": 9.059906005859375e-06,
+     "scores": 1.3385949693134336e-07,
+     "boxes": 2.9802322387695312e-08
+    },
+    {
+     "image": "000000455157.jpg",
+     "confident_queries": 18,
+     "logits": 5.7220458984375e-06,
+     "scores": 8.293457128827342e-07,
+     "boxes": 8.940696716308594e-08
+    },
+    {
+     "image": "000000468245.jpg",
+     "confident_queries": 2,
+     "logits": 4.291534423828125e-06,
+     "scores": 1.0546512481113268e-06,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000479155.jpg",
+     "confident_queries": 42,
+     "logits": 1.33514404296875e-05,
+     "scores": 1.0119895577642701e-06,
+     "boxes": 2.980232238769531e-07
+    },
+    {
+     "image": "000000484760.jpg",
+     "confident_queries": 1,
+     "logits": 6.198883056640625e-06,
+     "scores": 1.5218076376832812e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000485844.jpg",
+     "confident_queries": 25,
+     "logits": 1.5050172805786133e-05,
+     "scores": 3.5721924090403867e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000513688.jpg",
+     "confident_queries": 9,
+     "logits": 1.6689300537109375e-05,
+     "scores": 1.4727163547556543e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000514914.jpg",
+     "confident_queries": 3,
+     "logits": 6.67572021484375e-06,
+     "scores": 1.1172839853301753e-07,
+     "boxes": 2.9802322387695312e-08
+    },
+    {
+     "image": "000000519208.jpg",
+     "confident_queries": 5,
+     "logits": 8.58306884765625e-06,
+     "scores": 6.644522527743391e-07,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000524108.jpg",
+     "confident_queries": 42,
+     "logits": 4.00543212890625e-05,
+     "scores": 8.242810444758497e-06,
+     "boxes": 1.0728836059570312e-06
+    },
+    {
+     "image": "000000531135.jpg",
+     "confident_queries": 19,
+     "logits": 9.5367431640625e-06,
+     "scores": 1.7906131168365924e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000534639.jpg",
+     "confident_queries": 10,
+     "logits": 1.049041748046875e-05,
+     "scores": 5.579290105472978e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000542856.jpg",
+     "confident_queries": 8,
+     "logits": 1.1444091796875e-05,
+     "scores": 7.310054501719065e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000545730.jpg",
+     "confident_queries": 10,
+     "logits": 6.9141387939453125e-06,
+     "scores": 6.03280919109217e-07,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000546823.jpg",
+     "confident_queries": 59,
+     "logits": 1.7642974853515625e-05,
+     "scores": 2.183763362584301e-06,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000550939.jpg",
+     "confident_queries": 1,
+     "logits": 4.291534423828125e-06,
+     "scores": 2.1847944930986074e-07,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000555050.jpg",
+     "confident_queries": 27,
+     "logits": 1.4781951904296875e-05,
+     "scores": 2.5290046544723666e-06,
+     "boxes": 1.1920928955078125e-07
+    },
+    {
+     "image": "000000563349.jpg",
+     "confident_queries": 2,
+     "logits": 4.76837158203125e-06,
+     "scores": 3.8269202216889564e-07,
+     "boxes": 2.9802322387695312e-08
+    },
+    {
+     "image": "000000567197.jpg",
+     "confident_queries": 18,
+     "logits": 1.3113021850585938e-05,
+     "scores": 2.2168520687482207e-06,
+     "boxes": 1.7881393432617188e-07
+    },
+    {
+     "image": "000000571313.jpg",
+     "confident_queries": 32,
+     "logits": 1.049041748046875e-05,
+     "scores": 1.6171255834973586e-06,
+     "boxes": 5.960464477539063e-08
+    },
+    {
+     "image": "000000577584.jpg",
+     "confident_queries": 5,
+     "logits": 4.76837158203125e-06,
+     "scores": 3.199697793943024e-07,
+     "boxes": 1.1920928955078125e-07
+    }
+   ]
+  },
+  {
+   "precision": "fp16",
+   "env": "wsl2",
+   "reference": "D1_dfine-m_fp16_tf32-on-autocast_trt-build_20261216-084515",
+   "engine": "D1b_dfine-m_fp16_tf32-on-autocast-wsl2-b1_trt-build_20261216-194555",
+   "images": 100,
+   "images_with_identical_input": 100,
+   "non_finite_values": 0,
+   "max_confident_logit_diff": 0.28125,
+   "max_confident_score_diff": 0.04786328339078827,
+   "max_confident_box_diff": 0.00390625,
+   "median_image_box_diff": 0.00054931640625,
+   "images_with_box_diff_over_0.01": 0,
+   "confident_queries": 1688,
+   "per_image": [
+    {
+     "image": "000000015338.jpg",
+     "confident_queries": 7,
+     "logits": 0.07421875,
+     "scores": 0.003031692398929642,
+     "boxes": 0.000244140625
+    },
+    {
+     "image": "000000017714.jpg",
+     "confident_queries": 15,
+     "logits": 0.12109375,
+     "scores": 0.008777863568681987,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000039477.jpg",
+     "confident_queries": 26,
+     "logits": 0.0859375,
+     "scores": 0.007784595203014333,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000055150.jpg",
+     "confident_queries": 28,
+     "logits": 0.21484375,
+     "scores": 0.04786328339078827,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000060507.jpg",
+     "confident_queries": 49,
+     "logits": 0.0390625,
+     "scores": 0.00446080274988736,
+     "boxes": 0.000732421875
+    },
+    {
+     "image": "000000066135.jpg",
+     "confident_queries": 1,
+     "logits": 0.0390625,
+     "scores": 0.0006091395846248293,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000068078.jpg",
+     "confident_queries": 5,
+     "logits": 0.0390625,
+     "scores": 0.004182267773545023,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000068093.jpg",
+     "confident_queries": 16,
+     "logits": 0.078125,
+     "scores": 0.009731814124879778,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000073153.jpg",
+     "confident_queries": 2,
+     "logits": 0.015625,
+     "scores": 0.001903466515592811,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000076468.jpg",
+     "confident_queries": 117,
+     "logits": 0.1328125,
+     "scores": 0.013591815067891089,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000082085.jpg",
+     "confident_queries": 16,
+     "logits": 0.0625,
+     "scores": 0.009193277038586634,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000088250.jpg",
+     "confident_queries": 2,
+     "logits": 0.0390625,
+     "scores": 0.00044502335283680416,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000091500.jpg",
+     "confident_queries": 29,
+     "logits": 0.09765625,
+     "scores": 0.007700130463513727,
+     "boxes": 0.001953125
+    },
+    {
+     "image": "000000098392.jpg",
+     "confident_queries": 21,
+     "logits": 0.171875,
+     "scores": 0.00784236305160585,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000098853.jpg",
+     "confident_queries": 53,
+     "logits": 0.19140625,
+     "scores": 0.03184713249826132,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000099242.jpg",
+     "confident_queries": 2,
+     "logits": 0.015625,
+     "scores": 0.00030038546175784053,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000106757.jpg",
+     "confident_queries": 2,
+     "logits": 0.02734375,
+     "scores": 0.0004462199005321743,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000107851.jpg",
+     "confident_queries": 51,
+     "logits": 0.0947265625,
+     "scores": 0.021441565099517113,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000111207.jpg",
+     "confident_queries": 10,
+     "logits": 0.0390625,
+     "scores": 0.005437700531678247,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000127517.jpg",
+     "confident_queries": 14,
+     "logits": 0.125,
+     "scores": 0.016278248885542967,
+     "boxes": 0.00146484375
+    },
+    {
+     "image": "000000130613.jpg",
+     "confident_queries": 7,
+     "logits": 0.05859375,
+     "scores": 0.004828784746590209,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000131131.jpg",
+     "confident_queries": 5,
+     "logits": 0.05078125,
+     "scores": 0.004857591652901699,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000133631.jpg",
+     "confident_queries": 2,
+     "logits": 0.0888671875,
+     "scores": 0.01545391206359839,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000133969.jpg",
+     "confident_queries": 24,
+     "logits": 0.06640625,
+     "scores": 0.00854464655968551,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000140583.jpg",
+     "confident_queries": 29,
+     "logits": 0.08984375,
+     "scores": 0.007182186390084,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000154425.jpg",
+     "confident_queries": 4,
+     "logits": 0.05078125,
+     "scores": 0.004573764138802394,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000154431.jpg",
+     "confident_queries": 17,
+     "logits": 0.078125,
+     "scores": 0.0058315550536939265,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000156071.jpg",
+     "confident_queries": 36,
+     "logits": 0.1484375,
+     "scores": 0.011700113986216287,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000157098.jpg",
+     "confident_queries": 3,
+     "logits": 0.015625,
+     "scores": 0.0004218815749880145,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000163118.jpg",
+     "confident_queries": 3,
+     "logits": 0.02734375,
+     "scores": 0.0007442211170685109,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000166277.jpg",
+     "confident_queries": 8,
+     "logits": 0.08984375,
+     "scores": 0.003919436080275451,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000171050.jpg",
+     "confident_queries": 1,
+     "logits": 0.0234375,
+     "scores": 0.0003272629694748633,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000173091.jpg",
+     "confident_queries": 6,
+     "logits": 0.0625,
+     "scores": 0.00407211611348568,
+     "boxes": 0.003173828125
+    },
+    {
+     "image": "000000177213.jpg",
+     "confident_queries": 12,
+     "logits": 0.06640625,
+     "scores": 0.003966742039836824,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000177935.jpg",
+     "confident_queries": 33,
+     "logits": 0.05078125,
+     "scores": 0.008697429779069787,
+     "boxes": 0.0029296875
+    },
+    {
+     "image": "000000179487.jpg",
+     "confident_queries": 24,
+     "logits": 0.06640625,
+     "scores": 0.0026004018502101545,
+     "boxes": 0.0006103515625
+    },
+    {
+     "image": "000000182417.jpg",
+     "confident_queries": 13,
+     "logits": 0.078125,
+     "scores": 0.011556212487882578,
+     "boxes": 0.00244140625
+    },
+    {
+     "image": "000000200421.jpg",
+     "confident_queries": 10,
+     "logits": 0.05078125,
+     "scores": 0.0038828652457345014,
+     "boxes": 0.0029296875
+    },
+    {
+     "image": "000000206027.jpg",
+     "confident_queries": 7,
+     "logits": 0.06640625,
+     "scores": 0.007607464193520097,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000206135.jpg",
+     "confident_queries": 7,
+     "logits": 0.0546875,
+     "scores": 0.0024155818985155397,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000212800.jpg",
+     "confident_queries": 44,
+     "logits": 0.24609375,
+     "scores": 0.007478598210871712,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000217872.jpg",
+     "confident_queries": 2,
+     "logits": 0.03515625,
+     "scores": 0.001925142033918248,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000228144.jpg",
+     "confident_queries": 11,
+     "logits": 0.041015625,
+     "scores": 0.0036692134562541223,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000229311.jpg",
+     "confident_queries": 19,
+     "logits": 0.093505859375,
+     "scores": 0.02331618561368204,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000231879.jpg",
+     "confident_queries": 17,
+     "logits": 0.0546875,
+     "scores": 0.007880305134351506,
+     "boxes": 0.000732421875
+    },
+    {
+     "image": "000000232244.jpg",
+     "confident_queries": 1,
+     "logits": 0.05078125,
+     "scores": 0.0006551272302341773,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000251065.jpg",
+     "confident_queries": 1,
+     "logits": 0.0234375,
+     "scores": 0.0006424533231066398,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000254016.jpg",
+     "confident_queries": 39,
+     "logits": 0.0390625,
+     "scores": 0.004653787311487023,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000273715.jpg",
+     "confident_queries": 8,
+     "logits": 0.0390625,
+     "scores": 0.0062887856053313596,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000274219.jpg",
+     "confident_queries": 2,
+     "logits": 0.0390625,
+     "scores": 0.0006265733438222953,
+     "boxes": 0.000244140625
+    },
+    {
+     "image": "000000280891.jpg",
+     "confident_queries": 49,
+     "logits": 0.16015625,
+     "scores": 0.011206087723677927,
+     "boxes": 0.001953125
+    },
+    {
+     "image": "000000288062.jpg",
+     "confident_queries": 2,
+     "logits": 0.01171875,
+     "scores": 0.0018573107233242903,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000298904.jpg",
+     "confident_queries": 3,
+     "logits": 0.06640625,
+     "scores": 0.004641234098109459,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000309655.jpg",
+     "confident_queries": 26,
+     "logits": 0.0625,
+     "scores": 0.005132214848611372,
+     "boxes": 0.000732421875
+    },
+    {
+     "image": "000000318138.jpg",
+     "confident_queries": 10,
+     "logits": 0.03125,
+     "scores": 0.004131469846706148,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000321214.jpg",
+     "confident_queries": 16,
+     "logits": 0.08203125,
+     "scores": 0.0073051511175311334,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000323496.jpg",
+     "confident_queries": 22,
+     "logits": 0.06640625,
+     "scores": 0.006203930797205104,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000326082.jpg",
+     "confident_queries": 30,
+     "logits": 0.1328125,
+     "scores": 0.017963097125962113,
+     "boxes": 0.00341796875
+    },
+    {
+     "image": "000000338428.jpg",
+     "confident_queries": 10,
+     "logits": 0.06640625,
+     "scores": 0.010448360326313522,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000340451.jpg",
+     "confident_queries": 4,
+     "logits": 0.05078125,
+     "scores": 0.002078220816031928,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000343937.jpg",
+     "confident_queries": 5,
+     "logits": 0.07421875,
+     "scores": 0.008642788147320835,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000344611.jpg",
+     "confident_queries": 7,
+     "logits": 0.03515625,
+     "scores": 0.0027675363363551253,
+     "boxes": 0.000244140625
+    },
+    {
+     "image": "000000356248.jpg",
+     "confident_queries": 42,
+     "logits": 0.06640625,
+     "scores": 0.005830467534109984,
+     "boxes": 0.000732421875
+    },
+    {
+     "image": "000000376310.jpg",
+     "confident_queries": 10,
+     "logits": 0.28125,
+     "scores": 0.04704663055720115,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000378244.jpg",
+     "confident_queries": 4,
+     "logits": 0.111328125,
+     "scores": 0.007953897959759315,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000378605.jpg",
+     "confident_queries": 4,
+     "logits": 0.0234375,
+     "scores": 0.0002498995322583221,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000380203.jpg",
+     "confident_queries": 1,
+     "logits": 0.017578125,
+     "scores": 0.0006709709388938861,
+     "boxes": 0.001953125
+    },
+    {
+     "image": "000000382111.jpg",
+     "confident_queries": 31,
+     "logits": 0.0859375,
+     "scores": 0.008021908794046295,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000382743.jpg",
+     "confident_queries": 7,
+     "logits": 0.080078125,
+     "scores": 0.01074218894872081,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000383842.jpg",
+     "confident_queries": 31,
+     "logits": 0.10546875,
+     "scores": 0.008388786400487291,
+     "boxes": 0.001708984375
+    },
+    {
+     "image": "000000391648.jpg",
+     "confident_queries": 2,
+     "logits": 0.01953125,
+     "scores": 0.0019315720631937205,
+     "boxes": 0.000244140625
+    },
+    {
+     "image": "000000397133.jpg",
+     "confident_queries": 35,
+     "logits": 0.07421875,
+     "scores": 0.007800975915528585,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000397303.jpg",
+     "confident_queries": 66,
+     "logits": 0.08984375,
+     "scores": 0.015392115769178483,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000403353.jpg",
+     "confident_queries": 2,
+     "logits": 0.0390625,
+     "scores": 0.0018931339172958556,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000410878.jpg",
+     "confident_queries": 3,
+     "logits": 0.0234375,
+     "scores": 0.00271635042525159,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000411530.jpg",
+     "confident_queries": 44,
+     "logits": 0.07421875,
+     "scores": 0.009182319069485356,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000411665.jpg",
+     "confident_queries": 5,
+     "logits": 0.044921875,
+     "scores": 0.004682052598638575,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000412531.jpg",
+     "confident_queries": 7,
+     "logits": 0.0390625,
+     "scores": 0.0029879078745104204,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000421455.jpg",
+     "confident_queries": 13,
+     "logits": 0.10546875,
+     "scores": 0.004894662485552259,
+     "boxes": 0.00146484375
+    },
+    {
+     "image": "000000427649.jpg",
+     "confident_queries": 1,
+     "logits": 0.01171875,
+     "scores": 0.00022106675649645122,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000455157.jpg",
+     "confident_queries": 18,
+     "logits": 0.12109375,
+     "scores": 0.013431683358596958,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000468245.jpg",
+     "confident_queries": 2,
+     "logits": 0.033203125,
+     "scores": 0.0069236114608850485,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000479155.jpg",
+     "confident_queries": 42,
+     "logits": 0.078125,
+     "scores": 0.007296451488093769,
+     "boxes": 0.00146484375
+    },
+    {
+     "image": "000000484760.jpg",
+     "confident_queries": 1,
+     "logits": 0.015625,
+     "scores": 0.0007799068208168558,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000485844.jpg",
+     "confident_queries": 25,
+     "logits": 0.05078125,
+     "scores": 0.004502221687913255,
+     "boxes": 0.001220703125
+    },
+    {
+     "image": "000000513688.jpg",
+     "confident_queries": 10,
+     "logits": 0.10546875,
+     "scores": 0.019575339909922995,
+     "boxes": 0.00244140625
+    },
+    {
+     "image": "000000514914.jpg",
+     "confident_queries": 3,
+     "logits": 0.041015625,
+     "scores": 0.008544169455049544,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000519208.jpg",
+     "confident_queries": 5,
+     "logits": 0.0234375,
+     "scores": 0.0033138231176418342,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000524108.jpg",
+     "confident_queries": 41,
+     "logits": 0.171875,
+     "scores": 0.034213565038585025,
+     "boxes": 0.00390625
+    },
+    {
+     "image": "000000531135.jpg",
+     "confident_queries": 19,
+     "logits": 0.0859375,
+     "scores": 0.00511780148582025,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000534639.jpg",
+     "confident_queries": 10,
+     "logits": 0.1279296875,
+     "scores": 0.03190992087437511,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000542856.jpg",
+     "confident_queries": 8,
+     "logits": 0.05859375,
+     "scores": 0.0012612910980679473,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000545730.jpg",
+     "confident_queries": 10,
+     "logits": 0.0859375,
+     "scores": 0.008592119539387988,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000546823.jpg",
+     "confident_queries": 57,
+     "logits": 0.1259765625,
+     "scores": 0.022963207424931492,
+     "boxes": 0.00146484375
+    },
+    {
+     "image": "000000550939.jpg",
+     "confident_queries": 1,
+     "logits": 0.02734375,
+     "scores": 0.002704965587620567,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000555050.jpg",
+     "confident_queries": 26,
+     "logits": 0.05859375,
+     "scores": 0.004661357408127037,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000563349.jpg",
+     "confident_queries": 2,
+     "logits": 0.02734375,
+     "scores": 0.0006466154273203628,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000567197.jpg",
+     "confident_queries": 18,
+     "logits": 0.0859375,
+     "scores": 0.008113185087725794,
+     "boxes": 0.00146484375
+    },
+    {
+     "image": "000000571313.jpg",
+     "confident_queries": 32,
+     "logits": 0.07421875,
+     "scores": 0.006569436896166847,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000577584.jpg",
+     "confident_queries": 5,
+     "logits": 0.0703125,
+     "scores": 0.007842038125773665,
+     "boxes": 0.0009765625
+    }
+   ]
+  },
+  {
+   "precision": "fp16",
+   "env": "wsl2",
+   "reference": "D1_dfine-m_fp16_tf32-on-autocast_trt-build_20261216-084515",
+   "engine": "D1b_dfine-m_fp16_tf32-on-autocast-wsl2-b2_trt-build_20261216-194740",
+   "images": 100,
+   "images_with_identical_input": 100,
+   "non_finite_values": 0,
+   "max_confident_logit_diff": 0.32373046875,
+   "max_confident_score_diff": 0.06517300621937808,
+   "max_confident_box_diff": 0.005859375,
+   "median_image_box_diff": 0.000732421875,
+   "images_with_box_diff_over_0.01": 0,
+   "confident_queries": 1688,
+   "per_image": [
+    {
+     "image": "000000015338.jpg",
+     "confident_queries": 7,
+     "logits": 0.046875,
+     "scores": 0.007670004216260684,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000017714.jpg",
+     "confident_queries": 15,
+     "logits": 0.09765625,
+     "scores": 0.010242399289798004,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000039477.jpg",
+     "confident_queries": 26,
+     "logits": 0.0859375,
+     "scores": 0.011229578345248403,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000055150.jpg",
+     "confident_queries": 28,
+     "logits": 0.302734375,
+     "scores": 0.04891954060939391,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000060507.jpg",
+     "confident_queries": 49,
+     "logits": 0.0625,
+     "scores": 0.0038161682907272843,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000066135.jpg",
+     "confident_queries": 1,
+     "logits": 0.02734375,
+     "scores": 0.0003037756620828391,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000068078.jpg",
+     "confident_queries": 5,
+     "logits": 0.03125,
+     "scores": 0.0019088532834361793,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000068093.jpg",
+     "confident_queries": 16,
+     "logits": 0.0390625,
+     "scores": 0.008016022543700263,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000073153.jpg",
+     "confident_queries": 2,
+     "logits": 0.015625,
+     "scores": 0.001903466515592811,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000076468.jpg",
+     "confident_queries": 117,
+     "logits": 0.171875,
+     "scores": 0.03489428971869746,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000082085.jpg",
+     "confident_queries": 16,
+     "logits": 0.12890625,
+     "scores": 0.005943696958388867,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000088250.jpg",
+     "confident_queries": 2,
+     "logits": 0.046875,
+     "scores": 0.0007595635533070855,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000091500.jpg",
+     "confident_queries": 29,
+     "logits": 0.09765625,
+     "scores": 0.0071934581010195675,
+     "boxes": 0.005859375
+    },
+    {
+     "image": "000000098392.jpg",
+     "confident_queries": 21,
+     "logits": 0.1328125,
+     "scores": 0.00668269741822447,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000098853.jpg",
+     "confident_queries": 53,
+     "logits": 0.0625,
+     "scores": 0.011301780893700042,
+     "boxes": 0.00146484375
+    },
+    {
+     "image": "000000099242.jpg",
+     "confident_queries": 2,
+     "logits": 0.05078125,
+     "scores": 0.0012231292547500543,
+     "boxes": 0.000244140625
+    },
+    {
+     "image": "000000106757.jpg",
+     "confident_queries": 2,
+     "logits": 0.015625,
+     "scores": 0.00020556254779512118,
+     "boxes": 0.000244140625
+    },
+    {
+     "image": "000000107851.jpg",
+     "confident_queries": 51,
+     "logits": 0.09765625,
+     "scores": 0.015188668847902764,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000111207.jpg",
+     "confident_queries": 10,
+     "logits": 0.0625,
+     "scores": 0.0047087541761987595,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000127517.jpg",
+     "confident_queries": 14,
+     "logits": 0.07421875,
+     "scores": 0.003954773094723807,
+     "boxes": 0.00244140625
+    },
+    {
+     "image": "000000130613.jpg",
+     "confident_queries": 7,
+     "logits": 0.05859375,
+     "scores": 0.004470732346906869,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000131131.jpg",
+     "confident_queries": 5,
+     "logits": 0.04296875,
+     "scores": 0.0055343796430909475,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000133631.jpg",
+     "confident_queries": 2,
+     "logits": 0.03125,
+     "scores": 0.0057803508693942685,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000133969.jpg",
+     "confident_queries": 24,
+     "logits": 0.06640625,
+     "scores": 0.008788754350022077,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000140583.jpg",
+     "confident_queries": 29,
+     "logits": 0.10546875,
+     "scores": 0.014274562817371717,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000154425.jpg",
+     "confident_queries": 4,
+     "logits": 0.05078125,
+     "scores": 0.00752660906721514,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000154431.jpg",
+     "confident_queries": 17,
+     "logits": 0.09375,
+     "scores": 0.005169310107304814,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000156071.jpg",
+     "confident_queries": 36,
+     "logits": 0.14453125,
+     "scores": 0.008733925988816837,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000157098.jpg",
+     "confident_queries": 3,
+     "logits": 0.02734375,
+     "scores": 0.0008962380583108498,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000163118.jpg",
+     "confident_queries": 3,
+     "logits": 0.02734375,
+     "scores": 0.0006218655879394186,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000166277.jpg",
+     "confident_queries": 8,
+     "logits": 0.08203125,
+     "scores": 0.007550835708289072,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000171050.jpg",
+     "confident_queries": 1,
+     "logits": 0.01171875,
+     "scores": 0.00019778970620487613,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000173091.jpg",
+     "confident_queries": 6,
+     "logits": 0.060546875,
+     "scores": 0.004632067735645173,
+     "boxes": 0.000732421875
+    },
+    {
+     "image": "000000177213.jpg",
+     "confident_queries": 12,
+     "logits": 0.06640625,
+     "scores": 0.005919804305654308,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000177935.jpg",
+     "confident_queries": 33,
+     "logits": 0.04296875,
+     "scores": 0.010197630643507483,
+     "boxes": 0.00341796875
+    },
+    {
+     "image": "000000179487.jpg",
+     "confident_queries": 24,
+     "logits": 0.078125,
+     "scores": 0.0046561203471389145,
+     "boxes": 0.000732421875
+    },
+    {
+     "image": "000000182417.jpg",
+     "confident_queries": 13,
+     "logits": 0.09765625,
+     "scores": 0.012033562235965467,
+     "boxes": 0.00146484375
+    },
+    {
+     "image": "000000200421.jpg",
+     "confident_queries": 10,
+     "logits": 0.07421875,
+     "scores": 0.005821354315432126,
+     "boxes": 0.00341796875
+    },
+    {
+     "image": "000000206027.jpg",
+     "confident_queries": 7,
+     "logits": 0.0859375,
+     "scores": 0.011840398870689772,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000206135.jpg",
+     "confident_queries": 7,
+     "logits": 0.05078125,
+     "scores": 0.0017576034781042749,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000212800.jpg",
+     "confident_queries": 44,
+     "logits": 0.24609375,
+     "scores": 0.007446410955088856,
+     "boxes": 0.000732421875
+    },
+    {
+     "image": "000000217872.jpg",
+     "confident_queries": 2,
+     "logits": 0.0234375,
+     "scores": 0.0008256169522766893,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000228144.jpg",
+     "confident_queries": 11,
+     "logits": 0.0390625,
+     "scores": 0.0038418284359879595,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000229311.jpg",
+     "confident_queries": 19,
+     "logits": 0.0390625,
+     "scores": 0.00853695114015296,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000231879.jpg",
+     "confident_queries": 17,
+     "logits": 0.104248046875,
+     "scores": 0.025792853570551166,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000232244.jpg",
+     "confident_queries": 1,
+     "logits": 0.01953125,
+     "scores": 0.00026677979192179374,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000251065.jpg",
+     "confident_queries": 1,
+     "logits": 0.01171875,
+     "scores": 0.00048097884276865344,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000254016.jpg",
+     "confident_queries": 39,
+     "logits": 0.10546875,
+     "scores": 0.00592650040471987,
+     "boxes": 0.000732421875
+    },
+    {
+     "image": "000000273715.jpg",
+     "confident_queries": 8,
+     "logits": 0.03125,
+     "scores": 0.006644098034201185,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000274219.jpg",
+     "confident_queries": 2,
+     "logits": 0.03125,
+     "scores": 0.0007246450016868966,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000280891.jpg",
+     "confident_queries": 49,
+     "logits": 0.06640625,
+     "scores": 0.007802646397273516,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000288062.jpg",
+     "confident_queries": 2,
+     "logits": 0.0234375,
+     "scores": 0.0029317914568136594,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000298904.jpg",
+     "confident_queries": 3,
+     "logits": 0.09375,
+     "scores": 0.002558266515173893,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000309655.jpg",
+     "confident_queries": 26,
+     "logits": 0.1875,
+     "scores": 0.03529923713780614,
+     "boxes": 0.001708984375
+    },
+    {
+     "image": "000000318138.jpg",
+     "confident_queries": 10,
+     "logits": 0.109375,
+     "scores": 0.00641134842049107,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000321214.jpg",
+     "confident_queries": 16,
+     "logits": 0.265625,
+     "scores": 0.01999585376436447,
+     "boxes": 0.00146484375
+    },
+    {
+     "image": "000000323496.jpg",
+     "confident_queries": 22,
+     "logits": 0.140625,
+     "scores": 0.0071865005406561155,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000326082.jpg",
+     "confident_queries": 30,
+     "logits": 0.12890625,
+     "scores": 0.0260277926535592,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000338428.jpg",
+     "confident_queries": 10,
+     "logits": 0.08203125,
+     "scores": 0.015433330870492312,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000340451.jpg",
+     "confident_queries": 4,
+     "logits": 0.05859375,
+     "scores": 0.005262146507339638,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000343937.jpg",
+     "confident_queries": 5,
+     "logits": 0.0625,
+     "scores": 0.006233443222544044,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000344611.jpg",
+     "confident_queries": 7,
+     "logits": 0.07421875,
+     "scores": 0.0039182092353772235,
+     "boxes": 0.000244140625
+    },
+    {
+     "image": "000000356248.jpg",
+     "confident_queries": 42,
+     "logits": 0.083984375,
+     "scores": 0.011385864406312118,
+     "boxes": 0.00146484375
+    },
+    {
+     "image": "000000376310.jpg",
+     "confident_queries": 10,
+     "logits": 0.18359375,
+     "scores": 0.02238761965945546,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000378244.jpg",
+     "confident_queries": 4,
+     "logits": 0.12109375,
+     "scores": 0.010081915372229133,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000378605.jpg",
+     "confident_queries": 4,
+     "logits": 0.0234375,
+     "scores": 0.0022847382149649986,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000380203.jpg",
+     "confident_queries": 1,
+     "logits": 0.015625,
+     "scores": 0.00044851927009531556,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000382111.jpg",
+     "confident_queries": 31,
+     "logits": 0.0703125,
+     "scores": 0.008021908794046295,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000382743.jpg",
+     "confident_queries": 7,
+     "logits": 0.0859375,
+     "scores": 0.01074218894872081,
+     "boxes": 0.000732421875
+    },
+    {
+     "image": "000000383842.jpg",
+     "confident_queries": 31,
+     "logits": 0.12109375,
+     "scores": 0.01199482229364457,
+     "boxes": 0.003173828125
+    },
+    {
+     "image": "000000391648.jpg",
+     "confident_queries": 2,
+     "logits": 0.0390625,
+     "scores": 0.0010231224673490358,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000397133.jpg",
+     "confident_queries": 35,
+     "logits": 0.078125,
+     "scores": 0.014415012563402607,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000397303.jpg",
+     "confident_queries": 66,
+     "logits": 0.09375,
+     "scores": 0.008862703300637875,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000403353.jpg",
+     "confident_queries": 2,
+     "logits": 0.041015625,
+     "scores": 0.0012849546057482897,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000410878.jpg",
+     "confident_queries": 3,
+     "logits": 0.05859375,
+     "scores": 0.0020683851842522166,
+     "boxes": 0.000732421875
+    },
+    {
+     "image": "000000411530.jpg",
+     "confident_queries": 44,
+     "logits": 0.06640625,
+     "scores": 0.008128194489473384,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000411665.jpg",
+     "confident_queries": 5,
+     "logits": 0.046875,
+     "scores": 0.009445053166701078,
+     "boxes": 0.001953125
+    },
+    {
+     "image": "000000412531.jpg",
+     "confident_queries": 7,
+     "logits": 0.03515625,
+     "scores": 0.0019005535039647303,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000421455.jpg",
+     "confident_queries": 13,
+     "logits": 0.24609375,
+     "scores": 0.016160008446560986,
+     "boxes": 0.00244140625
+    },
+    {
+     "image": "000000427649.jpg",
+     "confident_queries": 1,
+     "logits": 0.0078125,
+     "scores": 0.00016991355413257386,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000455157.jpg",
+     "confident_queries": 18,
+     "logits": 0.1171875,
+     "scores": 0.014227969544724661,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000468245.jpg",
+     "confident_queries": 2,
+     "logits": 0.0703125,
+     "scores": 0.004254761613534955,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000479155.jpg",
+     "confident_queries": 42,
+     "logits": 0.32373046875,
+     "scores": 0.06517300621937808,
+     "boxes": 0.001220703125
+    },
+    {
+     "image": "000000484760.jpg",
+     "confident_queries": 1,
+     "logits": 0.015625,
+     "scores": 0.00031223733598695347,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000485844.jpg",
+     "confident_queries": 25,
+     "logits": 0.085693359375,
+     "scores": 0.020492365371735988,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000513688.jpg",
+     "confident_queries": 10,
+     "logits": 0.0712890625,
+     "scores": 0.01780547657264564,
+     "boxes": 0.00244140625
+    },
+    {
+     "image": "000000514914.jpg",
+     "confident_queries": 3,
+     "logits": 0.03515625,
+     "scores": 0.004457675379333836,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000519208.jpg",
+     "confident_queries": 5,
+     "logits": 0.0390625,
+     "scores": 0.0024872594513135615,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000524108.jpg",
+     "confident_queries": 41,
+     "logits": 0.2109375,
+     "scores": 0.04493368983593382,
+     "boxes": 0.003662109375
+    },
+    {
+     "image": "000000531135.jpg",
+     "confident_queries": 19,
+     "logits": 0.07421875,
+     "scores": 0.005331395500210945,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000534639.jpg",
+     "confident_queries": 10,
+     "logits": 0.126708984375,
+     "scores": 0.03160648370068608,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000542856.jpg",
+     "confident_queries": 8,
+     "logits": 0.08984375,
+     "scores": 0.003660714976981505,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000545730.jpg",
+     "confident_queries": 10,
+     "logits": 0.02734375,
+     "scores": 0.0017288630456622212,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000546823.jpg",
+     "confident_queries": 57,
+     "logits": 0.1171875,
+     "scores": 0.016004033532783263,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000550939.jpg",
+     "confident_queries": 1,
+     "logits": 0.015625,
+     "scores": 0.0016385328817281053,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000555050.jpg",
+     "confident_queries": 26,
+     "logits": 0.06640625,
+     "scores": 0.007719986655182642,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000563349.jpg",
+     "confident_queries": 2,
+     "logits": 0.021484375,
+     "scores": 0.001971576664949057,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000567197.jpg",
+     "confident_queries": 18,
+     "logits": 0.1796875,
+     "scores": 0.026884964685379098,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000571313.jpg",
+     "confident_queries": 32,
+     "logits": 0.078125,
+     "scores": 0.011083913129607825,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000577584.jpg",
+     "confident_queries": 5,
+     "logits": 0.03515625,
+     "scores": 0.0028722626215980096,
+     "boxes": 0.0009765625
+    }
+   ]
+  },
+  {
+   "precision": "fp16",
+   "env": "windows",
+   "reference": "D1_dfine-m_fp16_tf32-on-autocast_trt-build_20261216-084515",
+   "engine": "D1b_dfine-m_fp16_tf32-on-autocast-windows-b1_trt-build_20261216-194950",
+   "images": 100,
+   "images_with_identical_input": 100,
+   "non_finite_values": 0,
+   "max_confident_logit_diff": 1.8779296875,
+   "max_confident_score_diff": 0.3063026210849209,
+   "max_confident_box_diff": 0.0126953125,
+   "median_image_box_diff": 0.000732421875,
+   "images_with_box_diff_over_0.01": 1,
+   "confident_queries": 1688,
+   "per_image": [
+    {
+     "image": "000000015338.jpg",
+     "confident_queries": 7,
+     "logits": 0.0390625,
+     "scores": 0.0025785685674853953,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000017714.jpg",
+     "confident_queries": 15,
+     "logits": 0.1064453125,
+     "scores": 0.01586828812774016,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000039477.jpg",
+     "confident_queries": 26,
+     "logits": 0.0625,
+     "scores": 0.006037842514026642,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000055150.jpg",
+     "confident_queries": 28,
+     "logits": 0.7265625,
+     "scores": 0.1284413524120477,
+     "boxes": 0.001220703125
+    },
+    {
+     "image": "000000060507.jpg",
+     "confident_queries": 49,
+     "logits": 0.06640625,
+     "scores": 0.005850699266674253,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000066135.jpg",
+     "confident_queries": 1,
+     "logits": 0.01953125,
+     "scores": 0.0004053868074681555,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000068078.jpg",
+     "confident_queries": 5,
+     "logits": 0.05078125,
+     "scores": 0.002708180993628906,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000068093.jpg",
+     "confident_queries": 16,
+     "logits": 0.05078125,
+     "scores": 0.008205788225799315,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000073153.jpg",
+     "confident_queries": 2,
+     "logits": 0.01953125,
+     "scores": 0.0028007826643026146,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000076468.jpg",
+     "confident_queries": 117,
+     "logits": 0.14453125,
+     "scores": 0.030219978821586724,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000082085.jpg",
+     "confident_queries": 16,
+     "logits": 0.1171875,
+     "scores": 0.009888324718603625,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000088250.jpg",
+     "confident_queries": 2,
+     "logits": 0.046875,
+     "scores": 0.0006967854341373148,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000091500.jpg",
+     "confident_queries": 29,
+     "logits": 0.11328125,
+     "scores": 0.010974721925410047,
+     "boxes": 0.001953125
+    },
+    {
+     "image": "000000098392.jpg",
+     "confident_queries": 21,
+     "logits": 0.15234375,
+     "scores": 0.006863141121968175,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000098853.jpg",
+     "confident_queries": 53,
+     "logits": 0.189453125,
+     "scores": 0.031169473172278472,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000099242.jpg",
+     "confident_queries": 2,
+     "logits": 0.04296875,
+     "scores": 0.0010230248182027044,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000106757.jpg",
+     "confident_queries": 2,
+     "logits": 0.0234375,
+     "scores": 0.0002079091037917001,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000107851.jpg",
+     "confident_queries": 51,
+     "logits": 0.08984375,
+     "scores": 0.012081159636710304,
+     "boxes": 0.00146484375
+    },
+    {
+     "image": "000000111207.jpg",
+     "confident_queries": 10,
+     "logits": 0.07421875,
+     "scores": 0.009894447714603238,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000127517.jpg",
+     "confident_queries": 14,
+     "logits": 0.07421875,
+     "scores": 0.004920058025952079,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000130613.jpg",
+     "confident_queries": 7,
+     "logits": 0.0625,
+     "scores": 0.007371885562506786,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000131131.jpg",
+     "confident_queries": 5,
+     "logits": 0.07421875,
+     "scores": 0.005842220654841829,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000133631.jpg",
+     "confident_queries": 2,
+     "logits": 0.07421875,
+     "scores": 0.006886228365828917,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000133969.jpg",
+     "confident_queries": 24,
+     "logits": 0.0625,
+     "scores": 0.007126461448104027,
+     "boxes": 0.000732421875
+    },
+    {
+     "image": "000000140583.jpg",
+     "confident_queries": 29,
+     "logits": 1.8779296875,
+     "scores": 0.3063026210849209,
+     "boxes": 0.0126953125
+    },
+    {
+     "image": "000000154425.jpg",
+     "confident_queries": 4,
+     "logits": 0.046875,
+     "scores": 0.007966957062588209,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000154431.jpg",
+     "confident_queries": 17,
+     "logits": 0.0859375,
+     "scores": 0.004338120711264715,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000156071.jpg",
+     "confident_queries": 36,
+     "logits": 0.16015625,
+     "scores": 0.007681052993948612,
+     "boxes": 0.00146484375
+    },
+    {
+     "image": "000000157098.jpg",
+     "confident_queries": 3,
+     "logits": 0.01953125,
+     "scores": 0.0013410841465518741,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000163118.jpg",
+     "confident_queries": 3,
+     "logits": 0.03125,
+     "scores": 0.0004157312003166824,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000166277.jpg",
+     "confident_queries": 8,
+     "logits": 0.08984375,
+     "scores": 0.010167577730831545,
+     "boxes": 0.0029296875
+    },
+    {
+     "image": "000000171050.jpg",
+     "confident_queries": 1,
+     "logits": 0.015625,
+     "scores": 0.00019778970620487613,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000173091.jpg",
+     "confident_queries": 6,
+     "logits": 0.056640625,
+     "scores": 0.008075013841779943,
+     "boxes": 0.0048828125
+    },
+    {
+     "image": "000000177213.jpg",
+     "confident_queries": 12,
+     "logits": 0.078125,
+     "scores": 0.005623656872556393,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000177935.jpg",
+     "confident_queries": 33,
+     "logits": 0.046875,
+     "scores": 0.010333286152806043,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000179487.jpg",
+     "confident_queries": 24,
+     "logits": 0.08203125,
+     "scores": 0.00471174165875643,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000182417.jpg",
+     "confident_queries": 13,
+     "logits": 0.18359375,
+     "scores": 0.006053898567948121,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000200421.jpg",
+     "confident_queries": 10,
+     "logits": 0.05078125,
+     "scores": 0.00988609631035875,
+     "boxes": 0.001953125
+    },
+    {
+     "image": "000000206027.jpg",
+     "confident_queries": 7,
+     "logits": 0.0546875,
+     "scores": 0.0059778103463326016,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000206135.jpg",
+     "confident_queries": 7,
+     "logits": 0.0390625,
+     "scores": 0.0037571101924740447,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000212800.jpg",
+     "confident_queries": 44,
+     "logits": 0.2265625,
+     "scores": 0.006334307006270634,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000217872.jpg",
+     "confident_queries": 2,
+     "logits": 0.0234375,
+     "scores": 0.0004945632837536351,
+     "boxes": 0.000244140625
+    },
+    {
+     "image": "000000228144.jpg",
+     "confident_queries": 11,
+     "logits": 0.05078125,
+     "scores": 0.003719893591244694,
+     "boxes": 0.000732421875
+    },
+    {
+     "image": "000000229311.jpg",
+     "confident_queries": 19,
+     "logits": 0.04052734375,
+     "scores": 0.01011854092761405,
+     "boxes": 0.00244140625
+    },
+    {
+     "image": "000000231879.jpg",
+     "confident_queries": 17,
+     "logits": 0.10546875,
+     "scores": 0.02609313999318491,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000232244.jpg",
+     "confident_queries": 1,
+     "logits": 0.03125,
+     "scores": 0.00033410570968302536,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000251065.jpg",
+     "confident_queries": 1,
+     "logits": 0.05078125,
+     "scores": 0.0007234068913047897,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000254016.jpg",
+     "confident_queries": 39,
+     "logits": 0.072265625,
+     "scores": 0.006065980362818135,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000273715.jpg",
+     "confident_queries": 8,
+     "logits": 0.046875,
+     "scores": 0.0031518349441539972,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000274219.jpg",
+     "confident_queries": 2,
+     "logits": 0.03515625,
+     "scores": 0.000453089671407763,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000280891.jpg",
+     "confident_queries": 49,
+     "logits": 0.125,
+     "scores": 0.013791722351541413,
+     "boxes": 0.00146484375
+    },
+    {
+     "image": "000000288062.jpg",
+     "confident_queries": 2,
+     "logits": 0.01953125,
+     "scores": 0.0017374269363213957,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000298904.jpg",
+     "confident_queries": 3,
+     "logits": 0.08984375,
+     "scores": 0.0022020715089033915,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000309655.jpg",
+     "confident_queries": 26,
+     "logits": 0.09375,
+     "scores": 0.006327123920321642,
+     "boxes": 0.000732421875
+    },
+    {
+     "image": "000000318138.jpg",
+     "confident_queries": 10,
+     "logits": 0.03125,
+     "scores": 0.003920297035479137,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000321214.jpg",
+     "confident_queries": 16,
+     "logits": 0.09375,
+     "scores": 0.006058924879469352,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000323496.jpg",
+     "confident_queries": 22,
+     "logits": 0.0546875,
+     "scores": 0.006422639469430613,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000326082.jpg",
+     "confident_queries": 30,
+     "logits": 0.109375,
+     "scores": 0.009763946765182219,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000338428.jpg",
+     "confident_queries": 10,
+     "logits": 0.1015625,
+     "scores": 0.021084647768416676,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000340451.jpg",
+     "confident_queries": 4,
+     "logits": 0.046875,
+     "scores": 0.004052768345434443,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000343937.jpg",
+     "confident_queries": 5,
+     "logits": 0.03125,
+     "scores": 0.001822787981300672,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000344611.jpg",
+     "confident_queries": 7,
+     "logits": 0.02734375,
+     "scores": 0.002268253937714182,
+     "boxes": 0.000244140625
+    },
+    {
+     "image": "000000356248.jpg",
+     "confident_queries": 42,
+     "logits": 0.1015625,
+     "scores": 0.009384872281700374,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000376310.jpg",
+     "confident_queries": 10,
+     "logits": 0.44921875,
+     "scores": 0.09680449025263782,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000378244.jpg",
+     "confident_queries": 4,
+     "logits": 0.11328125,
+     "scores": 0.006861842951309316,
+     "boxes": 0.000732421875
+    },
+    {
+     "image": "000000378605.jpg",
+     "confident_queries": 4,
+     "logits": 0.0390625,
+     "scores": 0.004474436348208599,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000380203.jpg",
+     "confident_queries": 1,
+     "logits": 0.01953125,
+     "scores": 0.0005466053464043032,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000382111.jpg",
+     "confident_queries": 31,
+     "logits": 0.0625,
+     "scores": 0.00598996887638148,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000382743.jpg",
+     "confident_queries": 7,
+     "logits": 0.10546875,
+     "scores": 0.007798247977443884,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000383842.jpg",
+     "confident_queries": 31,
+     "logits": 0.15234375,
+     "scores": 0.006656919682680729,
+     "boxes": 0.00244140625
+    },
+    {
+     "image": "000000391648.jpg",
+     "confident_queries": 2,
+     "logits": 0.03125,
+     "scores": 0.0010231224673490358,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000397133.jpg",
+     "confident_queries": 35,
+     "logits": 0.078125,
+     "scores": 0.011350115153280438,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000397303.jpg",
+     "confident_queries": 66,
+     "logits": 0.1171875,
+     "scores": 0.025825904866051297,
+     "boxes": 0.001953125
+    },
+    {
+     "image": "000000403353.jpg",
+     "confident_queries": 2,
+     "logits": 0.046875,
+     "scores": 0.002455447985196202,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000410878.jpg",
+     "confident_queries": 3,
+     "logits": 0.03515625,
+     "scores": 0.002088339273145945,
+     "boxes": 0.000732421875
+    },
+    {
+     "image": "000000411530.jpg",
+     "confident_queries": 44,
+     "logits": 0.1015625,
+     "scores": 0.005973798896578675,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000411665.jpg",
+     "confident_queries": 5,
+     "logits": 0.064697265625,
+     "scores": 0.015214341797909425,
+     "boxes": 0.002197265625
+    },
+    {
+     "image": "000000412531.jpg",
+     "confident_queries": 7,
+     "logits": 0.0390625,
+     "scores": 0.002944156831147071,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000421455.jpg",
+     "confident_queries": 13,
+     "logits": 0.408203125,
+     "scores": 0.049627463202163435,
+     "boxes": 0.00390625
+    },
+    {
+     "image": "000000427649.jpg",
+     "confident_queries": 1,
+     "logits": 0.01953125,
+     "scores": 0.0003654759303657329,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000455157.jpg",
+     "confident_queries": 18,
+     "logits": 0.140625,
+     "scores": 0.010646704327519352,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000468245.jpg",
+     "confident_queries": 2,
+     "logits": 0.072265625,
+     "scores": 0.006066620564402048,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000479155.jpg",
+     "confident_queries": 42,
+     "logits": 0.06640625,
+     "scores": 0.010007638700188892,
+     "boxes": 0.0029296875
+    },
+    {
+     "image": "000000484760.jpg",
+     "confident_queries": 1,
+     "logits": 0.01171875,
+     "scores": 0.00015272732905319622,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000485844.jpg",
+     "confident_queries": 25,
+     "logits": 0.064453125,
+     "scores": 0.005537758954411998,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000513688.jpg",
+     "confident_queries": 10,
+     "logits": 0.11328125,
+     "scores": 0.01343912992745877,
+     "boxes": 0.00146484375
+    },
+    {
+     "image": "000000514914.jpg",
+     "confident_queries": 3,
+     "logits": 0.052734375,
+     "scores": 0.0009681588024515568,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000519208.jpg",
+     "confident_queries": 5,
+     "logits": 0.078125,
+     "scores": 0.005008262220656423,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000524108.jpg",
+     "confident_queries": 41,
+     "logits": 0.1533203125,
+     "scores": 0.03477968524140229,
+     "boxes": 0.004638671875
+    },
+    {
+     "image": "000000531135.jpg",
+     "confident_queries": 19,
+     "logits": 0.1015625,
+     "scores": 0.00278089750380843,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000534639.jpg",
+     "confident_queries": 10,
+     "logits": 0.127197265625,
+     "scores": 0.03172786192421212,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000542856.jpg",
+     "confident_queries": 8,
+     "logits": 0.08203125,
+     "scores": 0.00494208343929331,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000545730.jpg",
+     "confident_queries": 10,
+     "logits": 0.04296875,
+     "scores": 0.0027705571281015917,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000546823.jpg",
+     "confident_queries": 57,
+     "logits": 0.126953125,
+     "scores": 0.02261871217593911,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000550939.jpg",
+     "confident_queries": 1,
+     "logits": 0.015625,
+     "scores": 0.000598556117900273,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000555050.jpg",
+     "confident_queries": 26,
+     "logits": 0.078125,
+     "scores": 0.010488750940953195,
+     "boxes": 0.000732421875
+    },
+    {
+     "image": "000000563349.jpg",
+     "confident_queries": 2,
+     "logits": 0.015625,
+     "scores": 0.0008919944796779572,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000567197.jpg",
+     "confident_queries": 18,
+     "logits": 0.0859375,
+     "scores": 0.007219777959700913,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000571313.jpg",
+     "confident_queries": 32,
+     "logits": 0.072265625,
+     "scores": 0.009548425212156042,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000577584.jpg",
+     "confident_queries": 5,
+     "logits": 0.03125,
+     "scores": 0.0028722626215980096,
+     "boxes": 0.0009765625
+    }
+   ]
+  },
+  {
+   "precision": "fp16",
+   "env": "windows",
+   "reference": "D1_dfine-m_fp16_tf32-on-autocast_trt-build_20261216-084515",
+   "engine": "D1b_dfine-m_fp16_tf32-on-autocast-windows-b2_trt-build_20261216-195151",
+   "images": 100,
+   "images_with_identical_input": 100,
+   "non_finite_values": 0,
+   "max_confident_logit_diff": 1.7978515625,
+   "max_confident_score_diff": 0.29939981381951697,
+   "max_confident_box_diff": 0.0126953125,
+   "median_image_box_diff": 0.0008544921875,
+   "images_with_box_diff_over_0.01": 2,
+   "confident_queries": 1688,
+   "per_image": [
+    {
+     "image": "000000015338.jpg",
+     "confident_queries": 7,
+     "logits": 0.09765625,
+     "scores": 0.006848060749362922,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000017714.jpg",
+     "confident_queries": 15,
+     "logits": 0.18359375,
+     "scores": 0.027555096676393054,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000039477.jpg",
+     "confident_queries": 26,
+     "logits": 0.05859375,
+     "scores": 0.003965621598170738,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000055150.jpg",
+     "confident_queries": 28,
+     "logits": 0.359375,
+     "scores": 0.06098565388525995,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000060507.jpg",
+     "confident_queries": 49,
+     "logits": 0.10546875,
+     "scores": 0.006756581472626699,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000066135.jpg",
+     "confident_queries": 1,
+     "logits": 0.015625,
+     "scores": 0.0004053868074681555,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000068078.jpg",
+     "confident_queries": 5,
+     "logits": 0.04296875,
+     "scores": 0.004692673617997856,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000068093.jpg",
+     "confident_queries": 16,
+     "logits": 0.08984375,
+     "scores": 0.00807534526849718,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000073153.jpg",
+     "confident_queries": 2,
+     "logits": 0.015625,
+     "scores": 0.0028007826643026146,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000076468.jpg",
+     "confident_queries": 117,
+     "logits": 0.20703125,
+     "scores": 0.04524543097525824,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000082085.jpg",
+     "confident_queries": 16,
+     "logits": 0.07421875,
+     "scores": 0.01266387785305656,
+     "boxes": 0.000732421875
+    },
+    {
+     "image": "000000088250.jpg",
+     "confident_queries": 2,
+     "logits": 0.0390625,
+     "scores": 0.0005711338621258166,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000091500.jpg",
+     "confident_queries": 29,
+     "logits": 0.1015625,
+     "scores": 0.006058459136565525,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000098392.jpg",
+     "confident_queries": 21,
+     "logits": 0.1796875,
+     "scores": 0.00587615459406865,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000098853.jpg",
+     "confident_queries": 53,
+     "logits": 0.224609375,
+     "scores": 0.04053847408374289,
+     "boxes": 0.00341796875
+    },
+    {
+     "image": "000000099242.jpg",
+     "confident_queries": 2,
+     "logits": 0.0546875,
+     "scores": 0.001128834153619862,
+     "boxes": 0.000244140625
+    },
+    {
+     "image": "000000106757.jpg",
+     "confident_queries": 2,
+     "logits": 0.03125,
+     "scores": 0.0005567531037488083,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000107851.jpg",
+     "confident_queries": 51,
+     "logits": 0.0859375,
+     "scores": 0.015188668847902764,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000111207.jpg",
+     "confident_queries": 10,
+     "logits": 0.078125,
+     "scores": 0.01174922049912519,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000127517.jpg",
+     "confident_queries": 14,
+     "logits": 0.10546875,
+     "scores": 0.0023701869961562094,
+     "boxes": 0.000732421875
+    },
+    {
+     "image": "000000130613.jpg",
+     "confident_queries": 7,
+     "logits": 0.05078125,
+     "scores": 0.005520306780191275,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000131131.jpg",
+     "confident_queries": 5,
+     "logits": 0.0625,
+     "scores": 0.00527903895175591,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000133631.jpg",
+     "confident_queries": 2,
+     "logits": 0.0751953125,
+     "scores": 0.013125732497060644,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000133969.jpg",
+     "confident_queries": 24,
+     "logits": 0.08203125,
+     "scores": 0.012877049464617929,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000140583.jpg",
+     "confident_queries": 29,
+     "logits": 1.7978515625,
+     "scores": 0.29939981381951697,
+     "boxes": 0.0126953125
+    },
+    {
+     "image": "000000154425.jpg",
+     "confident_queries": 4,
+     "logits": 0.046875,
+     "scores": 0.004987677875742391,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000154431.jpg",
+     "confident_queries": 17,
+     "logits": 0.08984375,
+     "scores": 0.011102467290311113,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000156071.jpg",
+     "confident_queries": 36,
+     "logits": 0.16796875,
+     "scores": 0.013176021735760102,
+     "boxes": 0.0015869140625
+    },
+    {
+     "image": "000000157098.jpg",
+     "confident_queries": 3,
+     "logits": 0.02734375,
+     "scores": 0.0011930437355411883,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000163118.jpg",
+     "confident_queries": 3,
+     "logits": 0.03125,
+     "scores": 0.0004993220378960439,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000166277.jpg",
+     "confident_queries": 8,
+     "logits": 0.0546875,
+     "scores": 0.0045822723896557505,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000171050.jpg",
+     "confident_queries": 1,
+     "logits": 0.015625,
+     "scores": 0.00019778970620487613,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000173091.jpg",
+     "confident_queries": 6,
+     "logits": 0.0625,
+     "scores": 0.003976895580082823,
+     "boxes": 0.002197265625
+    },
+    {
+     "image": "000000177213.jpg",
+     "confident_queries": 12,
+     "logits": 0.0703125,
+     "scores": 0.0037237905755596046,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000177935.jpg",
+     "confident_queries": 33,
+     "logits": 0.046875,
+     "scores": 0.008209804146875666,
+     "boxes": 0.0048828125
+    },
+    {
+     "image": "000000179487.jpg",
+     "confident_queries": 24,
+     "logits": 0.1015625,
+     "scores": 0.003529715589575877,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000182417.jpg",
+     "confident_queries": 13,
+     "logits": 0.0859375,
+     "scores": 0.005517994757644751,
+     "boxes": 0.00146484375
+    },
+    {
+     "image": "000000200421.jpg",
+     "confident_queries": 10,
+     "logits": 0.0556640625,
+     "scores": 0.012227171208855414,
+     "boxes": 0.00244140625
+    },
+    {
+     "image": "000000206027.jpg",
+     "confident_queries": 7,
+     "logits": 0.072265625,
+     "scores": 0.013717851914084311,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000206135.jpg",
+     "confident_queries": 7,
+     "logits": 0.046875,
+     "scores": 0.001728376329331982,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000212800.jpg",
+     "confident_queries": 44,
+     "logits": 0.23046875,
+     "scores": 0.013581909324500874,
+     "boxes": 0.001708984375
+    },
+    {
+     "image": "000000217872.jpg",
+     "confident_queries": 2,
+     "logits": 0.0234375,
+     "scores": 0.0007735696650164048,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000228144.jpg",
+     "confident_queries": 11,
+     "logits": 0.03515625,
+     "scores": 0.004077286002326874,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000229311.jpg",
+     "confident_queries": 19,
+     "logits": 0.28515625,
+     "scores": 0.045301401722740164,
+     "boxes": 0.000732421875
+    },
+    {
+     "image": "000000231879.jpg",
+     "confident_queries": 17,
+     "logits": 0.236328125,
+     "scores": 0.0369786630218758,
+     "boxes": 0.0107421875
+    },
+    {
+     "image": "000000232244.jpg",
+     "confident_queries": 1,
+     "logits": 0.03125,
+     "scores": 0.0003916468092551931,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000251065.jpg",
+     "confident_queries": 1,
+     "logits": 0.015625,
+     "scores": 0.0003110505776112091,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000254016.jpg",
+     "confident_queries": 39,
+     "logits": 0.046875,
+     "scores": 0.005178225401376357,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000273715.jpg",
+     "confident_queries": 8,
+     "logits": 0.04296875,
+     "scores": 0.006539227280518589,
+     "boxes": 0.000732421875
+    },
+    {
+     "image": "000000274219.jpg",
+     "confident_queries": 2,
+     "logits": 0.04296875,
+     "scores": 0.0008901443242718549,
+     "boxes": 0.000244140625
+    },
+    {
+     "image": "000000280891.jpg",
+     "confident_queries": 49,
+     "logits": 0.087890625,
+     "scores": 0.007913539212017984,
+     "boxes": 0.000732421875
+    },
+    {
+     "image": "000000288062.jpg",
+     "confident_queries": 2,
+     "logits": 0.03125,
+     "scores": 0.0021191592477823873,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000298904.jpg",
+     "confident_queries": 3,
+     "logits": 0.0625,
+     "scores": 0.0036532909431782334,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000309655.jpg",
+     "confident_queries": 26,
+     "logits": 0.28125,
+     "scores": 0.038406588985839096,
+     "boxes": 0.001708984375
+    },
+    {
+     "image": "000000318138.jpg",
+     "confident_queries": 10,
+     "logits": 0.10546875,
+     "scores": 0.0028768975516620943,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000321214.jpg",
+     "confident_queries": 16,
+     "logits": 0.16796875,
+     "scores": 0.009855387993885772,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000323496.jpg",
+     "confident_queries": 22,
+     "logits": 0.09765625,
+     "scores": 0.009272095723260154,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000326082.jpg",
+     "confident_queries": 30,
+     "logits": 0.15234375,
+     "scores": 0.03182306022469883,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000338428.jpg",
+     "confident_queries": 10,
+     "logits": 0.044921875,
+     "scores": 0.010856695286405649,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000340451.jpg",
+     "confident_queries": 4,
+     "logits": 0.0234375,
+     "scores": 0.003064803937478766,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000343937.jpg",
+     "confident_queries": 5,
+     "logits": 0.04296875,
+     "scores": 0.009306176748797634,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000344611.jpg",
+     "confident_queries": 7,
+     "logits": 0.08203125,
+     "scores": 0.0026964942347072474,
+     "boxes": 0.000244140625
+    },
+    {
+     "image": "000000356248.jpg",
+     "confident_queries": 42,
+     "logits": 0.2109375,
+     "scores": 0.03429241374615294,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000376310.jpg",
+     "confident_queries": 10,
+     "logits": 0.9453125,
+     "scores": 0.2157052368291083,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000378244.jpg",
+     "confident_queries": 4,
+     "logits": 0.119140625,
+     "scores": 0.0052195990638795875,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000378605.jpg",
+     "confident_queries": 4,
+     "logits": 0.03515625,
+     "scores": 0.0018976078790247097,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000380203.jpg",
+     "confident_queries": 1,
+     "logits": 0.0078125,
+     "scores": 0.00029955000170295287,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000382111.jpg",
+     "confident_queries": 31,
+     "logits": 0.12109375,
+     "scores": 0.006088003966647493,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000382743.jpg",
+     "confident_queries": 7,
+     "logits": 0.052734375,
+     "scores": 0.002882267198038746,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000383842.jpg",
+     "confident_queries": 31,
+     "logits": 0.10546875,
+     "scores": 0.012340907991174654,
+     "boxes": 0.00146484375
+    },
+    {
+     "image": "000000391648.jpg",
+     "confident_queries": 2,
+     "logits": 0.03515625,
+     "scores": 0.0019315720631937205,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000397133.jpg",
+     "confident_queries": 35,
+     "logits": 0.078125,
+     "scores": 0.010160831028763084,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000397303.jpg",
+     "confident_queries": 66,
+     "logits": 0.09716796875,
+     "scores": 0.02044599398099395,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000403353.jpg",
+     "confident_queries": 2,
+     "logits": 0.015625,
+     "scores": 0.00030062841668931917,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000410878.jpg",
+     "confident_queries": 3,
+     "logits": 0.03515625,
+     "scores": 0.003554777759881833,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000411530.jpg",
+     "confident_queries": 44,
+     "logits": 0.08203125,
+     "scores": 0.013366544259366675,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000411665.jpg",
+     "confident_queries": 5,
+     "logits": 0.056640625,
+     "scores": 0.00938752794333364,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000412531.jpg",
+     "confident_queries": 7,
+     "logits": 0.0625,
+     "scores": 0.004410595317882959,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000421455.jpg",
+     "confident_queries": 13,
+     "logits": 1.44140625,
+     "scores": 0.18929904357989286,
+     "boxes": 0.00244140625
+    },
+    {
+     "image": "000000427649.jpg",
+     "confident_queries": 1,
+     "logits": 0.01171875,
+     "scores": 0.00036660648092989856,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000455157.jpg",
+     "confident_queries": 18,
+     "logits": 0.13671875,
+     "scores": 0.01670772922383912,
+     "boxes": 0.001220703125
+    },
+    {
+     "image": "000000468245.jpg",
+     "confident_queries": 2,
+     "logits": 0.029296875,
+     "scores": 0.005952711620430873,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000479155.jpg",
+     "confident_queries": 42,
+     "logits": 0.0625,
+     "scores": 0.0040198233904368275,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000484760.jpg",
+     "confident_queries": 1,
+     "logits": 0.0078125,
+     "scores": 0.0001308969745257224,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000485844.jpg",
+     "confident_queries": 25,
+     "logits": 0.0546875,
+     "scores": 0.006208225625099928,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000513688.jpg",
+     "confident_queries": 10,
+     "logits": 0.09765625,
+     "scores": 0.006572980000822071,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000514914.jpg",
+     "confident_queries": 3,
+     "logits": 0.03515625,
+     "scores": 0.004457675379333836,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000519208.jpg",
+     "confident_queries": 5,
+     "logits": 0.08203125,
+     "scores": 0.006100799220569386,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000524108.jpg",
+     "confident_queries": 41,
+     "logits": 0.17822265625,
+     "scores": 0.04057509275304372,
+     "boxes": 0.00390625
+    },
+    {
+     "image": "000000531135.jpg",
+     "confident_queries": 19,
+     "logits": 0.109375,
+     "scores": 0.0052612167904912965,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000534639.jpg",
+     "confident_queries": 10,
+     "logits": 0.13916015625,
+     "scores": 0.034700197410200584,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000542856.jpg",
+     "confident_queries": 8,
+     "logits": 0.05859375,
+     "scores": 0.0018710475482562328,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000545730.jpg",
+     "confident_queries": 10,
+     "logits": 0.0859375,
+     "scores": 0.008370153970099714,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000546823.jpg",
+     "confident_queries": 57,
+     "logits": 0.228515625,
+     "scores": 0.04053504228687682,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000550939.jpg",
+     "confident_queries": 1,
+     "logits": 0.04296875,
+     "scores": 0.003916642301054707,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000555050.jpg",
+     "confident_queries": 26,
+     "logits": 0.0810546875,
+     "scores": 0.010321835755828401,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000563349.jpg",
+     "confident_queries": 2,
+     "logits": 0.01953125,
+     "scores": 0.0006466154273203628,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000567197.jpg",
+     "confident_queries": 18,
+     "logits": 0.28125,
+     "scores": 0.04393817439087799,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000571313.jpg",
+     "confident_queries": 32,
+     "logits": 0.18359375,
+     "scores": 0.013819868423535997,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000577584.jpg",
+     "confident_queries": 5,
+     "logits": 0.03515625,
+     "scores": 0.0027619992893924694,
+     "boxes": 0.0009765625
+    }
+   ]
+  },
+  {
+   "precision": "fp16",
+   "env": "windows",
+   "reference": "D1_dfine-m_fp16_tf32-on-autocast_trt-build_20261216-084515",
+   "engine": "D1b_dfine-m_fp16_tf32-on-autocast-windows-b3_trt-build_20261216-195352",
+   "images": 100,
+   "images_with_identical_input": 100,
+   "non_finite_values": 0,
+   "max_confident_logit_diff": 0.693359375,
+   "max_confident_score_diff": 0.13627283387348396,
+   "max_confident_box_diff": 0.01025390625,
+   "median_image_box_diff": 0.000732421875,
+   "images_with_box_diff_over_0.01": 1,
+   "confident_queries": 1688,
+   "per_image": [
+    {
+     "image": "000000015338.jpg",
+     "confident_queries": 7,
+     "logits": 0.03515625,
+     "scores": 0.0026480848253225553,
+     "boxes": 0.000244140625
+    },
+    {
+     "image": "000000017714.jpg",
+     "confident_queries": 15,
+     "logits": 0.123046875,
+     "scores": 0.01436161648548162,
+     "boxes": 0.00146484375
+    },
+    {
+     "image": "000000039477.jpg",
+     "confident_queries": 26,
+     "logits": 0.06640625,
+     "scores": 0.006349519191082453,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000055150.jpg",
+     "confident_queries": 28,
+     "logits": 0.45703125,
+     "scores": 0.08399252025836476,
+     "boxes": 0.001220703125
+    },
+    {
+     "image": "000000060507.jpg",
+     "confident_queries": 49,
+     "logits": 0.10546875,
+     "scores": 0.004563027230002126,
+     "boxes": 0.000732421875
+    },
+    {
+     "image": "000000066135.jpg",
+     "confident_queries": 1,
+     "logits": 0.01171875,
+     "scores": 0.0002065965235103842,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000068078.jpg",
+     "confident_queries": 5,
+     "logits": 0.04296875,
+     "scores": 0.004785555347607051,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000068093.jpg",
+     "confident_queries": 16,
+     "logits": 0.07421875,
+     "scores": 0.006125651868286008,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000073153.jpg",
+     "confident_queries": 2,
+     "logits": 0.0234375,
+     "scores": 0.003699094709892381,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000076468.jpg",
+     "confident_queries": 117,
+     "logits": 0.138671875,
+     "scores": 0.030329324540902647,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000082085.jpg",
+     "confident_queries": 16,
+     "logits": 0.09765625,
+     "scores": 0.007917833395724161,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000088250.jpg",
+     "confident_queries": 2,
+     "logits": 0.0546875,
+     "scores": 0.0005808538127334457,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000091500.jpg",
+     "confident_queries": 29,
+     "logits": 0.10546875,
+     "scores": 0.023925219275205523,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000098392.jpg",
+     "confident_queries": 21,
+     "logits": 0.1328125,
+     "scores": 0.0054864966643257684,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000098853.jpg",
+     "confident_queries": 53,
+     "logits": 0.693359375,
+     "scores": 0.13627283387348396,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000099242.jpg",
+     "confident_queries": 2,
+     "logits": 0.03125,
+     "scores": 0.0005155418382689625,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000106757.jpg",
+     "confident_queries": 2,
+     "logits": 0.015625,
+     "scores": 0.00014250934545317027,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000107851.jpg",
+     "confident_queries": 51,
+     "logits": 0.103515625,
+     "scores": 0.014966280279576805,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000111207.jpg",
+     "confident_queries": 10,
+     "logits": 0.08203125,
+     "scores": 0.012468779870890345,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000127517.jpg",
+     "confident_queries": 14,
+     "logits": 0.08984375,
+     "scores": 0.01059055568024947,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000130613.jpg",
+     "confident_queries": 7,
+     "logits": 0.05859375,
+     "scores": 0.007564979216335199,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000131131.jpg",
+     "confident_queries": 5,
+     "logits": 0.08984375,
+     "scores": 0.004023264204619598,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000133631.jpg",
+     "confident_queries": 2,
+     "logits": 0.07421875,
+     "scores": 0.01128384285351533,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000133969.jpg",
+     "confident_queries": 24,
+     "logits": 0.078125,
+     "scores": 0.008691039496886932,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000140583.jpg",
+     "confident_queries": 29,
+     "logits": 0.1171875,
+     "scores": 0.021090615498676912,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000154425.jpg",
+     "confident_queries": 4,
+     "logits": 0.06640625,
+     "scores": 0.012136725455168529,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000154431.jpg",
+     "confident_queries": 17,
+     "logits": 0.046875,
+     "scores": 0.005261216226832399,
+     "boxes": 0.000732421875
+    },
+    {
+     "image": "000000156071.jpg",
+     "confident_queries": 36,
+     "logits": 0.087890625,
+     "scores": 0.009524378287072977,
+     "boxes": 0.001220703125
+    },
+    {
+     "image": "000000157098.jpg",
+     "confident_queries": 3,
+     "logits": 0.0390625,
+     "scores": 0.0008525618112953381,
+     "boxes": 0.00146484375
+    },
+    {
+     "image": "000000163118.jpg",
+     "confident_queries": 3,
+     "logits": 0.02734375,
+     "scores": 0.0008691469373096616,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000166277.jpg",
+     "confident_queries": 8,
+     "logits": 0.05078125,
+     "scores": 0.002748090177338791,
+     "boxes": 0.00146484375
+    },
+    {
+     "image": "000000171050.jpg",
+     "confident_queries": 1,
+     "logits": 0.02734375,
+     "scores": 0.0004256125756978077,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000173091.jpg",
+     "confident_queries": 6,
+     "logits": 0.0546875,
+     "scores": 0.004877259526020972,
+     "boxes": 0.006103515625
+    },
+    {
+     "image": "000000177213.jpg",
+     "confident_queries": 12,
+     "logits": 0.044921875,
+     "scores": 0.0029891245387793086,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000177935.jpg",
+     "confident_queries": 33,
+     "logits": 0.05078125,
+     "scores": 0.006304980355358036,
+     "boxes": 0.01025390625
+    },
+    {
+     "image": "000000179487.jpg",
+     "confident_queries": 24,
+     "logits": 0.07421875,
+     "scores": 0.0029476179539152936,
+     "boxes": 0.000732421875
+    },
+    {
+     "image": "000000182417.jpg",
+     "confident_queries": 13,
+     "logits": 0.27734375,
+     "scores": 0.007794489484283615,
+     "boxes": 0.00244140625
+    },
+    {
+     "image": "000000200421.jpg",
+     "confident_queries": 10,
+     "logits": 0.0244140625,
+     "scores": 0.0032373413390793804,
+     "boxes": 0.001953125
+    },
+    {
+     "image": "000000206027.jpg",
+     "confident_queries": 7,
+     "logits": 0.072265625,
+     "scores": 0.012766835038398039,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000206135.jpg",
+     "confident_queries": 7,
+     "logits": 0.05078125,
+     "scores": 0.004473731065862352,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000212800.jpg",
+     "confident_queries": 44,
+     "logits": 0.0703125,
+     "scores": 0.009457996828203363,
+     "boxes": 0.00146484375
+    },
+    {
+     "image": "000000217872.jpg",
+     "confident_queries": 2,
+     "logits": 0.07421875,
+     "scores": 0.002554005122495824,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000228144.jpg",
+     "confident_queries": 11,
+     "logits": 0.0546875,
+     "scores": 0.0062367541553566275,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000229311.jpg",
+     "confident_queries": 19,
+     "logits": 0.28125,
+     "scores": 0.04689997352627023,
+     "boxes": 0.000732421875
+    },
+    {
+     "image": "000000231879.jpg",
+     "confident_queries": 17,
+     "logits": 0.08251953125,
+     "scores": 0.02044020998381152,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000232244.jpg",
+     "confident_queries": 1,
+     "logits": 0.0390625,
+     "scores": 0.0006551272302341773,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000251065.jpg",
+     "confident_queries": 1,
+     "logits": 0.01953125,
+     "scores": 0.0008045049874498833,
+     "boxes": 0.000244140625
+    },
+    {
+     "image": "000000254016.jpg",
+     "confident_queries": 39,
+     "logits": 0.07421875,
+     "scores": 0.0072471094126643765,
+     "boxes": 0.000732421875
+    },
+    {
+     "image": "000000273715.jpg",
+     "confident_queries": 8,
+     "logits": 0.046875,
+     "scores": 0.010094005040400367,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000274219.jpg",
+     "confident_queries": 2,
+     "logits": 0.01953125,
+     "scores": 0.00043194534654755756,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000280891.jpg",
+     "confident_queries": 49,
+     "logits": 0.130859375,
+     "scores": 0.008999941894272112,
+     "boxes": 0.00146484375
+    },
+    {
+     "image": "000000288062.jpg",
+     "confident_queries": 2,
+     "logits": 0.013671875,
+     "scores": 0.001202933982356047,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000298904.jpg",
+     "confident_queries": 3,
+     "logits": 0.10546875,
+     "scores": 0.0016801137562625912,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000309655.jpg",
+     "confident_queries": 26,
+     "logits": 0.09765625,
+     "scores": 0.008379916114702568,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000318138.jpg",
+     "confident_queries": 10,
+     "logits": 0.0390625,
+     "scores": 0.005923371840703462,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000321214.jpg",
+     "confident_queries": 16,
+     "logits": 0.2109375,
+     "scores": 0.010140529590350944,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000323496.jpg",
+     "confident_queries": 22,
+     "logits": 0.05078125,
+     "scores": 0.006461464173512788,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000326082.jpg",
+     "confident_queries": 30,
+     "logits": 0.13671875,
+     "scores": 0.018366459252064482,
+     "boxes": 0.0029296875
+    },
+    {
+     "image": "000000338428.jpg",
+     "confident_queries": 10,
+     "logits": 0.08056640625,
+     "scores": 0.0201382975625356,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000340451.jpg",
+     "confident_queries": 4,
+     "logits": 0.0390625,
+     "scores": 0.004661765577902932,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000343937.jpg",
+     "confident_queries": 5,
+     "logits": 0.0546875,
+     "scores": 0.004274009188196093,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000344611.jpg",
+     "confident_queries": 7,
+     "logits": 0.07421875,
+     "scores": 0.0042931351285689645,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000356248.jpg",
+     "confident_queries": 42,
+     "logits": 0.1328125,
+     "scores": 0.018642788393151144,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000376310.jpg",
+     "confident_queries": 10,
+     "logits": 0.5078125,
+     "scores": 0.10951891390825941,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000378244.jpg",
+     "confident_queries": 4,
+     "logits": 0.05859375,
+     "scores": 0.0025166295348662826,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000378605.jpg",
+     "confident_queries": 4,
+     "logits": 0.0234375,
+     "scores": 0.0047879491166275545,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000380203.jpg",
+     "confident_queries": 1,
+     "logits": 0.015625,
+     "scores": 0.00029955000170295287,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000382111.jpg",
+     "confident_queries": 31,
+     "logits": 0.05859375,
+     "scores": 0.006863402129318463,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000382743.jpg",
+     "confident_queries": 7,
+     "logits": 0.048828125,
+     "scores": 0.0036586320986678467,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000383842.jpg",
+     "confident_queries": 31,
+     "logits": 0.08984375,
+     "scores": 0.010963079337649284,
+     "boxes": 0.002197265625
+    },
+    {
+     "image": "000000391648.jpg",
+     "confident_queries": 2,
+     "logits": 0.01953125,
+     "scores": 0.00034687416385951325,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000397133.jpg",
+     "confident_queries": 35,
+     "logits": 0.05078125,
+     "scores": 0.010648215051393295,
+     "boxes": 0.001953125
+    },
+    {
+     "image": "000000397303.jpg",
+     "confident_queries": 66,
+     "logits": 0.29638671875,
+     "scores": 0.05977915776728038,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000403353.jpg",
+     "confident_queries": 2,
+     "logits": 0.04296875,
+     "scores": 0.0015168193159003918,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000410878.jpg",
+     "confident_queries": 3,
+     "logits": 0.03515625,
+     "scores": 0.0017745943919422746,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000411530.jpg",
+     "confident_queries": 44,
+     "logits": 0.1640625,
+     "scores": 0.018081193565371134,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000411665.jpg",
+     "confident_queries": 5,
+     "logits": 0.07421875,
+     "scores": 0.013422347307232019,
+     "boxes": 0.00390625
+    },
+    {
+     "image": "000000412531.jpg",
+     "confident_queries": 7,
+     "logits": 0.05859375,
+     "scores": 0.011685609807147501,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000421455.jpg",
+     "confident_queries": 13,
+     "logits": 0.146484375,
+     "scores": 0.017131892574486496,
+     "boxes": 0.00146484375
+    },
+    {
+     "image": "000000427649.jpg",
+     "confident_queries": 1,
+     "logits": 0.01171875,
+     "scores": 0.0005503344416780687,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000455157.jpg",
+     "confident_queries": 18,
+     "logits": 0.109375,
+     "scores": 0.010433742122005651,
+     "boxes": 0.000732421875
+    },
+    {
+     "image": "000000468245.jpg",
+     "confident_queries": 2,
+     "logits": 0.05078125,
+     "scores": 0.0021451396857476712,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000479155.jpg",
+     "confident_queries": 42,
+     "logits": 0.130859375,
+     "scores": 0.02545670954947893,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000484760.jpg",
+     "confident_queries": 1,
+     "logits": 0.0234375,
+     "scores": 0.0004202592360451965,
+     "boxes": 0.0
+    },
+    {
+     "image": "000000485844.jpg",
+     "confident_queries": 25,
+     "logits": 0.090087890625,
+     "scores": 0.021533083331683744,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000513688.jpg",
+     "confident_queries": 10,
+     "logits": 0.09765625,
+     "scores": 0.01762239444954894,
+     "boxes": 0.00244140625
+    },
+    {
+     "image": "000000514914.jpg",
+     "confident_queries": 3,
+     "logits": 0.03125,
+     "scores": 0.0040508030559045505,
+     "boxes": 0.000244140625
+    },
+    {
+     "image": "000000519208.jpg",
+     "confident_queries": 5,
+     "logits": 0.046875,
+     "scores": 0.008246479070880164,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000524108.jpg",
+     "confident_queries": 41,
+     "logits": 0.13134765625,
+     "scores": 0.02765177045638667,
+     "boxes": 0.001953125
+    },
+    {
+     "image": "000000531135.jpg",
+     "confident_queries": 19,
+     "logits": 0.0703125,
+     "scores": 0.002711618683348238,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000534639.jpg",
+     "confident_queries": 10,
+     "logits": 0.13818359375,
+     "scores": 0.03445766335352368,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000542856.jpg",
+     "confident_queries": 8,
+     "logits": 0.08984375,
+     "scores": 0.004153193931850652,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000545730.jpg",
+     "confident_queries": 10,
+     "logits": 0.08984375,
+     "scores": 0.006480818377768538,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000546823.jpg",
+     "confident_queries": 57,
+     "logits": 0.126953125,
+     "scores": 0.02313531811961972,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000550939.jpg",
+     "confident_queries": 1,
+     "logits": 0.03515625,
+     "scores": 0.003310074886927028,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000555050.jpg",
+     "confident_queries": 26,
+     "logits": 0.091796875,
+     "scores": 0.011036775753532097,
+     "boxes": 0.000732421875
+    },
+    {
+     "image": "000000563349.jpg",
+     "confident_queries": 2,
+     "logits": 0.0234375,
+     "scores": 0.0017632668248908773,
+     "boxes": 0.00048828125
+    },
+    {
+     "image": "000000567197.jpg",
+     "confident_queries": 18,
+     "logits": 0.125,
+     "scores": 0.016333809736161387,
+     "boxes": 0.001953125
+    },
+    {
+     "image": "000000571313.jpg",
+     "confident_queries": 32,
+     "logits": 0.1875,
+     "scores": 0.021187874938528473,
+     "boxes": 0.0009765625
+    },
+    {
+     "image": "000000577584.jpg",
+     "confident_queries": 5,
+     "logits": 0.03125,
+     "scores": 0.003202952087480615,
+     "boxes": 0.00048828125
+    }
+   ]
+  }
+ ]
+}

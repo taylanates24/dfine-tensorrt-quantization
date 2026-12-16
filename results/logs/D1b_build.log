@@ -1,0 +1,85 @@
+gpu_run: lock is held by another job, waiting
+GPU before build: {'util_pct': '0', 'mem_used_mib': '5'}
+clock during the build: locked {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+/home/taylan/projects/dfine-tensorrt-quantization/results/layers/D1b_dfine-m_fp32_tf32-off-wsl2-b1_trt-build_20261216-193927.json {"layers": {"Float": 390, "noop": 54, "sync": 49}, "tf32_kernels": 0}
+/home/taylan/projects/dfine-tensorrt-quantization/engines/D1b_dfine-m_fp32_tf32-off-wsl2-b1_trt-build_20261216-193927.engine 175.0 MiB, 60.2 s
+GPU before build: {'util_pct': '0', 'mem_used_mib': '310'}
+clock during the build: locked {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+/home/taylan/projects/dfine-tensorrt-quantization/results/layers/D1b_dfine-m_fp32_tf32-off-wsl2-b2_trt-build_20261216-194032.json {"layers": {"Float": 394, "sync": 49, "noop": 31}, "tf32_kernels": 0}
+/home/taylan/projects/dfine-tensorrt-quantization/engines/D1b_dfine-m_fp32_tf32-off-wsl2-b2_trt-build_20261216-194032.engine 174.9 MiB, 55.9 s
+GPU before build: {'util_pct': '0', 'mem_used_mib': '5'}
+clock during the build: locked {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+C:\dfine-trt-win\repo\results\layers\D1b_dfine-m_fp32_tf32-off-windows-b1_trt-build_20261216-194149.json {"layers": {"Float": 393, "sync": 49, "noop": 37}, "tf32_kernels": 0}
+C:\dfine-trt-win\repo\engines\D1b_dfine-m_fp32_tf32-off-windows-b1_trt-build_20261216-194149.engine 174.9 MiB, 65.4 s
+GPU before build: {'util_pct': '0', 'mem_used_mib': '272'}
+clock during the build: locked {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+C:\dfine-trt-win\repo\results\layers\D1b_dfine-m_fp32_tf32-off-windows-b2_trt-build_20261216-194257.json {"layers": {"Float": 391, "sync": 49, "noop": 30}, "tf32_kernels": 0}
+C:\dfine-trt-win\repo\engines\D1b_dfine-m_fp32_tf32-off-windows-b2_trt-build_20261216-194257.engine 172.3 MiB, 57.1 s
+GPU before build: {'util_pct': '0', 'mem_used_mib': '274'}
+clock during the build: locked {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+C:\dfine-trt-win\repo\results\layers\D1b_dfine-m_fp32_tf32-off-windows-b3_trt-build_20261216-194401.json {"layers": {"Float": 387, "sync": 49, "noop": 26}, "tf32_kernels": 0}
+C:\dfine-trt-win\repo\engines\D1b_dfine-m_fp32_tf32-off-windows-b3_trt-build_20261216-194401.engine 174.9 MiB, 55.2 s
+GPU before build: {'util_pct': '0', 'mem_used_mib': '5'}
+clock during the build: locked {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+/home/taylan/projects/dfine-tensorrt-quantization/results/layers/D1b_dfine-m_fp16_tf32-on-autocast-wsl2-b1_trt-build_20261216-194555.json {"layers": {"Half": 304, "sync": 51, "noop": 28, "Float+Half": 17, "Float": 2}, "tf32_kernels": 1}
+/home/taylan/projects/dfine-tensorrt-quantization/engines/D1b_dfine-m_fp16_tf32-on-autocast-wsl2-b1_trt-build_20261216-194555.engine 66.8 MiB, 102.3 s
+GPU before build: {'util_pct': '0', 'mem_used_mib': '304'}
+clock during the build: locked {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+/home/taylan/projects/dfine-tensorrt-quantization/results/layers/D1b_dfine-m_fp16_tf32-on-autocast-wsl2-b2_trt-build_20261216-194740.json {"layers": {"Half": 305, "sync": 51, "noop": 32, "Float+Half": 19, "Float": 2}, "tf32_kernels": 1}
+/home/taylan/projects/dfine-tensorrt-quantization/engines/D1b_dfine-m_fp16_tf32-on-autocast-wsl2-b2_trt-build_20261216-194740.engine 67.0 MiB, 97.2 s
+GPU before build: {'util_pct': '0', 'mem_used_mib': '5'}
+clock during the build: locked {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+C:\dfine-trt-win\repo\results\layers\D1b_dfine-m_fp16_tf32-on-autocast-windows-b1_trt-build_20261216-194950.json {"layers": {"Half": 299, "sync": 51, "noop": 43, "Float+Half": 19, "Float": 2}, "tf32_kernels": 1}
+C:\dfine-trt-win\repo\engines\D1b_dfine-m_fp16_tf32-on-autocast-windows-b1_trt-build_20261216-194950.engine 66.9 MiB, 117.7 s
+GPU before build: {'util_pct': '0', 'mem_used_mib': '268'}
+clock during the build: locked {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+C:\dfine-trt-win\repo\results\layers\D1b_dfine-m_fp16_tf32-on-autocast-windows-b2_trt-build_20261216-195151.json {"layers": {"Half": 301, "sync": 51, "noop": 35, "Float+Half": 19, "Float": 2}, "tf32_kernels": 1}
+C:\dfine-trt-win\repo\engines\D1b_dfine-m_fp16_tf32-on-autocast-windows-b2_trt-build_20261216-195151.engine 66.5 MiB, 109.9 s
+GPU before build: {'util_pct': '0', 'mem_used_mib': '270'}
+clock during the build: locked {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+C:\dfine-trt-win\repo\results\layers\D1b_dfine-m_fp16_tf32-on-autocast-windows-b3_trt-build_20261216-195352.json {"layers": {"Half": 299, "sync": 51, "noop": 45, "Float+Half": 19, "Float": 2}, "tf32_kernels": 1}
+C:\dfine-trt-win\repo\engines\D1b_dfine-m_fp16_tf32-on-autocast-windows-b3_trt-build_20261216-195352.engine 66.9 MiB, 112.3 s
+{
+ "fp32 wsl2": [
+  "D1_dfine-m_fp32_tf32-off_trt-build_20261216-084215",
+  "D1b_dfine-m_fp32_tf32-off-wsl2-b1_trt-build_20261216-193927",
+  "D1b_dfine-m_fp32_tf32-off-wsl2-b2_trt-build_20261216-194032"
+ ],
+ "fp32 windows": [
+  "D1b_dfine-m_fp32_tf32-off-windows-b1_trt-build_20261216-194149",
+  "D1b_dfine-m_fp32_tf32-off-windows-b2_trt-build_20261216-194257",
+  "D1b_dfine-m_fp32_tf32-off-windows-b3_trt-build_20261216-194401"
+ ],
+ "fp16 wsl2": [
+  "D1_dfine-m_fp16_tf32-on-autocast_trt-build_20261216-084515",
+  "D1b_dfine-m_fp16_tf32-on-autocast-wsl2-b1_trt-build_20261216-194555",
+  "D1b_dfine-m_fp16_tf32-on-autocast-wsl2-b2_trt-build_20261216-194740"
+ ],
+ "fp16 windows": [
+  "D1b_dfine-m_fp16_tf32-on-autocast-windows-b1_trt-build_20261216-194950",
+  "D1b_dfine-m_fp16_tf32-on-autocast-windows-b2_trt-build_20261216-195151",
+  "D1b_dfine-m_fp16_tf32-on-autocast-windows-b3_trt-build_20261216-195352"
+ ]
+}
+engines/D1_dfine-m_fp32_tf32-off_trt-build_20261216-084215.engine 100
+[12/16/2026-19:53:59] [TRT] [W] WARNING The logger passed into createInferRuntime differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is returned by nvinfer1::getLogger() instead.
+engines/D1b_dfine-m_fp32_tf32-off-wsl2-b1_trt-build_20261216-193927.engine 100
+[12/16/2026-19:54:00] [TRT] [W] WARNING The logger passed into createInferRuntime differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is returned by nvinfer1::getLogger() instead.
+engines/D1b_dfine-m_fp32_tf32-off-wsl2-b2_trt-build_20261216-194032.engine 100
+[12/16/2026-19:54:01] [TRT] [W] WARNING The logger passed into createInferRuntime differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is returned by nvinfer1::getLogger() instead.
+engines/D1_dfine-m_fp16_tf32-on-autocast_trt-build_20261216-084515.engine 100
+[12/16/2026-19:54:01] [TRT] [W] WARNING The logger passed into createInferRuntime differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is returned by nvinfer1::getLogger() instead.
+engines/D1b_dfine-m_fp16_tf32-on-autocast-wsl2-b1_trt-build_20261216-194555.engine 100
+[12/16/2026-19:54:02] [TRT] [W] WARNING The logger passed into createInferRuntime differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is returned by nvinfer1::getLogger() instead.
+engines/D1b_dfine-m_fp16_tf32-on-autocast-wsl2-b2_trt-build_20261216-194740.engine 100
+engines/D1b_dfine-m_fp32_tf32-off-windows-b1_trt-build_20261216-194149.engine 100
+[12/16/2026-19:54:10] [TRT] [W] WARNING The logger passed into createInferRuntime differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is returned by nvinfer1::getLogger() instead.
+engines/D1b_dfine-m_fp32_tf32-off-windows-b2_trt-build_20261216-194257.engine 100
+[12/16/2026-19:54:11] [TRT] [W] WARNING The logger passed into createInferRuntime differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is returned by nvinfer1::getLogger() instead.
+engines/D1b_dfine-m_fp32_tf32-off-windows-b3_trt-build_20261216-194401.engine 100
+[12/16/2026-19:54:12] [TRT] [W] WARNING The logger passed into createInferRuntime differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is returned by nvinfer1::getLogger() instead.
+engines/D1b_dfine-m_fp16_tf32-on-autocast-windows-b1_trt-build_20261216-194950.engine 100
+[12/16/2026-19:54:12] [TRT] [W] WARNING The logger passed into createInferRuntime differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is returned by nvinfer1::getLogger() instead.
+engines/D1b_dfine-m_fp16_tf32-on-autocast-windows-b2_trt-build_20261216-195151.engine 100
+[12/16/2026-19:54:13] [TRT] [W] WARNING The logger passed into createInferRuntime differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is returned by nvinfer1::getLogger() instead.
+engines/D1b_dfine-m_fp16_tf32-on-autocast-windows-b3_trt-build_20261216-195352.engine 100
