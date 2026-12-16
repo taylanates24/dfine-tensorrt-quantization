@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-16T00:22:17+03:00",
+  "rows": [
+    {
+      "batch": 1,
+      "submit_median_ms": 17.70933900002092,
+      "total_median_ms": 17.748226500089004,
+      "total_ms_per_image": 17.748226500089004,
+      "sm_clock_mhz_median": 2475.0,
+      "power_w_median": 82.64500000000001
+    },
+    {
+      "batch": 4,
+      "submit_median_ms": 21.449799500032896,
+      "total_median_ms": 21.488719499984654,
+      "total_ms_per_image": 5.372179874996164,
+      "sm_clock_mhz_median": 2850.0,
+      "power_w_median": 230.3075
+    },
+    {
+      "batch": 8,
+      "submit_median_ms": 41.30586149994997,
+      "total_median_ms": 41.348859999970955,
+      "total_ms_per_image": 5.168607499996369,
+      "sm_clock_mhz_median": 2835.0,
+      "power_w_median": 254.087
+    },
+    {
+      "batch": 16,
+      "submit_median_ms": 82.06524950003313,
+      "total_median_ms": 82.10853399998541,
+      "total_ms_per_image": 5.131783374999088,
+      "sm_clock_mhz_median": 2835.0,
+      "power_w_median": 265.1
+    }
+  ]
+}

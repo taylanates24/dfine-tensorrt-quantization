@@ -1,0 +1,13 @@
+/home/taylan/projects/dfine-tensorrt-quantization/.condaenv/bin/python train.py -c configs/dfine/dfine_hgnetv2_m_coco.yml --test-only -r /home/taylan/projects/dfine-tensorrt-quantization/data/weights/dfine_m_coco.pth --output-dir /home/taylan/projects/dfine-tensorrt-quantization/data/repo_eval/D0_dfine-m_fp32_repo-eval_20261216-000026 -u val_dataloader.dataset.img_folder=/home/taylan/projects/dfine-tensorrt-quantization/data/coco/val2017/ val_dataloader.dataset.ann_file=/home/taylan/projects/dfine-tensorrt-quantization/data/coco/annotations/instances_val2017.json val_dataloader.total_batch_size=64
+Traceback (most recent call last):
+  File "/home/taylan/projects/dfine-tensorrt-quantization/third_party/D-FINE/train.py", line 19, in <module>
+    from src.solver import TASKS
+  File "/home/taylan/projects/dfine-tensorrt-quantization/third_party/D-FINE/src/solver/__init__.py", line 10, in <module>
+    from .det_solver import DetSolver
+  File "/home/taylan/projects/dfine-tensorrt-quantization/third_party/D-FINE/src/solver/det_solver.py", line 17, in <module>
+    from .det_engine import evaluate, train_one_epoch
+  File "/home/taylan/projects/dfine-tensorrt-quantization/third_party/D-FINE/src/solver/det_engine.py", line 23, in <module>
+    from .validator import Validator, scale_boxes
+  File "/home/taylan/projects/dfine-tensorrt-quantization/third_party/D-FINE/src/solver/validator.py", line 6, in <module>
+    import matplotlib.pyplot as plt
+ModuleNotFoundError: No module named 'matplotlib'

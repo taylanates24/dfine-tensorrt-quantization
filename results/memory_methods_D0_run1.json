@@ -1,0 +1,72 @@
+{
+  "note": "geçici LD_LIBRARY_PATH ayarıyla alındı",
+  "date": "2026-12-16T00:04:42+03:00",
+  "stages": [
+    {
+      "stage": "before_cuda",
+      "nvml_device_used_mib": 332.66015625,
+      "nvml_process": "own pid not listed (0 processes listed)",
+      "nvidia_smi_used_mib": "5"
+    },
+    {
+      "stage": "cuda_context",
+      "nvml_device_used_mib": 569.95703125,
+      "nvml_process": null,
+      "nvidia_smi_used_mib": "244",
+      "cuda_mem_get_info_used_mib": 1333.5,
+      "torch_allocated_mib": 0.0,
+      "torch_max_allocated_mib": 0.00048828125,
+      "torch_reserved_mib": 2.0
+    },
+    {
+      "stage": "known_1000mib",
+      "nvml_device_used_mib": 827.95703125,
+      "nvml_process": null,
+      "nvidia_smi_used_mib": "1244",
+      "cuda_mem_get_info_used_mib": 2333.5,
+      "torch_allocated_mib": 1000.0,
+      "torch_max_allocated_mib": 1000.0,
+      "torch_reserved_mib": 1002.0
+    },
+    {
+      "stage": "released",
+      "nvml_device_used_mib": 569.95703125,
+      "nvml_process": null,
+      "nvidia_smi_used_mib": "242",
+      "cuda_mem_get_info_used_mib": 1331.5,
+      "torch_allocated_mib": 0.0,
+      "torch_max_allocated_mib": 0.0,
+      "torch_reserved_mib": 0.0
+    },
+    {
+      "stage": "model_loaded",
+      "nvml_device_used_mib": 645.95703125,
+      "nvml_process": null,
+      "nvidia_smi_used_mib": "318",
+      "cuda_mem_get_info_used_mib": 1407.5,
+      "torch_allocated_mib": 74.08349609375,
+      "torch_max_allocated_mib": 74.08349609375,
+      "torch_reserved_mib": 76.0
+    },
+    {
+      "stage": "after_inference",
+      "nvml_device_used_mib": 821.95703125,
+      "nvml_process": null,
+      "nvidia_smi_used_mib": "494",
+      "cuda_mem_get_info_used_mib": 1583.5,
+      "torch_allocated_mib": 78.77099609375,
+      "torch_max_allocated_mib": 171.35009765625,
+      "torch_reserved_mib": 200.0
+    },
+    {
+      "stage": "after_empty_cache",
+      "nvml_device_used_mib": 717.95703125,
+      "nvml_process": null,
+      "nvidia_smi_used_mib": "390",
+      "cuda_mem_get_info_used_mib": 1479.5,
+      "torch_allocated_mib": 78.77099609375,
+      "torch_max_allocated_mib": 171.35009765625,
+      "torch_reserved_mib": 96.0
+    }
+  ]
+}
