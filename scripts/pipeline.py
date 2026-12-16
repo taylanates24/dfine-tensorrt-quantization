@@ -4,7 +4,9 @@ A backend maps a normalized NCHW float32 CUDA tensor to raw (pred_logits, pred_b
 Decoding happens here, outside the engine, so precisions differ only in the engine.
 """
 
+import json
 import sys
+from pathlib import Path
 
 import torch
 import torchvision.transforms.v2.functional as F
@@ -68,8 +70,23 @@ class TorchBackend:
         return out["pred_logits"], out["pred_boxes"]
 
 
+class OrtBackend:
+    """ONNX Runtime on the CPU, for output checks only."""
+
+    name = "onnxruntime"
+
+    def __init__(self, onnx_path):
+        import onnxruntime as ort
+
+        self.session = ort.InferenceSession(str(onnx_path), providers=["CPUExecutionProvider"])
+
+    def __call__(self, images):
+        out = self.session.run(["pred_logits", "pred_boxes"], {"images": images.cpu().numpy()})
+        return tuple(torch.from_numpy(o) for o in out)
+
+
 class TrtBackend:
-    """TensorRT engine with one image input and outputs pred_logits, pred_boxes. Not tested until D1."""
+    """TensorRT engine with one image input and outputs pred_logits, pred_boxes."""
 
     name = "tensorrt"
 
@@ -124,7 +141,31 @@ def add_backend_args(parser):
 
 
 def backend_note(args):
-    return f"{torch_tf32_settings()}. " if args.backend == "torch" else ""
+    if args.backend == "torch":
+        return f"{torch_tf32_settings()}. "
+    return f"engine {engine_info(args)['build_run_id']}. "
+
+
+def engine_info(args):
+    """Build facts from the engine's sidecar file, written by build_trt.py."""
+    return json.loads(Path(args.engine).with_suffix(".json").read_text()) if args.backend == "tensorrt" else {}
+
+
+def engine_fields(args):
+    """Row fields that come from the engine build. Stops if the command line disagrees with the engine."""
+    info = engine_info(args)
+    if not info:
+        return {}
+    for k in ("precision", "tf32"):
+        if getattr(args, k) != info[k]:
+            raise SystemExit(f"--{k} {getattr(args, k)} does not match the engine ({info[k]})")
+    keep = ("quant_method", "calib_images", "engine_size_mb", "build_time_s", "layer_precision_summary", "onnx_opset")
+    return {k: info[k] for k in keep}
+
+
+def run_kind(args, what):
+    """Run_id part, e.g. torch-latency or tf32-off_trt-latency."""
+    return f"{engine_info(args)['tag']}_trt-{what}" if args.backend == "tensorrt" else f"{args.backend}-{what}"
 
 
 def make_backend(args):

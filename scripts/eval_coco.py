@@ -9,7 +9,10 @@ from pycocotools.coco import COCO
 from pycocotools.cocoeval import COCOeval
 
 from common import COCO_DIR, RESULTS_DIR, append_result, base_row, make_run_id
-from pipeline import COCO_IDS, add_backend_args, backend_note, make_backend, postprocess, preprocess
+from pipeline import (
+    COCO_IDS, add_backend_args, backend_note, engine_fields, engine_info, make_backend, postprocess, preprocess,
+    run_kind,
+)
 
 
 class ValSet(torch.utils.data.Dataset):
@@ -30,8 +33,13 @@ def main():
     add_backend_args(p)
     p.add_argument("--eval-batch", type=int, default=1)
     p.add_argument("--workers", type=int, default=8)
+    p.add_argument("--final", action="store_true", help="allow builds 2 and 3, for the final configurations of a phase")
     p.add_argument("--out", default=None, help="results file, default results/<experiment>.jsonl")
     args = p.parse_args()
+
+    build = engine_fields(args)
+    if engine_info(args).get("build_index", 1) > 1 and not args.final:
+        raise SystemExit("mAP is measured on build 1 only, use --final for a phase's final configurations")
 
     coco = COCO(str(COCO_DIR / "annotations/instances_val2017.json"))
     data = ValSet(coco)
@@ -54,7 +62,7 @@ def main():
             if n % 500 == 0:
                 print(f"{n}/{len(loader)}", flush=True)
 
-    run_id = make_run_id(args.experiment, args.model, args.precision, f"{args.backend}-eval")
+    run_id = make_run_id(args.experiment, args.model, args.precision, run_kind(args, "eval"))
     det_path = COCO_DIR.parent / "detections" / f"{run_id}.json"
     det_path.parent.mkdir(exist_ok=True)
     det_path.write_text(json.dumps(dets))
@@ -66,7 +74,7 @@ def main():
 
     row = base_row()
     row.update(
-        run_id=run_id, experiment=args.experiment, model=args.model, precision=args.precision,
+        **build, run_id=run_id, experiment=args.experiment, model=args.model, precision=args.precision,
         tf32=args.tf32, eval_batch=args.eval_batch, map50_95=ev.stats[0], map50=ev.stats[1], ap_small=ev.stats[3],
         ap_medium=ev.stats[4], ap_large=ev.stats[5],
         note=f"pycocotools, val2017 full. {backend_note(args)}{args.note}".strip(),
