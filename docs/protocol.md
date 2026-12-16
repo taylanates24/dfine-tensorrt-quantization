@@ -7,6 +7,24 @@ D1 changes: the GPU clock section, the `clock_mode`, `lock_gr_mhz` and `lock_mem
 GPU clock records, the first-repeat rule for GPU memory, the FP16 reference, the number of engine builds
 and the clock lock for engine builds.
 
+D1b changes: the measurement environment, the choice of WSL2 for speed measurements and the rules for reporting speed.
+
+## Measurement environment
+
+- **Speed is measured on WSL2.** Publications state that the results were "measured on WSL2".
+- D1b compared WSL2 with native Windows on the same GPU, at the same locked clock and with the same TensorRT version. For
+  TensorRT model-only latency the medians differ by at most 1.3%, which is the size of the difference between builds
+  (`results/D1b.jsonl`, `reports/D1b_2026-12-16.md`). PyTorch and end-to-end latency were higher on Windows.
+- The Windows environment in `C:\dfine-trt-win` is kept until publication.
+- These conditions of the machine are part of the setup and are not changed (`results/D1b_env.json`):
+  - Windows power plan "Balanced" ("Dengeli").
+  - Hardware-accelerated GPU scheduling is on for the RTX 4080.
+  - The installed antivirus keeps running. Its service `rsEngineSvc` was seen using about one CPU core.
+- **Windows version:** a Windows Update restart at 11:51 on 16 December 2026 changed it from 10.0.26200.9457 to
+  10.0.26300.10251. The driver stayed at 621.47. D0 and the locked-clock runs of D1 were made on the old version. The
+  default-clock runs of D1 and all D1b latency runs were made on the new one, so the comparison of locked and default
+  clock in D1 also contains this change.
+
 ## Input and batch
 
 - Input is 640×640 RGB.
@@ -41,6 +59,10 @@ and the clock lock for engine builds.
 - Timing is CUDA-synchronized.
 - Report the median and p95.
 - Model-only and end-to-end latency are measured and reported separately.
+- **Precisions are compared by the model-only median.** Next to p95, reports also give the share of inferences that take
+  longer than 1.25 times the median of their repeat. D1b showed that this share can change between sessions for the same
+  FP16 engine while the median stays nearly the same.
+- **PyTorch latency is a reference only** and is always given with its range over the repeats or runs.
 - **Model-only:** the input tensor is already on the GPU. Time covers the model or engine call.
 - **End-to-end:** from the decoded image in RAM to the final result on the CPU. It covers pre-processing, upload, the
   model or engine call, post-processing and the copy of the results to the CPU. JPEG decoding is not included.

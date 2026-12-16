@@ -1,0 +1,23 @@
+# Windows packages of D1b: what latency.py, build_trt.py and D-FINE import. Versions are pinned by requirements.lock,
+# passed to pip as a constraints file. torch and torchvision come from PyTorch's cu132 index, because the Windows
+# wheels on PyPI have no CUDA. The Linux-only packages of the lock file (cuda-toolkit, nvidia-*, triton) have their
+# Windows counterparts inside the torch wheel.
+--extra-index-url https://download.pytorch.org/whl/cu132
+torch==2.15.0+cu132
+torchvision==0.29.2+cu132
+tensorrt==11.5.0.63
+nvidia-ml-py
+numpy
+onnx
+pillow
+scipy
+tzdata
+psutil
+faster-coco-eval
+pycocotools
+PyYAML
+tensorboard
+calflops
+transformers
+accelerate
+loguru
