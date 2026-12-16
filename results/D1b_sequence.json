@@ -1,0 +1,362 @@
+[
+ {
+  "round": 1,
+  "config": "torch",
+  "env": "wsl2",
+  "engine": null,
+  "gpu_util_before": [
+   0,
+   0,
+   0
+  ],
+  "host_cpu_pct_before": 20,
+  "start": "2026-12-16T19:57:24+03:00",
+  "exit_code": 0,
+  "end": "2026-12-16T19:59:50+03:00",
+  "run_ids": [
+   "D1b_dfine-m_fp32_torch-latency_20261216-195733_r1",
+   "D1b_dfine-m_fp32_torch-latency_20261216-195733_r2",
+   "D1b_dfine-m_fp32_torch-latency_20261216-195733_r3"
+  ]
+ },
+ {
+  "round": 1,
+  "config": "torch",
+  "env": "windows",
+  "engine": null,
+  "gpu_util_before": [
+   0,
+   0,
+   0
+  ],
+  "host_cpu_pct_before": 13,
+  "start": "2026-12-16T19:59:54+03:00",
+  "exit_code": 0,
+  "end": "2026-12-16T20:04:48+03:00",
+  "run_ids": [
+   "D1b_dfine-m_fp32_torch-latency_20261216-200017_r1",
+   "D1b_dfine-m_fp32_torch-latency_20261216-200017_r2",
+   "D1b_dfine-m_fp32_torch-latency_20261216-200017_r3"
+  ]
+ },
+ {
+  "round": 1,
+  "config": "fp32",
+  "env": "wsl2",
+  "engine": "D1_dfine-m_fp32_tf32-off_trt-build_20261216-084215",
+  "gpu_util_before": [
+   0,
+   0,
+   0
+  ],
+  "host_cpu_pct_before": 0,
+  "start": "2026-12-16T20:04:52+03:00",
+  "exit_code": 0,
+  "end": "2026-12-16T20:05:50+03:00",
+  "run_ids": [
+   "D1b_dfine-m_fp32_tf32-off_trt-latency_20261216-200501_r1",
+   "D1b_dfine-m_fp32_tf32-off_trt-latency_20261216-200501_r2",
+   "D1b_dfine-m_fp32_tf32-off_trt-latency_20261216-200501_r3"
+  ]
+ },
+ {
+  "round": 1,
+  "config": "fp32",
+  "env": "windows",
+  "engine": "D1b_dfine-m_fp32_tf32-off-windows-b1_trt-build_20261216-194149",
+  "gpu_util_before": [
+   0,
+   0,
+   0
+  ],
+  "host_cpu_pct_before": 20,
+  "start": "2026-12-16T20:05:53+03:00",
+  "exit_code": 0,
+  "end": "2026-12-16T20:07:05+03:00",
+  "run_ids": [
+   "D1b_dfine-m_fp32_tf32-off-windows-b1_trt-latency_20261216-200603_r1",
+   "D1b_dfine-m_fp32_tf32-off-windows-b1_trt-latency_20261216-200603_r2",
+   "D1b_dfine-m_fp32_tf32-off-windows-b1_trt-latency_20261216-200603_r3"
+  ]
+ },
+ {
+  "round": 1,
+  "config": "fp16",
+  "env": "wsl2",
+  "engine": "D1_dfine-m_fp16_tf32-on-autocast_trt-build_20261216-084515",
+  "gpu_util_before": [
+   0,
+   0,
+   0
+  ],
+  "host_cpu_pct_before": 10,
+  "start": "2026-12-16T20:07:09+03:00",
+  "exit_code": 0,
+  "end": "2026-12-16T20:07:56+03:00",
+  "run_ids": [
+   "D1b_dfine-m_fp16_tf32-on-autocast_trt-latency_20261216-200717_r1",
+   "D1b_dfine-m_fp16_tf32-on-autocast_trt-latency_20261216-200717_r2",
+   "D1b_dfine-m_fp16_tf32-on-autocast_trt-latency_20261216-200717_r3"
+  ]
+ },
+ {
+  "round": 1,
+  "config": "fp16",
+  "env": "windows",
+  "engine": "D1b_dfine-m_fp16_tf32-on-autocast-windows-b1_trt-build_20261216-194950",
+  "gpu_util_before": [
+   0,
+   0,
+   0
+  ],
+  "host_cpu_pct_before": 12,
+  "start": "2026-12-16T20:07:59+03:00",
+  "exit_code": 0,
+  "end": "2026-12-16T20:09:04+03:00",
+  "run_ids": [
+   "D1b_dfine-m_fp16_tf32-on-autocast-windows-b1_trt-latency_20261216-200809_r1",
+   "D1b_dfine-m_fp16_tf32-on-autocast-windows-b1_trt-latency_20261216-200809_r2",
+   "D1b_dfine-m_fp16_tf32-on-autocast-windows-b1_trt-latency_20261216-200809_r3"
+  ]
+ },
+ {
+  "round": 2,
+  "config": "torch",
+  "env": "wsl2",
+  "engine": null,
+  "gpu_util_before": [
+   0,
+   0,
+   0
+  ],
+  "host_cpu_pct_before": 20,
+  "start": "2026-12-16T20:09:07+03:00",
+  "exit_code": 0,
+  "end": "2026-12-16T20:11:34+03:00",
+  "run_ids": [
+   "D1b_dfine-m_fp32_torch-latency_20261216-200917_r1",
+   "D1b_dfine-m_fp32_torch-latency_20261216-200917_r2",
+   "D1b_dfine-m_fp32_torch-latency_20261216-200917_r3"
+  ]
+ },
+ {
+  "round": 2,
+  "config": "torch",
+  "env": "windows",
+  "engine": null,
+  "gpu_util_before": [
+   0,
+   0,
+   0
+  ],
+  "host_cpu_pct_before": 0,
+  "start": "2026-12-16T20:11:38+03:00",
+  "exit_code": 0,
+  "end": "2026-12-16T20:16:28+03:00",
+  "run_ids": [
+   "D1b_dfine-m_fp32_torch-latency_20261216-201150_r1",
+   "D1b_dfine-m_fp32_torch-latency_20261216-201150_r2",
+   "D1b_dfine-m_fp32_torch-latency_20261216-201150_r3"
+  ]
+ },
+ {
+  "round": 2,
+  "config": "fp32",
+  "env": "wsl2",
+  "engine": "D1b_dfine-m_fp32_tf32-off-wsl2-b1_trt-build_20261216-193927",
+  "gpu_util_before": [
+   0,
+   0,
+   0
+  ],
+  "host_cpu_pct_before": 0,
+  "start": "2026-12-16T20:16:33+03:00",
+  "exit_code": 0,
+  "end": "2026-12-16T20:17:30+03:00",
+  "run_ids": [
+   "D1b_dfine-m_fp32_tf32-off-wsl2-b1_trt-latency_20261216-201641_r1",
+   "D1b_dfine-m_fp32_tf32-off-wsl2-b1_trt-latency_20261216-201641_r2",
+   "D1b_dfine-m_fp32_tf32-off-wsl2-b1_trt-latency_20261216-201641_r3"
+  ]
+ },
+ {
+  "round": 2,
+  "config": "fp32",
+  "env": "windows",
+  "engine": "D1b_dfine-m_fp32_tf32-off-windows-b2_trt-build_20261216-194257",
+  "gpu_util_before": [
+   0,
+   0,
+   0
+  ],
+  "host_cpu_pct_before": 15,
+  "start": "2026-12-16T20:17:34+03:00",
+  "exit_code": 0,
+  "end": "2026-12-16T20:18:46+03:00",
+  "run_ids": [
+   "D1b_dfine-m_fp32_tf32-off-windows-b2_trt-latency_20261216-201744_r1",
+   "D1b_dfine-m_fp32_tf32-off-windows-b2_trt-latency_20261216-201744_r2",
+   "D1b_dfine-m_fp32_tf32-off-windows-b2_trt-latency_20261216-201744_r3"
+  ]
+ },
+ {
+  "round": 2,
+  "config": "fp16",
+  "env": "wsl2",
+  "engine": "D1b_dfine-m_fp16_tf32-on-autocast-wsl2-b1_trt-build_20261216-194555",
+  "gpu_util_before": [
+   0,
+   0,
+   0
+  ],
+  "host_cpu_pct_before": 16,
+  "start": "2026-12-16T20:18:49+03:00",
+  "exit_code": 0,
+  "end": "2026-12-16T20:19:37+03:00",
+  "run_ids": [
+   "D1b_dfine-m_fp16_tf32-on-autocast-wsl2-b1_trt-latency_20261216-201858_r1",
+   "D1b_dfine-m_fp16_tf32-on-autocast-wsl2-b1_trt-latency_20261216-201858_r2",
+   "D1b_dfine-m_fp16_tf32-on-autocast-wsl2-b1_trt-latency_20261216-201858_r3"
+  ]
+ },
+ {
+  "round": 2,
+  "config": "fp16",
+  "env": "windows",
+  "engine": "D1b_dfine-m_fp16_tf32-on-autocast-windows-b2_trt-build_20261216-195151",
+  "gpu_util_before": [
+   0,
+   0,
+   0
+  ],
+  "host_cpu_pct_before": 19,
+  "start": "2026-12-16T20:19:40+03:00",
+  "exit_code": 0,
+  "end": "2026-12-16T20:20:45+03:00",
+  "run_ids": [
+   "D1b_dfine-m_fp16_tf32-on-autocast-windows-b2_trt-latency_20261216-201950_r1",
+   "D1b_dfine-m_fp16_tf32-on-autocast-windows-b2_trt-latency_20261216-201950_r2",
+   "D1b_dfine-m_fp16_tf32-on-autocast-windows-b2_trt-latency_20261216-201950_r3"
+  ]
+ },
+ {
+  "round": 3,
+  "config": "torch",
+  "env": "wsl2",
+  "engine": null,
+  "gpu_util_before": [
+   0,
+   0,
+   0
+  ],
+  "host_cpu_pct_before": 25,
+  "start": "2026-12-16T20:20:49+03:00",
+  "exit_code": 0,
+  "end": "2026-12-16T20:23:21+03:00",
+  "run_ids": [
+   "D1b_dfine-m_fp32_torch-latency_20261216-202058_r1",
+   "D1b_dfine-m_fp32_torch-latency_20261216-202058_r2",
+   "D1b_dfine-m_fp32_torch-latency_20261216-202058_r3"
+  ]
+ },
+ {
+  "round": 3,
+  "config": "torch",
+  "env": "windows",
+  "engine": null,
+  "gpu_util_before": [
+   0,
+   0,
+   0
+  ],
+  "host_cpu_pct_before": 3,
+  "start": "2026-12-16T20:23:25+03:00",
+  "exit_code": 0,
+  "end": "2026-12-16T20:28:17+03:00",
+  "run_ids": [
+   "D1b_dfine-m_fp32_torch-latency_20261216-202337_r1",
+   "D1b_dfine-m_fp32_torch-latency_20261216-202337_r2",
+   "D1b_dfine-m_fp32_torch-latency_20261216-202337_r3"
+  ]
+ },
+ {
+  "round": 3,
+  "config": "fp32",
+  "env": "wsl2",
+  "engine": "D1b_dfine-m_fp32_tf32-off-wsl2-b2_trt-build_20261216-194032",
+  "gpu_util_before": [
+   0,
+   0,
+   0
+  ],
+  "host_cpu_pct_before": 10,
+  "start": "2026-12-16T20:28:21+03:00",
+  "exit_code": 0,
+  "end": "2026-12-16T20:29:19+03:00",
+  "run_ids": [
+   "D1b_dfine-m_fp32_tf32-off-wsl2-b2_trt-latency_20261216-202830_r1",
+   "D1b_dfine-m_fp32_tf32-off-wsl2-b2_trt-latency_20261216-202830_r2",
+   "D1b_dfine-m_fp32_tf32-off-wsl2-b2_trt-latency_20261216-202830_r3"
+  ]
+ },
+ {
+  "round": 3,
+  "config": "fp32",
+  "env": "windows",
+  "engine": "D1b_dfine-m_fp32_tf32-off-windows-b3_trt-build_20261216-194401",
+  "gpu_util_before": [
+   0,
+   0,
+   0
+  ],
+  "host_cpu_pct_before": 9,
+  "start": "2026-12-16T20:29:23+03:00",
+  "exit_code": 0,
+  "end": "2026-12-16T20:30:35+03:00",
+  "run_ids": [
+   "D1b_dfine-m_fp32_tf32-off-windows-b3_trt-latency_20261216-202933_r1",
+   "D1b_dfine-m_fp32_tf32-off-windows-b3_trt-latency_20261216-202933_r2",
+   "D1b_dfine-m_fp32_tf32-off-windows-b3_trt-latency_20261216-202933_r3"
+  ]
+ },
+ {
+  "round": 3,
+  "config": "fp16",
+  "env": "wsl2",
+  "engine": "D1b_dfine-m_fp16_tf32-on-autocast-wsl2-b2_trt-build_20261216-194740",
+  "gpu_util_before": [
+   0,
+   0,
+   0
+  ],
+  "host_cpu_pct_before": 14,
+  "start": "2026-12-16T20:30:38+03:00",
+  "exit_code": 0,
+  "end": "2026-12-16T20:31:26+03:00",
+  "run_ids": [
+   "D1b_dfine-m_fp16_tf32-on-autocast-wsl2-b2_trt-latency_20261216-203047_r1",
+   "D1b_dfine-m_fp16_tf32-on-autocast-wsl2-b2_trt-latency_20261216-203047_r2",
+   "D1b_dfine-m_fp16_tf32-on-autocast-wsl2-b2_trt-latency_20261216-203047_r3"
+  ]
+ },
+ {
+  "round": 3,
+  "config": "fp16",
+  "env": "windows",
+  "engine": "D1b_dfine-m_fp16_tf32-on-autocast-windows-b3_trt-build_20261216-195352",
+  "gpu_util_before": [
+   0,
+   0,
+   0
+  ],
+  "host_cpu_pct_before": 19,
+  "start": "2026-12-16T20:31:29+03:00",
+  "exit_code": 0,
+  "end": "2026-12-16T20:32:35+03:00",
+  "run_ids": [
+   "D1b_dfine-m_fp16_tf32-on-autocast-windows-b3_trt-latency_20261216-203139_r1",
+   "D1b_dfine-m_fp16_tf32-on-autocast-windows-b3_trt-latency_20261216-203139_r2",
+   "D1b_dfine-m_fp16_tf32-on-autocast-windows-b3_trt-latency_20261216-203139_r3"
+  ]
+ }
+]
