@@ -1,0 +1,198 @@
+{
+ "date": "2026-12-16T08:35:38+03:00",
+ "same_lists": false,
+ "nodes_total": 2125,
+ "fp32_nodes": {
+  "real": 73,
+  "random": 71
+ },
+ "fp32_nodes_with_float_tensors": {
+  "real": 34,
+  "random": 32
+ },
+ "only_with_real_images": [
+  {
+   "node": "/model/encoder/encoder.0/layers.0/self_attn/MatMul_3",
+   "op_type": "MatMul",
+   "reason": "reference IO out of range: min=-898.2694091796875, max=61.73711013793945, absmax=898.2694091796875, range=[-512, 512]"
+  },
+  {
+   "node": "/model/encoder/encoder.0/layers.0/self_attn/Softmax",
+   "op_type": "Softmax",
+   "reason": "reference IO out of range: min=-898.2694091796875, max=61.73711013793945, absmax=898.2694091796875, range=[-512, 512]"
+  }
+ ],
+ "only_with_random_input": [],
+ "real_fp32_nodes_with_float_tensors": [
+  {
+   "node": "/model/encoder/encoder.0/layers.0/self_attn/MatMul_3",
+   "op_type": "MatMul",
+   "reason": "reference IO out of range: min=-898.2694091796875, max=61.73711013793945, absmax=898.2694091796875, range=[-512, 512]"
+  },
+  {
+   "node": "/model/encoder/encoder.0/layers.0/self_attn/Softmax",
+   "op_type": "Softmax",
+   "reason": "reference IO out of range: min=-898.2694091796875, max=61.73711013793945, absmax=898.2694091796875, range=[-512, 512]"
+  },
+  {
+   "node": "/model/decoder/TopK",
+   "op_type": "TopK",
+   "reason": "reference IO out of range: min=81, max=8399, absmax=8399, range=[-512, 512]"
+  },
+  {
+   "node": "/model/decoder/GatherElements",
+   "op_type": "GatherElements",
+   "reason": "initializer model.decoder.anchors out of range: min=-4.369487285614014, max=inf, range=[-65504.0,65504.0]"
+  },
+  {
+   "node": "/model/decoder/Shape_9",
+   "op_type": "Shape",
+   "reason": "reference IO out of range: min=1, max=8400, absmax=8400, range=[-512, 512]"
+  },
+  {
+   "node": "/model/decoder/GatherElements_1",
+   "op_type": "GatherElements",
+   "reason": "reference IO out of range: min=81, max=8399, absmax=8399, range=[-512, 512]"
+  },
+  {
+   "node": "/model/decoder/decoder/Shape",
+   "op_type": "Shape",
+   "reason": "reference IO out of range: min=1, max=8400, absmax=8400, range=[-512, 512]"
+  },
+  {
+   "node": "/model/decoder/decoder/Shape_1",
+   "op_type": "Shape",
+   "reason": "reference IO out of range: min=1, max=8400, absmax=8400, range=[-512, 512]"
+  },
+  {
+   "node": "/model/decoder/decoder/Reshape",
+   "op_type": "Reshape",
+   "reason": "reference IO out of range: min=-1, max=8400, absmax=8400, range=[-512, 512]"
+  },
+  {
+   "node": "/model/decoder/decoder/Slice",
+   "op_type": "Slice",
+   "reason": "reference IO out of range: min=6400, max=6400, absmax=6400, range=[-512, 512]"
+  },
+  {
+   "node": "/model/decoder/decoder/Slice_1",
+   "op_type": "Slice",
+   "reason": "reference IO out of range: min=6400, max=6400, absmax=6400, range=[-512, 512]"
+  },
+  {
+   "node": "/model/decoder/decoder/Slice_2",
+   "op_type": "Slice",
+   "reason": "reference IO out of range: min=8000, max=8000, absmax=8000, range=[-512, 512]"
+  },
+  {
+   "node": "/model/decoder/decoder/layers.0/cross_attn/Slice",
+   "op_type": "Slice",
+   "reason": "reference IO out of range: min=9223372036854775807, max=9223372036854775807, absmax=9223372036854775807, range=[-512, 512]"
+  },
+  {
+   "node": "/model/decoder/decoder/layers.0/cross_attn/Shape_2",
+   "op_type": "Shape",
+   "reason": "reference IO out of range: min=1, max=6400, absmax=6400, range=[-512, 512]"
+  },
+  {
+   "node": "/model/decoder/decoder/layers.0/cross_attn/Shape_3",
+   "op_type": "Shape",
+   "reason": "reference IO out of range: min=1, max=6400, absmax=6400, range=[-512, 512]"
+  },
+  {
+   "node": "/model/decoder/decoder/layers.0/cross_attn/Shape_4",
+   "op_type": "Shape",
+   "reason": "reference IO out of range: min=1, max=6400, absmax=6400, range=[-512, 512]"
+  },
+  {
+   "node": "/model/decoder/decoder/layers.0/Clip",
+   "op_type": "Clip",
+   "reason": "reference IO out of range: min=-65504.0, max=-65504.0, absmax=65504.0, range=[-512, 512]"
+  },
+  {
+   "node": "/model/decoder/decoder/Div",
+   "op_type": "Div",
+   "reason": "reference IO out of range: min=0.000711261120159179, max=100000.0, absmax=100000.0, range=[-512, 512]"
+  },
+  {
+   "node": "/model/decoder/decoder/Log",
+   "op_type": "Log",
+   "reason": "reference IO out of range: min=0.000711261120159179, max=100000.0, absmax=100000.0, range=[-512, 512]"
+  },
+  {
+   "node": "/model/decoder/decoder/layers.1/cross_attn/Slice",
+   "op_type": "Slice",
+   "reason": "reference IO out of range: min=9223372036854775807, max=9223372036854775807, absmax=9223372036854775807, range=[-512, 512]"
+  },
+  {
+   "node": "/model/decoder/decoder/layers.1/cross_attn/Shape_2",
+   "op_type": "Shape",
+   "reason": "reference IO out of range: min=1, max=6400, absmax=6400, range=[-512, 512]"
+  },
+  {
+   "node": "/model/decoder/decoder/layers.1/cross_attn/Shape_3",
+   "op_type": "Shape",
+   "reason": "reference IO out of range: min=1, max=6400, absmax=6400, range=[-512, 512]"
+  },
+  {
+   "node": "/model/decoder/decoder/layers.1/cross_attn/Shape_4",
+   "op_type": "Shape",
+   "reason": "reference IO out of range: min=1, max=6400, absmax=6400, range=[-512, 512]"
+  },
+  {
+   "node": "/model/decoder/decoder/layers.1/Clip",
+   "op_type": "Clip",
+   "reason": "reference IO out of range: min=-65504.0, max=-65504.0, absmax=65504.0, range=[-512, 512]"
+  },
+  {
+   "node": "/model/decoder/decoder/layers.2/cross_attn/Slice",
+   "op_type": "Slice",
+   "reason": "reference IO out of range: min=9223372036854775807, max=9223372036854775807, absmax=9223372036854775807, range=[-512, 512]"
+  },
+  {
+   "node": "/model/decoder/decoder/layers.2/cross_attn/Shape_2",
+   "op_type": "Shape",
+   "reason": "reference IO out of range: min=1, max=6400, absmax=6400, range=[-512, 512]"
+  },
+  {
+   "node": "/model/decoder/decoder/layers.2/cross_attn/Shape_3",
+   "op_type": "Shape",
+   "reason": "reference IO out of range: min=1, max=6400, absmax=6400, range=[-512, 512]"
+  },
+  {
+   "node": "/model/decoder/decoder/layers.2/cross_attn/Shape_4",
+   "op_type": "Shape",
+   "reason": "reference IO out of range: min=1, max=6400, absmax=6400, range=[-512, 512]"
+  },
+  {
+   "node": "/model/decoder/decoder/layers.2/Clip",
+   "op_type": "Clip",
+   "reason": "reference IO out of range: min=-65504.0, max=-65504.0, absmax=65504.0, range=[-512, 512]"
+  },
+  {
+   "node": "/model/decoder/decoder/layers.3/cross_attn/Slice",
+   "op_type": "Slice",
+   "reason": "reference IO out of range: min=9223372036854775807, max=9223372036854775807, absmax=9223372036854775807, range=[-512, 512]"
+  },
+  {
+   "node": "/model/decoder/decoder/layers.3/cross_attn/Shape_2",
+   "op_type": "Shape",
+   "reason": "reference IO out of range: min=1, max=6400, absmax=6400, range=[-512, 512]"
+  },
+  {
+   "node": "/model/decoder/decoder/layers.3/cross_attn/Shape_3",
+   "op_type": "Shape",
+   "reason": "reference IO out of range: min=1, max=6400, absmax=6400, range=[-512, 512]"
+  },
+  {
+   "node": "/model/decoder/decoder/layers.3/cross_attn/Shape_4",
+   "op_type": "Shape",
+   "reason": "reference IO out of range: min=1, max=6400, absmax=6400, range=[-512, 512]"
+  },
+  {
+   "node": "/model/decoder/decoder/layers.3/Clip",
+   "op_type": "Clip",
+   "reason": "reference IO out of range: min=-65504.0, max=-65504.0, absmax=65504.0, range=[-512, 512]"
+  }
+ ]
+}
