@@ -3,6 +3,7 @@ CLAUDE.md
 .git-archive-20261216/
 .condaenv/
 .condaenv-yolo/
+.condaenv-trt10/
 
 # Datasets, weights and built engines
 data/
