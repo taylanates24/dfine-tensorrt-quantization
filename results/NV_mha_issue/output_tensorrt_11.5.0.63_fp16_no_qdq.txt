@@ -1,0 +1,4 @@
+TensorRT case: tokens 400, heads 8, head dim 32, batch 1, Q/DQ 'none', value input, key input (5 ONNX nodes), builder optimization level 3, seed 0
+ONNX Runtime vs NumPy: 0.0002
+build 1: error vs NumPy 1.4169, vs ONNX Runtime 1.4169, vs mixed-layout attention 1.4172  WRONG  fused attention kernel: _gemm_mha_v1_0xfc0a58dc5e6cf11006af42d8da281ce8
+   closest wrong reading: k written (0, 1, 2) read (0, 2, 1): 0.0034; k written (1, 2, 0) read (2, 1, 0): 0.0034; k written (1, 0, 2) read (2, 0, 1): 1.4028

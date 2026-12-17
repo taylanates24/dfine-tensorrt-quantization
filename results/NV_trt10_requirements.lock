@@ -1,0 +1,14 @@
+cuda-bindings==12.9.11
+cuda-pathfinder==1.10.0
+cuda-python==12.9.11
+flatbuffers==26.12.11
+ml_dtypes==0.7.0
+numpy==2.4.6
+onnx==1.21.0
+onnxruntime==1.30.0
+packaging @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_packaging_hc364b38_1795582404/work
+protobuf==7.37.0
+tensorrt_cu12==10.16.1.11
+tensorrt_cu12_bindings==10.16.1.11
+tensorrt_cu12_libs==10.16.1.11
+typing_extensions==4.16.0
