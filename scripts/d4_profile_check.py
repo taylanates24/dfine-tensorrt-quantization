@@ -1,4 +1,4 @@
-"""Set aside the IProfiler rows of results/D4_profile.jsonl that ran in the slow mode.
+"""Set aside the IProfiler rows of results/D4_profile.jsonl (or --file) that ran in the slow mode.
 
 On this machine the layer profile of one engine comes out in two modes: in some passes every block is about 1.3 to 1.9
 times longer than in the others (seen in D2 and in every D4 profile session). The slow rows are marked invalid with this
@@ -12,13 +12,12 @@ from collections import defaultdict
 
 from common import RESULTS_DIR
 
-PATH = RESULTS_DIR / "D4_profile.jsonl"
-
-
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--limit", type=float, default=1.2)
+    p.add_argument("--file", default="D4_profile.jsonl", help="profile file in results/, e.g. D4b_profile.jsonl")
     args = p.parse_args()
+    PATH = RESULTS_DIR / args.file
     rows = [json.loads(x) for x in open(PATH)]
     best = defaultdict(lambda: float("inf"))
     for r in rows:
