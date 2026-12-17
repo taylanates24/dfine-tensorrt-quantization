@@ -1,0 +1,27 @@
+D2yan implicit INT8 builds, TensorRT 10.16.1.11, from the build log of the D2yan build sequence (written 2026-12-17T21:00:39+03:00).
+Command: .condaenv-trt10/bin/python scripts/d2yan_run.py build --config implicit --size 640 --index N, under scripts/gpu_run.sh
+The log kept the last 25 lines of each build (warnings other than [W] filtered). Lines 'Missing scale and zero-point' are TensorRT warnings about tensors without a calibration scale.
+
+--- build 1
+=== 20:47:07 build implicit 640 b1
+[12/17/2026-20:56:15] [TRT] [E] IBuilder::buildSerializedNetwork: Error Code 10: Internal Error (Could not find any implementation for node /model/encoder/fpn_blocks.1/cv4/conv_bn_fused/Conv + PWN(PWN(/model/encoder/fpn_blocks.1/cv4/act/Sigmoid), PWN(/model/encoder/fpn_blocks.1/cv4/act/Mul)). In computeCosts at /_src/optimizer/common/tactic/optimizer.cpp:4265)
+build failed
+=== exit 1
+Missing scale warnings in the kept lines: 23
+
+--- build 2
+=== 20:56:16 build implicit 640 b2
+[12/17/2026-21:00:09] [TRT] [E] IBuilder::buildSerializedNetwork: Error Code 10: Internal Error (Could not find any implementation for node /model/encoder/fpn_blocks.1/cv4/conv_bn_fused/Conv + PWN(PWN(/model/encoder/fpn_blocks.1/cv4/act/Sigmoid), PWN(/model/encoder/fpn_blocks.1/cv4/act/Mul)). In computeCosts at /_src/optimizer/common/tactic/optimizer.cpp:4265)
+GPU before build: {'util_pct': '6', 'mem_used_mib': '262'}
+clock during the build: locked {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+build failed
+=== exit 1
+Missing scale warnings in the kept lines: 21
+
+--- build 3
+=== 21:00:10 build implicit 640 b3
+implicit INT8: builds 1 and 2 failed, build 3 skipped (two attempts, see the D2yan report)
+=== exit 1
+Missing scale warnings in the kept lines: 0
+
+Calibration cache written in build 1: results/D2yan_implicit_entropy2-n500.cache sha256 041312be55fd5b7ecbeaee5d66c4a912b653c9880d3af8d453630b38f62977e6
