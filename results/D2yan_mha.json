@@ -1,0 +1,2373 @@
+[
+ {
+  "build_run_id": "D2yan_dfine-m_fp16_tf32-on-trt10-autocast-b1_trt-build_20261217-203401",
+  "tensorrt": "10.16.1.11",
+  "layers": 385,
+  "layer_precision_summary": {
+   "layers": {
+    "unknown": 322,
+    "sync": 51,
+    "noop": 12
+   },
+   "tf32_kernels": 0
+  },
+  "mha_layers": [
+   {
+    "name": "_gemm_mha_v2_myl190_22",
+    "kernel": "_gemm_mha_v2_0x7d283f49a9d47dc66ed725a766f1f0c9",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl190_63",
+    "kernel": "_gemm_mha_v2_0x7d283f49a9d47dc66ed725a766f1f0c9",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl190_101",
+    "kernel": "_gemm_mha_v2_0x7d283f49a9d47dc66ed725a766f1f0c9",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl190_139",
+    "kernel": "_gemm_mha_v2_0x7d283f49a9d47dc66ed725a766f1f0c9",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   }
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_fp16_tf32-on-trt10-autocast-b2_trt-build_20261217-203552",
+  "tensorrt": "10.16.1.11",
+  "layers": 415,
+  "layer_precision_summary": {
+   "layers": {
+    "unknown": 323,
+    "sync": 51,
+    "noop": 41
+   },
+   "tf32_kernels": 1
+  },
+  "mha_layers": [
+   {
+    "name": "_gemm_mha_v2_myl220_22",
+    "kernel": "_gemm_mha_v2_0x7d283f49a9d47dc66ed725a766f1f0c9",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl220_62",
+    "kernel": "_gemm_mha_v2_0x7d283f49a9d47dc66ed725a766f1f0c9",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl220_100",
+    "kernel": "_gemm_mha_v2_0x7d283f49a9d47dc66ed725a766f1f0c9",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl220_138",
+    "kernel": "_gemm_mha_v2_0x7d283f49a9d47dc66ed725a766f1f0c9",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   }
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_fp16_tf32-on-trt10-autocast-b3_trt-build_20261217-203740",
+  "tensorrt": "10.16.1.11",
+  "layers": 394,
+  "layer_precision_summary": {
+   "layers": {
+    "unknown": 323,
+    "sync": 51,
+    "noop": 20
+   },
+   "tf32_kernels": 1
+  },
+  "mha_layers": [
+   {
+    "name": "_gemm_mha_v2_myl198_22",
+    "kernel": "_gemm_mha_v2_0x7d283f49a9d47dc66ed725a766f1f0c9",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl198_63",
+    "kernel": "_gemm_mha_v2_0x7d283f49a9d47dc66ed725a766f1f0c9",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl198_101",
+    "kernel": "_gemm_mha_v2_0x7d283f49a9d47dc66ed725a766f1f0c9",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl198_139",
+    "kernel": "_gemm_mha_v2_0x7d283f49a9d47dc66ed725a766f1f0c9",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   }
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_int8_tf32-on-trt10-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-build_20261217-203916",
+  "tensorrt": "10.16.1.11",
+  "layers": 420,
+  "layer_precision_summary": {
+   "layers": {
+    "unknown": 353,
+    "sync": 53,
+    "noop": 14
+   },
+   "tf32_kernels": 0
+  },
+  "mha_layers": [
+   {
+    "name": "_gemm_mha_v2_myl109_8",
+    "kernel": "_gemm_mha_v2_0xb3c3a4fa8d83bbe2dc39c0ee292fc768",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl218_27",
+    "kernel": "_gemm_mha_v2_0xd4cefad94312be3e6445eccc6fc58c19",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl218_68",
+    "kernel": "_gemm_mha_v2_0x6b73cb03c790056d84fc7a6ed709b29d",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl218_108",
+    "kernel": "_gemm_mha_v2_0xc67a68bdabbc19709888105c7d02e415",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl218_148",
+    "kernel": "_gemm_mha_v2_0x854d2ebe74751e1357bb50427fc135fa",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   }
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_int8_tf32-on-trt10-encoder-decoder-noattn-nocoord-entropy-n500-b2_trt-build_20261217-204053",
+  "tensorrt": "10.16.1.11",
+  "layers": 424,
+  "layer_precision_summary": {
+   "layers": {
+    "unknown": 357,
+    "sync": 53,
+    "noop": 14
+   },
+   "tf32_kernels": 0
+  },
+  "mha_layers": [
+   {
+    "name": "_gemm_mha_v2_myl113_8",
+    "kernel": "_gemm_mha_v2_0xb3c3a4fa8d83bbe2dc39c0ee292fc768",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl222_27",
+    "kernel": "_gemm_mha_v2_0xd4cefad94312be3e6445eccc6fc58c19",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl222_68",
+    "kernel": "_gemm_mha_v2_0x6b73cb03c790056d84fc7a6ed709b29d",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl222_108",
+    "kernel": "_gemm_mha_v2_0xc67a68bdabbc19709888105c7d02e415",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl222_148",
+    "kernel": "_gemm_mha_v2_0x854d2ebe74751e1357bb50427fc135fa",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   }
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_int8_tf32-on-trt10-encoder-decoder-noattn-nocoord-entropy-n500-b3_trt-build_20261217-204227",
+  "tensorrt": "10.16.1.11",
+  "layers": 426,
+  "layer_precision_summary": {
+   "layers": {
+    "unknown": 354,
+    "sync": 53,
+    "noop": 19
+   },
+   "tf32_kernels": 0
+  },
+  "mha_layers": [
+   {
+    "name": "_gemm_mha_v2_myl115_8",
+    "kernel": "_gemm_mha_v2_0xb3c3a4fa8d83bbe2dc39c0ee292fc768",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl224_27",
+    "kernel": "_gemm_mha_v2_0xd4cefad94312be3e6445eccc6fc58c19",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl224_68",
+    "kernel": "_gemm_mha_v2_0x6b73cb03c790056d84fc7a6ed709b29d",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl224_108",
+    "kernel": "_gemm_mha_v2_0xc67a68bdabbc19709888105c7d02e415",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl224_148",
+    "kernel": "_gemm_mha_v2_0x854d2ebe74751e1357bb50427fc135fa",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   }
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_int8_tf32-on-trt10-encoder-decoder-nocoord-entropy-n500-b1_trt-build_20261217-204402",
+  "tensorrt": "10.16.1.11",
+  "layers": 429,
+  "layer_precision_summary": {
+   "layers": {
+    "unknown": 360,
+    "sync": 53,
+    "noop": 16
+   },
+   "tf32_kernels": 0
+  },
+  "mha_layers": [
+   {
+    "name": "_gemm_mha_v2_myl118_8",
+    "kernel": "_gemm_mha_v2_0x7842341d206b651ff46ad61c5571a2b2",
+    "type": "kgen",
+    "inputs": [
+     "Int8",
+     "Int8",
+     "Int8"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl227_27",
+    "kernel": "_gemm_mha_v2_0xbcc83b9c71cac6c9760db451c6ee631a",
+    "type": "kgen",
+    "inputs": [
+     "Int8",
+     "Int8",
+     "Int8"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl227_68",
+    "kernel": "_gemm_mha_v2_0x64d30231cdcf903d2859aa8081e8efd0",
+    "type": "kgen",
+    "inputs": [
+     "Int8",
+     "Int8",
+     "Int8"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl227_108",
+    "kernel": "_gemm_mha_v2_0x9e53affde1f7f81aca7c3ea2094e3839",
+    "type": "kgen",
+    "inputs": [
+     "Int8",
+     "Int8",
+     "Int8"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl227_148",
+    "kernel": "_gemm_mha_v2_0xe91e5be6522ab0f16a47930f62c92ee3",
+    "type": "kgen",
+    "inputs": [
+     "Int8",
+     "Int8",
+     "Int8"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   }
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_int8_tf32-on-trt10-encoder-decoder-nocoord-entropy-n500-b2_trt-build_20261217-204534",
+  "tensorrt": "10.16.1.11",
+  "layers": 432,
+  "layer_precision_summary": {
+   "layers": {
+    "unknown": 358,
+    "sync": 53,
+    "noop": 21
+   },
+   "tf32_kernels": 0
+  },
+  "mha_layers": [
+   {
+    "name": "_gemm_mha_v2_myl121_8",
+    "kernel": "_gemm_mha_v2_0x7842341d206b651ff46ad61c5571a2b2",
+    "type": "kgen",
+    "inputs": [
+     "Int8",
+     "Int8",
+     "Int8"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl230_27",
+    "kernel": "_gemm_mha_v2_0xbcc83b9c71cac6c9760db451c6ee631a",
+    "type": "kgen",
+    "inputs": [
+     "Int8",
+     "Int8",
+     "Int8"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl230_68",
+    "kernel": "_gemm_mha_v2_0x64d30231cdcf903d2859aa8081e8efd0",
+    "type": "kgen",
+    "inputs": [
+     "Int8",
+     "Int8",
+     "Int8"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl230_108",
+    "kernel": "_gemm_mha_v2_0x9e53affde1f7f81aca7c3ea2094e3839",
+    "type": "kgen",
+    "inputs": [
+     "Int8",
+     "Int8",
+     "Int8"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl230_148",
+    "kernel": "_gemm_mha_v2_0xe91e5be6522ab0f16a47930f62c92ee3",
+    "type": "kgen",
+    "inputs": [
+     "Int8",
+     "Int8",
+     "Int8"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   }
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_int8_tf32-on-trt10-encoder-decoder-nocoord-entropy-n500-b3_trt-build_20261217-204705",
+  "tensorrt": "10.16.1.11",
+  "layers": 423,
+  "layer_precision_summary": {
+   "layers": {
+    "unknown": 354,
+    "sync": 53,
+    "noop": 16
+   },
+   "tf32_kernels": 0
+  },
+  "mha_layers": [
+   {
+    "name": "_gemm_mha_v2_myl110_8",
+    "kernel": "_gemm_mha_v2_0x7842341d206b651ff46ad61c5571a2b2",
+    "type": "kgen",
+    "inputs": [
+     "Int8",
+     "Int8",
+     "Int8"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl221_27",
+    "kernel": "_gemm_mha_v2_0xbcc83b9c71cac6c9760db451c6ee631a",
+    "type": "kgen",
+    "inputs": [
+     "Int8",
+     "Int8",
+     "Int8"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl221_68",
+    "kernel": "_gemm_mha_v2_0x64d30231cdcf903d2859aa8081e8efd0",
+    "type": "kgen",
+    "inputs": [
+     "Int8",
+     "Int8",
+     "Int8"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl221_108",
+    "kernel": "_gemm_mha_v2_0x9e53affde1f7f81aca7c3ea2094e3839",
+    "type": "kgen",
+    "inputs": [
+     "Int8",
+     "Int8",
+     "Int8"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl221_148",
+    "kernel": "_gemm_mha_v2_0xe91e5be6522ab0f16a47930f62c92ee3",
+    "type": "kgen",
+    "inputs": [
+     "Int8",
+     "Int8",
+     "Int8"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   }
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_fp16_tf32-on-trt10-1920x1088-autocast-b1_trt-build_20261217-210219",
+  "tensorrt": "10.16.1.11",
+  "layers": 394,
+  "layer_precision_summary": {
+   "layers": {
+    "unknown": 320,
+    "sync": 53,
+    "noop": 21
+   },
+   "tf32_kernels": 1
+  },
+  "mha_layers": [
+   {
+    "name": "_gemm_mha_v2_myl192_28",
+    "kernel": "_gemm_mha_v2_0x7d283f49a9d47dc66ed725a766f1f0c9",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl192_69",
+    "kernel": "_gemm_mha_v2_0x7d283f49a9d47dc66ed725a766f1f0c9",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl192_107",
+    "kernel": "_gemm_mha_v2_0x7d283f49a9d47dc66ed725a766f1f0c9",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl192_145",
+    "kernel": "_gemm_mha_v2_0x7d283f49a9d47dc66ed725a766f1f0c9",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   }
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_fp16_tf32-on-trt10-1920x1088-autocast-b2_trt-build_20261217-210426",
+  "tensorrt": "10.16.1.11",
+  "layers": 398,
+  "layer_precision_summary": {
+   "layers": {
+    "unknown": 320,
+    "sync": 53,
+    "noop": 25
+   },
+   "tf32_kernels": 1
+  },
+  "mha_layers": [
+   {
+    "name": "_gemm_mha_v2_myl196_28",
+    "kernel": "_gemm_mha_v2_0x7d283f49a9d47dc66ed725a766f1f0c9",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl196_69",
+    "kernel": "_gemm_mha_v2_0x7d283f49a9d47dc66ed725a766f1f0c9",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl196_107",
+    "kernel": "_gemm_mha_v2_0x7d283f49a9d47dc66ed725a766f1f0c9",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl196_145",
+    "kernel": "_gemm_mha_v2_0x7d283f49a9d47dc66ed725a766f1f0c9",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   }
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_fp16_tf32-on-trt10-1920x1088-autocast-b3_trt-build_20261217-210635",
+  "tensorrt": "10.16.1.11",
+  "layers": 390,
+  "layer_precision_summary": {
+   "layers": {
+    "unknown": 320,
+    "sync": 53,
+    "noop": 17
+   },
+   "tf32_kernels": 1
+  },
+  "mha_layers": [
+   {
+    "name": "_gemm_mha_v2_myl188_28",
+    "kernel": "_gemm_mha_v2_0x7d283f49a9d47dc66ed725a766f1f0c9",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl188_69",
+    "kernel": "_gemm_mha_v2_0x7d283f49a9d47dc66ed725a766f1f0c9",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl188_107",
+    "kernel": "_gemm_mha_v2_0x7d283f49a9d47dc66ed725a766f1f0c9",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl188_145",
+    "kernel": "_gemm_mha_v2_0x7d283f49a9d47dc66ed725a766f1f0c9",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   }
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_int8_tf32-on-trt10-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-build_20261217-210831",
+  "tensorrt": "10.16.1.11",
+  "layers": 427,
+  "layer_precision_summary": {
+   "layers": {
+    "unknown": 357,
+    "sync": 53,
+    "noop": 17
+   },
+   "tf32_kernels": 0
+  },
+  "mha_layers": [
+   {
+    "name": "_gemm_mha_v2_myl113_9",
+    "kernel": "_gemm_mha_v2_0x1685315fa77c57c4bc41569a00151fed",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl222_29",
+    "kernel": "_gemm_mha_v2_0xbba538e4055ae64b19573527824deeb3",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl222_70",
+    "kernel": "_gemm_mha_v2_0x106a932869a1d0e92977d085231a32ab",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl222_110",
+    "kernel": "_gemm_mha_v2_0x4a91e2fc2952b3acc2e952786fba14e8",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl222_150",
+    "kernel": "_gemm_mha_v2_0xf9485f16249e35a1debbb21aef703205",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   }
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_int8_tf32-on-trt10-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b2_trt-build_20261217-211025",
+  "tensorrt": "10.16.1.11",
+  "layers": 418,
+  "layer_precision_summary": {
+   "layers": {
+    "unknown": 357,
+    "sync": 53,
+    "noop": 8
+   },
+   "tf32_kernels": 0
+  },
+  "mha_layers": [
+   {
+    "name": "_gemm_mha_v2_myl104_9",
+    "kernel": "_gemm_mha_v2_0x1685315fa77c57c4bc41569a00151fed",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl213_29",
+    "kernel": "_gemm_mha_v2_0xbba538e4055ae64b19573527824deeb3",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl213_70",
+    "kernel": "_gemm_mha_v2_0x106a932869a1d0e92977d085231a32ab",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl213_110",
+    "kernel": "_gemm_mha_v2_0x4a91e2fc2952b3acc2e952786fba14e8",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl213_150",
+    "kernel": "_gemm_mha_v2_0xf9485f16249e35a1debbb21aef703205",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   }
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_int8_tf32-on-trt10-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b3_trt-build_20261217-211224",
+  "tensorrt": "10.16.1.11",
+  "layers": 432,
+  "layer_precision_summary": {
+   "layers": {
+    "unknown": 357,
+    "sync": 53,
+    "noop": 22
+   },
+   "tf32_kernels": 0
+  },
+  "mha_layers": [
+   {
+    "name": "_gemm_mha_v2_myl118_9",
+    "kernel": "_gemm_mha_v2_0x1685315fa77c57c4bc41569a00151fed",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl227_29",
+    "kernel": "_gemm_mha_v2_0xbba538e4055ae64b19573527824deeb3",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl227_70",
+    "kernel": "_gemm_mha_v2_0x106a932869a1d0e92977d085231a32ab",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl227_110",
+    "kernel": "_gemm_mha_v2_0x4a91e2fc2952b3acc2e952786fba14e8",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl227_150",
+    "kernel": "_gemm_mha_v2_0xf9485f16249e35a1debbb21aef703205",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   }
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_int8_tf32-on-trt10-1920x1088-encoder-decoder-nocoord-entropy-n500-b1_trt-build_20261217-211419",
+  "tensorrt": "10.16.1.11",
+  "layers": 422,
+  "layer_precision_summary": {
+   "layers": {
+    "unknown": 355,
+    "sync": 53,
+    "noop": 14
+   },
+   "tf32_kernels": 0
+  },
+  "mha_layers": [
+   {
+    "name": "_gemm_mha_v2_myl108_9",
+    "kernel": "_gemm_mha_v2_0x1685315fa77c57c4bc41569a00151fed",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl217_29",
+    "kernel": "_gemm_mha_v2_0xc86473636d72eaf8c9e8c7a20a204d65",
+    "type": "kgen",
+    "inputs": [
+     "Int8",
+     "Int8",
+     "Int8"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl217_70",
+    "kernel": "_gemm_mha_v2_0xd6dbbb05f87c2cebd32f1cf47cbb35b4",
+    "type": "kgen",
+    "inputs": [
+     "Int8",
+     "Int8",
+     "Int8"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl217_110",
+    "kernel": "_gemm_mha_v2_0x98c8faa7658be6bee533d1863c280e9e",
+    "type": "kgen",
+    "inputs": [
+     "Int8",
+     "Int8",
+     "Int8"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl217_150",
+    "kernel": "_gemm_mha_v2_0xda1e80c926a04d08e351ad8750cd8edd",
+    "type": "kgen",
+    "inputs": [
+     "Int8",
+     "Int8",
+     "Int8"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   }
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_int8_tf32-on-trt10-1920x1088-encoder-decoder-nocoord-entropy-n500-b2_trt-build_20261217-211611",
+  "tensorrt": "10.16.1.11",
+  "layers": 420,
+  "layer_precision_summary": {
+   "layers": {
+    "unknown": 355,
+    "sync": 53,
+    "noop": 12
+   },
+   "tf32_kernels": 0
+  },
+  "mha_layers": [
+   {
+    "name": "_gemm_mha_v2_myl106_9",
+    "kernel": "_gemm_mha_v2_0x1685315fa77c57c4bc41569a00151fed",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl215_29",
+    "kernel": "_gemm_mha_v2_0xc86473636d72eaf8c9e8c7a20a204d65",
+    "type": "kgen",
+    "inputs": [
+     "Int8",
+     "Int8",
+     "Int8"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl215_70",
+    "kernel": "_gemm_mha_v2_0xd6dbbb05f87c2cebd32f1cf47cbb35b4",
+    "type": "kgen",
+    "inputs": [
+     "Int8",
+     "Int8",
+     "Int8"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl215_110",
+    "kernel": "_gemm_mha_v2_0x98c8faa7658be6bee533d1863c280e9e",
+    "type": "kgen",
+    "inputs": [
+     "Int8",
+     "Int8",
+     "Int8"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl215_150",
+    "kernel": "_gemm_mha_v2_0xda1e80c926a04d08e351ad8750cd8edd",
+    "type": "kgen",
+    "inputs": [
+     "Int8",
+     "Int8",
+     "Int8"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   }
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_int8_tf32-on-trt10-1920x1088-encoder-decoder-nocoord-entropy-n500-b3_trt-build_20261217-211810",
+  "tensorrt": "10.16.1.11",
+  "layers": 423,
+  "layer_precision_summary": {
+   "layers": {
+    "unknown": 357,
+    "sync": 53,
+    "noop": 13
+   },
+   "tf32_kernels": 0
+  },
+  "mha_layers": [
+   {
+    "name": "_gemm_mha_v2_myl109_9",
+    "kernel": "_gemm_mha_v2_0x1685315fa77c57c4bc41569a00151fed",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl218_29",
+    "kernel": "_gemm_mha_v2_0xc86473636d72eaf8c9e8c7a20a204d65",
+    "type": "kgen",
+    "inputs": [
+     "Int8",
+     "Int8",
+     "Int8"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl218_70",
+    "kernel": "_gemm_mha_v2_0xd6dbbb05f87c2cebd32f1cf47cbb35b4",
+    "type": "kgen",
+    "inputs": [
+     "Int8",
+     "Int8",
+     "Int8"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl218_110",
+    "kernel": "_gemm_mha_v2_0x98c8faa7658be6bee533d1863c280e9e",
+    "type": "kgen",
+    "inputs": [
+     "Int8",
+     "Int8",
+     "Int8"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl218_150",
+    "kernel": "_gemm_mha_v2_0xda1e80c926a04d08e351ad8750cd8edd",
+    "type": "kgen",
+    "inputs": [
+     "Int8",
+     "Int8",
+     "Int8"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   }
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_int8_tf32-on-encoder-decoder-nocoord-entropy-n500-b1_trt-build_20261217-212941",
+  "tensorrt": "11.5.0.63",
+  "layers": 422,
+  "layer_precision_summary": {
+   "layers": {
+    "Half": 142,
+    "Int8": 122,
+    "sync": 53,
+    "Half+Int8": 52,
+    "noop": 26,
+    "Float+Int8": 12,
+    "Float+Half+Int8": 8,
+    "Float+Half": 7
+   },
+   "tf32_kernels": 0
+  },
+  "mha_layers": [
+   {
+    "name": "_gemm_mha_v2_myl130_9",
+    "kernel": "_gemm_mha_v2_0x0d739a904c7cf899abe9afc4b153ce3d",
+    "type": "kgen",
+    "inputs": [
+     "Int8",
+     "Int8",
+     "Int8"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl215_28",
+    "kernel": "_gemm_mha_v2_0xc12606029fea5391d171246127634e36",
+    "type": "kgen",
+    "inputs": [
+     "Int8",
+     "Int8",
+     "Int8"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl215_70",
+    "kernel": "_gemm_mha_v2_0xaca9d35be88073dca18cc84356bc2640",
+    "type": "kgen",
+    "inputs": [
+     "Int8",
+     "Int8",
+     "Int8"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl215_111",
+    "kernel": "_gemm_mha_v2_0xf237afc217224760256df99756f50c1f",
+    "type": "kgen",
+    "inputs": [
+     "Int8",
+     "Int8",
+     "Int8"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl215_152",
+    "kernel": "_gemm_mha_v2_0xdcd3c619e3e9c99ce9af53316f9a4b7b",
+    "type": "kgen",
+    "inputs": [
+     "Int8",
+     "Int8",
+     "Int8"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   }
+  ]
+ },
+ {
+  "build_run_id": "D1_dfine-m_fp16_tf32-on-autocast_trt-build_20261216-084515",
+  "tensorrt": "11.5.0.63",
+  "layers": 427,
+  "layer_precision_summary": {
+   "layers": {
+    "Half": 310,
+    "sync": 51,
+    "noop": 45,
+    "Float+Half": 19,
+    "Float": 2
+   },
+   "tf32_kernels": 1
+  },
+  "mha_layers": [
+   {
+    "name": "_gemm_mha_v2_myl232_22",
+    "kernel": "_gemm_mha_v2_0xb0aec1da48280fca54c54c46b15ecf39",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl232_62",
+    "kernel": "_gemm_mha_v2_0xb0aec1da48280fca54c54c46b15ecf39",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl232_100",
+    "kernel": "_gemm_mha_v2_0xb0aec1da48280fca54c54c46b15ecf39",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl232_138",
+    "kernel": "_gemm_mha_v2_0xb0aec1da48280fca54c54c46b15ecf39",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   }
+  ]
+ },
+ {
+  "build_run_id": "D1b_dfine-m_fp16_tf32-on-autocast-wsl2-b1_trt-build_20261216-194555",
+  "tensorrt": "11.5.0.63",
+  "layers": 402,
+  "layer_precision_summary": {
+   "layers": {
+    "Half": 304,
+    "sync": 51,
+    "noop": 28,
+    "Float+Half": 17,
+    "Float": 2
+   },
+   "tf32_kernels": 1
+  },
+  "mha_layers": [
+   {
+    "name": "_gemm_mha_v2_myl207_22",
+    "kernel": "_gemm_mha_v2_0xb0aec1da48280fca54c54c46b15ecf39",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl207_63",
+    "kernel": "_gemm_mha_v2_0xb0aec1da48280fca54c54c46b15ecf39",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl207_101",
+    "kernel": "_gemm_mha_v2_0xb0aec1da48280fca54c54c46b15ecf39",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl207_139",
+    "kernel": "_gemm_mha_v2_0xb0aec1da48280fca54c54c46b15ecf39",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   }
+  ]
+ },
+ {
+  "build_run_id": "D1b_dfine-m_fp16_tf32-on-autocast-wsl2-b2_trt-build_20261216-194740",
+  "tensorrt": "11.5.0.63",
+  "layers": 409,
+  "layer_precision_summary": {
+   "layers": {
+    "Half": 305,
+    "sync": 51,
+    "noop": 32,
+    "Float+Half": 19,
+    "Float": 2
+   },
+   "tf32_kernels": 1
+  },
+  "mha_layers": [
+   {
+    "name": "_gemm_mha_v2_myl214_22",
+    "kernel": "_gemm_mha_v2_0xb0aec1da48280fca54c54c46b15ecf39",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl214_62",
+    "kernel": "_gemm_mha_v2_0xb0aec1da48280fca54c54c46b15ecf39",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl214_100",
+    "kernel": "_gemm_mha_v2_0xb0aec1da48280fca54c54c46b15ecf39",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl214_138",
+    "kernel": "_gemm_mha_v2_0xb0aec1da48280fca54c54c46b15ecf39",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   }
+  ]
+ },
+ {
+  "build_run_id": "D2_kademeli_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-build_20261216-223540",
+  "tensorrt": "11.5.0.63",
+  "layers": 417,
+  "layer_precision_summary": {
+   "layers": {
+    "Half": 147,
+    "Int8": 102,
+    "Half+Int8": 67,
+    "sync": 49,
+    "noop": 25,
+    "Float+Int8": 12,
+    "Float+Half+Int8": 8,
+    "Float+Half": 7
+   },
+   "tf32_kernels": 0
+  },
+  "mha_layers": [
+   {
+    "name": "_gemm_mha_v2_myl129_5",
+    "kernel": "_gemm_mha_v2_0x538de1db878f09b769176aa16dcd66fd",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl214_28",
+    "kernel": "_gemm_mha_v2_0xb655f6adfc0f74d456d5b75543e5229a",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl214_70",
+    "kernel": "_gemm_mha_v2_0xb707decd583c7be4b07b1a73ea3ced1a",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl214_111",
+    "kernel": "_gemm_mha_v2_0xdc351d2f59d23d39bfcc4295a363edaa",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl214_152",
+    "kernel": "_gemm_mha_v2_0xb977ec7dbb696f7a52c2872ea129ae9e",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   }
+  ]
+ },
+ {
+  "build_run_id": "D2_kademeli_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b2_trt-build_20261216-223900",
+  "tensorrt": "11.5.0.63",
+  "layers": 420,
+  "layer_precision_summary": {
+   "layers": {
+    "Half": 149,
+    "Int8": 102,
+    "Half+Int8": 67,
+    "sync": 49,
+    "noop": 26,
+    "Float+Int8": 12,
+    "Float+Half+Int8": 8,
+    "Float+Half": 7
+   },
+   "tf32_kernels": 0
+  },
+  "mha_layers": [
+   {
+    "name": "_gemm_mha_v2_myl132_5",
+    "kernel": "_gemm_mha_v2_0x538de1db878f09b769176aa16dcd66fd",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl217_28",
+    "kernel": "_gemm_mha_v2_0xb655f6adfc0f74d456d5b75543e5229a",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl217_70",
+    "kernel": "_gemm_mha_v2_0xb707decd583c7be4b07b1a73ea3ced1a",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl217_111",
+    "kernel": "_gemm_mha_v2_0xdc351d2f59d23d39bfcc4295a363edaa",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl217_152",
+    "kernel": "_gemm_mha_v2_0xb977ec7dbb696f7a52c2872ea129ae9e",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   }
+  ]
+ },
+ {
+  "build_run_id": "D2_kademeli_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b3_trt-build_20261216-224045",
+  "tensorrt": "11.5.0.63",
+  "layers": 414,
+  "layer_precision_summary": {
+   "layers": {
+    "Half": 144,
+    "Int8": 102,
+    "Half+Int8": 67,
+    "sync": 49,
+    "noop": 25,
+    "Float+Int8": 12,
+    "Float+Half+Int8": 8,
+    "Float+Half": 7
+   },
+   "tf32_kernels": 0
+  },
+  "mha_layers": [
+   {
+    "name": "_gemm_mha_v2_myl126_5",
+    "kernel": "_gemm_mha_v2_0x538de1db878f09b769176aa16dcd66fd",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl211_28",
+    "kernel": "_gemm_mha_v2_0xb655f6adfc0f74d456d5b75543e5229a",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl211_70",
+    "kernel": "_gemm_mha_v2_0xb707decd583c7be4b07b1a73ea3ced1a",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl211_111",
+    "kernel": "_gemm_mha_v2_0xdc351d2f59d23d39bfcc4295a363edaa",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl211_152",
+    "kernel": "_gemm_mha_v2_0xb977ec7dbb696f7a52c2872ea129ae9e",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   }
+  ]
+ },
+ {
+  "build_run_id": "D2b_dfine-m_fp16_tf32-on-1920x1088-autocast-b1_trt-build_20261217-015713",
+  "tensorrt": "11.5.0.63",
+  "layers": 396,
+  "layer_precision_summary": {
+   "layers": {
+    "Half": 301,
+    "sync": 53,
+    "noop": 23,
+    "Float+Half": 17,
+    "Float": 2
+   },
+   "tf32_kernels": 1
+  },
+  "mha_layers": [
+   {
+    "name": "_gemm_mha_v2_myl194_28",
+    "kernel": "_gemm_mha_v2_0xb0aec1da48280fca54c54c46b15ecf39",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl194_69",
+    "kernel": "_gemm_mha_v2_0xb0aec1da48280fca54c54c46b15ecf39",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl194_107",
+    "kernel": "_gemm_mha_v2_0xb0aec1da48280fca54c54c46b15ecf39",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl194_145",
+    "kernel": "_gemm_mha_v2_0xb0aec1da48280fca54c54c46b15ecf39",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   }
+  ]
+ },
+ {
+  "build_run_id": "D2b_dfine-m_int8_tf32-on-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-build_20261217-022943",
+  "tensorrt": "11.5.0.63",
+  "layers": 406,
+  "layer_precision_summary": {
+   "layers": {
+    "Half": 143,
+    "Int8": 103,
+    "Half+Int8": 67,
+    "sync": 49,
+    "noop": 17,
+    "Float+Int8": 12,
+    "Float+Half+Int8": 8,
+    "Float+Half": 7
+   },
+   "tf32_kernels": 0
+  },
+  "mha_layers": [
+   {
+    "name": "_gemm_mha_v2_myl115_6",
+    "kernel": "_gemm_mha_v2_0x95558b435092b045b7fe7a7c4bf9cd39",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl200_30",
+    "kernel": "_gemm_mha_v2_0x9c94cae40cd8fca3e118cdfc9dad7dd0",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl200_72",
+    "kernel": "_gemm_mha_v2_0x27a18274fb6fafeff4bc3402406405fb",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl200_113",
+    "kernel": "_gemm_mha_v2_0x908f999ff874dcd3ee29c48655f5df89",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl200_154",
+    "kernel": "_gemm_mha_v2_0x6e99634a77ee5938a08fdb0099f569a6",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   }
+  ]
+ },
+ {
+  "build_run_id": "D2b_dfine-m_fp16_tf32-on-1920x1088-autocast-b2_trt-build_20261217-024100",
+  "tensorrt": "11.5.0.63",
+  "layers": 405,
+  "layer_precision_summary": {
+   "layers": {
+    "Half": 302,
+    "sync": 53,
+    "noop": 31,
+    "Float+Half": 17,
+    "Float": 2
+   },
+   "tf32_kernels": 1
+  },
+  "mha_layers": [
+   {
+    "name": "_gemm_mha_v2_myl203_28",
+    "kernel": "_gemm_mha_v2_0xb0aec1da48280fca54c54c46b15ecf39",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl203_69",
+    "kernel": "_gemm_mha_v2_0xb0aec1da48280fca54c54c46b15ecf39",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl203_107",
+    "kernel": "_gemm_mha_v2_0xb0aec1da48280fca54c54c46b15ecf39",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl203_145",
+    "kernel": "_gemm_mha_v2_0xb0aec1da48280fca54c54c46b15ecf39",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   }
+  ]
+ },
+ {
+  "build_run_id": "D2b_dfine-m_int8_tf32-on-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b2_trt-build_20261217-024318",
+  "tensorrt": "11.5.0.63",
+  "layers": 412,
+  "layer_precision_summary": {
+   "layers": {
+    "Half": 141,
+    "Int8": 103,
+    "Half+Int8": 67,
+    "sync": 49,
+    "noop": 25,
+    "Float+Int8": 12,
+    "Float+Half+Int8": 8,
+    "Float+Half": 7
+   },
+   "tf32_kernels": 0
+  },
+  "mha_layers": [
+   {
+    "name": "_gemm_mha_v2_myl121_6",
+    "kernel": "_gemm_mha_v2_0x95558b435092b045b7fe7a7c4bf9cd39",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl206_30",
+    "kernel": "_gemm_mha_v2_0x9c94cae40cd8fca3e118cdfc9dad7dd0",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl206_72",
+    "kernel": "_gemm_mha_v2_0x27a18274fb6fafeff4bc3402406405fb",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl206_113",
+    "kernel": "_gemm_mha_v2_0x908f999ff874dcd3ee29c48655f5df89",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl206_154",
+    "kernel": "_gemm_mha_v2_0x6e99634a77ee5938a08fdb0099f569a6",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   }
+  ]
+ },
+ {
+  "build_run_id": "D2b_dfine-m_fp16_tf32-on-1920x1088-autocast-b3_trt-build_20261217-024653",
+  "tensorrt": "11.5.0.63",
+  "layers": 404,
+  "layer_precision_summary": {
+   "layers": {
+    "Half": 301,
+    "sync": 53,
+    "noop": 31,
+    "Float+Half": 17,
+    "Float": 2
+   },
+   "tf32_kernels": 1
+  },
+  "mha_layers": [
+   {
+    "name": "_gemm_mha_v2_myl202_28",
+    "kernel": "_gemm_mha_v2_0xb0aec1da48280fca54c54c46b15ecf39",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl202_69",
+    "kernel": "_gemm_mha_v2_0xb0aec1da48280fca54c54c46b15ecf39",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl202_107",
+    "kernel": "_gemm_mha_v2_0xb0aec1da48280fca54c54c46b15ecf39",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl202_145",
+    "kernel": "_gemm_mha_v2_0xb0aec1da48280fca54c54c46b15ecf39",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Half"
+    ]
+   }
+  ]
+ },
+ {
+  "build_run_id": "D2b_dfine-m_int8_tf32-on-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b3_trt-build_20261217-024911",
+  "tensorrt": "11.5.0.63",
+  "layers": 410,
+  "layer_precision_summary": {
+   "layers": {
+    "Half": 141,
+    "Int8": 103,
+    "Half+Int8": 67,
+    "sync": 49,
+    "noop": 23,
+    "Float+Int8": 12,
+    "Float+Half+Int8": 8,
+    "Float+Half": 7
+   },
+   "tf32_kernels": 0
+  },
+  "mha_layers": [
+   {
+    "name": "_gemm_mha_v2_myl119_6",
+    "kernel": "_gemm_mha_v2_0x95558b435092b045b7fe7a7c4bf9cd39",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl204_30",
+    "kernel": "_gemm_mha_v2_0x9c94cae40cd8fca3e118cdfc9dad7dd0",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl204_72",
+    "kernel": "_gemm_mha_v2_0x27a18274fb6fafeff4bc3402406405fb",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl204_113",
+    "kernel": "_gemm_mha_v2_0x908f999ff874dcd3ee29c48655f5df89",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   },
+   {
+    "name": "_gemm_mha_v2_myl204_154",
+    "kernel": "_gemm_mha_v2_0x6e99634a77ee5938a08fdb0099f569a6",
+    "type": "kgen",
+    "inputs": [
+     "Half",
+     "Half",
+     "Half"
+    ],
+    "outputs": [
+     "Int8"
+    ]
+   }
+  ]
+ }
+]
