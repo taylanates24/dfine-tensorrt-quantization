@@ -1,0 +1,8 @@
+# conda create -p ./.condaenv-yolo, conda-forge only. Pip packages are pinned in requirements-yolo.lock.
+# Separate from ./.condaenv, because Ultralytics has its own dependencies (for example faster-coco-eval>=1.6.7).
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11.9
+  - pip

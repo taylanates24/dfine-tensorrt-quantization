@@ -1,0 +1,53 @@
+{
+ "python": "3.11.9",
+ "ultralytics": "8.4.242",
+ "ultralytics_license": "AGPL-3.0",
+ "ultralytics_at_least_8.4.217": true,
+ "modelopt_quantize_arguments": [
+  "quantize_mode",
+  "calibration_data",
+  "calibration_eps",
+  "nodes_to_exclude",
+  "output_path",
+  "high_precision_dtype",
+  null
+ ],
+ "weights": {
+  "file": "data/weights/yolo26m.pt",
+  "bytes": 44255705,
+  "sha256": "401cea9ab23ad19246ff7744859816bc599f350e93c9dd30367b6f0a0745d0b7",
+  "matches_release_digest": true
+ },
+ "class_id_map_equals_pipeline_COCO_IDS": true,
+ "class_names_differing_from_annotations": {},
+ "val_images_listed": 5000,
+ "val_label_files": 4952,
+ "max_boxes_per_val_image": 62,
+ "main_versions": {
+  "torch": {
+   "main": "2.15.0",
+   "yolo": "2.15.0"
+  },
+  "torchvision": {
+   "main": "0.29.2",
+   "yolo": "0.29.2"
+  },
+  "tensorrt": {
+   "main": "11.5.0.63",
+   "yolo": "11.5.0.63"
+  },
+  "numpy": {
+   "main": "2.4.6",
+   "yolo": "2.4.6"
+  },
+  "pycocotools": {
+   "main": "2.0.11",
+   "yolo": "2.0.11"
+  },
+  "faster-coco-eval": {
+   "main": "1.6.6",
+   "yolo": "1.8.1"
+  }
+ },
+ "packages": 65
+}
