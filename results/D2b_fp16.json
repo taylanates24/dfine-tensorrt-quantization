@@ -1,0 +1,11 @@
+{
+ "date": "2026-12-17T01:47:52+03:00",
+ "file": "engines/D2b/dfine-m_1920x1088_fp16.onnx",
+ "sha256": "ae0138700b96dff08898fbb24d21880d5fa42682375948fe88b8fb06a1cf5b77",
+ "fp32_nodes_from": "results/autocast_D1.json",
+ "fp32_nodes": 73,
+ "names_not_in_this_graph": [],
+ "precision_differs_from_640": [],
+ "only_in_640": [],
+ "only_here": []
+}
