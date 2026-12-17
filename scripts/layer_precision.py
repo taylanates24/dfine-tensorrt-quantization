@@ -12,16 +12,27 @@ With --profile, IProfiler times are added, with each class's share of the time.
 
 import argparse
 import json
+import re
 from collections import Counter, defaultdict
 
 from common import LAYERS_DIR
 
 
 INDEX_TYPES = ("Int64", "Int32", "Bool", "UInt8")
+TYPE_WORDS = {"half": "Half", "fp16": "Half", "float": "Float", "fp32": "Float", "int8": "Int8", "int32": "Int32",
+              "int64": "Int64", "bool": "Bool", "uint8": "UInt8", "bfloat16": "BFloat16", "bf16": "BFloat16"}
 
 
 def tensor_type(t):
-    return t.get("Datatype") or "unknown"
+    """TensorRT 11 writes the type to "Datatype"; TensorRT 10 writes "Format/Datatype", which can also name the format,
+    e.g. "Channel major FP16 format where channel % 8 == 0" (D2yan, reports/D2yan_2026-12-17.md)."""
+    if t.get("Datatype"):
+        return t["Datatype"]
+    value = t.get("Format/Datatype") or ""
+    for word in re.findall(r"[A-Za-z0-9]+", value):
+        if word.lower() in TYPE_WORDS:
+            return TYPE_WORDS[word.lower()]
+    return f"unknown({value})" if value else "unknown"
 
 
 def layer_precision(layer):
