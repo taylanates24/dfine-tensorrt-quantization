@@ -233,15 +233,9 @@ def evaluate(args):
 
 
 def ort(args):
-    """d2_diag.py in this process. D5 gave eval_coco.ValSet the arguments load and prepare, and d2_diag.py still calls it
-    with the COCO object only, so ValSet is given D-FINE's load and pre-processing here (model_functions of pipeline.py:
-    the decoded RGB image, pipeline.preprocess, the original size), the steps d2_diag.py used before D5."""
+    """d2_diag.py in this process. The run of 2026-12-17 gave eval_coco.ValSet D-FINE's load and pre-processing here,
+    as d2_diag.py did not yet after D5; fix/d2-diag-valset moved that into d2_diag.py itself."""
     import d2_diag
-    import eval_coco
-    import pipeline
-
-    load, prepare, _ = pipeline.model_functions(pipeline.model_spec("dfine-m"), eval_coco)
-    d2_diag.ValSet = lambda coco: eval_coco.ValSet(coco, load, prepare)
     sys.argv = ["d2_diag.py", MODELS[args.config][640][0], "--backend", "ort", "--label", "onnxruntime",
                 "--out", str(RESULTS_DIR / f"{EXPERIMENT}_ort.jsonl")]
     d2_diag.main()
