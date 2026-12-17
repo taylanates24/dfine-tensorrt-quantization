@@ -20,6 +20,12 @@ in that session (Taylan's decisions of 2026-12-17).
 Each INT8 recipe also gets its 1088x1920 configuration at 640x640 (d5_derive.py, attention MatMuls without Q/DQ, no new
 calibration): build 1 and its 640x640 mAP in TensorRT and in ONNX Runtime, no latency (Taylan's decision of 2026-12-17).
   ort       ONNX Runtime CPU eval of 5000 images: not measured, the plan says so
+  attn      TensorRT against ONNX Runtime CPU on 100 images, after the builds of every engine: not measured
+Every engine, both sizes, the derived ones included, is checked against ONNX Runtime on build 1 before it is evaluated
+(d5_attncheck.py, Taylan's decision of 2026-12-17 after NV's finding); the plan stops at a configuration whose detections
+differ by more than 5%.
+Latency rows also give model-only with a CUDA Graph, an extra column next to model-only, once feature/latency-cuda-graph is
+merged into master and master into this branch (Taylan's decision of 2026-12-17).
 """
 
 import argparse
@@ -79,11 +85,14 @@ def main():
         for size, b in (("640", b640), ("1920", b1920)):
             for c in configs:
                 out.append(("GPU", f"d5_run.py build --config {c} --size {size}", "3 builds, locked clock" + note, 3 * b[PRECISION[c]]))
+                out.append(("GPU*", f"d5_run.py attn --config {c} --size {size}",
+                            "build 1 against ONNX Runtime CPU, 100 images, mha kernels; stops above 5%" + note, None))
         for c in configs:
             out.append(("GPU", f"d5_run.py eval --config {c} --size 640", "build 1, val2017 5000" + note, eval_s))
         for size, t in (("640", lat640), ("1920", lat1920)):
             for c in configs:
-                out.append(("GPU", f"d5_run.py latency --config {c} --size {size} --index 1..3", "3 builds x 3 repeats x 1000" + note, 3 * t))
+                out.append(("GPU", f"d5_run.py latency --config {c} --size {size} --index 1..3",
+                            "3 builds x 3 repeats x 1000, model-only also with a CUDA Graph" + note, 3 * t))
         return out
 
     done = [("CPU", "d5_export.py, d5_exclusions.py", "ONNX export and checks, both sizes (done)", None),
@@ -95,6 +104,8 @@ def main():
     def derived(recipe, note=""):
         return [("CPU", f"d5_derive.py --variant {recipe}", "1088x1920 INT8 configuration at 640x640, no new calibration" + note, None),
                 ("GPU", f"d5_run.py build --config int8-{recipe}-attnfp16 --size 640", "build 1 only, locked clock" + note, b640["int8"]),
+                ("GPU*", f"d5_run.py attn --config int8-{recipe}-attnfp16 --size 640",
+                 "build 1 against ONNX Runtime CPU, 100 images, mha kernels; stops above 5%" + note, None),
                 ("GPU", f"d5_run.py eval --config int8-{recipe}-attnfp16 --size 640", "build 1, val2017 5000" + note, eval_s),
                 ("CPU*", f"d5_run.py ort --config int8-{recipe}-attnfp16 --size 640", "ONNX Runtime CPU, val2017 5000, under the lock" + note, None)]
 
@@ -111,7 +122,7 @@ def main():
     for size, t in (("640", lat640), ("1920", lat1920)):
         for c in ("fp16", "int8-ultralytics"):
             night.append(("GPU", f"d5_run.py latency --config {c} --size {size} --index 1..3",
-                          "3 builds x 3 repeats x 1000, overnight" + (", again, same session as int8-ultralytics" if c == "fp16" else ""), 3 * t))
+                          "3 builds x 3 repeats x 1000, model-only also with a CUDA Graph, overnight" + (", again, same session as int8-ultralytics" if c == "fp16" else ""), 3 * t))
 
     print("| # | Blok | Kaynak | Komut | Ne | Süre (dk) |")
     print("|---:|---|---|---|---|---:|")

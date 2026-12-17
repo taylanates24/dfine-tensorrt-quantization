@@ -2,6 +2,9 @@
 run it under scripts/gpu_run.sh. --dry-run prints the shared script's command and stops.
 
   build    build_trt.py, 3 builds at the locked clock (main environment)
+  attn     d5_attncheck.py on build 1 (.condaenv-yolo): TensorRT against ONNX Runtime on 100 fixed val2017 images, D2's
+           detection table, and the fused attention kernels of the layer dump. Exits with status 3, and so stops the
+           plan, if more than 5% of the detections do not match (Taylan's decision of 2026-12-17, after NV).
   eval     eval_coco.py --model yolo26m on build 1, COCO val2017 at 640x640 only (.condaenv-yolo, OpenCV)
   latency  latency.py --model yolo26m, clock locked at 2505 MHz (.condaenv-yolo). At 1088x1920 the shared scripts get
            this size's pre-processing while they run (d5_yolo.use_size), as d2b_run.py does for D-FINE.
@@ -110,6 +113,11 @@ def latency(args):
     run(cmd, args, yolo_env())
 
 
+def attn(args):
+    derived_640(args)
+    run([PY_YOLO, "scripts/d5_attncheck.py", "--config", args.config, "--size", args.size], args, yolo_env())
+
+
 def ort(args):
     if args.size != "640":
         raise SystemExit("accuracy is measured at 640x640 only")
@@ -165,13 +173,13 @@ def main():
         size = sys.argv[sys.argv.index("--size") + 1]
         return latency_inprocess(size, sys.argv[sys.argv.index("--") + 1:])
     p = argparse.ArgumentParser()
-    p.add_argument("step", choices=["build", "eval", "latency", "ort"])
+    p.add_argument("step", choices=["build", "attn", "eval", "latency", "ort"])
     p.add_argument("--config", choices=list(CONFIGS), required=True)
     p.add_argument("--size", choices=list(SIZES), required=True)
     p.add_argument("--index", type=int, default=1, choices=[1, 2, 3], help="build for eval and latency")
     p.add_argument("--dry-run", action="store_true")
     args = p.parse_args()
-    {"build": build, "eval": evaluate, "latency": latency, "ort": ort}[args.step](args)
+    {"build": build, "attn": attn, "eval": evaluate, "latency": latency, "ort": ort}[args.step](args)
 
 
 if __name__ == "__main__":
