@@ -1,0 +1,5 @@
+TensorRT case: tokens 400, heads 8, head dim 32, batch 1, Q/DQ 'all', value proj, key input (23 ONNX nodes), builder optimization level 3, seed 0
+ONNX Runtime vs NumPy: 0.0035
+build 1: error vs NumPy 0.0270, vs ONNX Runtime 0.0270, vs mixed-layout attention 1.4100  ok  fused attention kernel: _gemm_mha_v2_0x7dc300a33bdd794903ea541fd5e57cfb
+build 2: error vs NumPy 0.0270, vs ONNX Runtime 0.0270, vs mixed-layout attention 1.4100  ok  fused attention kernel: _gemm_mha_v2_0x7dc300a33bdd794903ea541fd5e57cfb
+build 3: error vs NumPy 0.0270, vs ONNX Runtime 0.0270, vs mixed-layout attention 1.4100  ok  fused attention kernel: _gemm_mha_v2_0x7dc300a33bdd794903ea541fd5e57cfb

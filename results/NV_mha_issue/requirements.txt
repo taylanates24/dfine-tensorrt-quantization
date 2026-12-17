@@ -1,0 +1,6 @@
+# Versions the reproducer was run with (TensorRT 11.5 environment). nv_mha_repro.py needs only these packages.
+tensorrt-cu13==11.5.0.63
+onnx==1.21.0
+onnxruntime==1.30.0
+numpy==2.4.6
+cuda-bindings==13.5.1
