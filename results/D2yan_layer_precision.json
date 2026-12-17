@@ -1,0 +1,573 @@
+[
+ {
+  "build_run_id": "D2yan_dfine-m_fp16_tf32-on-trt10-autocast-b1_trt-build_20261217-203401",
+  "tensorrt": "10.16.1.11",
+  "row_summary": {
+   "layers": {
+    "unknown": 322,
+    "sync": 51,
+    "noop": 12
+   },
+   "tf32_kernels": 0
+  },
+  "summary": {
+   "layers": {
+    "Half": 303,
+    "sync": 51,
+    "Float+Half": 17,
+    "noop": 12,
+    "Float": 2
+   },
+   "tf32_kernels": 0
+  },
+  "type_values": [
+   "Float",
+   "Half",
+   "Int32"
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_fp16_tf32-on-trt10-autocast-b2_trt-build_20261217-203552",
+  "tensorrt": "10.16.1.11",
+  "row_summary": {
+   "layers": {
+    "unknown": 323,
+    "sync": 51,
+    "noop": 41
+   },
+   "tf32_kernels": 1
+  },
+  "summary": {
+   "layers": {
+    "Half": 302,
+    "sync": 51,
+    "noop": 41,
+    "Float+Half": 19,
+    "Float": 2
+   },
+   "tf32_kernels": 1
+  },
+  "type_values": [
+   "Float",
+   "Half",
+   "Int32"
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_fp16_tf32-on-trt10-autocast-b3_trt-build_20261217-203740",
+  "tensorrt": "10.16.1.11",
+  "row_summary": {
+   "layers": {
+    "unknown": 323,
+    "sync": 51,
+    "noop": 20
+   },
+   "tf32_kernels": 1
+  },
+  "summary": {
+   "layers": {
+    "Half": 302,
+    "sync": 51,
+    "noop": 20,
+    "Float+Half": 19,
+    "Float": 2
+   },
+   "tf32_kernels": 1
+  },
+  "type_values": [
+   "Float",
+   "Half",
+   "Int32"
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_int8_tf32-on-trt10-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-build_20261217-203916",
+  "tensorrt": "10.16.1.11",
+  "row_summary": {
+   "layers": {
+    "unknown": 353,
+    "sync": 53,
+    "noop": 14
+   },
+   "tf32_kernels": 0
+  },
+  "summary": {
+   "layers": {
+    "Half": 133,
+    "Int8": 126,
+    "Half+Int8": 67,
+    "sync": 53,
+    "noop": 14,
+    "Float+Int8": 12,
+    "Float+Half+Int8": 8,
+    "Float+Half": 7
+   },
+   "tf32_kernels": 0
+  },
+  "type_values": [
+   "Float",
+   "Half",
+   "Int32",
+   "Int8"
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_int8_tf32-on-trt10-encoder-decoder-noattn-nocoord-entropy-n500-b2_trt-build_20261217-204053",
+  "tensorrt": "10.16.1.11",
+  "row_summary": {
+   "layers": {
+    "unknown": 357,
+    "sync": 53,
+    "noop": 14
+   },
+   "tf32_kernels": 0
+  },
+  "summary": {
+   "layers": {
+    "Half": 137,
+    "Int8": 126,
+    "Half+Int8": 67,
+    "sync": 53,
+    "noop": 14,
+    "Float+Int8": 12,
+    "Float+Half+Int8": 8,
+    "Float+Half": 7
+   },
+   "tf32_kernels": 0
+  },
+  "type_values": [
+   "Float",
+   "Half",
+   "Int32",
+   "Int8"
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_int8_tf32-on-trt10-encoder-decoder-noattn-nocoord-entropy-n500-b3_trt-build_20261217-204227",
+  "tensorrt": "10.16.1.11",
+  "row_summary": {
+   "layers": {
+    "unknown": 354,
+    "sync": 53,
+    "noop": 19
+   },
+   "tf32_kernels": 0
+  },
+  "summary": {
+   "layers": {
+    "Half": 134,
+    "Int8": 126,
+    "Half+Int8": 67,
+    "sync": 53,
+    "noop": 19,
+    "Float+Int8": 12,
+    "Float+Half+Int8": 8,
+    "Float+Half": 7
+   },
+   "tf32_kernels": 0
+  },
+  "type_values": [
+   "Float",
+   "Half",
+   "Int32",
+   "Int8"
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_int8_tf32-on-trt10-encoder-decoder-nocoord-entropy-n500-b1_trt-build_20261217-204402",
+  "tensorrt": "10.16.1.11",
+  "row_summary": {
+   "layers": {
+    "unknown": 360,
+    "sync": 53,
+    "noop": 16
+   },
+   "tf32_kernels": 0
+  },
+  "summary": {
+   "layers": {
+    "Int8": 141,
+    "Half": 140,
+    "sync": 53,
+    "Half+Int8": 52,
+    "noop": 16,
+    "Float+Int8": 12,
+    "Float+Half+Int8": 8,
+    "Float+Half": 7
+   },
+   "tf32_kernels": 0
+  },
+  "type_values": [
+   "Float",
+   "Half",
+   "Int32",
+   "Int8"
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_int8_tf32-on-trt10-encoder-decoder-nocoord-entropy-n500-b2_trt-build_20261217-204534",
+  "tensorrt": "10.16.1.11",
+  "row_summary": {
+   "layers": {
+    "unknown": 358,
+    "sync": 53,
+    "noop": 21
+   },
+   "tf32_kernels": 0
+  },
+  "summary": {
+   "layers": {
+    "Int8": 141,
+    "Half": 138,
+    "sync": 53,
+    "Half+Int8": 52,
+    "noop": 21,
+    "Float+Int8": 12,
+    "Float+Half+Int8": 8,
+    "Float+Half": 7
+   },
+   "tf32_kernels": 0
+  },
+  "type_values": [
+   "Float",
+   "Half",
+   "Int32",
+   "Int8"
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_int8_tf32-on-trt10-encoder-decoder-nocoord-entropy-n500-b3_trt-build_20261217-204705",
+  "tensorrt": "10.16.1.11",
+  "row_summary": {
+   "layers": {
+    "unknown": 354,
+    "sync": 53,
+    "noop": 16
+   },
+   "tf32_kernels": 0
+  },
+  "summary": {
+   "layers": {
+    "Int8": 143,
+    "Half": 132,
+    "sync": 53,
+    "Half+Int8": 52,
+    "noop": 16,
+    "Float+Int8": 12,
+    "Float+Half+Int8": 8,
+    "Float+Half": 7
+   },
+   "tf32_kernels": 0
+  },
+  "type_values": [
+   "Float",
+   "Half",
+   "Int32",
+   "Int8"
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_fp16_tf32-on-trt10-1920x1088-autocast-b1_trt-build_20261217-210219",
+  "tensorrt": "10.16.1.11",
+  "row_summary": {
+   "layers": {
+    "unknown": 320,
+    "sync": 53,
+    "noop": 21
+   },
+   "tf32_kernels": 1
+  },
+  "summary": {
+   "layers": {
+    "Half": 301,
+    "sync": 53,
+    "noop": 21,
+    "Float+Half": 17,
+    "Float": 2
+   },
+   "tf32_kernels": 1
+  },
+  "type_values": [
+   "Float",
+   "Half",
+   "Int32"
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_fp16_tf32-on-trt10-1920x1088-autocast-b2_trt-build_20261217-210426",
+  "tensorrt": "10.16.1.11",
+  "row_summary": {
+   "layers": {
+    "unknown": 320,
+    "sync": 53,
+    "noop": 25
+   },
+   "tf32_kernels": 1
+  },
+  "summary": {
+   "layers": {
+    "Half": 301,
+    "sync": 53,
+    "noop": 25,
+    "Float+Half": 17,
+    "Float": 2
+   },
+   "tf32_kernels": 1
+  },
+  "type_values": [
+   "Float",
+   "Half",
+   "Int32"
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_fp16_tf32-on-trt10-1920x1088-autocast-b3_trt-build_20261217-210635",
+  "tensorrt": "10.16.1.11",
+  "row_summary": {
+   "layers": {
+    "unknown": 320,
+    "sync": 53,
+    "noop": 17
+   },
+   "tf32_kernels": 1
+  },
+  "summary": {
+   "layers": {
+    "Half": 301,
+    "sync": 53,
+    "Float+Half": 17,
+    "noop": 17,
+    "Float": 2
+   },
+   "tf32_kernels": 1
+  },
+  "type_values": [
+   "Float",
+   "Half",
+   "Int32"
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_int8_tf32-on-trt10-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-build_20261217-210831",
+  "tensorrt": "10.16.1.11",
+  "row_summary": {
+   "layers": {
+    "unknown": 357,
+    "sync": 53,
+    "noop": 17
+   },
+   "tf32_kernels": 0
+  },
+  "summary": {
+   "layers": {
+    "Half": 136,
+    "Int8": 127,
+    "Half+Int8": 67,
+    "sync": 53,
+    "noop": 17,
+    "Float+Int8": 12,
+    "Float+Half+Int8": 8,
+    "Float+Half": 7
+   },
+   "tf32_kernels": 0
+  },
+  "type_values": [
+   "Float",
+   "Half",
+   "Int32",
+   "Int8"
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_int8_tf32-on-trt10-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b2_trt-build_20261217-211025",
+  "tensorrt": "10.16.1.11",
+  "row_summary": {
+   "layers": {
+    "unknown": 357,
+    "sync": 53,
+    "noop": 8
+   },
+   "tf32_kernels": 0
+  },
+  "summary": {
+   "layers": {
+    "Half": 136,
+    "Int8": 127,
+    "Half+Int8": 67,
+    "sync": 53,
+    "Float+Int8": 12,
+    "noop": 8,
+    "Float+Half+Int8": 8,
+    "Float+Half": 7
+   },
+   "tf32_kernels": 0
+  },
+  "type_values": [
+   "Float",
+   "Half",
+   "Int32",
+   "Int8"
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_int8_tf32-on-trt10-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b3_trt-build_20261217-211224",
+  "tensorrt": "10.16.1.11",
+  "row_summary": {
+   "layers": {
+    "unknown": 357,
+    "sync": 53,
+    "noop": 22
+   },
+   "tf32_kernels": 0
+  },
+  "summary": {
+   "layers": {
+    "Half": 136,
+    "Int8": 127,
+    "Half+Int8": 67,
+    "sync": 53,
+    "noop": 22,
+    "Float+Int8": 12,
+    "Float+Half+Int8": 8,
+    "Float+Half": 7
+   },
+   "tf32_kernels": 0
+  },
+  "type_values": [
+   "Float",
+   "Half",
+   "Int32",
+   "Int8"
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_int8_tf32-on-trt10-1920x1088-encoder-decoder-nocoord-entropy-n500-b1_trt-build_20261217-211419",
+  "tensorrt": "10.16.1.11",
+  "row_summary": {
+   "layers": {
+    "unknown": 355,
+    "sync": 53,
+    "noop": 14
+   },
+   "tf32_kernels": 0
+  },
+  "summary": {
+   "layers": {
+    "Int8": 139,
+    "Half": 134,
+    "Half+Int8": 55,
+    "sync": 53,
+    "noop": 14,
+    "Float+Int8": 12,
+    "Float+Half+Int8": 8,
+    "Float+Half": 7
+   },
+   "tf32_kernels": 0
+  },
+  "type_values": [
+   "Float",
+   "Half",
+   "Int32",
+   "Int8"
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_int8_tf32-on-trt10-1920x1088-encoder-decoder-nocoord-entropy-n500-b2_trt-build_20261217-211611",
+  "tensorrt": "10.16.1.11",
+  "row_summary": {
+   "layers": {
+    "unknown": 355,
+    "sync": 53,
+    "noop": 12
+   },
+   "tf32_kernels": 0
+  },
+  "summary": {
+   "layers": {
+    "Int8": 139,
+    "Half": 134,
+    "Half+Int8": 55,
+    "sync": 53,
+    "noop": 12,
+    "Float+Int8": 12,
+    "Float+Half+Int8": 8,
+    "Float+Half": 7
+   },
+   "tf32_kernels": 0
+  },
+  "type_values": [
+   "Float",
+   "Half",
+   "Int32",
+   "Int8"
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_int8_tf32-on-trt10-1920x1088-encoder-decoder-nocoord-entropy-n500-b3_trt-build_20261217-211810",
+  "tensorrt": "10.16.1.11",
+  "row_summary": {
+   "layers": {
+    "unknown": 357,
+    "sync": 53,
+    "noop": 13
+   },
+   "tf32_kernels": 0
+  },
+  "summary": {
+   "layers": {
+    "Int8": 139,
+    "Half": 136,
+    "Half+Int8": 55,
+    "sync": 53,
+    "noop": 13,
+    "Float+Int8": 12,
+    "Float+Half+Int8": 8,
+    "Float+Half": 7
+   },
+   "tf32_kernels": 0
+  },
+  "type_values": [
+   "Float",
+   "Half",
+   "Int32",
+   "Int8"
+  ]
+ },
+ {
+  "build_run_id": "D2yan_dfine-m_int8_tf32-on-encoder-decoder-nocoord-entropy-n500-b1_trt-build_20261217-212941",
+  "tensorrt": "11.5.0.63",
+  "row_summary": {
+   "layers": {
+    "Half": 142,
+    "Int8": 122,
+    "sync": 53,
+    "Half+Int8": 52,
+    "noop": 26,
+    "Float+Int8": 12,
+    "Float+Half+Int8": 8,
+    "Float+Half": 7
+   },
+   "tf32_kernels": 0
+  },
+  "summary": {
+   "layers": {
+    "Half": 142,
+    "Int8": 122,
+    "sync": 53,
+    "Half+Int8": 52,
+    "noop": 26,
+    "Float+Int8": 12,
+    "Float+Half+Int8": 8,
+    "Float+Half": 7
+   },
+   "tf32_kernels": 0
+  },
+  "type_values": [
+   "Float",
+   "Half",
+   "Int32",
+   "Int64",
+   "Int8"
+  ]
+ }
+]
