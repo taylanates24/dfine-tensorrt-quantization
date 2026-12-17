@@ -22,8 +22,10 @@ calibration): build 1 and its 640x640 mAP in TensorRT and in ONNX Runtime, no la
   ort       ONNX Runtime CPU eval of 5000 images: not measured, the plan says so
   attn      TensorRT against ONNX Runtime CPU on 100 images, after the builds of every engine: not measured
 Every engine, both sizes, the derived ones included, is checked against ONNX Runtime on build 1 before it is evaluated
-(d5_attncheck.py, Taylan's decision of 2026-12-17 after NV's finding); the plan stops at a configuration whose detections
-differ by more than 5%.
+(d5_attncheck.py, Taylan's decisions of 2026-12-17 after NV's finding). The plan stops if the unmatched share against
+ONNX Runtime is above both 2 x the build 2 against build 1 share and 15%, or if |mAP TensorRT - mAP ONNX Runtime| is above
+0.5 points where both exist. scripts/d5_gpu.py runs the GPU rows in this order, each under the lock; a latency round (one
+size, one build index, the configurations in turn) is one lock.
 Latency rows also give model-only with a CUDA Graph, an extra column next to model-only, once feature/latency-cuda-graph is
 merged into master and master into this branch (Taylan's decision of 2026-12-17).
 """
@@ -86,7 +88,7 @@ def main():
             for c in configs:
                 out.append(("GPU", f"d5_run.py build --config {c} --size {size}", "3 builds, locked clock" + note, 3 * b[PRECISION[c]]))
                 out.append(("GPU*", f"d5_run.py attn --config {c} --size {size}",
-                            "build 1 against ONNX Runtime CPU, 100 images, mha kernels; stops above 5%" + note, None))
+                            "build 1 against ONNX Runtime CPU, 100 images, mha kernels; stop rule of d5_attncheck.py" + note, None))
         for c in configs:
             out.append(("GPU", f"d5_run.py eval --config {c} --size 640", "build 1, val2017 5000" + note, eval_s))
         for size, t in (("640", lat640), ("1920", lat1920)):
@@ -103,11 +105,12 @@ def main():
              sum(sum(v.values()) for v in trials.values()))]
     def derived(recipe, note=""):
         return [("CPU", f"d5_derive.py --variant {recipe}", "1088x1920 INT8 configuration at 640x640, no new calibration" + note, None),
-                ("GPU", f"d5_run.py build --config int8-{recipe}-attnfp16 --size 640", "build 1 only, locked clock" + note, b640["int8"]),
+                ("GPU", f"d5_run.py build --config int8-{recipe}-attnfp16 --size 640", "2 builds (build 2 only for the attention check), locked clock" + note, 2 * b640["int8"]),
                 ("GPU*", f"d5_run.py attn --config int8-{recipe}-attnfp16 --size 640",
-                 "build 1 against ONNX Runtime CPU, 100 images, mha kernels; stops above 5%" + note, None),
+                 "build 1 against ONNX Runtime CPU, 100 images, mha kernels; stop rule of d5_attncheck.py" + note, None),
                 ("GPU", f"d5_run.py eval --config int8-{recipe}-attnfp16 --size 640", "build 1, val2017 5000" + note, eval_s),
-                ("CPU*", f"d5_run.py ort --config int8-{recipe}-attnfp16 --size 640", "ONNX Runtime CPU, val2017 5000, under the lock" + note, None)]
+                ("CPU*", f"d5_run.py ort --config int8-{recipe}-attnfp16 --size 640", "ONNX Runtime CPU, val2017 5000, under the lock" + note, None),
+                ("CPU*", f"d5_run.py mapgate --config int8-{recipe}-attnfp16 --size 640", "mAP TensorRT - ONNX Runtime, stops above 0.5 points" + note, None)]
 
     day = [("GPU", f"d5_quantize.py --variant entropy --size {size}", "ONNX Runtime CUDA calibration", quant[size]) for size in ("640", "1920")]
     day += derived("entropy")

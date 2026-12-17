@@ -11,13 +11,19 @@ Sides, each on the same 100 images (selection.pick("val2017", 100, 0)), with the
 at the engine's size (d5_yolo.use_size, as latency at 1088x1920):
   reference  ONNX Runtime, CPU provider, graph optimizations off, on the ONNX model the engine was built from
   build 1    the TensorRT engine the D5 evaluation uses
-  build 2    the configuration's second build, if it has one (derived configurations have one build): how far two
-             TensorRT builds of the same model are apart, as D2's comparison column
+  build 2    the configuration's second build: how far two TensorRT builds of the same model are apart, as D2's
+             comparison column. Derived configurations get a second build for this check only; their mAP stays build 1's
 Rule, D2's: a reference detection with score >= 0.5 is found when the other side has a detection of the same class with
 IoU >= 0.9 and a score within 0.05. Extra: a detection of the other side with score >= 0.5 that the same rule does not find
 in the reference. Non-finite values in the raw outputs are counted.
-Stop rule (Taylan): more than 5% of the reference detections not found, or more than 5% of build 1's detections extra.
-The row is written, then the script exits with status 3 and the plan stops.
+Unmatched share of a comparison: the larger of the not-found share and the extra share.
+Stop rule (Taylan, 2026-12-17, replacing the first 5% rule, which INT8 exceeds between two builds alone, 7% in D2):
+  detections  the unmatched share of build 1 against ONNX Runtime is above 2 x that of build 2 against build 1
+              and above 15%, both together
+  map         python scripts/d5_attncheck.py map --config <c>: |mAP(TensorRT build 1) - mAP(ONNX Runtime)| above 0.5 points,
+              for configurations that have both mAPs (640x640; ONNX Runtime mAP: the derived configurations, d5_run.py ort)
+Otherwise the values are written and the plan goes on. On a stop the row is written, then the script exits with status 3
+and the plan stops.
 
 The layer dump of build 1 (results/layers/<engine name>.json) gives the fused attention kernels: every layer whose name or
 tactic contains "mha", with the ONNX nodes it covers. Rows go to results/D5_attncheck.jsonl.
@@ -36,7 +42,7 @@ from d5_yolo import onnx_path, tag, use_size
 from selection import pick
 
 RULE = "detection with score >= 0.5 found again: same class, IoU >= 0.9, score within 0.05"
-LIMIT = 0.05
+FACTOR, LIMIT, MAP_LIMIT = 2.0, 0.15, 0.005
 OUT = RESULTS_DIR / "D5_attncheck.jsonl"
 
 
@@ -65,8 +71,9 @@ def compare(ref, other):
         found, total = found + int(h.sum()), total + len(h)
         e = hits(b, a)
         extra, own = extra + int((~e).sum()), own + len(e)
+    nf, ex = (total - found) / total if total else 0.0, extra / own if own else 0.0
     return {"reference_detections": total, "found": found, "detections": own, "extra": extra,
-            "not_found_share": (total - found) / total if total else None, "extra_share": extra / own if own else None}
+            "not_found_share": nf, "extra_share": ex, "unmatched_share": max(nf, ex)}
 
 
 def mha_layers(engine_path):
@@ -80,7 +87,35 @@ def mha_layers(engine_path):
     return str(path.relative_to(RESULTS_DIR.parent)), out
 
 
+def map_gate(config):
+    """|mAP(TensorRT build 1) - mAP(ONNX Runtime)| at 640x640, if both exist."""
+    c = CONFIGS[config]
+    var = f"tf32-{c['tf32']}-640x640-{config}-b1_trt-eval_"
+    rows = lambda f: [json.loads(x) for x in (RESULTS_DIR / f).read_text().splitlines()] if (RESULTS_DIR / f).exists() else []
+    trt = [r for r in rows("D5.jsonl") if var in r["run_id"] and r.get("status") != "invalid"]
+    ort = [r for r in rows("D5_ort.jsonl") if f"_{config}_onnxruntime-eval_" in r["run_id"] and r.get("status") != "invalid"]
+    row = {"date": now().isoformat(timespec="seconds"), "kind": "map", "config": config, "size": "640x640", "status": "valid",
+           "trt_run_id": trt[-1]["run_id"] if trt else None, "ort_run_id": ort[-1]["run_id"] if ort else None,
+           "stop_rule": f"|mAP TensorRT - mAP ONNX Runtime| above {MAP_LIMIT}"}
+    if trt and ort:
+        d = trt[-1]["map50_95"] - ort[-1]["map50_95"]
+        row |= {"map_trt": trt[-1]["map50_95"], "map_ort": ort[-1]["map50_95"], "map_diff": d, "stop": abs(d) > MAP_LIMIT}
+    else:
+        row |= {"map_diff": None, "stop": False, "note": "no pair of TensorRT and ONNX Runtime mAP for this configuration"}
+    with open(OUT, "a") as f:
+        f.write(json.dumps(row) + "\n")
+    print(json.dumps(row, indent=1))
+    if row["stop"]:
+        print(f"STOP: mAP of {config} differs from ONNX Runtime by more than {MAP_LIMIT * 100:.1f} points", file=sys.stderr)
+        sys.exit(3)
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "map":
+        p = argparse.ArgumentParser()
+        p.add_argument("map")
+        p.add_argument("--config", choices=list(CONFIGS), required=True)
+        return map_gate(p.parse_args().config)
     p = argparse.ArgumentParser()
     p.add_argument("--config", choices=list(CONFIGS), required=True)
     p.add_argument("--size", choices=["640", "1920"], required=True)
@@ -101,7 +136,7 @@ def main():
     load, prepare, decode = pipeline.model_functions(pipeline.model_spec("yolo26m"), None)
     model = onnx_path(args.size, c["onnx"])
     e1 = engine(args, 1)
-    e2 = None if c.get("derived") else engine(args, 2)
+    e2 = engine(args, 2)
 
     so = onnxruntime.SessionOptions()
     so.graph_optimization_level = onnxruntime.GraphOptimizationLevel.ORT_DISABLE_ALL
@@ -110,8 +145,7 @@ def main():
     inp = ort.get_inputs()[0]
     ort_dtype = np.float16 if inp.type == "tensor(float16)" else np.float32
     trt = {"build1": pipeline.TrtBackend(e1, outputs=OUTPUTS)}
-    if e2:
-        trt["build2"] = pipeline.TrtBackend(e2, outputs=OUTPUTS)
+    trt["build2"] = pipeline.TrtBackend(e2, outputs=OUTPUTS)
 
     names = pick("val2017", args.images, 0)
     dets = {k: [] for k in ("reference", *trt)}
@@ -130,24 +164,25 @@ def main():
                 dets[k].append((labels[0], boxes[0], scores[0]))
 
     kernels_path, kernels = mha_layers(e1)
-    res = {"build1_against_reference": compare(dets["reference"], dets["build1"])}
-    if e2:
-        res["build2_against_build1"] = compare(dets["build1"], dets["build2"])
-    r = res["build1_against_reference"]
-    stop = any(v is not None and v > LIMIT for v in (r["not_found_share"], r["extra_share"]))
+    res = {"build1_against_reference": compare(dets["reference"], dets["build1"]),
+           "build2_against_build1": compare(dets["build1"], dets["build2"])}
+    u, u2 = res["build1_against_reference"]["unmatched_share"], res["build2_against_build1"]["unmatched_share"]
+    stop = u > FACTOR * u2 and u > LIMIT
     env = base_row()
     row = {"date": now().isoformat(timespec="seconds"), "config": args.config, "size": tag(args.size), "images": args.images,
            "seed": 0, "status": "valid", "onnx": str(model.relative_to(RESULTS_DIR.parent)),
-           "engine_build1": str(e1.relative_to(RESULTS_DIR.parent)), "engine_build2": str(e2.relative_to(RESULTS_DIR.parent)) if e2 else None,
+           "engine_build1": str(e1.relative_to(RESULTS_DIR.parent)), "engine_build2": str(e2.relative_to(RESULTS_DIR.parent)),
            "reference": f"onnxruntime {onnxruntime.__version__}, CPUExecutionProvider, graph optimizations off, input {inp.type}",
-           "tensorrt": env.get("tensorrt"), "rule": RULE, "stop_rule": f"not found share or extra share above {LIMIT}",
+           "tensorrt": env.get("tensorrt"), "rule": RULE, "kind": "detections",
+           "stop_rule": f"unmatched share against ONNX Runtime above {FACTOR:g} x the build 2 against build 1 share and above {LIMIT}",
            **res, "non_finite": bad, "stop": stop, "layer_dump": kernels_path, "mha_layers": kernels}
     with open(OUT, "a") as f:
         f.write(json.dumps(row) + "\n")
     print(json.dumps({k: v for k, v in row.items() if k != "mha_layers"}, indent=1))
     print(f"{len(kernels)} fused attention layers:", sorted({k['tactic'] or k['name'] for k in kernels}))
     if stop:
-        print(f"STOP: {args.config} at {tag(args.size)} differs from ONNX Runtime by more than {LIMIT:.0%}", file=sys.stderr)
+        print(f"STOP: {args.config} at {tag(args.size)}: unmatched share {u:.3f} against ONNX Runtime, build 2 against build 1 {u2:.3f}",
+              file=sys.stderr)
         sys.exit(3)
 
 

@@ -4,7 +4,8 @@ run it under scripts/gpu_run.sh. --dry-run prints the shared script's command an
   build    build_trt.py, 3 builds at the locked clock (main environment)
   attn     d5_attncheck.py on build 1 (.condaenv-yolo): TensorRT against ONNX Runtime on 100 fixed val2017 images, D2's
            detection table, and the fused attention kernels of the layer dump. Exits with status 3, and so stops the
-           plan, if more than 5% of the detections do not match (Taylan's decision of 2026-12-17, after NV).
+           plan, by the stop rule in d5_attncheck.py (Taylan's decisions of 2026-12-17, after NV).
+  mapgate  d5_attncheck.py map: |mAP(TensorRT) - mAP(ONNX Runtime)| above 0.5 points stops the plan, where both exist
   eval     eval_coco.py --model yolo26m on build 1, COCO val2017 at 640x640 only (.condaenv-yolo, OpenCV)
   latency  latency.py --model yolo26m, clock locked at 2505 MHz (.condaenv-yolo). At 1088x1920 the shared scripts get
            this size's pre-processing while they run (d5_yolo.use_size), as d2b_run.py does for D-FINE.
@@ -20,7 +21,7 @@ Configurations (--config), the ONNX models of d5_export.py, d5_fp16.py and d5_qu
   int8-ultralytics  ModelOpt PTQ with Ultralytics' recipe (its exclusions), same 500 images, TF32 on
   int8-<recipe>-attnfp16  the 1088x1920 INT8 configuration of that recipe at 640x640 (d5_derive.py): the attention MatMuls
                     ModelOpt leaves in float at 1088x1920 lose their Q/DQ, the scales are the 640x640 model's. 640x640
-                    only, build 1 only, for its mAP
+                    only, its mAP on build 1; a second build only for the attention check
 Rows go to results/D5.jsonl, layer dumps to results/layers/D5_*.json.
 """
 
@@ -83,7 +84,7 @@ def derived_640(args):
 def build(args):
     c = CONFIGS[args.config]
     derived_640(args)
-    builds = "1" if c.get("derived") else "3"
+    builds = "2" if c.get("derived") else "3"  # derived: build 2 only for d5_attncheck.py's build to build share
     cmd = [PY_MAIN, "scripts/build_trt.py", onnx_path(args.size, c["onnx"]).relative_to(ROOT), "--experiment", EXPERIMENT,
            "--model", "yolo26m", "--precision", c["precision"], "--tf32", c["tf32"], "--variant", variant(args), "--builds", builds,
            "--clock-mode", "locked", "--lock-mhz", LOCK_MHZ, "--note", f"YOLO26m NMS-free head, input {tag(args.size)}."]
@@ -116,6 +117,10 @@ def latency(args):
 def attn(args):
     derived_640(args)
     run([PY_YOLO, "scripts/d5_attncheck.py", "--config", args.config, "--size", args.size], args, yolo_env())
+
+
+def mapgate(args):
+    run([PY_YOLO, "scripts/d5_attncheck.py", "map", "--config", args.config], args, yolo_env())
 
 
 def ort(args):
@@ -173,13 +178,13 @@ def main():
         size = sys.argv[sys.argv.index("--size") + 1]
         return latency_inprocess(size, sys.argv[sys.argv.index("--") + 1:])
     p = argparse.ArgumentParser()
-    p.add_argument("step", choices=["build", "attn", "eval", "latency", "ort"])
+    p.add_argument("step", choices=["build", "attn", "eval", "latency", "ort", "mapgate"])
     p.add_argument("--config", choices=list(CONFIGS), required=True)
     p.add_argument("--size", choices=list(SIZES), required=True)
     p.add_argument("--index", type=int, default=1, choices=[1, 2, 3], help="build for eval and latency")
     p.add_argument("--dry-run", action="store_true")
     args = p.parse_args()
-    {"build": build, "attn": attn, "eval": evaluate, "latency": latency, "ort": ort}[args.step](args)
+    {"build": build, "attn": attn, "eval": evaluate, "latency": latency, "ort": ort, "mapgate": mapgate}[args.step](args)
 
 
 if __name__ == "__main__":
