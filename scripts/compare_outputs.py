@@ -13,6 +13,7 @@ NaN and inf values are counted on both sides. Detection-level effects are measur
 
 import argparse
 import json
+from pathlib import Path
 
 import numpy as np
 import torch
@@ -38,7 +39,8 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--a", required=True, help="reference side")
     p.add_argument("--b", required=True)
-    p.add_argument("--name", required=True, help="output is results/compare_<name>.json")
+    p.add_argument("--name", required=True, help="output is results/compare_<name>.json unless --out is given")
+    p.add_argument("--out", help="output file, instead of results/compare_<name>.json")
     p.add_argument("--images", type=int, default=100)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--confident", type=float, default=0.3)
@@ -100,7 +102,8 @@ def main():
         "images_with_changed_order": sum(r["order_changed"] > 0 for r in ok),
         "per_image": rows,
     }
-    path = RESULTS_DIR / f"compare_{args.name}.json"
+    path = Path(args.out) if args.out else RESULTS_DIR / f"compare_{args.name}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(result, indent=1) + "\n")
     print(json.dumps({k: v for k, v in result.items() if k != "per_image"}, indent=1))
 

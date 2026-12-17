@@ -1,0 +1,39 @@
+{
+ "date": "2026-12-17T15:06:27+03:00",
+ "check": "post",
+ "ours": "data/detections/D5_shared_yolo26m_fp32_torch-eval_20261217-093012.json",
+ "reference": "data/d5a_yolo/runs/nmsfree-square/predictions.json",
+ "detections": {
+  "ours": 552705,
+  "reference": 552653
+ },
+ "images_with_different_count": 598,
+ "unpaired_detections": 1020,
+ "pairs": 552169,
+ "pairing": "same image and class, greedy in our score order with the nearest free reference box (max abs difference of x, y, w, h)",
+ "abs_box_difference_px": {
+  "50": 0.0047121582031266485,
+  "99": 0.13630067382812927,
+  "99.9": 0.45431424023437117,
+  "max": 618.9925473632812
+ },
+ "abs_score_difference": {
+  "50": 8.461387306452073e-06,
+  "99": 0.0007063740355491481,
+  "99.9": 0.006641501075583587,
+  "max": 0.19853662530899047
+ },
+ "confident_pairs_score_at_least_0.3": 28937,
+ "confident_abs_box_difference_px": {
+  "50": 0.003040649414060681,
+  "99": 0.052976274414050964,
+  "99.9": 0.14085872363280907,
+  "max": 0.4174460449218884
+ },
+ "confident_abs_score_difference": {
+  "50": 0.00011150360107425872,
+  "99": 0.005597857346343991,
+  "99.9": 0.038475852087403506,
+  "max": 0.19853662530899047
+ }
+}

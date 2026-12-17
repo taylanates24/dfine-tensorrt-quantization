@@ -10,7 +10,8 @@ Clock: TensorRT picks kernels by timing them, so an engine whose latency is repo
 Before each build a separate process checks under load whether the core clock is held at --lock-mhz, and the result goes
 to clock_mode of the build row. --clock-mode default allows an unlocked build, which is for accuracy runs only.
 
-The sidecar engines/<run_id>.json lets eval_coco.py and latency.py copy the build facts into their rows.
+The sidecar engines/<run_id>.json lets eval_coco.py and latency.py copy the build facts into their rows, calib_method
+included. --calib-method is required for INT8 engines and refused for others.
 """
 
 import argparse
@@ -24,7 +25,7 @@ from pathlib import Path
 import onnx
 import tensorrt as trt
 
-from common import RESULTS_DIR, ROOT, append_result, base_row, gpu_state, make_run_id, nvml_state
+from common import RESULTS_DIR, ROOT, append_result, base_row, check_calib_method, gpu_state, make_run_id, nvml_state
 from layer_precision import dump
 
 
@@ -52,12 +53,15 @@ def main():
     p.add_argument("--builds", type=int, default=3)
     p.add_argument("--quant-method", default=None)
     p.add_argument("--calib-images", type=int, default=None)
+    p.add_argument("--calib-method", type=check_calib_method, default=None, help="INT8 calibration method of the ONNX model")
     p.add_argument("--profile-iters", type=int, default=0, help="also record per-layer times")
     p.add_argument("--clock-mode", choices=["locked", "default"], default="locked",
                    help="locked stops if the clock is not held, default allows an unlocked build for accuracy runs")
     p.add_argument("--lock-mhz", type=int, default=LOCK_MHZ)
     p.add_argument("--note", default="")
     args = p.parse_args()
+    if (args.precision == "int8") != (args.calib_method is not None):
+        raise SystemExit("--calib-method is required for --precision int8, and only for it")
     for index in range(1, args.builds + 1):
         build(args, index)
 
@@ -118,7 +122,7 @@ def build(args, index):
     row.update(
         run_id=run_id, experiment=args.experiment, model=args.model, precision=args.precision, tf32=args.tf32,
         clock_mode=clock_mode, lock_gr_mhz=mhz if clock_mode == "locked" else None,
-        quant_method=args.quant_method, calib_images=args.calib_images,
+        quant_method=args.quant_method, calib_method=getattr(args, "calib_method", None), calib_images=args.calib_images,
         engine_size_mb=len(blob) / 2**20, build_time_s=build_s, layer_precision_summary=summary, onnx_opset=opset,
         note=(
             f"engine build {index} of {args.builds}, {settings}, network layers {network.num_layers}, parse {t1 - t0:.2f} s (not in "
@@ -127,7 +131,7 @@ def build(args, index):
         ).strip(),
     )
     append_result(row, RESULTS_DIR / f"{args.experiment}.jsonl")
-    keep = ("precision", "tf32", "quant_method", "calib_images", "engine_size_mb", "build_time_s",
+    keep = ("precision", "tf32", "quant_method", "calib_method", "calib_images", "engine_size_mb", "build_time_s",
             "layer_precision_summary", "onnx_opset")
     path.with_suffix(".json").write_text(json.dumps(
         {"build_run_id": run_id, "tag": tag, "build_index": index, "clock_mode": clock_mode, **{k: row[k] for k in keep}}, indent=1) + "\n")

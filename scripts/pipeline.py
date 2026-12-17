@@ -1,20 +1,29 @@
 """Pre-processing, post-processing and inference backends shared by every precision.
 
-A backend maps a normalized NCHW float32 CUDA tensor to raw (pred_logits, pred_boxes) CUDA tensors.
-Decoding happens here, outside the engine, so precisions differ only in the engine.
+A backend maps a normalized NCHW float32 CUDA tensor to a tuple of raw CUDA outputs, for D-FINE
+(pred_logits, pred_boxes). Decoding happens here, outside the engine, so precisions differ only in the engine.
+
+Models (--model): dfine-m, with the functions of this file, and yolo26m, the NMS-free head of YOLO26m with the
+functions of yolo_pipeline.py. model_functions() gives the three steps of a model in one form:
+  load(path) -> image, preprocess(image) -> (CHW tensor, meta), postprocess(outputs, metas) -> labels, xyxy, scores.
 """
 
 import json
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 
 import torch
 import torchvision.transforms.v2.functional as F
+from PIL import Image
 
 from common import DFINE_DIR, torch_tf32_settings
 
 INPUT_SIZE = 640
 NUM_TOP = 300
+DFINE_CONFIG = DFINE_DIR / "configs/dfine/dfine_hgnetv2_m_coco.yml"
+DFINE_CHECKPOINT = "data/weights/dfine_m_coco.pth"
+DFINE_OUTPUTS = ("pred_logits", "pred_boxes")
 
 # D-FINE class index (0-79) -> COCO category id
 COCO_IDS = [
@@ -44,7 +53,59 @@ def postprocess(logits, boxes, orig_sizes):
     return labels, boxes, scores
 
 
-def load_dfine(config, checkpoint, deploy=True):
+@dataclass(frozen=True)
+class ModelSpec:
+    """What the shared scripts need to know about a model.
+
+    load, preprocess and postprocess are None for D-FINE: model_functions() then uses the functions of the calling
+    script's module, looked up when called, because d2b_run.py replaces eval_coco.preprocess and latency.preprocess.
+    """
+
+    name: str
+    outputs: tuple
+    class_ids: list  # class index -> COCO category id
+    min_score: float | None = None  # detections at or below are not written. None: all are written
+    load: object = None
+    preprocess: object = None
+    postprocess: object = None
+    note: str = ""
+
+
+def _yolo26():
+    import yolo_pipeline as y
+
+    # Ultralytics' coco80_to_coco91_class() is COCO_IDS, see results/D5a_prep.json
+    return ModelSpec("yolo26m", y.OUTPUTS, COCO_IDS, 0.001, y.load, y.preprocess, y.postprocess,
+                     "YOLO26 NMS-free head, letterbox 640x640 as Ultralytics val rect=False, score > 0.001. ")
+
+
+MODELS = {"dfine-m": lambda: ModelSpec("dfine-m", DFINE_OUTPUTS, COCO_IDS), "yolo26m": _yolo26}
+
+
+def model_spec(name):
+    if name not in MODELS:
+        raise SystemExit(f"unknown model {name!r}, known: {sorted(MODELS)}")
+    return MODELS[name]()
+
+
+def load_rgb(path):
+    with Image.open(path) as img:
+        return img.convert("RGB")
+
+
+def model_functions(spec, module):
+    """load, preprocess and postprocess of a model. For D-FINE, preprocess and postprocess are module's names."""
+    if spec.preprocess is not None:
+        return spec.load, spec.preprocess, spec.postprocess
+    return (
+        load_rgb,
+        lambda img: (module.preprocess(img), torch.tensor(img.size)),
+        lambda outputs, sizes: module.postprocess(*outputs, sizes),
+    )
+
+
+def load_dfine(config, checkpoint=None, deploy=True):
+    checkpoint = checkpoint or DFINE_CHECKPOINT
     sys.path.insert(0, str(DFINE_DIR))
     from src.core import YAMLConfig
 
@@ -75,22 +136,23 @@ class OrtBackend:
 
     name = "onnxruntime"
 
-    def __init__(self, onnx_path):
+    def __init__(self, onnx_path, outputs=DFINE_OUTPUTS):
         import onnxruntime as ort
 
         self.session = ort.InferenceSession(str(onnx_path), providers=["CPUExecutionProvider"])
+        self.output_names = list(outputs)
 
     def __call__(self, images):
-        out = self.session.run(["pred_logits", "pred_boxes"], {"images": images.cpu().numpy()})
+        out = self.session.run(self.output_names, {"images": images.cpu().numpy()})
         return tuple(torch.from_numpy(o) for o in out)
 
 
 class TrtBackend:
-    """TensorRT engine with one image input and outputs pred_logits, pred_boxes."""
+    """TensorRT engine with one image input. Returns the outputs named in `outputs`, in that order."""
 
     name = "tensorrt"
 
-    def __init__(self, engine_path):
+    def __init__(self, engine_path, outputs=DFINE_OUTPUTS):
         import tensorrt as trt
 
         self.trt = trt
@@ -101,8 +163,9 @@ class TrtBackend:
         names = [self.engine.get_tensor_name(i) for i in range(self.engine.num_io_tensors)]
         mode = self.engine.get_tensor_mode
         self.inputs = [n for n in names if mode(n) == trt.TensorIOMode.INPUT]
-        if len(self.inputs) != 1 or not {"pred_logits", "pred_boxes"} <= set(names):
-            raise ValueError(f"unexpected engine I/O: {names}")
+        self.output_names = tuple(outputs)
+        if len(self.inputs) != 1 or not set(self.output_names) <= set(names):
+            raise ValueError(f"unexpected engine I/O: {names}, expected the outputs {self.output_names}")
         self.dtypes = {
             trt.DataType.FLOAT: torch.float32,
             trt.DataType.HALF: torch.float16,
@@ -114,7 +177,7 @@ class TrtBackend:
         x = images.to(self.dtypes[self.engine.get_tensor_dtype(name)]).contiguous()
         self.context.set_input_shape(name, tuple(x.shape))
         self.context.set_tensor_address(name, x.data_ptr())
-        for out in ("pred_logits", "pred_boxes"):
+        for out in self.output_names:
             shape = tuple(self.context.get_tensor_shape(out))
             buf = self.outputs.get(out)
             if buf is None or tuple(buf.shape) != shape:
@@ -125,25 +188,26 @@ class TrtBackend:
         if not self.context.execute_async_v3(self.stream.cuda_stream):
             raise RuntimeError("TensorRT execution failed")
         torch.cuda.current_stream().wait_stream(self.stream)
-        return self.outputs["pred_logits"], self.outputs["pred_boxes"]
+        return tuple(self.outputs[o] for o in self.output_names)
 
 
 def add_backend_args(parser):
     parser.add_argument("--backend", choices=["torch", "tensorrt"], default="torch")
-    parser.add_argument("--config", default=str(DFINE_DIR / "configs/dfine/dfine_hgnetv2_m_coco.yml"))
-    parser.add_argument("--checkpoint", default="data/weights/dfine_m_coco.pth")
+    parser.add_argument("--config", default=str(DFINE_CONFIG), help="D-FINE config, for --backend torch")
+    parser.add_argument("--checkpoint", help=f"weights for --backend torch, default {DFINE_CHECKPOINT} or, for yolo26m, data/weights/yolo26m.pt")
     parser.add_argument("--engine", help="engine file, for --backend tensorrt")
     parser.add_argument("--experiment", required=True)
-    parser.add_argument("--model", default="dfine-m")
+    parser.add_argument("--model", default="dfine-m", choices=sorted(MODELS))
     parser.add_argument("--precision", default="fp32")
     parser.add_argument("--tf32", choices=["on", "off"], help="TF32 flag the engine was built with")
     parser.add_argument("--note", default="")
 
 
 def backend_note(args):
+    spec = model_spec(args.model).note
     if args.backend == "torch":
-        return f"{torch_tf32_settings()}. "
-    return f"engine {engine_info(args)['build_run_id']}. "
+        return f"{spec}{torch_tf32_settings()}. "
+    return f"{spec}engine {engine_info(args)['build_run_id']}. "
 
 
 def engine_info(args):
@@ -160,7 +224,8 @@ def engine_fields(args):
         if getattr(args, k) != info[k]:
             raise SystemExit(f"--{k} {getattr(args, k)} does not match the engine ({info[k]})")
     keep = ("quant_method", "calib_images", "engine_size_mb", "build_time_s", "layer_precision_summary", "onnx_opset")
-    return {k: info[k] for k in keep}
+    # calib_method: sidecars of build_trt.py with --calib-method, and those D2's scripts completed, have it
+    return {k: info[k] for k in keep} | {"calib_method": info.get("calib_method")}
 
 
 def run_kind(args, what):
@@ -173,6 +238,11 @@ def make_backend(args):
         raise SystemExit("--tf32 is for TensorRT engines, PyTorch settings are recorded in the note")
     if args.backend == "tensorrt" and not args.tf32:
         raise SystemExit("--tf32 on|off is required for TensorRT engines")
+    spec = model_spec(args.model)
     if args.backend == "tensorrt":
-        return TrtBackend(args.engine)
-    return TorchBackend(args.config, args.checkpoint)
+        return TrtBackend(args.engine, spec.outputs)
+    if spec.name == "yolo26m":
+        import yolo_pipeline
+
+        return yolo_pipeline.TorchBackend(args.checkpoint or yolo_pipeline.WEIGHTS)
+    return TorchBackend(args.config, args.checkpoint or DFINE_CHECKPOINT)

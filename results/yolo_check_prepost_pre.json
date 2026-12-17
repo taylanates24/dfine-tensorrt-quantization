@@ -1,0 +1,13 @@
+{
+ "date": "2026-12-17T15:06:27+03:00",
+ "check": "pre",
+ "images": 5000,
+ "input_shapes": {
+  "(3, 640, 640)": 5000
+ },
+ "images_with_pixel_difference": 0,
+ "max_abs_pixel_difference": 0,
+ "images_with_meta_difference": 0,
+ "pixel_differences": [],
+ "meta_differences": []
+}
