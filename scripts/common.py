@@ -21,6 +21,7 @@ FIELDS = [
     "calib_images", "clock_mode", "lock_gr_mhz", "lock_mem_mhz",
     "batch", "eval_batch", "map50_95", "map50", "ap_small", "ap_medium", "ap_large",
     "lat_model_median_ms", "lat_model_p95_ms", "lat_e2e_median_ms", "lat_e2e_p95_ms",
+    "lat_model_graph_median_ms", "lat_model_graph_p95_ms",
     "throughput", "gpu_mem_mb", "gpu_mem_method", "engine_size_mb", "build_time_s",
     "layer_precision_summary", "env", "gpu", "driver", "cuda", "tensorrt", "torch", "onnx_opset",
     "modelopt", "python", "repo_commit", "dfine_commit", "date", "status", "note",

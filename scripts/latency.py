@@ -15,6 +15,14 @@ Extra records, which do not change the measurement:
   results/timings/<run_id>_gpu.csv  GPU clock, temperature and power every 100 ms, from a separate process
 --no-record turns both off. It exists only for scripts/recording_check.py.
 
+Model-only with a CUDA Graph (TensorRT only, --graph on by default): a column next to the protocol's model-only, which
+it does not replace. The method of scripts/d4b_run.py: one CUDA Graph per input tensor, captured from execute_async_v3 on
+the backend's stream, and a call replays the graph of its input with the same stream handshake as TrtBackend.__call__.
+The graphs are captured after the end-to-end phase of repeat 1, so the model-only, memory and end-to-end measurements
+of repeat 1 run exactly as without graphs. Each repeat then times the graph after its end-to-end phase (plain and graph
+in turn across the repeats). After the last repeat the outputs of the plain call and of the graph are compared byte by
+byte on every input and the result is written in each row.
+
 --clock-mode locked needs --lock-mhz, the value the lock was set to. The script stops without measuring if the
 clock is not held at that value, see scripts/gpu_clock.py.
 """
@@ -60,6 +68,50 @@ def timed(fn, inputs, warmup, iters):
     return out, start
 
 
+class CudaGraphs:
+    """One CUDA Graph per input tensor of a TrtBackend, each captured from execute_async_v3 on the backend's stream.
+
+    A graph keeps the tensor addresses of its capture, so one graph is captured per input, each after binding that input,
+    and a call replays the graph of its input. No copy is added.
+    """
+
+    def __init__(self, backend, inputs, mode="global"):
+        want = backend.dtypes[backend.engine.get_tensor_dtype(backend.inputs[0])]
+        self.backend, self.graphs = backend, {}
+        for x in inputs:
+            if x.dtype != want or not x.is_contiguous():
+                # TrtBackend would bind a converted copy, which is freed after the capture
+                raise SystemExit(f"CUDA Graph needs contiguous {want} inputs, got {x.dtype}")
+            backend(x)  # binds this input's address and runs once before the capture
+            torch.cuda.synchronize()
+            g = torch.cuda.CUDAGraph()
+            with torch.cuda.graph(g, stream=backend.stream, capture_error_mode=mode):
+                if not backend.context.execute_async_v3(backend.stream.cuda_stream):
+                    raise RuntimeError("TensorRT execution failed during the CUDA Graph capture")
+            self.graphs[x.data_ptr()] = g
+        torch.cuda.synchronize()
+
+    def __call__(self, x):
+        b = self.backend
+        b.stream.wait_stream(torch.cuda.current_stream())
+        with torch.cuda.stream(b.stream):
+            self.graphs[x.data_ptr()].replay()
+        torch.cuda.current_stream().wait_stream(b.stream)
+        return tuple(b.outputs[o] for o in b.output_names)
+
+
+def same_outputs(backend, graphs, inputs):
+    """Inputs whose plain and graph outputs are byte-identical, and the largest absolute difference."""
+    same, worst = 0, 0.0
+    for x in inputs:
+        a = [t.clone() for t in backend(x)]
+        b = [t.clone() for t in graphs(x)]
+        torch.cuda.synchronize()
+        same += all(torch.equal(p, q) for p, q in zip(a, b))
+        worst = max([worst] + [float((p.float() - q.float()).abs().max()) for p, q in zip(a, b)])
+    return same, worst
+
+
 def write_timings(run_id, phases, t_zero):
     path = RESULTS_DIR / "timings" / f"{run_id}.csv"
     path.parent.mkdir(exist_ok=True)
@@ -95,6 +147,8 @@ def main():
     p.add_argument("--lock-mem-mhz", type=int, help="expected memory clock, only if it is really locked")
     p.add_argument("--no-record", action="store_true")
     p.add_argument("--out", default=None)
+    p.add_argument("--graph", choices=["on", "off"], default="on",
+                   help="also time model-only with a CUDA Graph, TensorRT only (a column next to model-only)")
     args = p.parse_args()
     if (args.clock_mode == "locked") != (args.lock_mhz is not None):
         raise SystemExit("--lock-mhz is required for --clock-mode locked, and only for it")
@@ -131,6 +185,8 @@ def main():
         x, metas = torch.stack(x).cuda(), torch.stack(metas).cuda()
         return [t.cpu() for t in decode(backend(x), metas)]
 
+    use_graph = args.graph == "on" and args.backend == "tensorrt"
+    graphs, capture_s = None, None
     group = make_run_id(args.experiment, args.model, args.precision, run_kind(args, "latency"))
     done = []
     with torch.inference_mode():
@@ -140,8 +196,14 @@ def main():
             m = timed(backend, tensors, args.warmup, args.iters)
             mem = cuda_used_mb() - mem_before
             e = timed(e2e, batches, args.warmup, args.iters)
-            end, t_end = nvml_state(), time.perf_counter()
             phases = {"model": m, "e2e": e}
+            if use_graph:
+                if graphs is None:
+                    t = time.perf_counter()
+                    graphs = CudaGraphs(backend, tensors)
+                    capture_s = time.perf_counter() - t
+                phases["model_graph"] = timed(graphs, tensors, args.warmup, args.iters)
+            end, t_end = nvml_state(), time.perf_counter()
             row = base_row()
             row.update(
                 **build, run_id=f"{group}_r{r}", experiment=args.experiment, model=args.model,
@@ -151,6 +213,8 @@ def main():
                 lat_e2e_median_ms=float(np.median(e[0])), lat_e2e_p95_ms=float(np.percentile(e[0], 95)),
                 throughput=1000 * args.batch / float(np.mean(m[0])),
                 gpu_mem_mb=mem, gpu_mem_method="cudaMemGetInfo_delta",
+                **({"lat_model_graph_median_ms": float(np.median(phases["model_graph"][0])),
+                    "lat_model_graph_p95_ms": float(np.percentile(phases["model_graph"][0], 95))} if use_graph else {}),
                 note=(
                     f"repeat {r}/{args.repeats}, warmup {args.warmup}, iters {args.iters}, "
                     f"{len(pil)} val images, throughput from mean model-only time, {lock_note}"
@@ -163,7 +227,14 @@ def main():
 
     # Files are written after the last repeat, so writing cannot disturb a measurement.
     samples = sampler.rows() if sampler else []
+    if use_graph:
+        same, worst = same_outputs(backend, graphs, tensors)
+        print(f"CUDA Graph outputs byte-identical to the plain call on {same} of {len(tensors)} inputs, max abs diff {worst}")
     for row, phases, t_zero, t_end in done:
+        if use_graph:
+            row["note"] += (f" CUDA Graph: {len(graphs.graphs)} graphs, capture_error_mode global, captured after the end-to-end phase"
+                            f" of repeat 1 in {capture_s:.3f} s; outputs byte-identical to the plain call on {same} of {len(tensors)}"
+                            f" inputs, max abs diff {worst}.")
         if sampler:
             write_timings(row["run_id"], phases, t_zero)
             write_gpu(row["run_id"], samples, phases, t_zero, t_end)
