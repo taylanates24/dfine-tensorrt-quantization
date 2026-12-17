@@ -9,6 +9,9 @@ and the clock lock for engine builds.
 
 D1b changes: the measurement environment, the choice of WSL2 for speed measurements and the rules for reporting speed.
 
+CUDA Graph change (2026-12-17): model-only latency with a CUDA Graph as an extra column of TensorRT latency runs, with
+the `lat_model_graph_median_ms` and `lat_model_graph_p95_ms` fields.
+
 ## Measurement environment
 
 - **Speed is measured on WSL2.** Publications state that the results were "measured on WSL2".
@@ -66,6 +69,12 @@ D1b changes: the measurement environment, the choice of WSL2 for speed measureme
   FP16 engine while the median stays nearly the same.
 - **PyTorch latency is a reference only** and is always given with its range over the repeats or runs.
 - **Model-only:** the input tensor is already on the GPU. Time covers the model or engine call.
+- **Model-only with a CUDA Graph (TensorRT only):** an extra column next to model-only, which it does not replace;
+  precisions are still compared by the plain model-only median. One CUDA Graph per input tensor is captured from
+  `execute_async_v3` on the engine's stream after the end-to-end phase of repeat 1; each repeat then times the
+  graph after its end-to-end phase. After the last repeat the outputs of the graph and of the plain call are compared
+  byte by byte on every input, and the result is written in the row's note.
+  The graphs stay loaded, so `gpu_mem_mb` of repeats 2 and 3 also holds their memory; repeat 1, the reported value, does not.
 - **End-to-end:** from the decoded image in RAM to the final result on the CPU. It covers pre-processing, upload, the
   model or engine call, post-processing and the copy of the results to the CPU. JPEG decoding is not included.
 - GPU clock, temperature and power (NVML) are recorded at the start and end of every repeat.
@@ -148,6 +157,7 @@ Bad runs are kept, with `status` set to `invalid` and the reason in `note`.
 | `eval_batch` | batch size of an accuracy run |
 | `map50_95`, `map50`, `ap_small`, `ap_medium`, `ap_large` | COCO metrics, 0–1 |
 | `lat_model_median_ms`, `lat_model_p95_ms` | model-only latency |
+| `lat_model_graph_median_ms`, `lat_model_graph_p95_ms` | model-only latency with a CUDA Graph, TensorRT only, an extra column |
 | `lat_e2e_median_ms`, `lat_e2e_p95_ms` | end-to-end latency |
 | `throughput` | images per second |
 | `gpu_mem_mb`, `gpu_mem_method` | GPU memory and how it was measured |
