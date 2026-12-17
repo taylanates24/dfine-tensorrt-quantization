@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-16T21:47:50+03:00",
+ "batch": 1,
+ "output": "engines/D2_batch/dfine-m_fp16_autocast_b1.onnx",
+ "output_sha256": "fd833baa70f6f4f1c1adaae1a53a32709f62af53da6d980485b1164f5e30032b",
+ "batch1_model": "/home/taylan/projects/dfine-tensorrt-quantization/engines/dfine-m_fp16_autocast.onnx",
+ "fp32_nodes_from": "results/autocast_D1.json",
+ "fp32_nodes": 73,
+ "against_batch1": {
+  "precision_differs": [],
+  "only_in_batch1": [],
+  "only_in_new": [],
+  "activation_scales_differ": [],
+  "weight_scales_differ": [],
+  "quantized_inputs_differ": [],
+  "quantized_tensors": [
+   0,
+   0
+  ]
+ }
+}
