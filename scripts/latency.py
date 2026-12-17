@@ -1,8 +1,8 @@
 """Latency for any backend, following docs/protocol.md.
 
 Model-only: a CUDA input tensor is ready, time covers the backend call.
-End-to-end: a decoded PIL image is in RAM, time covers pre-processing, upload, the backend call,
-post-processing and the copy of the results to the CPU. JPEG decoding is not included.
+End-to-end: a decoded image is in RAM (PIL for D-FINE, a BGR array for YOLO26), time covers pre-processing, upload,
+the backend call, post-processing and the copy of the results to the CPU. JPEG decoding is not included.
 Each repeat is written as its own results row, with the GPU clock, temperature and power at its start
 and end in the note.
 
@@ -21,19 +21,21 @@ clock is not held at that value, see scripts/gpu_clock.py.
 
 import argparse
 import csv
+import sys
 import tempfile
 import time
 from pathlib import Path
 
 import numpy as np
 import torch
-from PIL import Image
 
 from common import COCO_DIR, RESULTS_DIR, append_result, base_row, gpu_state, make_run_id, nvml_state
 from gpu_clock import FIELDS as GPU_FIELDS
 from gpu_clock import TOLERANCE_MHZ, Sampler, check_lock, limits
+# preprocess and postprocess: D-FINE's steps, looked up in this module when called (model_functions)
 from pipeline import (
-    add_backend_args, backend_note, engine_fields, make_backend, postprocess, preprocess, run_kind,
+    add_backend_args, backend_note, engine_fields, make_backend, model_functions, model_spec, postprocess, preprocess,
+    run_kind,
 )
 
 
@@ -113,19 +115,21 @@ def main():
             raise SystemExit("GPU clock is not locked at the expected value, nothing was measured")
         lock_note = f"lock check {evidence}, "
 
+    load, prepare, decode = model_functions(model_spec(args.model), sys.modules[__name__])
     files = sorted((COCO_DIR / "val2017").glob("*.jpg"))[: args.images]
-    pil = [Image.open(f).convert("RGB") for f in files]
+    pil = [load(f) for f in files]  # decoded images: PIL for D-FINE, BGR arrays for YOLO26
     batches = [[pil[(i + j) % len(pil)] for j in range(args.batch)] for i in range(len(pil))]
-    tensors = [torch.stack([preprocess(x) for x in b]).cuda() for b in batches]
+    tensors = [torch.stack([prepare(x)[0] for x in b]).cuda() for b in batches]
     tmp = tempfile.TemporaryDirectory()
     sampler = None if args.no_record else Sampler(Path(tmp.name) / "gpu.csv")
     mem_before = cuda_used_mb()
     backend = make_backend(args)
 
     def e2e(batch):
-        x = torch.stack([preprocess(img) for img in batch]).cuda()
-        sizes = torch.tensor([img.size for img in batch], device="cuda")
-        return [t.cpu() for t in postprocess(*backend(x), sizes)]
+        x, metas = zip(*(prepare(img) for img in batch))
+        # both uploads before the backend call, as before: an upload after it would wait for the engine to finish
+        x, metas = torch.stack(x).cuda(), torch.stack(metas).cuda()
+        return [t.cpu() for t in decode(backend(x), metas)]
 
     group = make_run_id(args.experiment, args.model, args.precision, run_kind(args, "latency"))
     done = []

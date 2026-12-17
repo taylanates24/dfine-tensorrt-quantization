@@ -1,31 +1,33 @@
-"""COCO val2017 accuracy with pycocotools, for any backend."""
+"""COCO val2017 accuracy with pycocotools, for any backend and model (--model, see pipeline.py)."""
 
 import argparse
 import json
+import sys
 
 import torch
-from PIL import Image
 from pycocotools.coco import COCO
 from pycocotools.cocoeval import COCOeval
 
 from common import COCO_DIR, RESULTS_DIR, append_result, base_row, make_run_id
+# preprocess and postprocess: D-FINE's steps, looked up in this module when called (model_functions)
 from pipeline import (
-    COCO_IDS, add_backend_args, backend_note, engine_fields, engine_info, make_backend, postprocess, preprocess,
-    run_kind,
+    add_backend_args, backend_note, engine_fields, engine_info, make_backend, model_functions, model_spec, postprocess,
+    preprocess, run_kind,
 )
 
 
 class ValSet(torch.utils.data.Dataset):
-    def __init__(self, coco):
+    def __init__(self, coco, load, prepare):
         self.items = [(i, coco.imgs[i]["file_name"]) for i in sorted(coco.imgs)]
+        self.load, self.prepare = load, prepare
 
     def __len__(self):
         return len(self.items)
 
     def __getitem__(self, i):
         image_id, name = self.items[i]
-        with Image.open(COCO_DIR / "val2017" / name) as img:
-            return image_id, torch.tensor(img.size), preprocess(img)
+        x, meta = self.prepare(self.load(COCO_DIR / "val2017" / name))
+        return image_id, meta, x
 
 
 def main():
@@ -41,8 +43,10 @@ def main():
     if engine_info(args).get("build_index", 1) > 1 and not args.final:
         raise SystemExit("mAP is measured on build 1 only, use --final for a phase's final configurations")
 
+    spec = model_spec(args.model)
+    load, prepare, decode = model_functions(spec, sys.modules[__name__])
     coco = COCO(str(COCO_DIR / "annotations/instances_val2017.json"))
-    data = ValSet(coco)
+    data = ValSet(coco, load, prepare)
     if len(data) != 5000:
         raise SystemExit(f"expected 5000 val images, found {len(data)}")
     loader = torch.utils.data.DataLoader(data, batch_size=args.eval_batch, num_workers=args.workers)
@@ -50,14 +54,14 @@ def main():
     backend = make_backend(args)
     dets = []
     with torch.inference_mode():
-        for n, (ids, sizes, images) in enumerate(loader):
-            logits, boxes = backend(images.cuda())
-            labels, boxes, scores = postprocess(logits, boxes, sizes.cuda())
+        for n, (ids, metas, images) in enumerate(loader):
+            labels, boxes, scores = decode(backend(images.cuda()), metas.cuda())
             boxes[..., 2:] -= boxes[..., :2]  # xyxy -> xywh
             for i, lab, box, sco in zip(ids.tolist(), labels.tolist(), boxes.tolist(), scores.tolist()):
                 dets += [
-                    {"image_id": i, "category_id": COCO_IDS[c], "bbox": b, "score": s}
+                    {"image_id": i, "category_id": spec.class_ids[c], "bbox": b, "score": s}
                     for c, b, s in zip(lab, box, sco)
+                    if spec.min_score is None or s > spec.min_score
                 ]
             if n % 500 == 0:
                 print(f"{n}/{len(loader)}", flush=True)
