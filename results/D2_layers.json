@@ -1,0 +1,1493 @@
+[
+ {
+  "run_id": "D2_dfine-m_int8_tf32-on-max-n128-b1_trt-build_20261216-094328",
+  "calib_method": "max",
+  "calib_images": 128,
+  "kernel_layers": 363,
+  "classes": {
+   "Int8": 192,
+   "Half+Int8": 85,
+   "Half": 59,
+   "Float+Int8": 13,
+   "Float+Half+Int8": 8,
+   "Float+Half": 6
+  },
+  "int8_only_share": 0.5289256198347108,
+  "int8_any_share": 0.8209366391184573,
+  "product_layers": 192,
+  "product_layers_int8": 181,
+  "product_layers_not_int8": [
+   {
+    "layer": "/model/decoder/enc_bbox_head/layers.2/MatMul_myl218_16",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f32_f32_tn_n_tilesize32x32x64_stage6_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/query_pos_head/layers.0/MatMul_myl218_18",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x128x32_stage5_warpsize2x2x1_ten"
+   },
+   {
+    "layer": "/model/decoder/decoder/integral/MatMul_myl218_53",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "ampere_fp16_sgemm_fp16_32x32_sliced1x4_nn_v1"
+   },
+   {
+    "layer": "/model/decoder/decoder/pre_bbox_head/layers.2/MatMul_myl218_56",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f32_f32_tn_n_tilesize32x32x64_stage6_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/query_pos_head/layers.0_1/MatMul_myl218_61",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x128x32_stage5_warpsize2x2x1_ten"
+   },
+   {
+    "layer": "/model/decoder/decoder/integral_1/MatMul_myl218_100",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "ampere_fp16_sgemm_fp16_32x32_sliced1x4_nn_v1"
+   },
+   {
+    "layer": "/model/decoder/decoder/query_pos_head/layers.0_2/MatMul_myl218_102",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x128x32_stage5_warpsize2x2x1_ten"
+   },
+   {
+    "layer": "/model/decoder/decoder/integral_2/MatMul_myl218_141",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "ampere_fp16_sgemm_fp16_32x32_sliced1x4_nn_v1"
+   },
+   {
+    "layer": "/model/decoder/decoder/query_pos_head/layers.0_3/MatMul_myl218_143",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x128x32_stage5_warpsize2x2x1_ten"
+   },
+   {
+    "layer": "/model/decoder/decoder/integral_3/MatMul_myl220_1",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "ampere_fp16_sgemm_fp16_32x32_sliced1x4_nn_v1"
+   },
+   {
+    "layer": "__myl_FcMulMinMaxRounCastCastMulAdd_myl220_7",
+    "type": "fusion",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x32x64_stage5_warpsize2x2x1_tens"
+   }
+  ],
+  "nodes": {
+   "Conv|full|INT8": 117,
+   "Gemm|full|INT8": 5,
+   "MatMul|full|Half": 1,
+   "MatMul|full|INT8": 70,
+   "MatMul|none|Half": 10,
+   "MatMul|none|not found": 1,
+   "MaxPool|full|INT8": 1,
+   "Resize|full|INT8": 2
+  },
+  "pointwise_nodes": {
+   "Add|full|reads Float+Half": 4,
+   "Add|full|reads Half": 6,
+   "Add|full|reads Half+Int8": 3,
+   "Add|full|reads Int8": 12,
+   "Add|partial|reads Float+Half": 1,
+   "Add|partial|reads Float+Int8": 1,
+   "Add|partial|reads Half": 24,
+   "Add|partial|reads Half+Int8": 3,
+   "LayerNormalization|full|reads Int8": 1,
+   "Mul|full|reads Half": 3,
+   "Mul|full|reads Half+Int8": 1,
+   "TopK|full|reads Int8": 2
+  },
+  "expected_int8_but_other": [
+   {
+    "node": "/model/decoder/decoder/dec_score_head.3/MatMul",
+    "op": "MatMul",
+    "runs_in": "Half",
+    "layers": [
+     {
+      "layer": "__myl_FcMulMinMaxRounCastCastMulAdd_myl220_7",
+      "type": "fusion",
+      "reads": [
+       "Half"
+      ],
+      "writes": [
+       "Half"
+      ],
+      "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x32x64_stage5_warpsize2x2x1_tens"
+     }
+    ]
+   }
+  ],
+  "expected_int8_not_found": []
+ },
+ {
+  "run_id": "D2_dfine-m_int8_tf32-on-entropy-n128-b1_trt-build_20261216-105354",
+  "calib_method": "entropy",
+  "calib_images": 128,
+  "kernel_layers": 362,
+  "classes": {
+   "Int8": 191,
+   "Half+Int8": 85,
+   "Half": 59,
+   "Float+Int8": 13,
+   "Float+Half+Int8": 8,
+   "Float+Half": 6
+  },
+  "int8_only_share": 0.5276243093922652,
+  "int8_any_share": 0.8204419889502762,
+  "product_layers": 192,
+  "product_layers_int8": 181,
+  "product_layers_not_int8": [
+   {
+    "layer": "/model/decoder/enc_bbox_head/layers.2/MatMul_myl219_16",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f32_f32_tn_n_tilesize32x32x64_stage6_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/query_pos_head/layers.0/MatMul_myl219_18",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f32_f32_nn_n_tilesize128x64x32_stage5_warpsize2x2x1_ten"
+   },
+   {
+    "layer": "/model/decoder/decoder/integral/MatMul_myl219_53",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "ampere_fp16_sgemm_fp16_32x32_sliced1x4_nn_v1"
+   },
+   {
+    "layer": "/model/decoder/decoder/pre_bbox_head/layers.2/MatMul_myl219_56",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f32_f32_tn_n_tilesize32x32x64_stage6_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/query_pos_head/layers.0_1/MatMul_myl219_61",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f32_f32_nn_n_tilesize128x64x32_stage5_warpsize2x2x1_ten"
+   },
+   {
+    "layer": "/model/decoder/decoder/integral_1/MatMul_myl219_100",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "ampere_fp16_sgemm_fp16_32x32_sliced1x4_nn_v1"
+   },
+   {
+    "layer": "/model/decoder/decoder/query_pos_head/layers.0_2/MatMul_myl219_102",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f32_f32_nn_n_tilesize128x64x32_stage5_warpsize2x2x1_ten"
+   },
+   {
+    "layer": "/model/decoder/decoder/integral_2/MatMul_myl219_141",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "ampere_fp16_sgemm_fp16_32x32_sliced1x4_nn_v1"
+   },
+   {
+    "layer": "/model/decoder/decoder/query_pos_head/layers.0_3/MatMul_myl219_143",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f32_f32_nn_n_tilesize128x64x32_stage5_warpsize2x2x1_ten"
+   },
+   {
+    "layer": "/model/decoder/decoder/integral_3/MatMul_myl221_1",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "ampere_fp16_sgemm_fp16_32x32_sliced1x4_nn_v1"
+   },
+   {
+    "layer": "__myl_FcMulMinMaxRounCastCastMulAdd_myl221_7",
+    "type": "fusion",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize32x32x64_stage6_warpsize2x2x1_tens"
+   }
+  ],
+  "nodes": {
+   "Conv|full|INT8": 117,
+   "Gemm|full|INT8": 5,
+   "MatMul|full|Half": 1,
+   "MatMul|full|INT8": 70,
+   "MatMul|none|Half": 10,
+   "MatMul|none|not found": 1,
+   "MaxPool|full|INT8": 1,
+   "Resize|full|INT8": 2
+  },
+  "pointwise_nodes": {
+   "Add|full|reads Float+Half": 4,
+   "Add|full|reads Half": 6,
+   "Add|full|reads Half+Int8": 3,
+   "Add|full|reads Int8": 12,
+   "Add|partial|reads Float+Half": 1,
+   "Add|partial|reads Float+Int8": 1,
+   "Add|partial|reads Half": 24,
+   "Add|partial|reads Half+Int8": 3,
+   "LayerNormalization|full|reads Int8": 1,
+   "Mul|full|reads Half": 3,
+   "Mul|full|reads Half+Int8": 1,
+   "TopK|full|reads Int8": 2
+  },
+  "expected_int8_but_other": [
+   {
+    "node": "/model/decoder/decoder/dec_score_head.3/MatMul",
+    "op": "MatMul",
+    "runs_in": "Half",
+    "layers": [
+     {
+      "layer": "__myl_FcMulMinMaxRounCastCastMulAdd_myl221_7",
+      "type": "fusion",
+      "reads": [
+       "Half"
+      ],
+      "writes": [
+       "Half"
+      ],
+      "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize32x32x64_stage6_warpsize2x2x1_tens"
+     }
+    ]
+   }
+  ],
+  "expected_int8_not_found": []
+ },
+ {
+  "run_id": "D2_dfine-m_int8_tf32-on-max-n300-b1_trt-build_20261216-110108",
+  "calib_method": "max",
+  "calib_images": 300,
+  "kernel_layers": 363,
+  "classes": {
+   "Int8": 192,
+   "Half+Int8": 85,
+   "Half": 59,
+   "Float+Int8": 13,
+   "Float+Half+Int8": 8,
+   "Float+Half": 6
+  },
+  "int8_only_share": 0.5289256198347108,
+  "int8_any_share": 0.8209366391184573,
+  "product_layers": 192,
+  "product_layers_int8": 181,
+  "product_layers_not_int8": [
+   {
+    "layer": "/model/decoder/enc_bbox_head/layers.2/MatMul_myl222_16",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f32_f32_tn_n_tilesize32x32x64_stage6_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/query_pos_head/layers.0/MatMul_myl222_18",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f32_f32_nn_n_tilesize64x64x64_stage4_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/integral/MatMul_myl222_53",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm50_xmma_cublas_gemvx_f16f16_f32_f32_nn_n_int32_unit_m_launch_param16x8x8_strid"
+   },
+   {
+    "layer": "/model/decoder/decoder/pre_bbox_head/layers.2/MatMul_myl222_56",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f32_f32_tn_n_tilesize32x32x64_stage6_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/query_pos_head/layers.0_1/MatMul_myl222_61",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f32_f32_nn_n_tilesize64x64x64_stage4_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/integral_1/MatMul_myl222_100",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm50_xmma_cublas_gemvx_f16f16_f32_f32_nn_n_int32_unit_m_launch_param16x8x8_strid"
+   },
+   {
+    "layer": "/model/decoder/decoder/query_pos_head/layers.0_2/MatMul_myl222_102",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f32_f32_nn_n_tilesize64x64x64_stage4_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/integral_2/MatMul_myl222_141",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm50_xmma_cublas_gemvx_f16f16_f32_f32_nn_n_int32_unit_m_launch_param16x8x8_strid"
+   },
+   {
+    "layer": "/model/decoder/decoder/query_pos_head/layers.0_3/MatMul_myl222_143",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f32_f32_nn_n_tilesize64x64x64_stage4_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/integral_3/MatMul_myl224_1",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm50_xmma_cublas_gemvx_f16f16_f32_f32_nn_n_int32_unit_m_launch_param16x8x8_strid"
+   },
+   {
+    "layer": "__myl_FcMulMinMaxRounCastCastMulAdd_myl224_7",
+    "type": "fusion",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x32x64_stage5_warpsize2x2x1_tens"
+   }
+  ],
+  "nodes": {
+   "Conv|full|INT8": 117,
+   "Gemm|full|INT8": 5,
+   "MatMul|full|Half": 1,
+   "MatMul|full|INT8": 70,
+   "MatMul|none|Half": 10,
+   "MatMul|none|not found": 1,
+   "MaxPool|full|INT8": 1,
+   "Resize|full|INT8": 2
+  },
+  "pointwise_nodes": {
+   "Add|full|reads Float+Half": 4,
+   "Add|full|reads Half": 6,
+   "Add|full|reads Half+Int8": 3,
+   "Add|full|reads Int8": 12,
+   "Add|partial|reads Float+Half": 1,
+   "Add|partial|reads Float+Int8": 1,
+   "Add|partial|reads Half": 24,
+   "Add|partial|reads Half+Int8": 3,
+   "LayerNormalization|full|reads Int8": 1,
+   "Mul|full|reads Half": 3,
+   "Mul|full|reads Half+Int8": 1,
+   "TopK|full|reads Int8": 2
+  },
+  "expected_int8_but_other": [
+   {
+    "node": "/model/decoder/decoder/dec_score_head.3/MatMul",
+    "op": "MatMul",
+    "runs_in": "Half",
+    "layers": [
+     {
+      "layer": "__myl_FcMulMinMaxRounCastCastMulAdd_myl224_7",
+      "type": "fusion",
+      "reads": [
+       "Half"
+      ],
+      "writes": [
+       "Half"
+      ],
+      "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x32x64_stage5_warpsize2x2x1_tens"
+     }
+    ]
+   }
+  ],
+  "expected_int8_not_found": []
+ },
+ {
+  "run_id": "D2_dfine-m_int8_tf32-on-max-n500-b1_trt-build_20261216-114027",
+  "calib_method": "max",
+  "calib_images": 500,
+  "kernel_layers": 363,
+  "classes": {
+   "Int8": 192,
+   "Half+Int8": 85,
+   "Half": 59,
+   "Float+Int8": 13,
+   "Float+Half+Int8": 8,
+   "Float+Half": 6
+  },
+  "int8_only_share": 0.5289256198347108,
+  "int8_any_share": 0.8209366391184573,
+  "product_layers": 192,
+  "product_layers_int8": 181,
+  "product_layers_not_int8": [
+   {
+    "layer": "/model/decoder/enc_bbox_head/layers.2/MatMul_myl222_16",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize32x32x64_stage6_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/query_pos_head/layers.0/MatMul_myl222_18",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x64x64_stage4_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/integral/MatMul_myl222_53",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f32_f32_nn_n_tilesize64x32x64_stage5_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/pre_bbox_head/layers.2/MatMul_myl222_56",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize32x32x64_stage6_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/query_pos_head/layers.0_1/MatMul_myl222_61",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x64x64_stage4_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/integral_1/MatMul_myl222_100",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f32_f32_nn_n_tilesize64x32x64_stage5_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/query_pos_head/layers.0_2/MatMul_myl222_102",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x64x64_stage4_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/integral_2/MatMul_myl222_141",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f32_f32_nn_n_tilesize64x32x64_stage5_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/query_pos_head/layers.0_3/MatMul_myl222_143",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x64x64_stage4_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/integral_3/MatMul_myl224_1",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f32_f32_nn_n_tilesize64x32x64_stage5_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "__myl_FcMulMinMaxRounCastCastMulAdd_myl224_7",
+    "type": "fusion",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x32x64_stage5_warpsize2x2x1_tens"
+   }
+  ],
+  "nodes": {
+   "Conv|full|INT8": 117,
+   "Gemm|full|INT8": 5,
+   "MatMul|full|Half": 1,
+   "MatMul|full|INT8": 70,
+   "MatMul|none|Half": 10,
+   "MatMul|none|not found": 1,
+   "MaxPool|full|INT8": 1,
+   "Resize|full|INT8": 2
+  },
+  "pointwise_nodes": {
+   "Add|full|reads Float+Half": 4,
+   "Add|full|reads Half": 6,
+   "Add|full|reads Half+Int8": 3,
+   "Add|full|reads Int8": 12,
+   "Add|partial|reads Float+Half": 1,
+   "Add|partial|reads Float+Int8": 1,
+   "Add|partial|reads Half": 24,
+   "Add|partial|reads Half+Int8": 3,
+   "LayerNormalization|full|reads Int8": 1,
+   "Mul|full|reads Half": 3,
+   "Mul|full|reads Half+Int8": 1,
+   "TopK|full|reads Int8": 2
+  },
+  "expected_int8_but_other": [
+   {
+    "node": "/model/decoder/decoder/dec_score_head.3/MatMul",
+    "op": "MatMul",
+    "runs_in": "Half",
+    "layers": [
+     {
+      "layer": "__myl_FcMulMinMaxRounCastCastMulAdd_myl224_7",
+      "type": "fusion",
+      "reads": [
+       "Half"
+      ],
+      "writes": [
+       "Half"
+      ],
+      "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x32x64_stage5_warpsize2x2x1_tens"
+     }
+    ]
+   }
+  ],
+  "expected_int8_not_found": []
+ },
+ {
+  "run_id": "D2_dfine-m_int8_tf32-on-max-n1000-b1_trt-build_20261216-184826",
+  "calib_method": "max",
+  "calib_images": 1000,
+  "kernel_layers": 365,
+  "classes": {
+   "Int8": 193,
+   "Half+Int8": 59,
+   "Half": 48,
+   "Float+Int8": 32,
+   "Float+Half": 18,
+   "Float+Half+Int8": 15
+  },
+  "int8_only_share": 0.5287671232876713,
+  "int8_any_share": 0.8191780821917808,
+  "product_layers": 192,
+  "product_layers_int8": 181,
+  "product_layers_not_int8": [
+   {
+    "layer": "/model/decoder/enc_bbox_head/layers.2/MatMul_myl218_17",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f32_f32_tn_n_tilesize32x32x64_stage6_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/query_pos_head/layers.0/MatMul_myl218_19",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x64x32_stage5_warpsize2x2x1_ten"
+   },
+   {
+    "layer": "/model/decoder/decoder/integral/MatMul_myl218_54",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x32x64_stage5_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/pre_bbox_head/layers.2/MatMul_myl218_58",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f32_f32_tn_n_tilesize32x32x64_stage6_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/query_pos_head/layers.0_1/MatMul_myl218_63",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x64x32_stage5_warpsize2x2x1_ten"
+   },
+   {
+    "layer": "/model/decoder/decoder/integral_1/MatMul_myl218_102",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x32x64_stage5_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/query_pos_head/layers.0_2/MatMul_myl218_104",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x64x32_stage5_warpsize2x2x1_ten"
+   },
+   {
+    "layer": "/model/decoder/decoder/integral_2/MatMul_myl218_143",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x32x64_stage5_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/query_pos_head/layers.0_3/MatMul_myl218_145",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x64x32_stage5_warpsize2x2x1_ten"
+   },
+   {
+    "layer": "/model/decoder/decoder/integral_3/MatMul_myl220_1",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x32x64_stage5_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "__myl_FcMulMinMaxRounCastCastMulAdd_myl220_7",
+    "type": "fusion",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize32x32x64_stage6_warpsize2x2x1_tens"
+   }
+  ],
+  "nodes": {
+   "Conv|full|INT8": 117,
+   "Gemm|full|INT8": 5,
+   "MatMul|full|Half": 1,
+   "MatMul|full|INT8": 70,
+   "MatMul|none|Half": 10,
+   "MatMul|none|not found": 1,
+   "MaxPool|full|INT8": 1,
+   "Resize|full|INT8": 2
+  },
+  "pointwise_nodes": {
+   "Add|full|reads Float+Half": 4,
+   "Add|full|reads Half": 6,
+   "Add|full|reads Half+Int8": 3,
+   "Add|full|reads Int8": 12,
+   "Add|partial|reads Float+Half": 6,
+   "Add|partial|reads Float+Half+Int8": 1,
+   "Add|partial|reads Float+Int8": 1,
+   "Add|partial|reads Half": 19,
+   "Add|partial|reads Half+Int8": 2,
+   "LayerNormalization|full|reads Int8": 1,
+   "Mul|full|reads Float+Half": 3,
+   "Mul|full|reads Float+Half+Int8": 1,
+   "TopK|full|reads Int8": 2
+  },
+  "expected_int8_but_other": [
+   {
+    "node": "/model/decoder/decoder/dec_score_head.3/MatMul",
+    "op": "MatMul",
+    "runs_in": "Half",
+    "layers": [
+     {
+      "layer": "__myl_FcMulMinMaxRounCastCastMulAdd_myl220_7",
+      "type": "fusion",
+      "reads": [
+       "Half"
+      ],
+      "writes": [
+       "Half"
+      ],
+      "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize32x32x64_stage6_warpsize2x2x1_tens"
+     }
+    ]
+   }
+  ],
+  "expected_int8_not_found": []
+ },
+ {
+  "run_id": "D2_dfine-m_int8_tf32-on-entropy-n300-b1_trt-build_20261216-185114",
+  "calib_method": "entropy",
+  "calib_images": 300,
+  "kernel_layers": 366,
+  "classes": {
+   "Int8": 194,
+   "Half+Int8": 59,
+   "Half": 48,
+   "Float+Int8": 32,
+   "Float+Half": 18,
+   "Float+Half+Int8": 15
+  },
+  "int8_only_share": 0.5300546448087432,
+  "int8_any_share": 0.819672131147541,
+  "product_layers": 192,
+  "product_layers_int8": 181,
+  "product_layers_not_int8": [
+   {
+    "layer": "/model/decoder/enc_bbox_head/layers.2/MatMul_myl223_17",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f32_f32_tn_n_tilesize64x32x64_stage5_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/query_pos_head/layers.0/MatMul_myl223_19",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x64x64_stage3_warpsize2x2x1_ten"
+   },
+   {
+    "layer": "/model/decoder/decoder/integral/MatMul_myl223_54",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm50_xmma_cublas_gemvx_f16f16_f32_f32_tn_n_int32_unit_m_launch_param16x32x32_str"
+   },
+   {
+    "layer": "/model/decoder/decoder/pre_bbox_head/layers.2/MatMul_myl223_58",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f32_f32_tn_n_tilesize64x32x64_stage5_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/query_pos_head/layers.0_1/MatMul_myl223_63",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x64x64_stage3_warpsize2x2x1_ten"
+   },
+   {
+    "layer": "/model/decoder/decoder/integral_1/MatMul_myl223_102",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm50_xmma_cublas_gemvx_f16f16_f32_f32_tn_n_int32_unit_m_launch_param16x32x32_str"
+   },
+   {
+    "layer": "/model/decoder/decoder/query_pos_head/layers.0_2/MatMul_myl223_104",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x64x64_stage3_warpsize2x2x1_ten"
+   },
+   {
+    "layer": "/model/decoder/decoder/integral_2/MatMul_myl223_143",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm50_xmma_cublas_gemvx_f16f16_f32_f32_tn_n_int32_unit_m_launch_param16x32x32_str"
+   },
+   {
+    "layer": "/model/decoder/decoder/query_pos_head/layers.0_3/MatMul_myl223_145",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x64x64_stage3_warpsize2x2x1_ten"
+   },
+   {
+    "layer": "/model/decoder/decoder/integral_3/MatMul_myl225_1",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm50_xmma_cublas_gemvx_f16f16_f32_f32_tn_n_int32_unit_m_launch_param16x32x32_str"
+   },
+   {
+    "layer": "__myl_FcMulMinMaxRounCastCastMulAdd_myl225_7",
+    "type": "fusion",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize32x32x64_stage6_warpsize2x2x1_tens"
+   }
+  ],
+  "nodes": {
+   "Conv|full|INT8": 117,
+   "Gemm|full|INT8": 5,
+   "MatMul|full|Half": 1,
+   "MatMul|full|INT8": 70,
+   "MatMul|none|Half": 10,
+   "MatMul|none|not found": 1,
+   "MaxPool|full|INT8": 1,
+   "Resize|full|INT8": 2
+  },
+  "pointwise_nodes": {
+   "Add|full|reads Float+Half": 4,
+   "Add|full|reads Half": 6,
+   "Add|full|reads Half+Int8": 3,
+   "Add|full|reads Int8": 12,
+   "Add|partial|reads Float+Half": 6,
+   "Add|partial|reads Float+Half+Int8": 1,
+   "Add|partial|reads Float+Int8": 1,
+   "Add|partial|reads Half": 19,
+   "Add|partial|reads Half+Int8": 2,
+   "LayerNormalization|full|reads Int8": 1,
+   "Mul|full|reads Float+Half": 3,
+   "Mul|full|reads Float+Half+Int8": 1,
+   "TopK|full|reads Int8": 2
+  },
+  "expected_int8_but_other": [
+   {
+    "node": "/model/decoder/decoder/dec_score_head.3/MatMul",
+    "op": "MatMul",
+    "runs_in": "Half",
+    "layers": [
+     {
+      "layer": "__myl_FcMulMinMaxRounCastCastMulAdd_myl225_7",
+      "type": "fusion",
+      "reads": [
+       "Half"
+      ],
+      "writes": [
+       "Half"
+      ],
+      "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize32x32x64_stage6_warpsize2x2x1_tens"
+     }
+    ]
+   }
+  ],
+  "expected_int8_not_found": []
+ },
+ {
+  "run_id": "D2_dfine-m_int8_tf32-on-entropy-n500-b1_trt-build_20261216-185358",
+  "calib_method": "entropy",
+  "calib_images": 500,
+  "kernel_layers": 369,
+  "classes": {
+   "Int8": 196,
+   "Half+Int8": 59,
+   "Half": 49,
+   "Float+Int8": 32,
+   "Float+Half": 18,
+   "Float+Half+Int8": 15
+  },
+  "int8_only_share": 0.5311653116531165,
+  "int8_any_share": 0.8184281842818428,
+  "product_layers": 192,
+  "product_layers_int8": 181,
+  "product_layers_not_int8": [
+   {
+    "layer": "/model/decoder/enc_bbox_head/layers.2/MatMul_myl221_17",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f32_f32_tn_n_tilesize64x32x64_stage5_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/query_pos_head/layers.0/MatMul_myl221_19",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x64x64_stage3_warpsize2x2x1_ten"
+   },
+   {
+    "layer": "/model/decoder/decoder/integral/MatMul_myl221_54",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm50_xmma_cublas_gemvx_f16f16_f32_f32_nn_n_int32_unit_m_launch_param16x8x8_strid"
+   },
+   {
+    "layer": "/model/decoder/decoder/pre_bbox_head/layers.2/MatMul_myl221_58",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f32_f32_tn_n_tilesize64x32x64_stage5_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/query_pos_head/layers.0_1/MatMul_myl221_63",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x64x64_stage3_warpsize2x2x1_ten"
+   },
+   {
+    "layer": "/model/decoder/decoder/integral_1/MatMul_myl221_102",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm50_xmma_cublas_gemvx_f16f16_f32_f32_nn_n_int32_unit_m_launch_param16x8x8_strid"
+   },
+   {
+    "layer": "/model/decoder/decoder/query_pos_head/layers.0_2/MatMul_myl221_104",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x64x64_stage3_warpsize2x2x1_ten"
+   },
+   {
+    "layer": "/model/decoder/decoder/integral_2/MatMul_myl221_143",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm50_xmma_cublas_gemvx_f16f16_f32_f32_nn_n_int32_unit_m_launch_param16x8x8_strid"
+   },
+   {
+    "layer": "/model/decoder/decoder/query_pos_head/layers.0_3/MatMul_myl221_145",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x64x64_stage3_warpsize2x2x1_ten"
+   },
+   {
+    "layer": "/model/decoder/decoder/integral_3/MatMul_myl223_1",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm50_xmma_cublas_gemvx_f16f16_f32_f32_nn_n_int32_unit_m_launch_param16x8x8_strid"
+   },
+   {
+    "layer": "__myl_FcMulMinMaxRounCastCastMulAdd_myl223_7",
+    "type": "fusion",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize32x32x64_stage6_warpsize2x2x1_tens"
+   }
+  ],
+  "nodes": {
+   "Conv|full|INT8": 117,
+   "Gemm|full|INT8": 5,
+   "MatMul|full|Half": 1,
+   "MatMul|full|INT8": 70,
+   "MatMul|none|Half": 10,
+   "MatMul|none|not found": 1,
+   "MaxPool|full|INT8": 1,
+   "Resize|full|INT8": 2
+  },
+  "pointwise_nodes": {
+   "Add|full|reads Float+Half": 4,
+   "Add|full|reads Half": 6,
+   "Add|full|reads Half+Int8": 3,
+   "Add|full|reads Int8": 12,
+   "Add|partial|reads Float+Half": 6,
+   "Add|partial|reads Float+Half+Int8": 1,
+   "Add|partial|reads Float+Int8": 1,
+   "Add|partial|reads Half": 19,
+   "Add|partial|reads Half+Int8": 2,
+   "LayerNormalization|full|reads Int8": 1,
+   "Mul|full|reads Float+Half": 3,
+   "Mul|full|reads Float+Half+Int8": 1,
+   "TopK|full|reads Int8": 2
+  },
+  "expected_int8_but_other": [
+   {
+    "node": "/model/decoder/decoder/dec_score_head.3/MatMul",
+    "op": "MatMul",
+    "runs_in": "Half",
+    "layers": [
+     {
+      "layer": "__myl_FcMulMinMaxRounCastCastMulAdd_myl223_7",
+      "type": "fusion",
+      "reads": [
+       "Half"
+      ],
+      "writes": [
+       "Half"
+      ],
+      "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize32x32x64_stage6_warpsize2x2x1_tens"
+     }
+    ]
+   }
+  ],
+  "expected_int8_not_found": []
+ },
+ {
+  "run_id": "D2_dfine-m_int8_tf32-on-entropy-n1000-b1_trt-build_20261216-195543",
+  "calib_method": "entropy",
+  "calib_images": 1000,
+  "kernel_layers": 362,
+  "classes": {
+   "Int8": 192,
+   "Half+Int8": 85,
+   "Half": 58,
+   "Float+Int8": 13,
+   "Float+Half+Int8": 8,
+   "Float+Half": 6
+  },
+  "int8_only_share": 0.5303867403314917,
+  "int8_any_share": 0.8232044198895028,
+  "product_layers": 192,
+  "product_layers_int8": 181,
+  "product_layers_not_int8": [
+   {
+    "layer": "/model/decoder/enc_bbox_head/layers.2/MatMul_myl220_16",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f32_f32_tn_n_tilesize64x64x64_stage4_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/query_pos_head/layers.0/MatMul_myl220_18",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x64x64_stage4_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/integral/MatMul_myl220_53",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "ampere_fp16_sgemm_fp16_32x32_sliced1x4_nn_v1"
+   },
+   {
+    "layer": "/model/decoder/decoder/pre_bbox_head/layers.2/MatMul_myl220_56",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f32_f32_tn_n_tilesize64x64x64_stage4_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/query_pos_head/layers.0_1/MatMul_myl220_61",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x64x64_stage4_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/integral_1/MatMul_myl220_100",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "ampere_fp16_sgemm_fp16_32x32_sliced1x4_nn_v1"
+   },
+   {
+    "layer": "/model/decoder/decoder/query_pos_head/layers.0_2/MatMul_myl220_102",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x64x64_stage4_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/integral_2/MatMul_myl220_141",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "ampere_fp16_sgemm_fp16_32x32_sliced1x4_nn_v1"
+   },
+   {
+    "layer": "/model/decoder/decoder/query_pos_head/layers.0_3/MatMul_myl220_143",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x64x64_stage4_warpsize2x2x1_tens"
+   },
+   {
+    "layer": "/model/decoder/decoder/integral_3/MatMul_myl222_1",
+    "type": "gemm",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "ampere_fp16_sgemm_fp16_32x32_sliced1x4_nn_v1"
+   },
+   {
+    "layer": "__myl_FcMulMinMaxRounCastCastMulAdd_myl222_7",
+    "type": "fusion",
+    "reads": [
+     "Half"
+    ],
+    "writes": [
+     "Half"
+    ],
+    "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x64x64_stage4_warpsize2x2x1_tens"
+   }
+  ],
+  "nodes": {
+   "Conv|full|INT8": 117,
+   "Gemm|full|INT8": 5,
+   "MatMul|full|Half": 1,
+   "MatMul|full|INT8": 70,
+   "MatMul|none|Half": 10,
+   "MatMul|none|not found": 1,
+   "MaxPool|full|INT8": 1,
+   "Resize|full|INT8": 2
+  },
+  "pointwise_nodes": {
+   "Add|full|reads Float+Half": 4,
+   "Add|full|reads Half": 6,
+   "Add|full|reads Half+Int8": 3,
+   "Add|full|reads Int8": 12,
+   "Add|partial|reads Float+Half": 1,
+   "Add|partial|reads Float+Int8": 1,
+   "Add|partial|reads Half": 24,
+   "Add|partial|reads Half+Int8": 3,
+   "LayerNormalization|full|reads Int8": 1,
+   "Mul|full|reads Half": 3,
+   "Mul|full|reads Half+Int8": 1,
+   "TopK|full|reads Int8": 2
+  },
+  "expected_int8_but_other": [
+   {
+    "node": "/model/decoder/decoder/dec_score_head.3/MatMul",
+    "op": "MatMul",
+    "runs_in": "Half",
+    "layers": [
+     {
+      "layer": "__myl_FcMulMinMaxRounCastCastMulAdd_myl222_7",
+      "type": "fusion",
+      "reads": [
+       "Half"
+      ],
+      "writes": [
+       "Half"
+      ],
+      "kernel": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x64x64_stage4_warpsize2x2x1_tens"
+     }
+    ]
+   }
+  ],
+  "expected_int8_not_found": []
+ }
+]
