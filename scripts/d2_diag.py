@@ -16,9 +16,10 @@ import torch
 from pycocotools.coco import COCO
 from pycocotools.cocoeval import COCOeval
 
+import eval_coco
 from common import COCO_DIR, RESULTS_DIR, now, repo_commit
 from eval_coco import ValSet
-from pipeline import COCO_IDS, postprocess
+from pipeline import COCO_IDS, model_functions, model_spec, postprocess
 
 ENCODER = "/model/encoder/encoder.0/layers.0/"
 
@@ -96,7 +97,10 @@ def main():
 
     backend = (Ort if args.backend == "ort" else Trt)(args.onnx, names)
     coco = COCO(str(COCO_DIR / "annotations/instances_val2017.json"))
-    loader = torch.utils.data.DataLoader(ValSet(coco), batch_size=1, num_workers=8)
+    # D-FINE's load and pre-processing as eval_coco.py gives them since D5: the decoded RGB image, eval_coco.preprocess
+    # (looked up when called, so the 1920x1088 runs that replace it keep working), the original size
+    load, prepare, _ = model_functions(model_spec("dfine-m"), eval_coco)
+    loader = torch.utils.data.DataLoader(ValSet(coco, load, prepare), batch_size=1, num_workers=8)
     dets, bad = [], {n: {"values": 0, "nan": 0, "inf": 0, "images_with_nan": 0} for n in names}
     with torch.inference_mode():
         for k, (ids, sizes, images) in enumerate(loader):

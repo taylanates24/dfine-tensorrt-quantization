@@ -231,7 +231,7 @@ def ort_eval(args):
 
     import d2_diag
 
-    eval_coco.preprocess = preprocess  # ValSet looks the name up in its own module
+    eval_coco.preprocess = preprocess  # d2_diag.py's pre-processing looks the name up in eval_coco
     sys.argv = ["d2_diag.py", str(int8_path(args).relative_to(ROOT)), "--backend", "ort", "--label", "onnxruntime 1920x1088",
                 "--out", str(RESULTS_DIR / "D2b_ort.jsonl")]
     d2_diag.main()
