@@ -1,0 +1,75 @@
+{
+ "date": "2026-12-16T18:37:11+03:00",
+ "onnx": {
+  "engines/dfine-m_fp32.onnx": {
+   "sha256_ok": true,
+   "loads": true
+  },
+  "engines/D2_onnx/dfine-m_int8_entropy-n128.onnx": {
+   "sha256_ok": true,
+   "loads": true
+  },
+  "engines/D2_onnx/dfine-m_int8_entropy-n300.onnx": {
+   "sha256_ok": true,
+   "loads": true
+  },
+  "engines/D2_onnx/dfine-m_int8_entropy-n500.onnx": {
+   "sha256_ok": true,
+   "loads": true
+  },
+  "engines/D2_onnx/dfine-m_int8_max-n1000.onnx": {
+   "sha256_ok": true,
+   "loads": true
+  },
+  "engines/D2_onnx/dfine-m_int8_max-n128.onnx": {
+   "sha256_ok": true,
+   "loads": true
+  },
+  "engines/D2_onnx/dfine-m_int8_max-n300.onnx": {
+   "sha256_ok": true,
+   "loads": true
+  },
+  "engines/D2_onnx/dfine-m_int8_max-n500.onnx": {
+   "sha256_ok": true,
+   "loads": true
+  }
+ },
+ "engines": {
+  "D1_dfine-m_fp16_tf32-on-autocast_trt-build_20261216-084515": {
+   "size_ok": true,
+   "runs": true,
+   "finite": true,
+   "sidecar_ok": true,
+   "layer_dump_ok": true
+  },
+  "D2_dfine-m_int8_tf32-on-max-n128-b1_trt-build_20261216-094328": {
+   "size_ok": true,
+   "runs": true,
+   "finite": true,
+   "sidecar_ok": true,
+   "layer_dump_ok": true
+  },
+  "D2_dfine-m_int8_tf32-on-entropy-n128-b1_trt-build_20261216-105354": {
+   "size_ok": true,
+   "runs": true,
+   "finite": true,
+   "sidecar_ok": true,
+   "layer_dump_ok": true
+  },
+  "D2_dfine-m_int8_tf32-on-max-n300-b1_trt-build_20261216-110108": {
+   "size_ok": true,
+   "runs": true,
+   "finite": true,
+   "sidecar_ok": true,
+   "layer_dump_ok": true
+  },
+  "D2_dfine-m_int8_tf32-on-max-n500-b1_trt-build_20261216-114027": {
+   "size_ok": true,
+   "runs": true,
+   "finite": true,
+   "sidecar_ok": true,
+   "layer_dump_ok": true
+  }
+ },
+ "bad_json": []
+}

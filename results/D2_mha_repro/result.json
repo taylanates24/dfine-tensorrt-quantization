@@ -1,0 +1,1046 @@
+{
+ "date": "2026-12-16T19:01:47+00:00",
+ "tensorrt": "11.5.0.63",
+ "onnxruntime": "1.30.0",
+ "gpu": "NVIDIA GeForce RTX 4080",
+ "scales": {
+  "Transpose_1_output_0_scale_1": 0.048187255859375,
+  "Transpose_4_output_0_scale_1": 0.1488037109375,
+  "Mul_1_output_0_scale_1": 0.024993896484375,
+  "Softmax_output_0_scale_1": 0.00787353515625,
+  "Transpose_3_output_0_scale_1": 0.08203125,
+  "Reshape_3_output_0_scale_1": 0.0221405029296875
+ },
+ "engines": {
+  "as is": {
+   "error": 1.0597592181879907,
+   "attention_kernels": [
+    "_gemm_mha_v2_0xeb79a57967a4882ad20979e2b8e5406e"
+   ],
+   "layers": [
+    {
+     "name": "__myl_MulMinMaxRounCast_myl0_0",
+     "type": "kgen",
+     "kernel": "__myl_MulMinMaxRounCast_0xfb0576da2acae9eae4fb6ba80813a13c",
+     "inputs": [
+      [
+       "value_in",
+       "Half",
+       [
+        400,
+        1,
+        256
+       ],
+       "(Linear) Row major linear format"
+      ]
+     ],
+     "outputs": [
+      [
+       "Transpose_1_output_0_QuantizeLinear_Output.1_myl0",
+       "Int8",
+       [
+        400,
+        1,
+        256
+       ],
+       "(Linear) Row major linear format"
+      ]
+     ]
+    },
+    {
+     "name": "MatMul_2_myl0_1",
+     "type": "gemm",
+     "kernel": "sm75_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize32x64x64_stage1_warpsize2x2x1_g1_tensor8x8x16_simple_t1r1s1",
+     "inputs": [
+      [
+       "Transpose_1_output_0_QuantizeLinear_Output.1_myl0",
+       "Int8",
+       [
+        400,
+        256
+       ],
+       "(Linear) Row major linear format"
+      ]
+     ],
+     "outputs": [
+      [
+       "__mye563_q8_myl0",
+       "Int8",
+       [
+        400,
+        256
+       ],
+       "(Linear) Row major linear format"
+      ]
+     ]
+    },
+    {
+     "name": "__myl_Tran_myl0_2",
+     "type": "kgen",
+     "kernel": "__myl_Tran_0xb028255ba2ab7f4fd20a52521136f4eb",
+     "inputs": [
+      [
+       "__mye563_q8_myl0",
+       "Int8",
+       [
+        8,
+        400,
+        32
+       ],
+       "(Linear) Row major linear format"
+      ]
+     ],
+     "outputs": [
+      [
+       "__mye878_8_myl0",
+       "Int8",
+       [
+        8,
+        400,
+        32
+       ],
+       "(Linear) Row major linear format"
+      ]
+     ]
+    },
+    {
+     "name": "__myl_MulMinMaxRounCast_myl0_3",
+     "type": "kgen",
+     "kernel": "__myl_MulMinMaxRounCast_0xe6382c013183d6550bbae3e52a53f3f2",
+     "inputs": [
+      [
+       "query",
+       "Half",
+       [
+        8,
+        400,
+        32
+       ],
+       "(Linear) Row major linear format"
+      ]
+     ],
+     "outputs": [
+      [
+       "__mye878_6_myl0",
+       "Int8",
+       [
+        8,
+        400,
+        32
+       ],
+       "(Arbitrary) Format with stride order = [1,2,0]"
+      ]
+     ]
+    },
+    {
+     "name": "__myl_MulMinMaxRounCast_myl0_4",
+     "type": "kgen",
+     "kernel": "__myl_MulMinMaxRounCast_0x91a463ec9bcf605dc003371075cae1a5",
+     "inputs": [
+      [
+       "key",
+       "Half",
+       [
+        8,
+        32,
+        400
+       ],
+       "(Linear) Row major linear format"
+      ]
+     ],
+     "outputs": [
+      [
+       "__mye878_7_myl0",
+       "Int8",
+       [
+        8,
+        32,
+        400
+       ],
+       "(Arbitrary) Format with stride order = [1,0,2]"
+      ]
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl0_5",
+     "type": "kgen",
+     "kernel": "_gemm_mha_v2_0xeb79a57967a4882ad20979e2b8e5406e",
+     "inputs": [
+      [
+       "__mye878_6_myl0",
+       "Int8",
+       [
+        8,
+        400,
+        32
+       ],
+       "(Arbitrary) Format with stride order = [1,2,0]"
+      ],
+      [
+       "__mye878_7_myl0",
+       "Int8",
+       [
+        8,
+        32,
+        400
+       ],
+       "(Arbitrary) Format with stride order = [1,0,2]"
+      ],
+      [
+       "__mye878_8_myl0",
+       "Int8",
+       [
+        8,
+        400,
+        32
+       ],
+       "(Linear) Row major linear format"
+      ]
+     ],
+     "outputs": [
+      [
+       "__myln_k_arg__bb1_9_myl0",
+       "Int8",
+       [
+        8,
+        400,
+        32
+       ],
+       "(Arbitrary) Format with stride order = [1,2,0]"
+      ]
+     ]
+    },
+    {
+     "name": "__myl_TranReshCastMul_myl0_6",
+     "type": "kgen",
+     "kernel": "__myl_TranReshCastMul_0x55f99467b802537e43d85ab10e4d0048",
+     "inputs": [
+      [
+       "__myln_k_arg__bb1_9_myl0",
+       "Int8",
+       [
+        8,
+        400,
+        32
+       ],
+       "(Arbitrary) Format with stride order = [1,2,0]"
+      ]
+     ],
+     "outputs": [
+      [
+       "output",
+       "Half",
+       [
+        400,
+        256
+       ],
+       "(Linear) Row major linear format"
+      ]
+     ]
+    }
+   ]
+  },
+  "value exposed": {
+   "error": 0.033603373328982916,
+   "attention_kernels": [
+    "_gemm_mha_v2_0xc88ece2d3b7def304262a845174f6a72"
+   ],
+   "layers": [
+    {
+     "name": "__myl_MulMinMaxRounCast_myl0_0",
+     "type": "kgen",
+     "kernel": "__myl_MulMinMaxRounCast_0xfb0576da2acae9eae4fb6ba80813a13c",
+     "inputs": [
+      [
+       "value_in",
+       "Half",
+       [
+        400,
+        1,
+        256
+       ],
+       "(Linear) Row major linear format"
+      ]
+     ],
+     "outputs": [
+      [
+       "Transpose_1_output_0_QuantizeLinear_Output.1_myl0",
+       "Int8",
+       [
+        400,
+        1,
+        256
+       ],
+       "(Linear) Row major linear format"
+      ]
+     ]
+    },
+    {
+     "name": "MatMul_2_myl0_1",
+     "type": "gemm",
+     "kernel": "sm75_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x32x64_stage1_warpsize2x1x1_g1_tensor8x8x16_simple_t1r1s1",
+     "inputs": [
+      [
+       "Transpose_1_output_0_QuantizeLinear_Output.1_myl0",
+       "Int8",
+       [
+        400,
+        256
+       ],
+       "(Linear) Row major linear format"
+      ]
+     ],
+     "outputs": [
+      [
+       "__myln_k_arg__bb1_5_myl0",
+       "Int8",
+       [
+        400,
+        256
+       ],
+       "(Linear) Row major linear format"
+      ]
+     ]
+    },
+    {
+     "name": "__myl_ReshTranCastMul_myl0_2",
+     "type": "kgen",
+     "kernel": "__myl_ReshTranCastMul_0xb9a653ee2f3b03498a13673af7b4bb13",
+     "inputs": [
+      [
+       "__myln_k_arg__bb1_5_myl0",
+       "Int8",
+       [
+        400,
+        256
+       ],
+       "(Linear) Row major linear format"
+      ]
+     ],
+     "outputs": [
+      [
+       "Transpose_3_output_0_DequantizeLinear_Output",
+       "Half",
+       [
+        8,
+        400,
+        32
+       ],
+       "(Linear) Row major linear format"
+      ],
+      [
+       "__myln_k_arg__bb1_7_myl0",
+       "Int8",
+       [
+        8,
+        400,
+        32
+       ],
+       "(Arbitrary) Format with stride order = [1,2,0]"
+      ]
+     ]
+    },
+    {
+     "name": "__myl_MulMinMaxRounCast_myl0_3",
+     "type": "kgen",
+     "kernel": "__myl_MulMinMaxRounCast_0xe6382c013183d6550bbae3e52a53f3f2",
+     "inputs": [
+      [
+       "query",
+       "Half",
+       [
+        8,
+        400,
+        32
+       ],
+       "(Linear) Row major linear format"
+      ]
+     ],
+     "outputs": [
+      [
+       "__mye879_8_myl0",
+       "Int8",
+       [
+        8,
+        400,
+        32
+       ],
+       "(Arbitrary) Format with stride order = [1,2,0]"
+      ]
+     ]
+    },
+    {
+     "name": "__myl_MulMinMaxRounCast_myl0_4",
+     "type": "kgen",
+     "kernel": "__myl_MulMinMaxRounCast_0x91a463ec9bcf605dc003371075cae1a5",
+     "inputs": [
+      [
+       "key",
+       "Half",
+       [
+        8,
+        32,
+        400
+       ],
+       "(Linear) Row major linear format"
+      ]
+     ],
+     "outputs": [
+      [
+       "__mye879_9_myl0",
+       "Int8",
+       [
+        8,
+        32,
+        400
+       ],
+       "(Arbitrary) Format with stride order = [1,0,2]"
+      ]
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl0_5",
+     "type": "kgen",
+     "kernel": "_gemm_mha_v2_0xc88ece2d3b7def304262a845174f6a72",
+     "inputs": [
+      [
+       "__mye879_8_myl0",
+       "Int8",
+       [
+        8,
+        400,
+        32
+       ],
+       "(Arbitrary) Format with stride order = [1,2,0]"
+      ],
+      [
+       "__mye879_9_myl0",
+       "Int8",
+       [
+        8,
+        32,
+        400
+       ],
+       "(Arbitrary) Format with stride order = [1,0,2]"
+      ],
+      [
+       "__myln_k_arg__bb1_7_myl0",
+       "Int8",
+       [
+        8,
+        400,
+        32
+       ],
+       "(Arbitrary) Format with stride order = [1,2,0]"
+      ]
+     ],
+     "outputs": [
+      [
+       "__myln_k_arg__bb1_10_myl0",
+       "Int8",
+       [
+        8,
+        400,
+        32
+       ],
+       "(Arbitrary) Format with stride order = [1,2,0]"
+      ]
+     ]
+    },
+    {
+     "name": "__myl_TranReshCastMul_myl0_6",
+     "type": "kgen",
+     "kernel": "__myl_TranReshCastMul_0x55f99467b802537e43d85ab10e4d0048",
+     "inputs": [
+      [
+       "__myln_k_arg__bb1_10_myl0",
+       "Int8",
+       [
+        8,
+        400,
+        32
+       ],
+       "(Arbitrary) Format with stride order = [1,2,0]"
+      ]
+     ],
+     "outputs": [
+      [
+       "output",
+       "Half",
+       [
+        400,
+        256
+       ],
+       "(Linear) Row major linear format"
+      ]
+     ]
+    }
+   ]
+  },
+  "value from outside": {
+   "error": 0.02732078424025127,
+   "attention_kernels": [
+    "_gemm_mha_v2_0xc88ece2d3b7def304262a845174f6a72"
+   ],
+   "layers": [
+    {
+     "name": "__myl_MulMinMaxRounCast_myl0_0",
+     "type": "kgen",
+     "kernel": "__myl_MulMinMaxRounCast_0xe6382c013183d6550bbae3e52a53f3f2",
+     "inputs": [
+      [
+       "Transpose_3_output_0",
+       "Half",
+       [
+        8,
+        400,
+        32
+       ],
+       "(Linear) Row major linear format"
+      ]
+     ],
+     "outputs": [
+      [
+       "__mye494_4_myl0",
+       "Int8",
+       [
+        8,
+        400,
+        32
+       ],
+       "(Arbitrary) Format with stride order = [1,2,0]"
+      ]
+     ]
+    },
+    {
+     "name": "__myl_MulMinMaxRounCast_myl0_1",
+     "type": "kgen",
+     "kernel": "__myl_MulMinMaxRounCast_0xe6382c013183d6550bbae3e52a53f3f2",
+     "inputs": [
+      [
+       "query",
+       "Half",
+       [
+        8,
+        400,
+        32
+       ],
+       "(Linear) Row major linear format"
+      ]
+     ],
+     "outputs": [
+      [
+       "__mye494_5_myl0",
+       "Int8",
+       [
+        8,
+        400,
+        32
+       ],
+       "(Arbitrary) Format with stride order = [1,2,0]"
+      ]
+     ]
+    },
+    {
+     "name": "__myl_MulMinMaxRounCast_myl0_2",
+     "type": "kgen",
+     "kernel": "__myl_MulMinMaxRounCast_0x91a463ec9bcf605dc003371075cae1a5",
+     "inputs": [
+      [
+       "key",
+       "Half",
+       [
+        8,
+        32,
+        400
+       ],
+       "(Linear) Row major linear format"
+      ]
+     ],
+     "outputs": [
+      [
+       "__mye494_6_myl0",
+       "Int8",
+       [
+        8,
+        32,
+        400
+       ],
+       "(Arbitrary) Format with stride order = [1,0,2]"
+      ]
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl0_3",
+     "type": "kgen",
+     "kernel": "_gemm_mha_v2_0xc88ece2d3b7def304262a845174f6a72",
+     "inputs": [
+      [
+       "__mye494_5_myl0",
+       "Int8",
+       [
+        8,
+        400,
+        32
+       ],
+       "(Arbitrary) Format with stride order = [1,2,0]"
+      ],
+      [
+       "__mye494_6_myl0",
+       "Int8",
+       [
+        8,
+        32,
+        400
+       ],
+       "(Arbitrary) Format with stride order = [1,0,2]"
+      ],
+      [
+       "__mye494_4_myl0",
+       "Int8",
+       [
+        8,
+        400,
+        32
+       ],
+       "(Arbitrary) Format with stride order = [1,2,0]"
+      ]
+     ],
+     "outputs": [
+      [
+       "__myln_k_arg__bb1_7_myl0",
+       "Int8",
+       [
+        8,
+        400,
+        32
+       ],
+       "(Arbitrary) Format with stride order = [1,2,0]"
+      ]
+     ]
+    },
+    {
+     "name": "__myl_TranReshCastMul_myl0_4",
+     "type": "kgen",
+     "kernel": "__myl_TranReshCastMul_0x55f99467b802537e43d85ab10e4d0048",
+     "inputs": [
+      [
+       "__myln_k_arg__bb1_7_myl0",
+       "Int8",
+       [
+        8,
+        400,
+        32
+       ],
+       "(Arbitrary) Format with stride order = [1,2,0]"
+      ]
+     ],
+     "outputs": [
+      [
+       "output",
+       "Half",
+       [
+        400,
+        256
+       ],
+       "(Linear) Row major linear format"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "cosine": 0.08143248380559792,
+ "memory_order_tests": [
+  {
+   "written_as": [
+    "head",
+    "token",
+    "channel"
+   ],
+   "read_as": [
+    "token",
+    "head",
+    "channel"
+   ],
+   "error_of_faulty_engine_against_this": 0.08510795941853279
+  },
+  {
+   "written_as": [
+    "channel",
+    "head",
+    "token"
+   ],
+   "read_as": [
+    "channel",
+    "token",
+    "head"
+   ],
+   "error_of_faulty_engine_against_this": 0.08510795941853279
+  },
+  {
+   "written_as": [
+    "head",
+    "channel",
+    "token"
+   ],
+   "read_as": [
+    "channel",
+    "head",
+    "token"
+   ],
+   "error_of_faulty_engine_against_this": 1.0699114297087555
+  },
+  {
+   "written_as": [
+    "token",
+    "head",
+    "channel"
+   ],
+   "read_as": [
+    "token",
+    "channel",
+    "head"
+   ],
+   "error_of_faulty_engine_against_this": 1.0699114297087555
+  },
+  {
+   "written_as": [
+    "token",
+    "channel",
+    "head"
+   ],
+   "read_as": [
+    "token",
+    "head",
+    "channel"
+   ],
+   "error_of_faulty_engine_against_this": 1.1076003371355814
+  },
+  {
+   "written_as": [
+    "channel",
+    "head",
+    "token"
+   ],
+   "read_as": [
+    "head",
+    "channel",
+    "token"
+   ],
+   "error_of_faulty_engine_against_this": 1.1076003371355814
+  },
+  {
+   "written_as": [
+    "token",
+    "head",
+    "channel"
+   ],
+   "read_as": [
+    "head",
+    "token",
+    "channel"
+   ],
+   "error_of_faulty_engine_against_this": 1.1582869284790895
+  },
+  {
+   "written_as": [
+    "channel",
+    "token",
+    "head"
+   ],
+   "read_as": [
+    "channel",
+    "head",
+    "token"
+   ],
+   "error_of_faulty_engine_against_this": 1.1582869284790895
+  },
+  {
+   "written_as": [
+    "head",
+    "token",
+    "channel"
+   ],
+   "read_as": [
+    "channel",
+    "token",
+    "head"
+   ],
+   "error_of_faulty_engine_against_this": 1.2199928095021981
+  },
+  {
+   "written_as": [
+    "channel",
+    "token",
+    "head"
+   ],
+   "read_as": [
+    "head",
+    "token",
+    "channel"
+   ],
+   "error_of_faulty_engine_against_this": 1.2581861438696338
+  },
+  {
+   "written_as": [
+    "head",
+    "channel",
+    "token"
+   ],
+   "read_as": [
+    "channel",
+    "token",
+    "head"
+   ],
+   "error_of_faulty_engine_against_this": 1.3117468203803349
+  },
+  {
+   "written_as": [
+    "head",
+    "token",
+    "channel"
+   ],
+   "read_as": [
+    "token",
+    "channel",
+    "head"
+   ],
+   "error_of_faulty_engine_against_this": 1.4054303904131122
+  },
+  {
+   "written_as": [
+    "channel",
+    "token",
+    "head"
+   ],
+   "read_as": [
+    "head",
+    "channel",
+    "token"
+   ],
+   "error_of_faulty_engine_against_this": 1.4168978905412415
+  },
+  {
+   "written_as": [
+    "token",
+    "channel",
+    "head"
+   ],
+   "read_as": [
+    "head",
+    "token",
+    "channel"
+   ],
+   "error_of_faulty_engine_against_this": 1.4255818226778043
+  },
+  {
+   "written_as": [
+    "head",
+    "token",
+    "channel"
+   ],
+   "read_as": [
+    "head",
+    "channel",
+    "token"
+   ],
+   "error_of_faulty_engine_against_this": 1.5173066378047926
+  },
+  {
+   "written_as": [
+    "token",
+    "channel",
+    "head"
+   ],
+   "read_as": [
+    "channel",
+    "token",
+    "head"
+   ],
+   "error_of_faulty_engine_against_this": 1.5173066378047926
+  },
+  {
+   "written_as": [
+    "token",
+    "head",
+    "channel"
+   ],
+   "read_as": [
+    "channel",
+    "token",
+    "head"
+   ],
+   "error_of_faulty_engine_against_this": 1.593176023400591
+  },
+  {
+   "written_as": [
+    "head",
+    "token",
+    "channel"
+   ],
+   "read_as": [
+    "channel",
+    "head",
+    "token"
+   ],
+   "error_of_faulty_engine_against_this": 1.647385744541095
+  },
+  {
+   "written_as": [
+    "head",
+    "channel",
+    "token"
+   ],
+   "read_as": [
+    "head",
+    "token",
+    "channel"
+   ],
+   "error_of_faulty_engine_against_this": 1.6775048886842707
+  },
+  {
+   "written_as": [
+    "channel",
+    "token",
+    "head"
+   ],
+   "read_as": [
+    "token",
+    "channel",
+    "head"
+   ],
+   "error_of_faulty_engine_against_this": 1.6775048886842707
+  },
+  {
+   "written_as": [
+    "channel",
+    "head",
+    "token"
+   ],
+   "read_as": [
+    "head",
+    "token",
+    "channel"
+   ],
+   "error_of_faulty_engine_against_this": 1.6901273198533606
+  },
+  {
+   "written_as": [
+    "channel",
+    "token",
+    "head"
+   ],
+   "read_as": [
+    "token",
+    "head",
+    "channel"
+   ],
+   "error_of_faulty_engine_against_this": 1.7071791941145118
+  },
+  {
+   "written_as": [
+    "token",
+    "head",
+    "channel"
+   ],
+   "read_as": [
+    "channel",
+    "head",
+    "token"
+   ],
+   "error_of_faulty_engine_against_this": 1.7639545312536848
+  },
+  {
+   "written_as": [
+    "token",
+    "channel",
+    "head"
+   ],
+   "read_as": [
+    "head",
+    "channel",
+    "token"
+   ],
+   "error_of_faulty_engine_against_this": 1.7681644531294853
+  },
+  {
+   "written_as": [
+    "token",
+    "channel",
+    "head"
+   ],
+   "read_as": [
+    "channel",
+    "head",
+    "token"
+   ],
+   "error_of_faulty_engine_against_this": 1.7777883293228889
+  },
+  {
+   "written_as": [
+    "token",
+    "head",
+    "channel"
+   ],
+   "read_as": [
+    "head",
+    "channel",
+    "token"
+   ],
+   "error_of_faulty_engine_against_this": 1.8184467422043764
+  },
+  {
+   "written_as": [
+    "channel",
+    "head",
+    "token"
+   ],
+   "read_as": [
+    "token",
+    "channel",
+    "head"
+   ],
+   "error_of_faulty_engine_against_this": 1.8661775439469117
+  },
+  {
+   "written_as": [
+    "channel",
+    "head",
+    "token"
+   ],
+   "read_as": [
+    "token",
+    "head",
+    "channel"
+   ],
+   "error_of_faulty_engine_against_this": 1.8669727211085199
+  },
+  {
+   "written_as": [
+    "head",
+    "channel",
+    "token"
+   ],
+   "read_as": [
+    "token",
+    "head",
+    "channel"
+   ],
+   "error_of_faulty_engine_against_this": 1.8738018127383271
+  },
+  {
+   "written_as": [
+    "head",
+    "channel",
+    "token"
+   ],
+   "read_as": [
+    "token",
+    "channel",
+    "head"
+   ],
+   "error_of_faulty_engine_against_this": 1.8740144834642416
+  }
+ ]
+}

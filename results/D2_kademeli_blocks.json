@@ -1,0 +1,6511 @@
+{
+ "date": "2026-12-16T21:28:26+03:00",
+ "rule": "A node belongs to the block its D-FINE module name starts with: /model/backbone/, /model/encoder/, /model/decoder/.\nThe convolutions between backbone and encoder are model.encoder.input_proj in D-FINE, so they belong to the encoder.",
+ "nodes_per_block": {
+  "other": 9,
+  "backbone": 209,
+  "encoder": 262,
+  "decoder": 1083
+ },
+ "nodes_without_block": [
+  "Identity_562",
+  "Identity_563",
+  "Identity_564",
+  "Identity_565",
+  "Identity_566",
+  "Identity_567",
+  "Identity_568",
+  "Identity_569",
+  "Identity_570"
+ ],
+ "variants": {
+  "backbone-encoder-entropy-n500": {
+   "settings": "ModelOpt defaults, only calibration_method, calibration_data_reader and output_path passed, and {\"nodes_to_exclude\": [\"/model/decoder/\"]}",
+   "int8_nodes": 139,
+   "int8_nodes_per_block": {
+    "backbone": 63,
+    "encoder": 76
+   },
+   "int8_nodes_per_op": {
+    "Conv": 117,
+    "Add": 11,
+    "MatMul": 7,
+    "Resize": 2,
+    "MaxPool": 1,
+    "Gemm": 1
+   },
+   "int8_node_names": [
+    "/model/backbone/stages.0/blocks/blocks.0/aggregation/aggregation.0/conv/Conv",
+    "/model/backbone/stages.0/blocks/blocks.0/aggregation/aggregation.1/conv/Conv",
+    "/model/backbone/stages.0/blocks/blocks.0/layers.0/conv/Conv",
+    "/model/backbone/stages.0/blocks/blocks.0/layers.1/conv/Conv",
+    "/model/backbone/stages.0/blocks/blocks.0/layers.2/conv/Conv",
+    "/model/backbone/stages.0/blocks/blocks.0/layers.3/conv/Conv",
+    "/model/backbone/stages.1/blocks/blocks.0/aggregation/aggregation.0/conv/Conv",
+    "/model/backbone/stages.1/blocks/blocks.0/aggregation/aggregation.1/conv/Conv",
+    "/model/backbone/stages.1/blocks/blocks.0/layers.0/conv/Conv",
+    "/model/backbone/stages.1/blocks/blocks.0/layers.1/conv/Conv",
+    "/model/backbone/stages.1/blocks/blocks.0/layers.2/conv/Conv",
+    "/model/backbone/stages.1/blocks/blocks.0/layers.3/conv/Conv",
+    "/model/backbone/stages.1/downsample/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.0/aggregation/aggregation.0/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.0/aggregation/aggregation.1/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.0/layers.0/conv1/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.0/layers.0/conv2/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.0/layers.1/conv1/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.0/layers.1/conv2/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.0/layers.2/conv1/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.0/layers.2/conv2/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.0/layers.3/conv1/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.0/layers.3/conv2/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.1/Add",
+    "/model/backbone/stages.2/blocks/blocks.1/aggregation/aggregation.0/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.1/aggregation/aggregation.1/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.1/layers.0/conv1/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.1/layers.0/conv2/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.1/layers.1/conv1/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.1/layers.1/conv2/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.1/layers.2/conv1/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.1/layers.2/conv2/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.1/layers.3/conv1/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.1/layers.3/conv2/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.2/Add",
+    "/model/backbone/stages.2/blocks/blocks.2/aggregation/aggregation.0/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.2/aggregation/aggregation.1/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.2/layers.0/conv1/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.2/layers.0/conv2/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.2/layers.1/conv1/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.2/layers.1/conv2/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.2/layers.2/conv1/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.2/layers.2/conv2/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.2/layers.3/conv1/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.2/layers.3/conv2/conv/Conv",
+    "/model/backbone/stages.2/downsample/conv/Conv",
+    "/model/backbone/stages.3/blocks/blocks.0/aggregation/aggregation.0/conv/Conv",
+    "/model/backbone/stages.3/blocks/blocks.0/aggregation/aggregation.1/conv/Conv",
+    "/model/backbone/stages.3/blocks/blocks.0/layers.0/conv1/conv/Conv",
+    "/model/backbone/stages.3/blocks/blocks.0/layers.0/conv2/conv/Conv",
+    "/model/backbone/stages.3/blocks/blocks.0/layers.1/conv1/conv/Conv",
+    "/model/backbone/stages.3/blocks/blocks.0/layers.1/conv2/conv/Conv",
+    "/model/backbone/stages.3/blocks/blocks.0/layers.2/conv1/conv/Conv",
+    "/model/backbone/stages.3/blocks/blocks.0/layers.2/conv2/conv/Conv",
+    "/model/backbone/stages.3/blocks/blocks.0/layers.3/conv1/conv/Conv",
+    "/model/backbone/stages.3/blocks/blocks.0/layers.3/conv2/conv/Conv",
+    "/model/backbone/stages.3/downsample/conv/Conv",
+    "/model/backbone/stem/pool/MaxPool",
+    "/model/backbone/stem/stem1/conv/Conv",
+    "/model/backbone/stem/stem2a/conv/Conv",
+    "/model/backbone/stem/stem2b/conv/Conv",
+    "/model/backbone/stem/stem3/conv/Conv",
+    "/model/backbone/stem/stem4/conv/Conv",
+    "/model/encoder/Resize",
+    "/model/encoder/Resize_1",
+    "/model/encoder/downsample_convs.0/downsample_convs.0.0/cv1/conv_bn_fused/Conv",
+    "/model/encoder/downsample_convs.0/downsample_convs.0.0/cv2/conv_bn_fused/Conv",
+    "/model/encoder/downsample_convs.1/downsample_convs.1.0/cv1/conv_bn_fused/Conv",
+    "/model/encoder/downsample_convs.1/downsample_convs.1.0/cv2/conv_bn_fused/Conv",
+    "/model/encoder/encoder.0/layers.0/Add_2",
+    "/model/encoder/encoder.0/layers.0/linear1/MatMul",
+    "/model/encoder/encoder.0/layers.0/linear2/MatMul",
+    "/model/encoder/encoder.0/layers.0/self_attn/Gemm",
+    "/model/encoder/encoder.0/layers.0/self_attn/MatMul",
+    "/model/encoder/encoder.0/layers.0/self_attn/MatMul_1",
+    "/model/encoder/encoder.0/layers.0/self_attn/MatMul_2",
+    "/model/encoder/encoder.0/layers.0/self_attn/MatMul_3",
+    "/model/encoder/encoder.0/layers.0/self_attn/MatMul_4",
+    "/model/encoder/fpn_blocks.0/cv1/conv_bn_fused/Conv",
+    "/model/encoder/fpn_blocks.0/cv2/cv2.0/Add",
+    "/model/encoder/fpn_blocks.0/cv2/cv2.0/bottlenecks/bottlenecks.0/conv/Conv",
+    "/model/encoder/fpn_blocks.0/cv2/cv2.0/bottlenecks/bottlenecks.1/conv/Conv",
+    "/model/encoder/fpn_blocks.0/cv2/cv2.0/conv1/conv_bn_fused/Conv",
+    "/model/encoder/fpn_blocks.0/cv2/cv2.0/conv2/conv_bn_fused/Conv",
+    "/model/encoder/fpn_blocks.0/cv2/cv2.1/conv_bn_fused/Conv",
+    "/model/encoder/fpn_blocks.0/cv3/cv3.0/Add",
+    "/model/encoder/fpn_blocks.0/cv3/cv3.0/bottlenecks/bottlenecks.0/conv/Conv",
+    "/model/encoder/fpn_blocks.0/cv3/cv3.0/bottlenecks/bottlenecks.1/conv/Conv",
+    "/model/encoder/fpn_blocks.0/cv3/cv3.0/conv1/conv_bn_fused/Conv",
+    "/model/encoder/fpn_blocks.0/cv3/cv3.0/conv2/conv_bn_fused/Conv",
+    "/model/encoder/fpn_blocks.0/cv3/cv3.1/conv_bn_fused/Conv",
+    "/model/encoder/fpn_blocks.0/cv4/conv_bn_fused/Conv",
+    "/model/encoder/fpn_blocks.1/cv1/conv_bn_fused/Conv",
+    "/model/encoder/fpn_blocks.1/cv2/cv2.0/Add",
+    "/model/encoder/fpn_blocks.1/cv2/cv2.0/bottlenecks/bottlenecks.0/conv/Conv",
+    "/model/encoder/fpn_blocks.1/cv2/cv2.0/bottlenecks/bottlenecks.1/conv/Conv",
+    "/model/encoder/fpn_blocks.1/cv2/cv2.0/conv1/conv_bn_fused/Conv",
+    "/model/encoder/fpn_blocks.1/cv2/cv2.0/conv2/conv_bn_fused/Conv",
+    "/model/encoder/fpn_blocks.1/cv2/cv2.1/conv_bn_fused/Conv",
+    "/model/encoder/fpn_blocks.1/cv3/cv3.0/Add",
+    "/model/encoder/fpn_blocks.1/cv3/cv3.0/bottlenecks/bottlenecks.0/conv/Conv",
+    "/model/encoder/fpn_blocks.1/cv3/cv3.0/bottlenecks/bottlenecks.1/conv/Conv",
+    "/model/encoder/fpn_blocks.1/cv3/cv3.0/conv1/conv_bn_fused/Conv",
+    "/model/encoder/fpn_blocks.1/cv3/cv3.0/conv2/conv_bn_fused/Conv",
+    "/model/encoder/fpn_blocks.1/cv3/cv3.1/conv_bn_fused/Conv",
+    "/model/encoder/fpn_blocks.1/cv4/conv_bn_fused/Conv",
+    "/model/encoder/input_proj.0/conv/Conv",
+    "/model/encoder/input_proj.1/conv/Conv",
+    "/model/encoder/input_proj.2/conv/Conv",
+    "/model/encoder/lateral_convs.0/conv_bn_fused/Conv",
+    "/model/encoder/lateral_convs.1/conv_bn_fused/Conv",
+    "/model/encoder/pan_blocks.0/cv1/conv_bn_fused/Conv",
+    "/model/encoder/pan_blocks.0/cv2/cv2.0/Add",
+    "/model/encoder/pan_blocks.0/cv2/cv2.0/bottlenecks/bottlenecks.0/conv/Conv",
+    "/model/encoder/pan_blocks.0/cv2/cv2.0/bottlenecks/bottlenecks.1/conv/Conv",
+    "/model/encoder/pan_blocks.0/cv2/cv2.0/conv1/conv_bn_fused/Conv",
+    "/model/encoder/pan_blocks.0/cv2/cv2.0/conv2/conv_bn_fused/Conv",
+    "/model/encoder/pan_blocks.0/cv2/cv2.1/conv_bn_fused/Conv",
+    "/model/encoder/pan_blocks.0/cv3/cv3.0/Add",
+    "/model/encoder/pan_blocks.0/cv3/cv3.0/bottlenecks/bottlenecks.0/conv/Conv",
+    "/model/encoder/pan_blocks.0/cv3/cv3.0/bottlenecks/bottlenecks.1/conv/Conv",
+    "/model/encoder/pan_blocks.0/cv3/cv3.0/conv1/conv_bn_fused/Conv",
+    "/model/encoder/pan_blocks.0/cv3/cv3.0/conv2/conv_bn_fused/Conv",
+    "/model/encoder/pan_blocks.0/cv3/cv3.1/conv_bn_fused/Conv",
+    "/model/encoder/pan_blocks.0/cv4/conv_bn_fused/Conv",
+    "/model/encoder/pan_blocks.1/cv1/conv_bn_fused/Conv",
+    "/model/encoder/pan_blocks.1/cv2/cv2.0/Add",
+    "/model/encoder/pan_blocks.1/cv2/cv2.0/bottlenecks/bottlenecks.0/conv/Conv",
+    "/model/encoder/pan_blocks.1/cv2/cv2.0/bottlenecks/bottlenecks.1/conv/Conv",
+    "/model/encoder/pan_blocks.1/cv2/cv2.0/conv1/conv_bn_fused/Conv",
+    "/model/encoder/pan_blocks.1/cv2/cv2.0/conv2/conv_bn_fused/Conv",
+    "/model/encoder/pan_blocks.1/cv2/cv2.1/conv_bn_fused/Conv",
+    "/model/encoder/pan_blocks.1/cv3/cv3.0/Add",
+    "/model/encoder/pan_blocks.1/cv3/cv3.0/bottlenecks/bottlenecks.0/conv/Conv",
+    "/model/encoder/pan_blocks.1/cv3/cv3.0/bottlenecks/bottlenecks.1/conv/Conv",
+    "/model/encoder/pan_blocks.1/cv3/cv3.0/conv1/conv_bn_fused/Conv",
+    "/model/encoder/pan_blocks.1/cv3/cv3.0/conv2/conv_bn_fused/Conv",
+    "/model/encoder/pan_blocks.1/cv3/cv3.1/conv_bn_fused/Conv",
+    "/model/encoder/pan_blocks.1/cv4/conv_bn_fused/Conv"
+   ]
+  },
+  "backbone-entropy-n500": {
+   "settings": "ModelOpt defaults, only calibration_method, calibration_data_reader and output_path passed, and {\"nodes_to_exclude\": [\"/model/encoder/\", \"/model/decoder/\"]}",
+   "int8_nodes": 63,
+   "int8_nodes_per_block": {
+    "backbone": 63
+   },
+   "int8_nodes_per_op": {
+    "Conv": 60,
+    "Add": 2,
+    "MaxPool": 1
+   },
+   "int8_node_names": [
+    "/model/backbone/stages.0/blocks/blocks.0/aggregation/aggregation.0/conv/Conv",
+    "/model/backbone/stages.0/blocks/blocks.0/aggregation/aggregation.1/conv/Conv",
+    "/model/backbone/stages.0/blocks/blocks.0/layers.0/conv/Conv",
+    "/model/backbone/stages.0/blocks/blocks.0/layers.1/conv/Conv",
+    "/model/backbone/stages.0/blocks/blocks.0/layers.2/conv/Conv",
+    "/model/backbone/stages.0/blocks/blocks.0/layers.3/conv/Conv",
+    "/model/backbone/stages.1/blocks/blocks.0/aggregation/aggregation.0/conv/Conv",
+    "/model/backbone/stages.1/blocks/blocks.0/aggregation/aggregation.1/conv/Conv",
+    "/model/backbone/stages.1/blocks/blocks.0/layers.0/conv/Conv",
+    "/model/backbone/stages.1/blocks/blocks.0/layers.1/conv/Conv",
+    "/model/backbone/stages.1/blocks/blocks.0/layers.2/conv/Conv",
+    "/model/backbone/stages.1/blocks/blocks.0/layers.3/conv/Conv",
+    "/model/backbone/stages.1/downsample/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.0/aggregation/aggregation.0/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.0/aggregation/aggregation.1/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.0/layers.0/conv1/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.0/layers.0/conv2/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.0/layers.1/conv1/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.0/layers.1/conv2/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.0/layers.2/conv1/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.0/layers.2/conv2/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.0/layers.3/conv1/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.0/layers.3/conv2/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.1/Add",
+    "/model/backbone/stages.2/blocks/blocks.1/aggregation/aggregation.0/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.1/aggregation/aggregation.1/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.1/layers.0/conv1/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.1/layers.0/conv2/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.1/layers.1/conv1/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.1/layers.1/conv2/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.1/layers.2/conv1/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.1/layers.2/conv2/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.1/layers.3/conv1/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.1/layers.3/conv2/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.2/Add",
+    "/model/backbone/stages.2/blocks/blocks.2/aggregation/aggregation.0/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.2/aggregation/aggregation.1/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.2/layers.0/conv1/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.2/layers.0/conv2/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.2/layers.1/conv1/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.2/layers.1/conv2/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.2/layers.2/conv1/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.2/layers.2/conv2/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.2/layers.3/conv1/conv/Conv",
+    "/model/backbone/stages.2/blocks/blocks.2/layers.3/conv2/conv/Conv",
+    "/model/backbone/stages.2/downsample/conv/Conv",
+    "/model/backbone/stages.3/blocks/blocks.0/aggregation/aggregation.0/conv/Conv",
+    "/model/backbone/stages.3/blocks/blocks.0/aggregation/aggregation.1/conv/Conv",
+    "/model/backbone/stages.3/blocks/blocks.0/layers.0/conv1/conv/Conv",
+    "/model/backbone/stages.3/blocks/blocks.0/layers.0/conv2/conv/Conv",
+    "/model/backbone/stages.3/blocks/blocks.0/layers.1/conv1/conv/Conv",
+    "/model/backbone/stages.3/blocks/blocks.0/layers.1/conv2/conv/Conv",
+    "/model/backbone/stages.3/blocks/blocks.0/layers.2/conv1/conv/Conv",
+    "/model/backbone/stages.3/blocks/blocks.0/layers.2/conv2/conv/Conv",
+    "/model/backbone/stages.3/blocks/blocks.0/layers.3/conv1/conv/Conv",
+    "/model/backbone/stages.3/blocks/blocks.0/layers.3/conv2/conv/Conv",
+    "/model/backbone/stages.3/downsample/conv/Conv",
+    "/model/backbone/stem/pool/MaxPool",
+    "/model/backbone/stem/stem1/conv/Conv",
+    "/model/backbone/stem/stem2a/conv/Conv",
+    "/model/backbone/stem/stem2b/conv/Conv",
+    "/model/backbone/stem/stem3/conv/Conv",
+    "/model/backbone/stem/stem4/conv/Conv"
+   ]
+  }
+ },
+ "node_blocks": {
+  "Identity_562": {
+   "op": "Identity",
+   "block": "other"
+  },
+  "Identity_563": {
+   "op": "Identity",
+   "block": "other"
+  },
+  "Identity_564": {
+   "op": "Identity",
+   "block": "other"
+  },
+  "Identity_565": {
+   "op": "Identity",
+   "block": "other"
+  },
+  "Identity_566": {
+   "op": "Identity",
+   "block": "other"
+  },
+  "Identity_567": {
+   "op": "Identity",
+   "block": "other"
+  },
+  "Identity_568": {
+   "op": "Identity",
+   "block": "other"
+  },
+  "Identity_569": {
+   "op": "Identity",
+   "block": "other"
+  },
+  "Identity_570": {
+   "op": "Identity",
+   "block": "other"
+  },
+  "/model/backbone/stem/stem1/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/stem1/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/stem1/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/stem1/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/ConstantOfShape": {
+   "op": "ConstantOfShape",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/Concat": {
+   "op": "Concat",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/Reshape": {
+   "op": "Reshape",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/Slice": {
+   "op": "Slice",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/Transpose": {
+   "op": "Transpose",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/Reshape_1": {
+   "op": "Reshape",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/Cast": {
+   "op": "Cast",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/Pad": {
+   "op": "Pad",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/stem2a/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/stem2a/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/stem2a/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/stem2a/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/ConstantOfShape_1": {
+   "op": "ConstantOfShape",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/Concat_1": {
+   "op": "Concat",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/Reshape_2": {
+   "op": "Reshape",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/Slice_1": {
+   "op": "Slice",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/Transpose_1": {
+   "op": "Transpose",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/Reshape_3": {
+   "op": "Reshape",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/Cast_1": {
+   "op": "Cast",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/Pad_1": {
+   "op": "Pad",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/stem2b/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/stem2b/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/stem2b/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/stem2b/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/pool/MaxPool": {
+   "op": "MaxPool",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/Concat_2": {
+   "op": "Concat",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/stem3/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/stem3/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/stem3/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/stem3/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/stem4/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/stem4/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/stem4/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stem/stem4/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.0/blocks/blocks.0/layers.0/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.0/blocks/blocks.0/layers.0/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.0/blocks/blocks.0/layers.0/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.0/blocks/blocks.0/layers.0/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.0/blocks/blocks.0/layers.1/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.0/blocks/blocks.0/layers.1/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.0/blocks/blocks.0/layers.1/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.0/blocks/blocks.0/layers.1/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.0/blocks/blocks.0/layers.2/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.0/blocks/blocks.0/layers.2/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.0/blocks/blocks.0/layers.2/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.0/blocks/blocks.0/layers.2/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.0/blocks/blocks.0/layers.3/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.0/blocks/blocks.0/layers.3/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.0/blocks/blocks.0/layers.3/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.0/blocks/blocks.0/layers.3/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.0/blocks/blocks.0/Concat": {
+   "op": "Concat",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.0/blocks/blocks.0/aggregation/aggregation.0/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.0/blocks/blocks.0/aggregation/aggregation.0/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.0/blocks/blocks.0/aggregation/aggregation.0/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.0/blocks/blocks.0/aggregation/aggregation.0/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.0/blocks/blocks.0/aggregation/aggregation.1/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.0/blocks/blocks.0/aggregation/aggregation.1/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.0/blocks/blocks.0/aggregation/aggregation.1/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.0/blocks/blocks.0/aggregation/aggregation.1/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.1/downsample/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.1/blocks/blocks.0/layers.0/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.1/blocks/blocks.0/layers.0/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.1/blocks/blocks.0/layers.0/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.1/blocks/blocks.0/layers.0/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.1/blocks/blocks.0/layers.1/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.1/blocks/blocks.0/layers.1/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.1/blocks/blocks.0/layers.1/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.1/blocks/blocks.0/layers.1/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.1/blocks/blocks.0/layers.2/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.1/blocks/blocks.0/layers.2/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.1/blocks/blocks.0/layers.2/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.1/blocks/blocks.0/layers.2/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.1/blocks/blocks.0/layers.3/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.1/blocks/blocks.0/layers.3/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.1/blocks/blocks.0/layers.3/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.1/blocks/blocks.0/layers.3/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.1/blocks/blocks.0/Concat": {
+   "op": "Concat",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.1/blocks/blocks.0/aggregation/aggregation.0/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.1/blocks/blocks.0/aggregation/aggregation.0/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.1/blocks/blocks.0/aggregation/aggregation.0/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.1/blocks/blocks.0/aggregation/aggregation.0/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.1/blocks/blocks.0/aggregation/aggregation.1/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.1/blocks/blocks.0/aggregation/aggregation.1/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.1/blocks/blocks.0/aggregation/aggregation.1/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.1/blocks/blocks.0/aggregation/aggregation.1/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/downsample/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.0/layers.0/conv1/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.0/layers.0/conv2/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.0/layers.0/conv2/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.0/layers.0/conv2/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.0/layers.0/conv2/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.0/layers.1/conv1/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.0/layers.1/conv2/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.0/layers.1/conv2/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.0/layers.1/conv2/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.0/layers.1/conv2/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.0/layers.2/conv1/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.0/layers.2/conv2/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.0/layers.2/conv2/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.0/layers.2/conv2/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.0/layers.2/conv2/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.0/layers.3/conv1/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.0/layers.3/conv2/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.0/layers.3/conv2/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.0/layers.3/conv2/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.0/layers.3/conv2/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.0/Concat": {
+   "op": "Concat",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.0/aggregation/aggregation.0/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.0/aggregation/aggregation.0/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.0/aggregation/aggregation.0/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.0/aggregation/aggregation.0/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.0/aggregation/aggregation.1/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.0/aggregation/aggregation.1/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.0/aggregation/aggregation.1/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.0/aggregation/aggregation.1/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.1/layers.0/conv1/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.1/layers.0/conv2/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.1/layers.0/conv2/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.1/layers.0/conv2/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.1/layers.0/conv2/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.1/layers.1/conv1/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.1/layers.1/conv2/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.1/layers.1/conv2/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.1/layers.1/conv2/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.1/layers.1/conv2/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.1/layers.2/conv1/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.1/layers.2/conv2/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.1/layers.2/conv2/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.1/layers.2/conv2/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.1/layers.2/conv2/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.1/layers.3/conv1/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.1/layers.3/conv2/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.1/layers.3/conv2/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.1/layers.3/conv2/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.1/layers.3/conv2/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.1/Concat": {
+   "op": "Concat",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.1/aggregation/aggregation.0/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.1/aggregation/aggregation.0/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.1/aggregation/aggregation.0/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.1/aggregation/aggregation.0/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.1/aggregation/aggregation.1/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.1/aggregation/aggregation.1/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.1/aggregation/aggregation.1/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.1/aggregation/aggregation.1/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.1/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.2/layers.0/conv1/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.2/layers.0/conv2/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.2/layers.0/conv2/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.2/layers.0/conv2/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.2/layers.0/conv2/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.2/layers.1/conv1/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.2/layers.1/conv2/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.2/layers.1/conv2/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.2/layers.1/conv2/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.2/layers.1/conv2/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.2/layers.2/conv1/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.2/layers.2/conv2/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.2/layers.2/conv2/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.2/layers.2/conv2/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.2/layers.2/conv2/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.2/layers.3/conv1/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.2/layers.3/conv2/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.2/layers.3/conv2/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.2/layers.3/conv2/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.2/layers.3/conv2/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.2/Concat": {
+   "op": "Concat",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.2/aggregation/aggregation.0/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.2/aggregation/aggregation.0/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.2/aggregation/aggregation.0/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.2/aggregation/aggregation.0/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.2/aggregation/aggregation.1/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.2/aggregation/aggregation.1/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.2/aggregation/aggregation.1/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.2/aggregation/aggregation.1/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.2/blocks/blocks.2/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.3/downsample/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.3/blocks/blocks.0/layers.0/conv1/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.3/blocks/blocks.0/layers.0/conv2/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.3/blocks/blocks.0/layers.0/conv2/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.3/blocks/blocks.0/layers.0/conv2/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.3/blocks/blocks.0/layers.0/conv2/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.3/blocks/blocks.0/layers.1/conv1/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.3/blocks/blocks.0/layers.1/conv2/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.3/blocks/blocks.0/layers.1/conv2/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.3/blocks/blocks.0/layers.1/conv2/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.3/blocks/blocks.0/layers.1/conv2/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.3/blocks/blocks.0/layers.2/conv1/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.3/blocks/blocks.0/layers.2/conv2/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.3/blocks/blocks.0/layers.2/conv2/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.3/blocks/blocks.0/layers.2/conv2/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.3/blocks/blocks.0/layers.2/conv2/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.3/blocks/blocks.0/layers.3/conv1/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.3/blocks/blocks.0/layers.3/conv2/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.3/blocks/blocks.0/layers.3/conv2/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.3/blocks/blocks.0/layers.3/conv2/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.3/blocks/blocks.0/layers.3/conv2/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.3/blocks/blocks.0/Concat": {
+   "op": "Concat",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.3/blocks/blocks.0/aggregation/aggregation.0/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.3/blocks/blocks.0/aggregation/aggregation.0/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.3/blocks/blocks.0/aggregation/aggregation.0/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.3/blocks/blocks.0/aggregation/aggregation.0/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.3/blocks/blocks.0/aggregation/aggregation.1/conv/Conv": {
+   "op": "Conv",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.3/blocks/blocks.0/aggregation/aggregation.1/act/Relu": {
+   "op": "Relu",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.3/blocks/blocks.0/aggregation/aggregation.1/lab/Mul": {
+   "op": "Mul",
+   "block": "backbone"
+  },
+  "/model/backbone/stages.3/blocks/blocks.0/aggregation/aggregation.1/lab/Add": {
+   "op": "Add",
+   "block": "backbone"
+  },
+  "/model/encoder/input_proj.0/conv/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/input_proj.1/conv/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/input_proj.2/conv/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/Shape": {
+   "op": "Shape",
+   "block": "encoder"
+  },
+  "/model/encoder/Gather": {
+   "op": "Gather",
+   "block": "encoder"
+  },
+  "/model/encoder/Shape_1": {
+   "op": "Shape",
+   "block": "encoder"
+  },
+  "/model/encoder/Gather_1": {
+   "op": "Gather",
+   "block": "encoder"
+  },
+  "/model/encoder/Shape_2": {
+   "op": "Shape",
+   "block": "encoder"
+  },
+  "/model/encoder/Slice": {
+   "op": "Slice",
+   "block": "encoder"
+  },
+  "/model/encoder/Concat": {
+   "op": "Concat",
+   "block": "encoder"
+  },
+  "/model/encoder/Reshape": {
+   "op": "Reshape",
+   "block": "encoder"
+  },
+  "/model/encoder/Transpose": {
+   "op": "Transpose",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/Add": {
+   "op": "Add",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Transpose": {
+   "op": "Transpose",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Transpose_1": {
+   "op": "Transpose",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Shape": {
+   "op": "Shape",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Gather": {
+   "op": "Gather",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Shape_1": {
+   "op": "Shape",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Gather_1": {
+   "op": "Gather",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Shape_2": {
+   "op": "Shape",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Gather_2": {
+   "op": "Gather",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Div": {
+   "op": "Div",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Cast": {
+   "op": "Cast",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Cast_1": {
+   "op": "Cast",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/MatMul": {
+   "op": "MatMul",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Add": {
+   "op": "Add",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/MatMul_1": {
+   "op": "MatMul",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Add_1": {
+   "op": "Add",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/MatMul_2": {
+   "op": "MatMul",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Add_2": {
+   "op": "Add",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Unsqueeze": {
+   "op": "Unsqueeze",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Unsqueeze_1": {
+   "op": "Unsqueeze",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Unsqueeze_2": {
+   "op": "Unsqueeze",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Concat": {
+   "op": "Concat",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Reshape": {
+   "op": "Reshape",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Transpose_2": {
+   "op": "Transpose",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Shape_3": {
+   "op": "Shape",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Gather_3": {
+   "op": "Gather",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Unsqueeze_3": {
+   "op": "Unsqueeze",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Unsqueeze_4": {
+   "op": "Unsqueeze",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Unsqueeze_5": {
+   "op": "Unsqueeze",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Concat_1": {
+   "op": "Concat",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Reshape_1": {
+   "op": "Reshape",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Shape_4": {
+   "op": "Shape",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Gather_4": {
+   "op": "Gather",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Unsqueeze_6": {
+   "op": "Unsqueeze",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Unsqueeze_7": {
+   "op": "Unsqueeze",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Unsqueeze_8": {
+   "op": "Unsqueeze",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Concat_2": {
+   "op": "Concat",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Reshape_2": {
+   "op": "Reshape",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Transpose_3": {
+   "op": "Transpose",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Mul_1": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Transpose_4": {
+   "op": "Transpose",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/MatMul_3": {
+   "op": "MatMul",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Softmax": {
+   "op": "Softmax",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/MatMul_4": {
+   "op": "MatMul",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Transpose_5": {
+   "op": "Transpose",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Mul_2": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Unsqueeze_9": {
+   "op": "Unsqueeze",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Unsqueeze_10": {
+   "op": "Unsqueeze",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Concat_3": {
+   "op": "Concat",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Reshape_3": {
+   "op": "Reshape",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Gemm": {
+   "op": "Gemm",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Shape_5": {
+   "op": "Shape",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Gather_5": {
+   "op": "Gather",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Unsqueeze_11": {
+   "op": "Unsqueeze",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Unsqueeze_12": {
+   "op": "Unsqueeze",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Unsqueeze_13": {
+   "op": "Unsqueeze",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Concat_4": {
+   "op": "Concat",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Reshape_4": {
+   "op": "Reshape",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/self_attn/Transpose_6": {
+   "op": "Transpose",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/Add_1": {
+   "op": "Add",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/norm1/LayerNormalization": {
+   "op": "LayerNormalization",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/linear1/MatMul": {
+   "op": "MatMul",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/linear1/Add": {
+   "op": "Add",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/activation/Div": {
+   "op": "Div",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/activation/Erf": {
+   "op": "Erf",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/activation/Add": {
+   "op": "Add",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/activation/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/activation/Mul_1": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/linear2/MatMul": {
+   "op": "MatMul",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/linear2/Add": {
+   "op": "Add",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/Add_2": {
+   "op": "Add",
+   "block": "encoder"
+  },
+  "/model/encoder/encoder.0/layers.0/norm2/LayerNormalization": {
+   "op": "LayerNormalization",
+   "block": "encoder"
+  },
+  "/model/encoder/Transpose_1": {
+   "op": "Transpose",
+   "block": "encoder"
+  },
+  "/model/encoder/Unsqueeze": {
+   "op": "Unsqueeze",
+   "block": "encoder"
+  },
+  "/model/encoder/Unsqueeze_1": {
+   "op": "Unsqueeze",
+   "block": "encoder"
+  },
+  "/model/encoder/Concat_1": {
+   "op": "Concat",
+   "block": "encoder"
+  },
+  "/model/encoder/Reshape_1": {
+   "op": "Reshape",
+   "block": "encoder"
+  },
+  "/model/encoder/lateral_convs.0/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/Resize": {
+   "op": "Resize",
+   "block": "encoder"
+  },
+  "/model/encoder/Concat_2": {
+   "op": "Concat",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv1/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv1/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv1/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/Split": {
+   "op": "Split",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv2/cv2.0/conv1/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv2/cv2.0/conv1/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv2/cv2.0/conv1/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv2/cv2.0/bottlenecks/bottlenecks.0/conv/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv2/cv2.0/bottlenecks/bottlenecks.0/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv2/cv2.0/bottlenecks/bottlenecks.0/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv2/cv2.0/bottlenecks/bottlenecks.1/conv/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv2/cv2.0/bottlenecks/bottlenecks.1/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv2/cv2.0/bottlenecks/bottlenecks.1/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv2/cv2.0/conv2/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv2/cv2.0/conv2/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv2/cv2.0/conv2/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv2/cv2.0/Add": {
+   "op": "Add",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv2/cv2.1/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv2/cv2.1/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv2/cv2.1/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv3/cv3.0/conv1/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv3/cv3.0/conv1/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv3/cv3.0/conv1/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv3/cv3.0/bottlenecks/bottlenecks.0/conv/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv3/cv3.0/bottlenecks/bottlenecks.0/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv3/cv3.0/bottlenecks/bottlenecks.0/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv3/cv3.0/bottlenecks/bottlenecks.1/conv/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv3/cv3.0/bottlenecks/bottlenecks.1/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv3/cv3.0/bottlenecks/bottlenecks.1/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv3/cv3.0/conv2/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv3/cv3.0/conv2/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv3/cv3.0/conv2/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv3/cv3.0/Add": {
+   "op": "Add",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv3/cv3.1/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv3/cv3.1/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv3/cv3.1/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/Concat": {
+   "op": "Concat",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv4/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv4/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.0/cv4/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/lateral_convs.1/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/Resize_1": {
+   "op": "Resize",
+   "block": "encoder"
+  },
+  "/model/encoder/Concat_3": {
+   "op": "Concat",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv1/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv1/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv1/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/Split": {
+   "op": "Split",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv2/cv2.0/conv1/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv2/cv2.0/conv1/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv2/cv2.0/conv1/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv2/cv2.0/bottlenecks/bottlenecks.0/conv/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv2/cv2.0/bottlenecks/bottlenecks.0/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv2/cv2.0/bottlenecks/bottlenecks.0/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv2/cv2.0/bottlenecks/bottlenecks.1/conv/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv2/cv2.0/bottlenecks/bottlenecks.1/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv2/cv2.0/bottlenecks/bottlenecks.1/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv2/cv2.0/conv2/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv2/cv2.0/conv2/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv2/cv2.0/conv2/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv2/cv2.0/Add": {
+   "op": "Add",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv2/cv2.1/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv2/cv2.1/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv2/cv2.1/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv3/cv3.0/conv1/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv3/cv3.0/conv1/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv3/cv3.0/conv1/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv3/cv3.0/bottlenecks/bottlenecks.0/conv/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv3/cv3.0/bottlenecks/bottlenecks.0/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv3/cv3.0/bottlenecks/bottlenecks.0/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv3/cv3.0/bottlenecks/bottlenecks.1/conv/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv3/cv3.0/bottlenecks/bottlenecks.1/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv3/cv3.0/bottlenecks/bottlenecks.1/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv3/cv3.0/conv2/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv3/cv3.0/conv2/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv3/cv3.0/conv2/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv3/cv3.0/Add": {
+   "op": "Add",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv3/cv3.1/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv3/cv3.1/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv3/cv3.1/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/Concat": {
+   "op": "Concat",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv4/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv4/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/fpn_blocks.1/cv4/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/downsample_convs.0/downsample_convs.0.0/cv1/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/downsample_convs.0/downsample_convs.0.0/cv2/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/Concat_4": {
+   "op": "Concat",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv1/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv1/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv1/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/Split": {
+   "op": "Split",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv2/cv2.0/conv1/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv2/cv2.0/conv1/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv2/cv2.0/conv1/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv2/cv2.0/bottlenecks/bottlenecks.0/conv/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv2/cv2.0/bottlenecks/bottlenecks.0/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv2/cv2.0/bottlenecks/bottlenecks.0/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv2/cv2.0/bottlenecks/bottlenecks.1/conv/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv2/cv2.0/bottlenecks/bottlenecks.1/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv2/cv2.0/bottlenecks/bottlenecks.1/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv2/cv2.0/conv2/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv2/cv2.0/conv2/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv2/cv2.0/conv2/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv2/cv2.0/Add": {
+   "op": "Add",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv2/cv2.1/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv2/cv2.1/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv2/cv2.1/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv3/cv3.0/conv1/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv3/cv3.0/conv1/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv3/cv3.0/conv1/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv3/cv3.0/bottlenecks/bottlenecks.0/conv/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv3/cv3.0/bottlenecks/bottlenecks.0/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv3/cv3.0/bottlenecks/bottlenecks.0/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv3/cv3.0/bottlenecks/bottlenecks.1/conv/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv3/cv3.0/bottlenecks/bottlenecks.1/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv3/cv3.0/bottlenecks/bottlenecks.1/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv3/cv3.0/conv2/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv3/cv3.0/conv2/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv3/cv3.0/conv2/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv3/cv3.0/Add": {
+   "op": "Add",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv3/cv3.1/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv3/cv3.1/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv3/cv3.1/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/Concat": {
+   "op": "Concat",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv4/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv4/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.0/cv4/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/downsample_convs.1/downsample_convs.1.0/cv1/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/downsample_convs.1/downsample_convs.1.0/cv2/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/Concat_5": {
+   "op": "Concat",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv1/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv1/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv1/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/Split": {
+   "op": "Split",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv2/cv2.0/conv1/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv2/cv2.0/conv1/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv2/cv2.0/conv1/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv2/cv2.0/bottlenecks/bottlenecks.0/conv/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv2/cv2.0/bottlenecks/bottlenecks.0/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv2/cv2.0/bottlenecks/bottlenecks.0/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv2/cv2.0/bottlenecks/bottlenecks.1/conv/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv2/cv2.0/bottlenecks/bottlenecks.1/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv2/cv2.0/bottlenecks/bottlenecks.1/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv2/cv2.0/conv2/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv2/cv2.0/conv2/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv2/cv2.0/conv2/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv2/cv2.0/Add": {
+   "op": "Add",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv2/cv2.1/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv2/cv2.1/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv2/cv2.1/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv3/cv3.0/conv1/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv3/cv3.0/conv1/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv3/cv3.0/conv1/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv3/cv3.0/bottlenecks/bottlenecks.0/conv/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv3/cv3.0/bottlenecks/bottlenecks.0/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv3/cv3.0/bottlenecks/bottlenecks.0/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv3/cv3.0/bottlenecks/bottlenecks.1/conv/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv3/cv3.0/bottlenecks/bottlenecks.1/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv3/cv3.0/bottlenecks/bottlenecks.1/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv3/cv3.0/conv2/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv3/cv3.0/conv2/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv3/cv3.0/conv2/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv3/cv3.0/Add": {
+   "op": "Add",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv3/cv3.1/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv3/cv3.1/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv3/cv3.1/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/Concat": {
+   "op": "Concat",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv4/conv_bn_fused/Conv": {
+   "op": "Conv",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv4/act/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "encoder"
+  },
+  "/model/encoder/pan_blocks.1/cv4/act/Mul": {
+   "op": "Mul",
+   "block": "encoder"
+  },
+  "/model/decoder/Shape": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/Gather": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/Shape_1": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/Gather_1": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/Shape_2": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/Slice": {
+   "op": "Slice",
+   "block": "decoder"
+  },
+  "/model/decoder/Concat": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/Reshape": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/Transpose": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/Shape_3": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/Gather_2": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/Shape_4": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/Gather_3": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/Shape_5": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/Slice_1": {
+   "op": "Slice",
+   "block": "decoder"
+  },
+  "/model/decoder/Concat_1": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/Reshape_1": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/Transpose_1": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/Shape_6": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/Gather_4": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/Shape_7": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/Gather_5": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/Shape_8": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/Slice_2": {
+   "op": "Slice",
+   "block": "decoder"
+  },
+  "/model/decoder/Concat_2": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/Reshape_2": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/Transpose_2": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/Concat_3": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/Mul": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/enc_output/proj/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/enc_output/proj/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/enc_output/norm/LayerNormalization": {
+   "op": "LayerNormalization",
+   "block": "decoder"
+  },
+  "/model/decoder/enc_score_head/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/enc_score_head/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/ReduceMax": {
+   "op": "ReduceMax",
+   "block": "decoder"
+  },
+  "/model/decoder/TopK": {
+   "op": "TopK",
+   "block": "decoder"
+  },
+  "/model/decoder/Unsqueeze": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/ConstantOfShape": {
+   "op": "ConstantOfShape",
+   "block": "decoder"
+  },
+  "/model/decoder/Expand": {
+   "op": "Expand",
+   "block": "decoder"
+  },
+  "/model/decoder/Tile": {
+   "op": "Tile",
+   "block": "decoder"
+  },
+  "/model/decoder/GatherElements": {
+   "op": "GatherElements",
+   "block": "decoder"
+  },
+  "/model/decoder/Shape_9": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/Gather_6": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/Unsqueeze_1": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/Concat_4": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/Unsqueeze_2": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/Concat_5": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/Shape_10": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/ConstantOfShape_1": {
+   "op": "ConstantOfShape",
+   "block": "decoder"
+  },
+  "/model/decoder/Expand_1": {
+   "op": "Expand",
+   "block": "decoder"
+  },
+  "/model/decoder/Tile_1": {
+   "op": "Tile",
+   "block": "decoder"
+  },
+  "/model/decoder/GatherElements_1": {
+   "op": "GatherElements",
+   "block": "decoder"
+  },
+  "/model/decoder/enc_bbox_head/layers.0/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/enc_bbox_head/layers.0/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/enc_bbox_head/act/Relu": {
+   "op": "Relu",
+   "block": "decoder"
+  },
+  "/model/decoder/enc_bbox_head/layers.1/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/enc_bbox_head/layers.1/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/enc_bbox_head/act_1/Relu": {
+   "op": "Relu",
+   "block": "decoder"
+  },
+  "/model/decoder/enc_bbox_head/layers.2/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/enc_bbox_head/layers.2/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Shape": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Gather": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Shape_1": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Gather_1": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_1": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Concat": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Reshape": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Mul": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Mul_1": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Mul_2": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Transpose": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_2": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_3": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_4": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Slice": {
+   "op": "Slice",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_1": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Slice_1": {
+   "op": "Slice",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_2": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Slice_2": {
+   "op": "Slice",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_5": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/query_pos_head/layers.0/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/query_pos_head/layers.0/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/query_pos_head/act/Relu": {
+   "op": "Relu",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/query_pos_head/layers.1/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/query_pos_head/layers.1/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Clip": {
+   "op": "Clip",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Transpose": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Transpose_1": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Shape": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Gather": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Shape_1": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Gather_1": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Shape_2": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Gather_2": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Div": {
+   "op": "Div",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Cast": {
+   "op": "Cast",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Cast_1": {
+   "op": "Cast",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/MatMul_1": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Add_1": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/MatMul_2": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Add_2": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Mul": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Unsqueeze": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Unsqueeze_1": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Unsqueeze_2": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Concat": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Reshape": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Transpose_2": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Shape_3": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Gather_3": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Unsqueeze_3": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Unsqueeze_4": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Unsqueeze_5": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Concat_1": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Reshape_1": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Shape_4": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Gather_4": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Unsqueeze_6": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Unsqueeze_7": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Unsqueeze_8": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Concat_2": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Reshape_2": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Transpose_3": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Mul_1": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Transpose_4": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/MatMul_3": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Softmax": {
+   "op": "Softmax",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/MatMul_4": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Transpose_5": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Mul_2": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Unsqueeze_9": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Unsqueeze_10": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Concat_3": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Reshape_3": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Gemm": {
+   "op": "Gemm",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Shape_5": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Gather_5": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Unsqueeze_11": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Unsqueeze_12": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Unsqueeze_13": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Concat_4": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Reshape_4": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/self_attn/Transpose_6": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/Add_1": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/norm1/LayerNormalization": {
+   "op": "LayerNormalization",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/Add_2": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Shape": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Gather": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Shape_1": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Gather_1": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/sampling_offsets/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/sampling_offsets/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Unsqueeze": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Unsqueeze_1": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Concat": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Reshape": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/attention_weights/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/attention_weights/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Unsqueeze_2": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Unsqueeze_3": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Concat_1": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Reshape_1": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Softmax": {
+   "op": "Softmax",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Mul": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Unsqueeze_4": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Slice": {
+   "op": "Slice",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Mul_1": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Mul_2": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Slice_1": {
+   "op": "Slice",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Shape_2": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Gather_2": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Shape_3": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Gather_3": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Shape_4": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Gather_4": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Shape_5": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Gather_5": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Mul_3": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Sub": {
+   "op": "Sub",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Transpose": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Shape_6": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Slice_2": {
+   "op": "Slice",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Slice_3": {
+   "op": "Slice",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Concat_2": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Reshape_2": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Split": {
+   "op": "Split",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Mul_4": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Unsqueeze_5": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Unsqueeze_6": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Unsqueeze_7": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Unsqueeze_8": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Concat_3": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Reshape_3": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/GridSample": {
+   "op": "GridSample",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Unsqueeze_9": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Unsqueeze_10": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Unsqueeze_11": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Unsqueeze_12": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Concat_4": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Reshape_4": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/GridSample_1": {
+   "op": "GridSample",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Unsqueeze_13": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Unsqueeze_14": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Unsqueeze_15": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Unsqueeze_16": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Concat_5": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Reshape_5": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/GridSample_2": {
+   "op": "GridSample",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Transpose_1": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Unsqueeze_17": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Unsqueeze_18": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Concat_6": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Reshape_6": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Concat_7": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Mul_5": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/ReduceSum": {
+   "op": "ReduceSum",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Mul_6": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Unsqueeze_19": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Unsqueeze_20": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Unsqueeze_21": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Concat_8": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Reshape_7": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/cross_attn/Transpose_2": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/gateway/Concat": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/gateway/gate/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/gateway/gate/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/gateway/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/gateway/Shape": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/gateway/Gather": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/gateway/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/gateway/Div": {
+   "op": "Div",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/gateway/Mul": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/gateway/Slice": {
+   "op": "Slice",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/gateway/Mul_1": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/gateway/Slice_1": {
+   "op": "Slice",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/gateway/Mul_2": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/gateway/Mul_3": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/gateway/Add_1": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/gateway/norm/LayerNormalization": {
+   "op": "LayerNormalization",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/linear1/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/linear1/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/activation/Relu": {
+   "op": "Relu",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/linear2/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/linear2/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/Add_3": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/Clip": {
+   "op": "Clip",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.0/norm3/LayerNormalization": {
+   "op": "LayerNormalization",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/pre_bbox_head/layers.0/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/pre_bbox_head/layers.0/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/pre_bbox_head/act/Relu": {
+   "op": "Relu",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/pre_bbox_head/layers.1/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/pre_bbox_head/layers.1/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/pre_bbox_head/act_1/Relu": {
+   "op": "Relu",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/pre_bbox_head/layers.2/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/pre_bbox_head/layers.2/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Clip_1": {
+   "op": "Clip",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Clip_2": {
+   "op": "Clip",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Sub": {
+   "op": "Sub",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Clip_3": {
+   "op": "Clip",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Div": {
+   "op": "Div",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Log": {
+   "op": "Log",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_3": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Sigmoid_1": {
+   "op": "Sigmoid",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_bbox_head.0/layers.0/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_bbox_head.0/layers.0/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_bbox_head.0/act/Relu": {
+   "op": "Relu",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_bbox_head.0/layers.1/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_bbox_head.0/layers.1/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_bbox_head.0/act_1/Relu": {
+   "op": "Relu",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_bbox_head.0/layers.2/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_bbox_head.0/layers.2/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral/Shape": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral/Gather": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral/Shape_1": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral/Gather_1": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral/Reshape": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral/Softmax": {
+   "op": "Softmax",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral/Identity": {
+   "op": "Identity",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral/Reshape_1": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral/Unsqueeze": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral/Unsqueeze_1": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral/Concat": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral/Reshape_2": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Abs": {
+   "op": "Abs",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Gather_2": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Cast": {
+   "op": "Cast",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Mul_3": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Gather_3": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_4": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Gather_4": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Cast_1": {
+   "op": "Cast",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Div_1": {
+   "op": "Div",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Mul_4": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Sub_1": {
+   "op": "Sub",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Gather_5": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Gather_6": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_5": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Gather_7": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Cast_2": {
+   "op": "Cast",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Div_2": {
+   "op": "Div",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Mul_5": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Sub_2": {
+   "op": "Sub",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Gather_8": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_6": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Mul_6": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_7": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Gather_9": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_8": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Mul_7": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_9": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_6": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_7": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_8": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_9": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Concat_1": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Split": {
+   "op": "Split",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Squeeze": {
+   "op": "Squeeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Squeeze_1": {
+   "op": "Squeeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Squeeze_2": {
+   "op": "Squeeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Squeeze_3": {
+   "op": "Squeeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_10": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Div_3": {
+   "op": "Div",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_11": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Div_4": {
+   "op": "Div",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Sub_3": {
+   "op": "Sub",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Sub_4": {
+   "op": "Sub",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_10": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_11": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_12": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_13": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Concat_2": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_14": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/query_pos_head/layers.0_1/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/query_pos_head/layers.0_1/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/query_pos_head/act_1/Relu": {
+   "op": "Relu",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/query_pos_head/layers.1_1/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/query_pos_head/layers.1_1/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Clip_4": {
+   "op": "Clip",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Transpose": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Transpose_1": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Shape": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Gather": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Shape_1": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Gather_1": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Shape_2": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Gather_2": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Div": {
+   "op": "Div",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Cast": {
+   "op": "Cast",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Cast_1": {
+   "op": "Cast",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/MatMul_1": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Add_1": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/MatMul_2": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Add_2": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Mul": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Unsqueeze": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Unsqueeze_1": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Unsqueeze_2": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Concat": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Reshape": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Transpose_2": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Shape_3": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Gather_3": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Unsqueeze_3": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Unsqueeze_4": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Unsqueeze_5": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Concat_1": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Reshape_1": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Shape_4": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Gather_4": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Unsqueeze_6": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Unsqueeze_7": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Unsqueeze_8": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Concat_2": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Reshape_2": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Transpose_3": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Mul_1": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Transpose_4": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/MatMul_3": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Softmax": {
+   "op": "Softmax",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/MatMul_4": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Transpose_5": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Mul_2": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Unsqueeze_9": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Unsqueeze_10": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Concat_3": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Reshape_3": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Gemm": {
+   "op": "Gemm",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Shape_5": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Gather_5": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Unsqueeze_11": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Unsqueeze_12": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Unsqueeze_13": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Concat_4": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Reshape_4": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/self_attn/Transpose_6": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/Add_1": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/norm1/LayerNormalization": {
+   "op": "LayerNormalization",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/Add_2": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Shape": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Gather": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Shape_1": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Gather_1": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/sampling_offsets/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/sampling_offsets/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Unsqueeze": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Unsqueeze_1": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Concat": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Reshape": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/attention_weights/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/attention_weights/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Unsqueeze_2": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Unsqueeze_3": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Concat_1": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Reshape_1": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Softmax": {
+   "op": "Softmax",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Mul": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Unsqueeze_4": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Slice": {
+   "op": "Slice",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Mul_1": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Mul_2": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Slice_1": {
+   "op": "Slice",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Shape_2": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Gather_2": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Shape_3": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Gather_3": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Shape_4": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Gather_4": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Shape_5": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Gather_5": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Mul_3": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Sub": {
+   "op": "Sub",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Transpose": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Shape_6": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Slice_2": {
+   "op": "Slice",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Slice_3": {
+   "op": "Slice",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Concat_2": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Reshape_2": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Split": {
+   "op": "Split",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Mul_4": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Unsqueeze_5": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Unsqueeze_6": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Unsqueeze_7": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Unsqueeze_8": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Concat_3": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Reshape_3": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/GridSample": {
+   "op": "GridSample",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Unsqueeze_9": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Unsqueeze_10": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Unsqueeze_11": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Unsqueeze_12": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Concat_4": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Reshape_4": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/GridSample_1": {
+   "op": "GridSample",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Unsqueeze_13": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Unsqueeze_14": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Unsqueeze_15": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Unsqueeze_16": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Concat_5": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Reshape_5": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/GridSample_2": {
+   "op": "GridSample",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Transpose_1": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Unsqueeze_17": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Unsqueeze_18": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Concat_6": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Reshape_6": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Concat_7": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Mul_5": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/ReduceSum": {
+   "op": "ReduceSum",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Mul_6": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Unsqueeze_19": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Unsqueeze_20": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Unsqueeze_21": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Concat_8": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Reshape_7": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/cross_attn/Transpose_2": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/gateway/Concat": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/gateway/gate/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/gateway/gate/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/gateway/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/gateway/Shape": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/gateway/Gather": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/gateway/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/gateway/Div": {
+   "op": "Div",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/gateway/Mul": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/gateway/Slice": {
+   "op": "Slice",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/gateway/Mul_1": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/gateway/Slice_1": {
+   "op": "Slice",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/gateway/Mul_2": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/gateway/Mul_3": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/gateway/Add_1": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/gateway/norm/LayerNormalization": {
+   "op": "LayerNormalization",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/linear1/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/linear1/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/activation/Relu": {
+   "op": "Relu",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/linear2/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/linear2/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/Add_3": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/Clip": {
+   "op": "Clip",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.1/norm3/LayerNormalization": {
+   "op": "LayerNormalization",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_12": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_bbox_head.1/layers.0/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_bbox_head.1/layers.0/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_bbox_head.1/act/Relu": {
+   "op": "Relu",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_bbox_head.1/layers.1/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_bbox_head.1/layers.1/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_bbox_head.1/act_1/Relu": {
+   "op": "Relu",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_bbox_head.1/layers.2/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_bbox_head.1/layers.2/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_13": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_1/Shape": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_1/Gather": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_1/Shape_1": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_1/Gather_1": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_1/Reshape": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_1/Softmax": {
+   "op": "Softmax",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_1/Identity": {
+   "op": "Identity",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_1/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_1/Reshape_1": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_1/Unsqueeze": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_1/Unsqueeze_1": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_1/Concat": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_1/Reshape_2": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Abs_1": {
+   "op": "Abs",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Cast_3": {
+   "op": "Cast",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Mul_8": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Gather_10": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_14": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Cast_4": {
+   "op": "Cast",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Div_5": {
+   "op": "Div",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Mul_9": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Sub_5": {
+   "op": "Sub",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Gather_11": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_15": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Cast_5": {
+   "op": "Cast",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Div_6": {
+   "op": "Div",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Mul_10": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Sub_6": {
+   "op": "Sub",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Gather_12": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_16": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Mul_11": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_17": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Gather_13": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_18": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Mul_12": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_19": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_15": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_16": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_17": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_18": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Concat_3": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Split_1": {
+   "op": "Split",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Squeeze_4": {
+   "op": "Squeeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Squeeze_5": {
+   "op": "Squeeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Squeeze_6": {
+   "op": "Squeeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Squeeze_7": {
+   "op": "Squeeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_20": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Div_7": {
+   "op": "Div",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_21": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Div_8": {
+   "op": "Div",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Sub_7": {
+   "op": "Sub",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Sub_8": {
+   "op": "Sub",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_19": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_20": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_21": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_22": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Concat_4": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_23": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/query_pos_head/layers.0_2/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/query_pos_head/layers.0_2/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/query_pos_head/act_2/Relu": {
+   "op": "Relu",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/query_pos_head/layers.1_2/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/query_pos_head/layers.1_2/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Clip_5": {
+   "op": "Clip",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Transpose": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Transpose_1": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Shape": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Gather": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Shape_1": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Gather_1": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Shape_2": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Gather_2": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Div": {
+   "op": "Div",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Cast": {
+   "op": "Cast",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Cast_1": {
+   "op": "Cast",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/MatMul_1": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Add_1": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/MatMul_2": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Add_2": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Mul": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Unsqueeze": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Unsqueeze_1": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Unsqueeze_2": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Concat": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Reshape": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Transpose_2": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Shape_3": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Gather_3": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Unsqueeze_3": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Unsqueeze_4": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Unsqueeze_5": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Concat_1": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Reshape_1": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Shape_4": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Gather_4": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Unsqueeze_6": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Unsqueeze_7": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Unsqueeze_8": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Concat_2": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Reshape_2": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Transpose_3": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Mul_1": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Transpose_4": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/MatMul_3": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Softmax": {
+   "op": "Softmax",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/MatMul_4": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Transpose_5": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Mul_2": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Unsqueeze_9": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Unsqueeze_10": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Concat_3": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Reshape_3": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Gemm": {
+   "op": "Gemm",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Shape_5": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Gather_5": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Unsqueeze_11": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Unsqueeze_12": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Unsqueeze_13": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Concat_4": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Reshape_4": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/self_attn/Transpose_6": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/Add_1": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/norm1/LayerNormalization": {
+   "op": "LayerNormalization",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/Add_2": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Shape": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Gather": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Shape_1": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Gather_1": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/sampling_offsets/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/sampling_offsets/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Unsqueeze": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Unsqueeze_1": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Concat": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Reshape": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/attention_weights/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/attention_weights/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Unsqueeze_2": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Unsqueeze_3": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Concat_1": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Reshape_1": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Softmax": {
+   "op": "Softmax",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Mul": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Unsqueeze_4": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Slice": {
+   "op": "Slice",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Mul_1": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Mul_2": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Slice_1": {
+   "op": "Slice",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Shape_2": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Gather_2": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Shape_3": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Gather_3": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Shape_4": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Gather_4": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Shape_5": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Gather_5": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Mul_3": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Sub": {
+   "op": "Sub",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Transpose": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Shape_6": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Slice_2": {
+   "op": "Slice",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Slice_3": {
+   "op": "Slice",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Concat_2": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Reshape_2": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Split": {
+   "op": "Split",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Mul_4": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Unsqueeze_5": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Unsqueeze_6": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Unsqueeze_7": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Unsqueeze_8": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Concat_3": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Reshape_3": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/GridSample": {
+   "op": "GridSample",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Unsqueeze_9": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Unsqueeze_10": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Unsqueeze_11": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Unsqueeze_12": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Concat_4": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Reshape_4": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/GridSample_1": {
+   "op": "GridSample",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Unsqueeze_13": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Unsqueeze_14": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Unsqueeze_15": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Unsqueeze_16": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Concat_5": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Reshape_5": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/GridSample_2": {
+   "op": "GridSample",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Transpose_1": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Unsqueeze_17": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Unsqueeze_18": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Concat_6": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Reshape_6": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Concat_7": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Mul_5": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/ReduceSum": {
+   "op": "ReduceSum",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Mul_6": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Unsqueeze_19": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Unsqueeze_20": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Unsqueeze_21": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Concat_8": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Reshape_7": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/cross_attn/Transpose_2": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/gateway/Concat": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/gateway/gate/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/gateway/gate/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/gateway/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/gateway/Shape": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/gateway/Gather": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/gateway/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/gateway/Div": {
+   "op": "Div",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/gateway/Mul": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/gateway/Slice": {
+   "op": "Slice",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/gateway/Mul_1": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/gateway/Slice_1": {
+   "op": "Slice",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/gateway/Mul_2": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/gateway/Mul_3": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/gateway/Add_1": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/gateway/norm/LayerNormalization": {
+   "op": "LayerNormalization",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/linear1/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/linear1/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/activation/Relu": {
+   "op": "Relu",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/linear2/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/linear2/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/Add_3": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/Clip": {
+   "op": "Clip",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.2/norm3/LayerNormalization": {
+   "op": "LayerNormalization",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_22": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_bbox_head.2/layers.0/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_bbox_head.2/layers.0/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_bbox_head.2/act/Relu": {
+   "op": "Relu",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_bbox_head.2/layers.1/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_bbox_head.2/layers.1/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_bbox_head.2/act_1/Relu": {
+   "op": "Relu",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_bbox_head.2/layers.2/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_bbox_head.2/layers.2/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_23": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_2/Shape": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_2/Gather": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_2/Shape_1": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_2/Gather_1": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_2/Reshape": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_2/Softmax": {
+   "op": "Softmax",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_2/Identity": {
+   "op": "Identity",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_2/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_2/Reshape_1": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_2/Unsqueeze": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_2/Unsqueeze_1": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_2/Concat": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_2/Reshape_2": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Abs_2": {
+   "op": "Abs",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Cast_6": {
+   "op": "Cast",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Mul_13": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Gather_14": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_24": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Cast_7": {
+   "op": "Cast",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Div_9": {
+   "op": "Div",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Mul_14": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Sub_9": {
+   "op": "Sub",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Gather_15": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_25": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Cast_8": {
+   "op": "Cast",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Div_10": {
+   "op": "Div",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Mul_15": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Sub_10": {
+   "op": "Sub",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Gather_16": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_26": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Mul_16": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_27": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Gather_17": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_28": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Mul_17": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_29": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_24": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_25": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_26": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_27": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Concat_5": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Split_2": {
+   "op": "Split",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Squeeze_8": {
+   "op": "Squeeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Squeeze_9": {
+   "op": "Squeeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Squeeze_10": {
+   "op": "Squeeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Squeeze_11": {
+   "op": "Squeeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_30": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Div_11": {
+   "op": "Div",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_31": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Div_12": {
+   "op": "Div",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Sub_11": {
+   "op": "Sub",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Sub_12": {
+   "op": "Sub",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_28": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_29": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_30": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_31": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Concat_6": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_32": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/query_pos_head/layers.0_3/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/query_pos_head/layers.0_3/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/query_pos_head/act_3/Relu": {
+   "op": "Relu",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/query_pos_head/layers.1_3/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/query_pos_head/layers.1_3/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Clip_6": {
+   "op": "Clip",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Transpose": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Transpose_1": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Shape": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Gather": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Shape_1": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Gather_1": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Shape_2": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Gather_2": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Div": {
+   "op": "Div",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Cast": {
+   "op": "Cast",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Cast_1": {
+   "op": "Cast",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/MatMul_1": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Add_1": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/MatMul_2": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Add_2": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Mul": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Unsqueeze": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Unsqueeze_1": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Unsqueeze_2": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Concat": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Reshape": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Transpose_2": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Shape_3": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Gather_3": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Unsqueeze_3": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Unsqueeze_4": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Unsqueeze_5": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Concat_1": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Reshape_1": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Shape_4": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Gather_4": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Unsqueeze_6": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Unsqueeze_7": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Unsqueeze_8": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Concat_2": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Reshape_2": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Transpose_3": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Mul_1": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Transpose_4": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/MatMul_3": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Softmax": {
+   "op": "Softmax",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/MatMul_4": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Transpose_5": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Mul_2": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Unsqueeze_9": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Unsqueeze_10": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Concat_3": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Reshape_3": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Gemm": {
+   "op": "Gemm",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Shape_5": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Gather_5": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Unsqueeze_11": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Unsqueeze_12": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Unsqueeze_13": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Concat_4": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Reshape_4": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/self_attn/Transpose_6": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/Add_1": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/norm1/LayerNormalization": {
+   "op": "LayerNormalization",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/Add_2": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Shape": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Gather": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Shape_1": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Gather_1": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/sampling_offsets/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/sampling_offsets/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Unsqueeze": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Unsqueeze_1": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Concat": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Reshape": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/attention_weights/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/attention_weights/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Unsqueeze_2": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Unsqueeze_3": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Concat_1": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Reshape_1": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Softmax": {
+   "op": "Softmax",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Mul": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Unsqueeze_4": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Slice": {
+   "op": "Slice",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Mul_1": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Mul_2": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Slice_1": {
+   "op": "Slice",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Shape_2": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Gather_2": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Shape_3": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Gather_3": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Shape_4": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Gather_4": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Shape_5": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Gather_5": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Mul_3": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Sub": {
+   "op": "Sub",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Transpose": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Shape_6": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Slice_2": {
+   "op": "Slice",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Slice_3": {
+   "op": "Slice",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Concat_2": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Reshape_2": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Split": {
+   "op": "Split",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Mul_4": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Unsqueeze_5": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Unsqueeze_6": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Unsqueeze_7": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Unsqueeze_8": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Concat_3": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Reshape_3": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/GridSample": {
+   "op": "GridSample",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Unsqueeze_9": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Unsqueeze_10": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Unsqueeze_11": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Unsqueeze_12": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Concat_4": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Reshape_4": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/GridSample_1": {
+   "op": "GridSample",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Unsqueeze_13": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Unsqueeze_14": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Unsqueeze_15": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Unsqueeze_16": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Concat_5": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Reshape_5": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/GridSample_2": {
+   "op": "GridSample",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Transpose_1": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Unsqueeze_17": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Unsqueeze_18": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Concat_6": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Reshape_6": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Concat_7": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Mul_5": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/ReduceSum": {
+   "op": "ReduceSum",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Mul_6": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Unsqueeze_19": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Unsqueeze_20": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Unsqueeze_21": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Concat_8": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Reshape_7": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/cross_attn/Transpose_2": {
+   "op": "Transpose",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/gateway/Concat": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/gateway/gate/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/gateway/gate/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/gateway/Sigmoid": {
+   "op": "Sigmoid",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/gateway/Shape": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/gateway/Gather": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/gateway/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/gateway/Div": {
+   "op": "Div",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/gateway/Mul": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/gateway/Slice": {
+   "op": "Slice",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/gateway/Mul_1": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/gateway/Slice_1": {
+   "op": "Slice",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/gateway/Mul_2": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/gateway/Mul_3": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/gateway/Add_1": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/gateway/norm/LayerNormalization": {
+   "op": "LayerNormalization",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/linear1/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/linear1/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/activation/Relu": {
+   "op": "Relu",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/linear2/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/linear2/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/Add_3": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/Clip": {
+   "op": "Clip",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/layers.3/norm3/LayerNormalization": {
+   "op": "LayerNormalization",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_32": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_bbox_head.3/layers.0/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_bbox_head.3/layers.0/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_bbox_head.3/act/Relu": {
+   "op": "Relu",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_bbox_head.3/layers.1/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_bbox_head.3/layers.1/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_bbox_head.3/act_1/Relu": {
+   "op": "Relu",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_bbox_head.3/layers.2/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_bbox_head.3/layers.2/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_33": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_3/Shape": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_3/Gather": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_3/Shape_1": {
+   "op": "Shape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_3/Gather_1": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_3/Reshape": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_3/Softmax": {
+   "op": "Softmax",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_3/Identity": {
+   "op": "Identity",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_3/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_3/Reshape_1": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_3/Unsqueeze": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_3/Unsqueeze_1": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_3/Concat": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_3/Unsqueeze_2": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_3/Unsqueeze_3": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/lqe_layers.3/Concat": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/integral_3/Reshape_2": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Abs_3": {
+   "op": "Abs",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Cast_9": {
+   "op": "Cast",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Mul_18": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Gather_18": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_34": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Cast_10": {
+   "op": "Cast",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Div_13": {
+   "op": "Div",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Mul_19": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Sub_13": {
+   "op": "Sub",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Gather_19": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_35": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Cast_11": {
+   "op": "Cast",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Div_14": {
+   "op": "Div",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Mul_20": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Sub_14": {
+   "op": "Sub",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Gather_20": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_36": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Mul_21": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_37": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Gather_21": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_38": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Mul_22": {
+   "op": "Mul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_39": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_33": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_34": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_35": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_36": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Concat_7": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Split_3": {
+   "op": "Split",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Squeeze_12": {
+   "op": "Squeeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Squeeze_13": {
+   "op": "Squeeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Squeeze_14": {
+   "op": "Squeeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Squeeze_15": {
+   "op": "Squeeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_40": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Div_15": {
+   "op": "Div",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Add_41": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Div_16": {
+   "op": "Div",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Sub_15": {
+   "op": "Sub",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Sub_16": {
+   "op": "Sub",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_37": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_38": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_39": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_40": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Concat_8": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_score_head.3/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/dec_score_head.3/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/lqe_layers.3/Unsqueeze": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/lqe_layers.3/Unsqueeze_1": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/lqe_layers.3/Concat_1": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/lqe_layers.3/Reshape": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/lqe_layers.3/Softmax": {
+   "op": "Softmax",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/lqe_layers.3/TopK": {
+   "op": "TopK",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/lqe_layers.3/ReduceMean": {
+   "op": "ReduceMean",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/lqe_layers.3/Concat_2": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/lqe_layers.3/Reshape_1": {
+   "op": "Reshape",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/lqe_layers.3/reg_conf/layers.0/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/lqe_layers.3/reg_conf/layers.0/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/lqe_layers.3/reg_conf/act/Relu": {
+   "op": "Relu",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/lqe_layers.3/reg_conf/layers.1/MatMul": {
+   "op": "MatMul",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/lqe_layers.3/reg_conf/layers.1/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/lqe_layers.3/Add": {
+   "op": "Add",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_41": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Concat_9": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Unsqueeze_42": {
+   "op": "Unsqueeze",
+   "block": "decoder"
+  },
+  "/model/decoder/decoder/Concat_10": {
+   "op": "Concat",
+   "block": "decoder"
+  },
+  "/model/decoder/Gather_7": {
+   "op": "Gather",
+   "block": "decoder"
+  },
+  "/model/decoder/Gather_8": {
+   "op": "Gather",
+   "block": "decoder"
+  }
+ }
+}

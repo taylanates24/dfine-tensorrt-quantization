@@ -1,0 +1,65 @@
+{
+ "eval_spatial_size": [
+  1088,
+  1920
+ ],
+ "feature_sizes_hxw": [
+  [
+   136,
+   240
+  ],
+  [
+   68,
+   120
+  ],
+  [
+   34,
+   60
+  ]
+ ],
+ "anchors_in_checkpoint": [
+  1,
+  8400,
+  4
+ ],
+ "anchors_made": [
+  42840,
+  4
+ ],
+ "anchors_expected": 42840,
+ "anchors_max_diff_from_own_calculation": 0.0,
+ "anchors_same_invalid_positions": true,
+ "encoder_tokens": 2040,
+ "position_embedding_max_diff_from_own_calculation": 0.0,
+ "date": "2026-12-17T01:47:35+03:00",
+ "file": "engines/D2b/dfine-m_1920x1088_fp32.onnx",
+ "sha256": "8ae61fe4a6123023815864e364c375d6a31a735d144ccba3eeb4c1aac831a201",
+ "nodes": 2125,
+ "same_node_names_as_640": true,
+ "onnx_against_pytorch_cpu": [
+  {
+   "image": "000000323496.jpg",
+   "confident": 15,
+   "max_logit_diff": 7.390975952148438e-05,
+   "max_box_diff": 9.834766387939453e-07
+  },
+  {
+   "image": "000000479155.jpg",
+   "confident": 12,
+   "max_logit_diff": 0.00012969970703125,
+   "max_box_diff": 1.5497207641601562e-06
+  },
+  {
+   "image": "000000068078.jpg",
+   "confident": 5,
+   "max_logit_diff": 4.673004150390625e-05,
+   "max_box_diff": 1.1920928955078125e-06
+  },
+  {
+   "image": "000000340451.jpg",
+   "confident": 4,
+   "max_logit_diff": 8.20159912109375e-05,
+   "max_box_diff": 1.0728836059570312e-06
+  }
+ ]
+}

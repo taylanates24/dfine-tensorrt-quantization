@@ -1,0 +1,49 @@
+{
+ "date": "2026-12-16T23:03:53+03:00",
+ "batch": 4,
+ "output": "engines/D2_batch/dfine-m_fp16_autocast_b4.onnx",
+ "output_sha256": "7cfc1543b91aa870ceb434740ca6f09bb365fe806a9f7d43a5be4237bc22201e",
+ "batch1_model": "/home/taylan/projects/dfine-tensorrt-quantization/engines/dfine-m_fp16_autocast.onnx",
+ "fp32_nodes_from": "results/autocast_D1.json",
+ "fp32_nodes": 73,
+ "against_batch1": {
+  "precision_differs": [],
+  "only_in_batch1": [
+   "Identity_562",
+   "Identity_563",
+   "Identity_564",
+   "Identity_565",
+   "Identity_566",
+   "Identity_567",
+   "Identity_568",
+   "Identity_569",
+   "Identity_570",
+   "/model/decoder/Gather_7",
+   "/model/decoder/Gather_8"
+  ],
+  "only_in_new": [
+   "Identity_574",
+   "Identity_575",
+   "Identity_576",
+   "Identity_577",
+   "Identity_578",
+   "Identity_579",
+   "Identity_580",
+   "Identity_581",
+   "Identity_582",
+   "/model/decoder/Expand",
+   "/model/decoder/Tile",
+   "/model/decoder/Shape_11",
+   "/model/decoder/Shape_13",
+   "/model/decoder/Gather_9",
+   "/model/decoder/Gather_10"
+  ],
+  "activation_scales_differ": [],
+  "weight_scales_differ": [],
+  "quantized_inputs_differ": [],
+  "quantized_tensors": [
+   0,
+   0
+  ]
+ }
+}
