@@ -9,7 +9,8 @@ A latency round is one step: the configurations of one size on one build index, 
 round every round (Taylan's decision of 2026-12-17). The lock is given back between rounds.
 
 Completed steps are appended to data/d5a_yolo/logs/d5_gpu_done.txt and skipped when the script runs again. The script
-stops at the first step that fails; status 3 is a stop of d5_attncheck.py (attention check or mAP gate).
+stops at the first step that fails; status 3 is a stop of the mAP rules (d5_attncheck.py map). ONNX Runtime evaluations
+use the CUDA provider and run as GPU steps (Taylan's second decision of 2026-12-17).
 Order: day block, then the Ultralytics block (CPU calibration first), as in the plan.
 """
 
@@ -37,8 +38,15 @@ def derived(recipe):
             (f"build-{c}-640", "gpu", [run5("build", c, "640")]),
             (f"attn-{c}-640", "gpu", [run5("attn", c, "640")]),
             (f"eval-{c}-640", "gpu", [run5("eval", c, "640")]),
-            (f"ort-{c}-640", "cpu", [run5("ort", c, "640")]),
-            (f"mapgate-{c}", "cpu", [f"{PY} scripts/d5_run.py mapgate --config {c} --size 640"])]
+            (f"ort-{c}-640", "gpu", [run5("ort", c, "640")])]
+
+
+def gates(recipe):
+    """ONNX Runtime mAP of the recipe's main INT8 model, then the mAP rules of both of its INT8 configurations. After the
+    FP16 evaluation, which the second rule needs."""
+    c = f"int8-{recipe}"
+    return [(f"ort-{c}-640", "gpu", [run5("ort", c, "640")])] + [
+        (f"mapgate-{x}", "cpu", [f"{PY} scripts/d5_run.py mapgate --config {x} --size 640"]) for x in (f"{c}-attnfp16", c)]
 
 
 def engines(configs):
@@ -64,11 +72,13 @@ def steps():
     day = [(f"quantize-entropy-{s}", "gpu", [f"{PY} scripts/d5_quantize.py --variant entropy --size {s}"]) for s in SIZES]
     day += derived("entropy")
     day += engines(["fp32", "fp16", "int8-entropy"])
+    day += gates("entropy")
     day += rounds(["fp32", "fp16", "int8-entropy"])
     night = [(f"quantize-ultralytics-{s}", "cpu", [f"env CUDA_VISIBLE_DEVICES= {PY} scripts/d5_quantize.py --variant ultralytics --size {s}"])
              for s in SIZES]
     night += derived("ultralytics")
     night += engines(["int8-ultralytics"])
+    night += gates("ultralytics")
     # FP16 again in the same session as Ultralytics' INT8 (Taylan's decision of 2026-12-17)
     night += rounds(["fp16", "int8-ultralytics"], "-night")
     return day + night

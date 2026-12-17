@@ -3,15 +3,17 @@ run it under scripts/gpu_run.sh. --dry-run prints the shared script's command an
 
   build    build_trt.py, 3 builds at the locked clock (main environment)
   attn     d5_attncheck.py on build 1 (.condaenv-yolo): TensorRT against ONNX Runtime on 100 fixed val2017 images, D2's
-           detection table, and the fused attention kernels of the layer dump. Exits with status 3, and so stops the
-           plan, by the stop rule in d5_attncheck.py (Taylan's decisions of 2026-12-17, after NV).
-  mapgate  d5_attncheck.py map: |mAP(TensorRT) - mAP(ONNX Runtime)| above 0.5 points stops the plan, where both exist
+           detection table with the reasons of the unmatched detections, and the fused attention kernels of the layer
+           dump. Reported only (Taylan's second decision of 2026-12-17).
+  mapgate  d5_attncheck.py map, INT8 configurations: |mAP(TensorRT) - mAP(ONNX Runtime)| above 0.5 points, or mAP more
+           than 3 points below the FP16 engine's, exits with status 3 and so stops the plan
   eval     eval_coco.py --model yolo26m on build 1, COCO val2017 at 640x640 only (.condaenv-yolo, OpenCV)
   latency  latency.py --model yolo26m, clock locked at 2505 MHz (.condaenv-yolo). At 1088x1920 the shared scripts get
            this size's pre-processing while they run (d5_yolo.use_size), as d2b_run.py does for D-FINE.
   ort      full val2017 mAP of a Q/DQ model in ONNX Runtime at 640x640 (.condaenv-yolo): eval_coco.py in this process with
-           an ONNX Runtime backend, CPU provider, graph optimizations off as D2's ONNX Runtime check (d2_diag.py), so Q/DQ
-           runs as quantize and dequantize. Pre-processing, post-processing and scoring are eval_coco.py's. Rows go to
+           an ONNX Runtime backend, CUDA provider through scripts/d5_ortcuda.py (Taylan, 2026-12-17), graph optimizations
+           off as D2's ONNX Runtime check (d2_diag.py), so Q/DQ runs as quantize and dequantize. Pre-processing,
+           post-processing and scoring are eval_coco.py's. Uses the GPU: under scripts/gpu_run.sh. Rows go to
            results/D5_ort.jsonl.
 
 Configurations (--config), the ONNX models of d5_export.py, d5_fp16.py and d5_quantize.py:
@@ -135,29 +137,26 @@ def ort(args):
 
 def ort_inprocess(model, config):
     """In .condaenv-yolo: eval_coco.py with an ONNX Runtime backend instead of a TensorRT engine."""
-    import onnxruntime
     import torch
 
     import eval_coco
+    from d5_ortcuda import OrtCuda
+
+    session = OrtCuda(ROOT / model)
+    if session.input_name != "images":
+        raise SystemExit(f"input {session.input_name}, expected images")
 
     class Ort:
-        def __init__(self):
-            so = onnxruntime.SessionOptions()
-            so.graph_optimization_level = onnxruntime.GraphOptimizationLevel.ORT_DISABLE_ALL
-            so.log_severity_level = 3
-            self.s = onnxruntime.InferenceSession(str(ROOT / model), so, providers=["CPUExecutionProvider"])
-
         def __call__(self, images):
-            out = self.s.run(None, {"images": images.cpu().numpy()})
-            return tuple(torch.from_numpy(o).to(images.device) for o in out)
+            return tuple(torch.from_numpy(o).to(images.device) for o in session(images.cpu().numpy()))
 
-    note = (f"ONNX Runtime {onnxruntime.__version__}, CPUExecutionProvider, graph optimizations off, Q/DQ model {model} "
-            f"({config}). YOLO26m NMS-free head, input 640x640. ")
+    note = f"ONNX Runtime: {session.describe()}, Q/DQ model {model} ({config}). YOLO26m NMS-free head, input 640x640. "
     eval_coco.make_backend = lambda args: Ort()
     eval_coco.run_kind = lambda args, what: f"{config}_onnxruntime-{what}"
     eval_coco.backend_note = lambda args: note
     sys.argv = ["eval_coco.py", "--model", "yolo26m", "--backend", "torch", "--precision", "int8", "--experiment", f"{EXPERIMENT}_ort"]
     eval_coco.main()
+    session.close()
 
 
 def latency_inprocess(size, rest):
