@@ -1,0 +1,153 @@
+{
+ "date": "2026-12-17T15:08:08+03:00",
+ "sizes": {
+  "640x640": {
+   "pattern_on_ultralytics_graph": ".*/model\\.23/((?!.*/conv/).*/Conv(Transpose)?$|dfl/)",
+   "pattern_on_our_graph": ".*/model\\.23/((?!.*/conv/).*/Conv(Transpose)?$|dfl/)",
+   "copy_in_d5_yolo_same_pattern": true,
+   "ultralytics_graph": {
+    "nodes": 418,
+    "opset": {
+     "ai.onnx": 18
+    }
+   },
+   "our_graph_nodes": 479,
+   "excluded_in_ultralytics_graph": [
+    {
+     "node": "/model.23/one2one_cv2.0/one2one_cv2.0.2/Conv",
+     "op_type": "Conv"
+    },
+    {
+     "node": "/model.23/one2one_cv2.1/one2one_cv2.1.2/Conv",
+     "op_type": "Conv"
+    },
+    {
+     "node": "/model.23/one2one_cv2.2/one2one_cv2.2.2/Conv",
+     "op_type": "Conv"
+    },
+    {
+     "node": "/model.23/one2one_cv3.0/one2one_cv3.0.2/Conv",
+     "op_type": "Conv"
+    },
+    {
+     "node": "/model.23/one2one_cv3.1/one2one_cv3.1.2/Conv",
+     "op_type": "Conv"
+    },
+    {
+     "node": "/model.23/one2one_cv3.2/one2one_cv3.2.2/Conv",
+     "op_type": "Conv"
+    }
+   ],
+   "excluded_in_our_graph": [
+    {
+     "node": "/model.23/one2one_cv2.0/one2one_cv2.0.2/Conv",
+     "op_type": "Conv"
+    },
+    {
+     "node": "/model.23/one2one_cv2.1/one2one_cv2.1.2/Conv",
+     "op_type": "Conv"
+    },
+    {
+     "node": "/model.23/one2one_cv2.2/one2one_cv2.2.2/Conv",
+     "op_type": "Conv"
+    },
+    {
+     "node": "/model.23/one2one_cv3.0/one2one_cv3.0.2/Conv",
+     "op_type": "Conv"
+    },
+    {
+     "node": "/model.23/one2one_cv3.1/one2one_cv3.1.2/Conv",
+     "op_type": "Conv"
+    },
+    {
+     "node": "/model.23/one2one_cv3.2/one2one_cv3.2.2/Conv",
+     "op_type": "Conv"
+    }
+   ],
+   "mapped_by_name": [
+    "/model.23/one2one_cv2.0/one2one_cv2.0.2/Conv",
+    "/model.23/one2one_cv2.1/one2one_cv2.1.2/Conv",
+    "/model.23/one2one_cv2.2/one2one_cv2.2.2/Conv",
+    "/model.23/one2one_cv3.0/one2one_cv3.0.2/Conv",
+    "/model.23/one2one_cv3.1/one2one_cv3.1.2/Conv",
+    "/model.23/one2one_cv3.2/one2one_cv3.2.2/Conv"
+   ],
+   "not_mapped": [],
+   "only_in_our_exclusion": []
+  },
+  "1088x1920": {
+   "pattern_on_ultralytics_graph": ".*/model\\.23/((?!.*/conv/).*/Conv(Transpose)?$|dfl/)",
+   "pattern_on_our_graph": ".*/model\\.23/((?!.*/conv/).*/Conv(Transpose)?$|dfl/)",
+   "copy_in_d5_yolo_same_pattern": true,
+   "ultralytics_graph": {
+    "nodes": 418,
+    "opset": {
+     "ai.onnx": 18
+    }
+   },
+   "our_graph_nodes": 479,
+   "excluded_in_ultralytics_graph": [
+    {
+     "node": "/model.23/one2one_cv2.0/one2one_cv2.0.2/Conv",
+     "op_type": "Conv"
+    },
+    {
+     "node": "/model.23/one2one_cv2.1/one2one_cv2.1.2/Conv",
+     "op_type": "Conv"
+    },
+    {
+     "node": "/model.23/one2one_cv2.2/one2one_cv2.2.2/Conv",
+     "op_type": "Conv"
+    },
+    {
+     "node": "/model.23/one2one_cv3.0/one2one_cv3.0.2/Conv",
+     "op_type": "Conv"
+    },
+    {
+     "node": "/model.23/one2one_cv3.1/one2one_cv3.1.2/Conv",
+     "op_type": "Conv"
+    },
+    {
+     "node": "/model.23/one2one_cv3.2/one2one_cv3.2.2/Conv",
+     "op_type": "Conv"
+    }
+   ],
+   "excluded_in_our_graph": [
+    {
+     "node": "/model.23/one2one_cv2.0/one2one_cv2.0.2/Conv",
+     "op_type": "Conv"
+    },
+    {
+     "node": "/model.23/one2one_cv2.1/one2one_cv2.1.2/Conv",
+     "op_type": "Conv"
+    },
+    {
+     "node": "/model.23/one2one_cv2.2/one2one_cv2.2.2/Conv",
+     "op_type": "Conv"
+    },
+    {
+     "node": "/model.23/one2one_cv3.0/one2one_cv3.0.2/Conv",
+     "op_type": "Conv"
+    },
+    {
+     "node": "/model.23/one2one_cv3.1/one2one_cv3.1.2/Conv",
+     "op_type": "Conv"
+    },
+    {
+     "node": "/model.23/one2one_cv3.2/one2one_cv3.2.2/Conv",
+     "op_type": "Conv"
+    }
+   ],
+   "mapped_by_name": [
+    "/model.23/one2one_cv2.0/one2one_cv2.0.2/Conv",
+    "/model.23/one2one_cv2.1/one2one_cv2.1.2/Conv",
+    "/model.23/one2one_cv2.2/one2one_cv2.2.2/Conv",
+    "/model.23/one2one_cv3.0/one2one_cv3.0.2/Conv",
+    "/model.23/one2one_cv3.1/one2one_cv3.1.2/Conv",
+    "/model.23/one2one_cv3.2/one2one_cv3.2.2/Conv"
+   ],
+   "not_mapped": [],
+   "only_in_our_exclusion": []
+  }
+ }
+}
