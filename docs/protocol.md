@@ -35,6 +35,8 @@ D1b changes: the measurement environment, the choice of WSL2 for speed measureme
 - COCO val2017, all 5000 images, scored with `pycocotools`.
 - Metrics: mAP50-95, mAP50, AP small, AP medium, AP large.
 - Every precision uses the same pre-processing and post-processing. Only the engine changes.
+- Pre- and post-processing follow the val steps of each model's own source: `scripts/pipeline.py` for D-FINE-M,
+  `scripts/yolo_pipeline.py` for YOLO26m.
 
 ## Calibration
 
