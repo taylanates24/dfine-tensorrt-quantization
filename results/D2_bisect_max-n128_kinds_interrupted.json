@@ -1,0 +1,17 @@
+{
+ "date": "2026-12-16T11:41:47+03:00",
+ "onnx": "engines/D2_onnx/dfine-m_int8_max-n128.onnx",
+ "images": 30,
+ "steps": [
+  {
+   "label": "none",
+   "exposed": 0,
+   "share": 0.020202020202020204,
+   "reference_detections": 99,
+   "found": 2,
+   "tensors": []
+  }
+ ],
+ "status": "invalid",
+ "note": "11:51 Windows Update yeniden başlatmasıyla kesildi. Arama yarım kaldı, baştan yapılacak."
+}
