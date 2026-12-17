@@ -67,6 +67,7 @@ onnxconverter-common==1.16.0
 onnxruntime-gpu==1.30.0
 onnxscript==0.7.2
 onnxslim==0.1.100
+opencv-python-headless==5.1.0.95
 packaging @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_packaging_hc364b38_1795582404/work
 pandas==3.1.2
 pillow==13.0.0
