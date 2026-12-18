@@ -1,0 +1,53 @@
+{
+ "date": "2026-12-18T08:34:55+03:00",
+ "repo_commit": "5cf3a0944bea251ab607340aa9bdb90b4e29b221-dirty",
+ "batch": 2,
+ "file": "engines/U3/dfine-m_1920x1088_fp16_b2.onnx",
+ "sha256": "2a99ea6c2a43e74d7a4426addf7275dcdb7b19b28e2ff9b3aa30d1ab3ea30b64",
+ "source": "engines/U3/dfine-m_1920x1088_fp32_b2.onnx",
+ "source_sha256": "91b1aab0721e0b17870756327ea9d129f82a5a03a574ecfe8f05a89028d78d44",
+ "fp32_nodes_from": "results/autocast_D1.json",
+ "fp32_nodes": 73,
+ "names_not_in_this_graph": [],
+ "against_d2b_batch1_fp16": {
+  "precision_differs": [],
+  "only_in_batch1": [
+   "Identity_562",
+   "Identity_563",
+   "Identity_564",
+   "Identity_565",
+   "Identity_566",
+   "Identity_567",
+   "Identity_568",
+   "Identity_569",
+   "Identity_570",
+   "/model/decoder/Gather_7",
+   "/model/decoder/Gather_8"
+  ],
+  "only_in_new": [
+   "Identity_574",
+   "Identity_575",
+   "Identity_576",
+   "Identity_577",
+   "Identity_578",
+   "Identity_579",
+   "Identity_580",
+   "Identity_581",
+   "Identity_582",
+   "/model/decoder/Expand",
+   "/model/decoder/Tile",
+   "/model/decoder/Shape_11",
+   "/model/decoder/Shape_13",
+   "/model/decoder/Gather_9",
+   "/model/decoder/Gather_10"
+  ],
+  "activation_scales_differ": [],
+  "weight_scales_differ": [],
+  "quantized_inputs_differ": [],
+  "quantized_tensors": [
+   0,
+   0
+  ],
+  "q_and_dq_scale_unequal": []
+ }
+}
