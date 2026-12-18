@@ -12,3 +12,17 @@
 {"date": "2026-12-18T17:42:39+03:00", "event": "chunk failed", "stage": "step2", "attempt": 2, "code": 3, "resume": "/home/taylan/projects/dfine-tq-worktrees/f1920/checkpoints/F1920/step2/iter_034571.pth"}
 {"date": "2026-12-18T17:42:39+03:00", "event": "stop: second failure", "stage": "step2"}
 {"date": "2026-12-18T17:50:11+03:00", "event": "best marked", "best": "checkpoints/F1920/step2/iter_034571.pth", "map50_95": 0.5084590979898946}
+{"date": "2026-12-18T20:35:22+03:00", "event": "start: step 2 goes on", "checkpoint": "checkpoints/F1920/step2/iter_034571.pth", "chunk": 5000}
+{"date": "2026-12-18T20:35:23+03:00", "event": "disk check", "step": "step2 chunk from iter_034571, attempt 1", "c_free_gb": 153, "limit_gb": 50}
+{"date": "2026-12-18T21:45:00+03:00", "event": "chunk done", "stage": "step2", "checkpoint": "checkpoints/F1920/step2/iter_039571.pth"}
+{"date": "2026-12-18T21:45:00+03:00", "event": "disk check", "step": "step2 chunk from iter_039571, attempt 1", "c_free_gb": 132, "limit_gb": 50}
+{"date": "2026-12-18T22:48:59+03:00", "event": "chunk done", "stage": "step2", "checkpoint": "checkpoints/F1920/step2/iter_044571.pth"}
+{"date": "2026-12-18T22:48:59+03:00", "event": "disk check", "step": "step2 chunk from iter_044571, attempt 1", "c_free_gb": 118, "limit_gb": 50}
+{"date": "2026-12-18T23:33:20+03:00", "event": "chunk done", "stage": "step2", "checkpoint": "checkpoints/F1920/step2/iter_049571.pth"}
+{"date": "2026-12-18T23:33:20+03:00", "event": "disk check", "step": "step2 chunk from iter_049571, attempt 1", "c_free_gb": 117, "limit_gb": 50}
+{"date": "2026-12-19T00:05:53+03:00", "event": "chunk done", "stage": "step2", "checkpoint": "checkpoints/F1920/step2/iter_054571.pth"}
+{"date": "2026-12-19T00:05:53+03:00", "event": "disk check", "step": "step2 chunk from iter_054571, attempt 1", "c_free_gb": 117, "limit_gb": 50}
+{"date": "2026-12-19T00:34:55+03:00", "event": "chunk done", "stage": "step2", "checkpoint": "checkpoints/F1920/step2/iter_059142.pth"}
+{"date": "2026-12-19T00:34:55+03:00", "event": "disk check", "step": "full val2017 of iter_059142", "c_free_gb": 117, "limit_gb": 50}
+{"date": "2026-12-19T00:38:54+03:00", "event": "step 2 done", "checkpoint": "checkpoints/F1920/step2/iter_059142.pth", "map50_95": 0.5146533715589878}
+{"date": "2026-12-19T00:38:54+03:00", "event": "best marked", "best": "checkpoints/F1920/step2/iter_059142.pth", "map50_95": 0.5146533715589878}
