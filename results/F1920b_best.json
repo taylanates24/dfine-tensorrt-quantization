@@ -1,0 +1,24 @@
+{
+ "date": "2026-12-19T00:38:54+03:00",
+ "best": "checkpoints/F1920/step2/iter_059142.pth",
+ "map50_95": 0.5146533715589878,
+ "eval_run_id": "F1920b_dfine-m_fp32_torch-eval_20261219-003811",
+ "link": "checkpoints/F1920/best.pth",
+ "candidates": [
+  {
+   "checkpoint": "checkpoints/F1920/step1/iter_029571.pth",
+   "map50_95": 0.5058760635545609,
+   "eval_run_id": "F1920b_dfine-m_fp32_torch-eval_20261218-165315"
+  },
+  {
+   "checkpoint": "checkpoints/F1920/step2/iter_034571.pth",
+   "map50_95": 0.5084590979898946,
+   "eval_run_id": "F1920b_dfine-m_fp32_torch-eval_20261218-174927"
+  },
+  {
+   "checkpoint": "checkpoints/F1920/step2/iter_059142.pth",
+   "map50_95": 0.5146533715589878,
+   "eval_run_id": "F1920b_dfine-m_fp32_torch-eval_20261219-003811"
+  }
+ ]
+}

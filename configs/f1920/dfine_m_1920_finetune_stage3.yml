@@ -1,0 +1,26 @@
+# F1920b step 2: the fine-tune configuration with the backbone's last stage open as well.
+#  - freeze_at 2: stem and stages 0-2 frozen, stage 3 trains (upstream's option); freeze_norm stays True, so the
+#    BatchNorm statistics of stage 3 stay fixed too (FrozenBatchNorm2d)
+#  - backbone learning rate 2e-6, a tenth of upstream's M value 2e-5 (upstream's backbone groups, same patterns)
+# Everything else as dfine_m_1920_finetune.yml. The encoder is kept frozen by scripts/f1920_train.py (variant A).
+__include__: ['./dfine_m_1920_finetune.yml']
+
+HGNetv2:
+  freeze_at: 2
+
+optimizer:
+  type: AdamW
+  params:
+    -
+      params: '^(?=.*backbone)(?!.*norm|bn).*$'
+      lr: 0.000002
+    -
+      params: '^(?=.*backbone)(?=.*norm|bn).*$'
+      lr: 0.000002
+      weight_decay: 0.
+    -
+      params: '^(?=.*(?:encoder|decoder))(?=.*(?:norm|bn|bias)).*$'
+      weight_decay: 0.
+  lr: 0.00002
+  betas: [0.9, 0.999]
+  weight_decay: 0.0001
