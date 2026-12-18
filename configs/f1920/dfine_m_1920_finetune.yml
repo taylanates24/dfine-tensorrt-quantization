@@ -1,0 +1,56 @@
+# F1920a: short fine-tune of D-FINE-M at 1920x1088 (width x height), upstream's M configuration with these changes only.
+#  - input size: the training Resize, the evaluation Resize and eval_spatial_size are 1088 x 1920 (D2b's plain resize)
+#  - multi-scale collate off (base_size_repeat null): upstream's scales are squares around 640; inference is a fixed
+#    1920x1088, and a fixed size keeps the batch that fits in memory fixed
+#  - backbone frozen with upstream's own options: stem and all 4 stages (freeze_at 3, freeze_stem_only False), BatchNorm
+#    replaced by FrozenBatchNorm2d (weights and running statistics fixed). Its parameters do not require gradients, so
+#    the optimizer's backbone groups stay empty
+#  - learning rate about a tenth of upstream's M value (0.0002 -> 0.00002), linear warmup 100 iterations (upstream 500)
+#  - data paths of this project
+# Optimizer type and groups, EMA, AMP, gradient clipping and the losses are upstream's.
+__include__: ['../../third_party/D-FINE/configs/dfine/dfine_hgnetv2_m_coco.yml']
+
+output_dir: ./checkpoints/F1920
+eval_spatial_size: [1088, 1920] # h w
+
+HGNetv2:
+  pretrained: False
+  freeze_at: 3
+  freeze_stem_only: False
+  freeze_norm: True
+
+optimizer:
+  lr: 0.00002
+
+lr_warmup_scheduler:
+  type: LinearWarmup
+  warmup_duration: 100
+
+train_dataloader:
+  dataset:
+    img_folder: data/coco/train2017/
+    ann_file: data/coco/annotations/instances_train2017.json
+    transforms:
+      ops:
+        - {type: RandomPhotometricDistort, p: 0.5}
+        - {type: RandomZoomOut, fill: 0}
+        - {type: RandomIoUCrop, p: 0.8}
+        - {type: SanitizeBoundingBoxes, min_size: 1}
+        - {type: RandomHorizontalFlip}
+        - {type: Resize, size: [1088, 1920], }
+        - {type: SanitizeBoundingBoxes, min_size: 1}
+        - {type: ConvertPILImage, dtype: 'float32', scale: True}
+        - {type: ConvertBoxes, fmt: 'cxcywh', normalize: True}
+  collate_fn:
+    type: BatchImageCollateFunction
+    base_size: 1920
+    base_size_repeat: ~
+
+val_dataloader:
+  dataset:
+    img_folder: data/coco/val2017/
+    ann_file: data/coco/annotations/instances_val2017.json
+    transforms:
+      ops:
+        - {type: Resize, size: [1088, 1920], }
+        - {type: ConvertPILImage, dtype: 'float32', scale: True}

@@ -19,3 +19,6 @@ third_party/*/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# Fine-tuned weights (F1920), kept local
+checkpoints/
