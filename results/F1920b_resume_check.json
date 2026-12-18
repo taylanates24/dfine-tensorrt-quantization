@@ -1,0 +1,31 @@
+{
+ "date": "2026-12-18T13:27:58+03:00",
+ "repo_commit": "5cf3a0944bea251ab607340aa9bdb90b4e29b221-dirty",
+ "iterations": 200,
+ "rt_full2": {
+  "iterations": 200,
+  "image_ids_identical": true,
+  "first_iter_with_loss_diff": null,
+  "loss_abs_diff_mean_0_99": 0.0,
+  "loss_abs_diff_mean_100_199": 0.0,
+  "loss_rel_diff_mean_100_199": 0.0,
+  "loss_abs_diff_max": 0.0,
+  "mean_loss_100_199": 28.320863590240478,
+  "final_model_max_abs_diff": 0.0,
+  "final_ema_max_abs_diff": 0.0
+ },
+ "rt_split": {
+  "iterations": 200,
+  "image_ids_identical": true,
+  "first_iter_with_loss_diff": null,
+  "loss_abs_diff_mean_0_99": 0.0,
+  "loss_abs_diff_mean_100_199": 0.0,
+  "loss_rel_diff_mean_100_199": 0.0,
+  "loss_abs_diff_max": 0.0,
+  "mean_loss_100_199": 28.320863590240478,
+  "final_model_max_abs_diff": 0.0,
+  "final_ema_max_abs_diff": 0.0
+ },
+ "bound": "split must have identical image ids and each difference at most 2 x the full2 difference",
+ "passed": true
+}
