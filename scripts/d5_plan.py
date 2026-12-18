@@ -1,3 +1,4 @@
+# License: AGPL-3.0, see LICENSES/AGPL-3.0.txt. Depends on or contains code of Ultralytics (https://github.com/ultralytics/ultralytics).
 """D5 plan: the GPU runs in order and an estimate of their time from D-FINE's recorded durations. Prints Markdown.
 
   python scripts/d5_plan.py --results <folder with D1, D2, D2b and D5_shared results>

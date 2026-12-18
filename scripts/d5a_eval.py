@@ -1,3 +1,4 @@
+# License: AGPL-3.0, see LICENSES/AGPL-3.0.txt. Depends on or contains code of Ultralytics (https://github.com/ultralytics/ultralytics).
 """YOLO26m PyTorch FP32 accuracy on COCO val2017, both published paths. Accuracy only, no latency.
 
   source scripts/d5a_env.sh && scripts/gpu_run.sh python scripts/d5a_eval.py

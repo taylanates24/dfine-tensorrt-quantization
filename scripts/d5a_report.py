@@ -1,3 +1,4 @@
+# License: AGPL-3.0, see LICENSES/AGPL-3.0.txt. Depends on or contains code of Ultralytics (https://github.com/ultralytics/ultralytics).
 """Tables of reports/D5a_<date>.md from results/D5a.jsonl and results/D5a_model.json. Prints Markdown.
 
   python scripts/d5a_report.py

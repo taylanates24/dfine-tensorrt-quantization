@@ -1,3 +1,4 @@
+# License: AGPL-3.0, see LICENSES/AGPL-3.0.txt. Depends on or contains code of Ultralytics (https://github.com/ultralytics/ultralytics).
 """D5c: is the low score cap at 1088x1920 a matter of the graph or of the calibration images?
 
   CUDA_VISIBLE_DEVICES= scripts/gpu_run.sh python scripts/d5c_capsource.py --images 16     (main environment, CPU)

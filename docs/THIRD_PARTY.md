@@ -1,7 +1,6 @@
-# Third-party software and data (draft)
+# Third-party software and data
 
-Draft for the release; the license of this repository is not decided yet. Package licenses are those declared in the
-metadata of the installed versions.
+Package licenses are those declared in the metadata of the installed versions. License texts: `LICENSES/AGPL-3.0.txt`, `LICENSES/Apache-2.0.txt`.
 
 ## Contained in this repository
 
@@ -10,6 +9,7 @@ metadata of the installed versions.
 | One 256x256 weight matrix and activations of D-FINE-M's encoder attention | `results/D2_mha_repro/`, `results/NV_mha_issue/from_D2_mha_repro/` | extracted from the COCO checkpoint of [D-FINE](https://github.com/Peterande/D-FINE), Apache-2.0 |
 | Training configuration that includes and overrides D-FINE's | `configs/f1920/` | written here, based on D-FINE's options, Apache-2.0 |
 | `head_output_pattern`, a function of a few lines | `scripts/d5_yolo.py`, also as a regular expression in `scripts/d5b_pattern.py` | copied from [Ultralytics](https://github.com/ultralytics/ultralytics) 8.4.242, AGPL-3.0 |
+| Patch to `head_output_pattern` | `reports/D5c_ultralytics_pr/head_pattern.patch` | changes [Ultralytics](https://github.com/ultralytics/ultralytics) main, AGPL-3.0 |
 | `letterbox` and the YOLO26 pre- and post-processing | `scripts/d5_yolo.py`, `scripts/yolo_pipeline.py` | written here to give the same result as Ultralytics' code |
 | COCO image ids, file names and detections | `results/` | [COCO](https://cocodataset.org/#termsofuse): annotations CC BY 4.0; no images are included |
 

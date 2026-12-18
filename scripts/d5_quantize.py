@@ -1,3 +1,4 @@
+# License: AGPL-3.0, see LICENSES/AGPL-3.0.txt. Depends on or contains code of Ultralytics (https://github.com/ultralytics/ultralytics).
 """D5: INT8 Q/DQ ONNX models of YOLO26m with ModelOpt, in the main environment.
 
   scripts/gpu_run.sh python scripts/d5_quantize.py --variant entropy --size 640

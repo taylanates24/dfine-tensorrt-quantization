@@ -83,6 +83,6 @@ weights, so placement only, no accuracy), with and without the change:
 | yolo26n-seg (nms=False) | Flatten_output_0, GatherElements_output_0, ReduceMax_output_0 |
 | yolo26n-pose (nms=False) | Flatten_output_0, GatherElements_output_0, ReduceMax_output_0 |
 | yolo26n-obb (nms=False) | Flatten_output_0, GatherElements_output_0, ReduceMax_output_0 |
-| yolo26n-cls (nms=None) | none (pattern unchanged) |
+| yolo26n-cls (nms=False) | none (pattern unchanged) |
 
 Not tested: accuracy of the seg, pose and obb heads, other model families (YOLO11, YOLOE, RT-DETR), and `nms=True` exports.

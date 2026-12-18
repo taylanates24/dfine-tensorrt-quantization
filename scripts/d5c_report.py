@@ -1,3 +1,4 @@
+# License: AGPL-3.0, see LICENSES/AGPL-3.0.txt. Depends on or contains code of Ultralytics (https://github.com/ultralytics/ultralytics).
 """Markdown tables of the D5c report, from results/ only.
 
   python scripts/d5c_report.py [blocks|latency|dfine|ultra|heads|all]

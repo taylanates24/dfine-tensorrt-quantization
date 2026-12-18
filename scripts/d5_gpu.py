@@ -1,3 +1,4 @@
+# License: AGPL-3.0, see LICENSES/AGPL-3.0.txt. Depends on or contains code of Ultralytics (https://github.com/ultralytics/ultralytics).
 """D5: the GPU sequence of the plan (scripts/d5_plan.py), step by step, each under the project-wide GPU lock.
 
   python scripts/d5_gpu.py [--dry-run]      (main environment, from this worktree; not itself under the lock)

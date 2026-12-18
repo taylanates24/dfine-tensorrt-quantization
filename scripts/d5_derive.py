@@ -1,3 +1,4 @@
+# License: AGPL-3.0, see LICENSES/AGPL-3.0.txt. Depends on or contains code of Ultralytics (https://github.com/ultralytics/ultralytics).
 """D5: the 1088x1920 INT8 configuration at 640x640, for its accuracy. Main environment, CPU.
 
   python scripts/d5_derive.py --variant entropy|ultralytics [--images 500] [--dry-run]

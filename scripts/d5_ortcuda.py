@@ -1,3 +1,4 @@
+# License: AGPL-3.0, see LICENSES/AGPL-3.0.txt. Depends on or contains code of Ultralytics (https://github.com/ultralytics/ultralytics).
 """D5: ONNX Runtime with the CUDA provider for the YOLO26m scripts of .condaenv-yolo.
 
 .condaenv-yolo has OpenCV, which YOLO26m's pre-processing needs, and only the CPU build of ONNX Runtime; the main

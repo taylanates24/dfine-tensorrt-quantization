@@ -1,3 +1,4 @@
+# License: AGPL-3.0, see LICENSES/AGPL-3.0.txt. Depends on or contains code of Ultralytics (https://github.com/ultralytics/ultralytics).
 """D5c: write reports/D5c_ultralytics_pr/PR.md, the draft of an Ultralytics pull request, from results/ only.
 
   python scripts/d5c_pr.py
@@ -65,7 +66,7 @@ def main():
     head_lines = []
     for r in heads:
         removed = sorted(t.split("/")[-1] for t in r.get("main+narrow_qdq_removed", {})) if r["end_to_end"] else []
-        head_lines.append(f"| {r['model'].split('/')[-1].replace('.onnx', '')} ({'nms=False' if r['end_to_end'] else 'nms=None'}) | "
+        head_lines.append(f"| {r['model'].split('/')[-1].replace('.onnx', '')} ({'nms=False' if r['model'].startswith('heads_e2e/') else 'nms=None'}) | "
                           f"{', '.join(removed) if removed else 'none (pattern unchanged)'} |")
     count = lambda t: "not measured" if not c[t] else f"{c[t]['detections_score_ge_0_5']} (highest score {c[t]['max_score']:.3f})"
     imgs = lambda t: f"{round(500 * e[t]['fraction'])}" if e[t] and e[t].get("fraction") else "500"

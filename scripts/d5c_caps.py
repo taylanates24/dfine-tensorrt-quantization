@@ -1,3 +1,4 @@
+# License: AGPL-3.0, see LICENSES/AGPL-3.0.txt. Depends on or contains code of Ultralytics (https://github.com/ultralytics/ultralytics).
 """D5c: does the INT8 cap on YOLO26m's scores depend on the number of calibration images and on who exports?
 
   python scripts/d5c_caps.py      (main environment, CPU, reads ONNX files only)

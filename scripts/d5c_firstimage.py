@@ -1,3 +1,4 @@
+# License: AGPL-3.0, see LICENSES/AGPL-3.0.txt. Depends on or contains code of Ultralytics (https://github.com/ultralytics/ultralytics).
 """D5c: the highest score of the first calibration image, next to the INT8 score cap of the model calibrated with it.
 
   CUDA_VISIBLE_DEVICES= python scripts/d5c_firstimage.py      (main environment with cv2, CPU, a few seconds)
