@@ -1,0 +1,11 @@
+# Direct dependencies of .condaenv-trt10, pinned; env/constraints-trt10.txt pins the rest (results/D2yan_trt10_requirements.lock).
+# torch 2.14.1+cu126 comes from the PyTorch index.
+--extra-index-url https://download.pytorch.org/whl/cu126
+torch==2.14.1+cu126
+torchvision==0.29.1+cu126
+tensorrt-cu12==10.16.1.11
+onnx==1.21.0
+onnxruntime==1.30.0
+pycocotools==2.0.11
+scipy==1.17.1
+pillow==13.0.0

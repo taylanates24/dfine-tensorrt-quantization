@@ -1,0 +1,11 @@
+# Direct dependencies of .condaenv-yolo, pinned; env/constraints-yolo.txt pins the rest (requirements-yolo.lock).
+ultralytics==8.4.242
+torch==2.15.0
+torchvision==0.29.2
+tensorrt==11.5.0.63
+onnxruntime==1.30.0
+onnx==1.21.0
+onnxslim==0.1.100
+pycocotools==2.0.11
+faster-coco-eval==1.8.1
+opencv-python==5.1.0.95
