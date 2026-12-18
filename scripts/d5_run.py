@@ -56,6 +56,16 @@ for _r in ("entropy", "ultralytics"):
                                                               "quant": CONFIGS[f"int8-{_r}"]["quant"] + "-1920-attention-fp16"}
 
 
+# D5c: one block of int8-ultralytics+score-fp16 in float (scripts/d5c_derive.py; the names must match its BLOCKS).
+# One build for mAP; --builds 3 again for the variants whose latency is measured, and then build i is the newest one.
+D5C_BLOCKS = ["backbone", "c2psa", "neck", "head", "b-p2", "b-p3", "b-p4", "b-p5", "n-td4", "n-td3", "n-bu4", "n-bu5",
+              "h-box", "h-cls", "c-attn", "c-rest"]
+for _b in D5C_BLOCKS:
+    CONFIGS[f"int8-ultralytics+score-fp16+{_b}-fp16"] = CONFIGS["int8-ultralytics+score-fp16"] | {
+        "onnx": f"int8-ultralytics+score-fp16+{_b}-fp16-n{CALIB_IMAGES}", "d5c": True,
+        "quant": CONFIGS["int8-ultralytics+score-fp16"]["quant"] + f"+{_b}-float"}
+
+
 def variant(args):
     return f"{tag(args.size)}-{args.config}"
 
@@ -63,6 +73,8 @@ def variant(args):
 def engine(args, index):
     c = CONFIGS[args.config]
     found = sorted((ROOT / "engines").glob(f"{EXPERIMENT}_yolo26m_{c['precision']}_tf32-{c['tf32']}-{variant(args)}-b{index}_trt-build_*.engine"))
+    if len(found) > 1 and c.get("d5c"):
+        return found[-1]  # the newest: names end with the build time
     if len(found) != 1:
         raise SystemExit(f"expected one engine for build {index} of {variant(args)}, found {len(found)}")
     return found[-1]
@@ -92,6 +104,8 @@ def build(args):
     c = CONFIGS[args.config]
     derived_640(args)
     builds = "2" if c.get("derived") else "3"  # derived: build 2 only for d5_attncheck.py's build to build share
+    if c.get("d5c"):
+        builds = str(args.builds or 1)
     cmd = [PY_MAIN, "scripts/build_trt.py", onnx_path(args.size, c["onnx"]).relative_to(ROOT), "--experiment", EXPERIMENT,
            "--model", "yolo26m", "--precision", c["precision"], "--tf32", c["tf32"], "--variant", variant(args), "--builds", builds,
            "--clock-mode", "locked", "--lock-mhz", LOCK_MHZ, "--note", f"YOLO26m NMS-free head, input {tag(args.size)}."]
@@ -186,6 +200,7 @@ def main():
     p.add_argument("--config", choices=list(CONFIGS), required=True)
     p.add_argument("--size", choices=list(SIZES), required=True)
     p.add_argument("--index", type=int, default=1, choices=[1, 2, 3], help="build for eval and latency")
+    p.add_argument("--builds", type=int, help="D5c configurations: number of builds (default 1)")
     p.add_argument("--dry-run", action="store_true")
     args = p.parse_args()
     {"build": build, "attn": attn, "eval": evaluate, "latency": latency, "ort": ort, "mapgate": mapgate}[args.step](args)

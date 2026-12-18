@@ -124,7 +124,60 @@ def steps_d5b():
     return out
 
 
-def code_state(step):
+D5C_BASE = "int8-ultralytics+score-fp16"
+D5C_MAIN = ["backbone", "c2psa", "neck", "head"]
+D5C_PARTS = {"backbone": ["b-p2", "b-p3", "b-p4", "b-p5"], "neck": ["n-td4", "n-td3", "n-bu4", "n-bu5"],
+             "head": ["h-box", "h-cls"], "c2psa": ["c-attn", "c-rest"]}
+D5C_LATENCY_GAIN = 0.003  # Taylan: latency only for variants that win back at least 0.3 points against the base
+
+
+def maps640():
+    import json
+
+    out = {}
+    for line in (ROOT / "results" / "D5.jsonl").read_text().splitlines():
+        r = json.loads(line)
+        if "-640x640-" in r["run_id"] and "-b1_trt-eval_" in r["run_id"] and r.get("status") == "valid":
+            out[r["run_id"].split("-640x640-")[1].split("-b1_trt-eval_")[0]] = r["map50_95"]
+    return out
+
+
+def d5c_block(c):
+    return c.removeprefix(D5C_BASE + "+").removesuffix("-fp16")
+
+
+def steps_d5c():
+    """Round 1: the four blocks. Round 2: the parts of the block that wins back most. Round 3: latency of the variants that
+    win back at least 0.3 points, 3 builds at both sizes, with FP16 and the base in the same rounds. A later round is added
+    once the mAPs of the earlier one exist: run the script again."""
+    cfg = lambda b: f"{D5C_BASE}+{b}-fp16"
+
+    def maps_of(blocks):
+        out = []
+        for b in blocks:
+            out += [(f"build-{cfg(b)}-640", "gpu", [run5("build", cfg(b), "640")]), (f"eval-{cfg(b)}-640", "gpu", [run5("eval", cfg(b), "640")]),
+                    (f"ort-{cfg(b)}-640", "gpu", [run5("ort", cfg(b), "640")]),
+                    (f"mapgate-{cfg(b)}", "light", [f"{PY} scripts/d5_run.py mapgate --config {cfg(b)} --size 640"])]
+        return out
+
+    out = [("d5c-derive-main", "cpu", [f"{PY} scripts/d5c_derive.py --blocks {' '.join(D5C_MAIN)}"])] + maps_of(D5C_MAIN)
+    m = maps640()
+    if D5C_BASE not in m or any(cfg(b) not in m for b in D5C_MAIN):
+        return out + [("d5c-round2-pending", "stop", [])]
+    worst = max(D5C_MAIN, key=lambda b: m[cfg(b)])
+    parts = D5C_PARTS[worst]
+    out += [(f"d5c-derive-{worst}-parts", "light", [f"{PY} scripts/d5c_derive.py --blocks {' '.join(parts)}"])] + maps_of(parts)
+    if any(cfg(b) not in m for b in parts):
+        return out + [("d5c-round3-pending", "stop", [])]
+    fast = [cfg(b) for b in D5C_MAIN + parts if m[cfg(b)] - m[D5C_BASE] >= D5C_LATENCY_GAIN]
+    for c in fast:
+        out += [(f"build3-{c}-{size}", "gpu", [run5("build", c, size, "--builds 3")]) for size in SIZES]
+    if fast:
+        out += rounds(["fp16", D5C_BASE, *fast], "-d5c")
+    return out
+
+
+def code_state(step, phase="d5b"):
     """Before each D5b step: HEAD and the sha256 of every file outside results/ that differs from it. Commits are not
     allowed on weekdays 04:00-19:00, so D5b's rows say -dirty; this ties each step to the exact code it ran."""
     import hashlib
@@ -137,7 +190,7 @@ def code_state(step):
         files[line[3:]] = hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else "deleted"
     row = {"date": datetime.now(ZoneInfo("Europe/Istanbul")).isoformat(timespec="seconds"), "step": step,
            "head": git("rev-parse", "HEAD").strip(), "uncommitted": files}
-    with open(ROOT / "results" / "D5b_code.jsonl", "a") as f:
+    with open(ROOT / "results" / f"D{phase[1:]}_code.jsonl", "a") as f:
         f.write(json.dumps(row) + "\n")
 
 
@@ -148,24 +201,27 @@ def now():
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--dry-run", action="store_true")
-    p.add_argument("--phase", choices=["d5", "d5b"], default="d5")
+    p.add_argument("--phase", choices=["d5", "d5b", "d5c"], default="d5")
     args = p.parse_args()
     done = set(DONE.read_text().split()) if DONE.exists() else set()
-    for name, kind, cmds in (steps() if args.phase == "d5" else steps_d5b()):
+    for name, kind, cmds in {"d5": steps, "d5b": steps_d5b, "d5c": steps_d5c}[args.phase]():
         if kind == "stop":
-            print(f"[{now()}] {name}: the latency rounds need both D5b evaluations; run again", flush=True)
+            print(f"[{now()}] {name}: the next round needs the mAPs of this one; run again", flush=True)
             return
         if name in done:
             print(f"[{now()}] skip {name} (done)", flush=True)
             continue
-        wrapper = "scripts/gpu_run.sh" if kind == "gpu" else "scripts/d5_locked.sh"
-        body = " && ".join(cmds)
-        cmd = [wrapper, "bash", "-c", "set -euo pipefail; " + body]
+        # light: reads two result rows (the mAP rules), no lock needed
+        wrapper = {"gpu": "scripts/gpu_run.sh", "cpu": "scripts/d5_locked.sh", "light": None}[kind]
+        # under the lock, right before the step: free space on C: (Taylan's disk rule of 2026-12-18), exit 4 below 20 GB
+        check = [f"scripts/disk_check.sh {shlex.quote(name)} results/D{args.phase[1:]}_disk.jsonl"] if kind != "light" else []
+        body = " && ".join(check + cmds)
+        cmd = ([wrapper] if wrapper else []) + ["bash", "-c", "set -euo pipefail; " + body]
         print(f"[{now()}] start {name}: {wrapper} {shlex.quote(body)}", flush=True)
         if args.dry_run:
             continue
-        if args.phase == "d5b":
-            code_state(name)
+        if args.phase in ("d5b", "d5c"):
+            code_state(name, args.phase)
         code = subprocess.run(cmd, cwd=ROOT).returncode
         print(f"[{now()}] end {name}: exit {code}", flush=True)
         if code:

@@ -1,0 +1,37 @@
+{
+ "date": "2026-12-19T00:35:41+03:00",
+ "rows": [
+  {
+   "source": "D5",
+   "size": "640x640",
+   "images": 500,
+   "first": "0000_000000522195.npy",
+   "first_image_highest_score": 0.9599118232727051,
+   "score_cap": 0.9747467041015625
+  },
+  {
+   "source": "Ultralytics main",
+   "size": "640x640",
+   "images": 500,
+   "first": "000000062552.jpg",
+   "first_image_highest_score": 0.9642533659934998,
+   "score_cap": 0.9791069030761719
+  },
+  {
+   "source": "D5",
+   "size": "1088x1920",
+   "images": 500,
+   "first": "0000_000000522195.npy",
+   "first_image_highest_score": 0.32795727252960205,
+   "score_cap": 0.3330707550048828
+  },
+  {
+   "source": "Ultralytics main",
+   "size": "1088x1920",
+   "images": 16,
+   "first": "000000017057.jpg",
+   "first_image_highest_score": 0.9171115159988403,
+   "score_cap": 0.9316291809082031
+  }
+ ]
+}
