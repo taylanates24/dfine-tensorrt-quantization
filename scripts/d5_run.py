@@ -24,6 +24,8 @@ Configurations (--config), the ONNX models of d5_export.py, d5_fp16.py and d5_qu
   int8-<recipe>-attnfp16  the 1088x1920 INT8 configuration of that recipe at 640x640 (d5_derive.py): the attention MatMuls
                     ModelOpt leaves in float at 1088x1920 lose their Q/DQ, the scales are the 640x640 model's. 640x640
                     only, its mAP on build 1; a second build only for the attention check
+  int8-<recipe>+score-fp16  D5b: that recipe's INT8 model with the Q/DQ pairs of the head's score path taken away
+                    (d5b_derive.py), both sizes, 3 builds
 Rows go to results/D5.jsonl, layer dumps to results/layers/D5_*.json.
 """
 
@@ -47,6 +49,9 @@ CONFIGS = {
                          "quant": "modelopt-onnx-ptq-ultralytics-recipe", "calib": "entropy"},
 }
 for _r in ("entropy", "ultralytics"):
+    # D5b: the recipe plus a correction, both sizes, 3 builds (scripts/d5b_derive.py)
+    CONFIGS[f"int8-{_r}+score-fp16"] = CONFIGS[f"int8-{_r}"] | {"onnx": f"int8-{_r}+score-fp16-n{CALIB_IMAGES}",
+                                                                "quant": CONFIGS[f"int8-{_r}"]["quant"] + "+score-path-float"}
     CONFIGS[f"int8-{_r}-attnfp16"] = CONFIGS[f"int8-{_r}"] | {"onnx": f"int8-{_r}-attnfp16-n{CALIB_IMAGES}", "derived": True,
                                                               "quant": CONFIGS[f"int8-{_r}"]["quant"] + "-1920-attention-fp16"}
 
