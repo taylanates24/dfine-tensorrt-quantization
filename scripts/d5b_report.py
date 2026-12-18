@@ -1,3 +1,4 @@
+# License: AGPL-3.0, see LICENSES/AGPL-3.0.txt. Depends on or contains code of Ultralytics (https://github.com/ultralytics/ultralytics).
 """Markdown tables of the D5b report, from results/ only.
 
   python scripts/d5b_report.py [main|score|attn|gates|latency|builds|derive|pattern|code|all]
@@ -35,17 +36,23 @@ def d5b_start():
     return min(ts) if ts else "99999999-999999"
 
 
+def d5c_start():
+    """First build of a D5c variant: later latency rows belong to the D5c round (d5c_report.py)."""
+    ts = [p["ts"] for r, p in valid("D5.jsonl") if p["kind"] == "build" and p["config"].startswith(D5B[1] + "+")]
+    return min(ts) if ts else "99999999-999999"
+
+
 def sessions():
     """(session, size, config) -> latency samples; sessions: d5-day, d5-night (after the first int8-ultralytics build),
-    d5b (after the first D5b build)."""
+    d5b (after the first D5b build), d5c (after the first D5c build)."""
     night = min((p["ts"] for r, p in valid("D5.jsonl") if p["kind"] == "build" and p["config"] == "int8-ultralytics"),
                 default="99999999-999999")
-    start = d5b_start()
+    start, after = d5b_start(), d5c_start()
     out = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
     for r, p in valid("D5.jsonl"):
         if p["kind"] != "latency":
             continue
-        s = "d5b" if p["ts"] > start else "d5-night" if p["ts"] > night else "d5-day"
+        s = "d5c" if p["ts"] > after else "d5b" if p["ts"] > start else "d5-night" if p["ts"] > night else "d5-day"
         d = out[(s, p["size"], p["config"])]
         d["model"][p["build"]].append(r["lat_model_median_ms"])
         d["e2e"][p["build"]].append(r["lat_e2e_median_ms"])
@@ -172,7 +179,7 @@ def repeats_table():
     start = d5b_start()
     groups = defaultdict(list)
     for r, p in valid("D5.jsonl"):
-        if p["kind"] == "latency" and p["ts"] > start:
+        if p["kind"] == "latency" and start < p["ts"] < d5c_start():
             groups[(p["size"], p["config"], p["build"])].append(r)
     lines = ["| Boyut | Yapılandırma | Build | Model-only ms r1 / r2 / r3 | Graph ms r1 / r2 / r3 | Uçtan uca ms r1 / r2 / r3 |", "|---|---|---|---|---|---|"]
     for (size, c, b), rs in sorted(groups.items(), key=lambda x: (x[0][0] != "640x640", x[0][1] != "fp16", x[0][2])):
