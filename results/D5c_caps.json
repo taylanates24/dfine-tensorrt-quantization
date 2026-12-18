@@ -1,0 +1,157 @@
+{
+ "date": "2026-12-19T00:06:28+03:00",
+ "models": [
+  {
+   "source": "D5, Ultralytics 8.4.242 recipe",
+   "size": "1088x1920",
+   "images": 8,
+   "file": "yolo26m_1088x1920_int8-ultralytics-n8.onnx",
+   "caps": {
+    "/model.23/ReduceMax_output_0": 0.3330707550048828,
+    "/model.23/GatherElements_output_0": 0.3330707550048828,
+    "/model.23/Flatten_output_0": 0.3330707550048828
+   },
+   "score_cap": 0.3330707550048828
+  },
+  {
+   "source": "D5, Ultralytics 8.4.242 recipe",
+   "size": "1088x1920",
+   "images": 16,
+   "file": "yolo26m_1088x1920_int8-ultralytics-n16.onnx",
+   "caps": {
+    "/model.23/ReduceMax_output_0": 0.3485736846923828,
+    "/model.23/GatherElements_output_0": 0.3485736846923828,
+    "/model.23/Flatten_output_0": 0.3485736846923828
+   },
+   "score_cap": 0.3485736846923828
+  },
+  {
+   "source": "D5, Ultralytics 8.4.242 recipe",
+   "size": "1088x1920",
+   "images": 32,
+   "file": "yolo26m_1088x1920_int8-ultralytics-n32.onnx",
+   "caps": {
+    "/model.23/ReduceMax_output_0": 0.3330707550048828,
+    "/model.23/GatherElements_output_0": 0.3330707550048828,
+    "/model.23/Flatten_output_0": 0.3330707550048828
+   },
+   "score_cap": 0.3330707550048828
+  },
+  {
+   "source": "D5, Ultralytics 8.4.242 recipe",
+   "size": "1088x1920",
+   "images": 48,
+   "file": "yolo26m_1088x1920_int8-ultralytics-n48.onnx",
+   "caps": {
+    "/model.23/ReduceMax_output_0": 0.3330707550048828,
+    "/model.23/GatherElements_output_0": 0.3330707550048828,
+    "/model.23/Flatten_output_0": 0.3330707550048828
+   },
+   "score_cap": 0.3330707550048828
+  },
+  {
+   "source": "D5, Ultralytics 8.4.242 recipe",
+   "size": "1088x1920",
+   "images": 500,
+   "file": "yolo26m_1088x1920_int8-ultralytics-n500.onnx",
+   "caps": {
+    "/model.23/ReduceMax_output_0": 0.3330707550048828,
+    "/model.23/GatherElements_output_0": 0.3330707550048828,
+    "/model.23/Flatten_output_0": 0.3330707550048828
+   },
+   "score_cap": 0.3330707550048828
+  },
+  {
+   "source": "D5, Ultralytics 8.4.242 recipe",
+   "size": "640x640",
+   "images": 16,
+   "file": "yolo26m_640x640_int8-ultralytics-n16.onnx",
+   "caps": {
+    "/model.23/ReduceMax_output_0": 0.9665107727050781,
+    "/model.23/GatherElements_output_0": 0.9665107727050781,
+    "/model.23/Flatten_output_0": 0.9665107727050781
+   },
+   "score_cap": 0.9665107727050781
+  },
+  {
+   "source": "D5, Ultralytics 8.4.242 recipe",
+   "size": "640x640",
+   "images": 32,
+   "file": "yolo26m_640x640_int8-ultralytics-n32.onnx",
+   "caps": {
+    "/model.23/ReduceMax_output_0": 0.9742622375488281,
+    "/model.23/GatherElements_output_0": 0.9742622375488281,
+    "/model.23/Flatten_output_0": 0.9742622375488281
+   },
+   "score_cap": 0.9742622375488281
+  },
+  {
+   "source": "D5, Ultralytics 8.4.242 recipe",
+   "size": "640x640",
+   "images": 48,
+   "file": "yolo26m_640x640_int8-ultralytics-n48.onnx",
+   "caps": {
+    "/model.23/ReduceMax_output_0": 0.9747467041015625,
+    "/model.23/GatherElements_output_0": 0.9747467041015625,
+    "/model.23/Flatten_output_0": 0.9747467041015625
+   },
+   "score_cap": 0.9747467041015625
+  },
+  {
+   "source": "D5, Ultralytics 8.4.242 recipe",
+   "size": "640x640",
+   "images": 64,
+   "file": "yolo26m_640x640_int8-ultralytics-n64.onnx",
+   "caps": {
+    "/model.23/ReduceMax_output_0": 0.9747467041015625,
+    "/model.23/GatherElements_output_0": 0.9747467041015625,
+    "/model.23/Flatten_output_0": 0.9747467041015625
+   },
+   "score_cap": 0.9747467041015625
+  },
+  {
+   "source": "D5, Ultralytics 8.4.242 recipe",
+   "size": "640x640",
+   "images": 500,
+   "file": "yolo26m_640x640_int8-ultralytics-n500.onnx",
+   "caps": {
+    "/model.23/ReduceMax_output_0": 0.9747467041015625,
+    "/model.23/GatherElements_output_0": 0.9747467041015625,
+    "/model.23/Flatten_output_0": 0.9747467041015625
+   },
+   "score_cap": 0.9747467041015625
+  },
+  {
+   "source": "Ultralytics main export",
+   "size": "1088x1920",
+   "images": 16,
+   "file": "main_1920/yolo26m.int8.onnx",
+   "caps": {
+    "/model.23/Reshape_6_output_0": 0.9316291809082031,
+    "/model.23/TopK_output_0": 0.9316291809082031,
+    "/model.23/Flatten_output_0": 0.9316291809082031,
+    "/model.23/GatherElements_1_output_0": 0.9316291809082031,
+    "/model.23/Reshape_7_output_0": 0.9316291809082031,
+    "/model.23/TopK_2_output_0": 0.9316291809082031,
+    "/model.23/Flatten_3_output_0": 0.9316291809082031
+   },
+   "score_cap": 0.9316291809082031
+  },
+  {
+   "source": "Ultralytics main export",
+   "size": "640x640",
+   "images": 500,
+   "file": "main_640/yolo26m.int8.onnx",
+   "caps": {
+    "/model.23/Reshape_6_output_0": 0.9791069030761719,
+    "/model.23/TopK_output_0": 0.9791069030761719,
+    "/model.23/Flatten_output_0": 0.9791069030761719,
+    "/model.23/GatherElements_1_output_0": 0.9791069030761719,
+    "/model.23/Reshape_7_output_0": 0.9791069030761719,
+    "/model.23/TopK_2_output_0": 0.9791069030761719,
+    "/model.23/Flatten_3_output_0": 0.9791069030761719
+   },
+   "score_cap": 0.9791069030761719
+  }
+ ]
+}
