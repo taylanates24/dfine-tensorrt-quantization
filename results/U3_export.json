@@ -1,0 +1,235 @@
+{
+ "eval_spatial_size": [
+  1088,
+  1920
+ ],
+ "feature_sizes_hxw": [
+  [
+   136,
+   240
+  ],
+  [
+   68,
+   120
+  ],
+  [
+   34,
+   60
+  ]
+ ],
+ "anchors_in_checkpoint": [
+  1,
+  8400,
+  4
+ ],
+ "anchors_made": [
+  42840,
+  4
+ ],
+ "anchors_expected": 42840,
+ "anchors_max_diff_from_own_calculation": 0.0,
+ "anchors_same_invalid_positions": true,
+ "encoder_tokens": 2040,
+ "position_embedding_max_diff_from_own_calculation": 0.0,
+ "date": "2026-12-18T08:34:40+03:00",
+ "repo_commit": "5cf3a0944bea251ab607340aa9bdb90b4e29b221-dirty",
+ "batch": 2,
+ "file": "engines/U3/dfine-m_1920x1088_fp32_b2.onnx",
+ "sha256": "91b1aab0721e0b17870756327ea9d129f82a5a03a574ecfe8f05a89028d78d44",
+ "nodes": 2154,
+ "nodes_batch1": 2125,
+ "node_names_only_here": [
+  [
+   "Identity",
+   "Identity_574"
+  ],
+  [
+   "Identity",
+   "Identity_575"
+  ],
+  [
+   "Identity",
+   "Identity_576"
+  ],
+  [
+   "Identity",
+   "Identity_577"
+  ],
+  [
+   "Identity",
+   "Identity_578"
+  ],
+  [
+   "Identity",
+   "Identity_579"
+  ],
+  [
+   "Identity",
+   "Identity_580"
+  ],
+  [
+   "Identity",
+   "Identity_581"
+  ],
+  [
+   "Identity",
+   "Identity_582"
+  ],
+  [
+   "Constant",
+   "Constant_868"
+  ],
+  [
+   "Constant",
+   "Constant_870"
+  ],
+  [
+   "Constant",
+   "Constant_872"
+  ],
+  [
+   "Constant",
+   "Constant_879"
+  ],
+  [
+   "Constant",
+   "Constant_881"
+  ],
+  [
+   "Constant",
+   "Constant_883"
+  ],
+  [
+   "Constant",
+   "Constant_906"
+  ],
+  [
+   "Constant",
+   "Constant_908"
+  ],
+  [
+   "Constant",
+   "Constant_910"
+  ],
+  [
+   "Constant",
+   "Constant_934"
+  ],
+  [
+   "Constant",
+   "Constant_936"
+  ]
+ ],
+ "node_names_only_in_batch1": [
+  [
+   "Identity",
+   "Identity_562"
+  ],
+  [
+   "Identity",
+   "Identity_563"
+  ],
+  [
+   "Identity",
+   "Identity_564"
+  ],
+  [
+   "Identity",
+   "Identity_565"
+  ],
+  [
+   "Identity",
+   "Identity_566"
+  ],
+  [
+   "Identity",
+   "Identity_567"
+  ],
+  [
+   "Identity",
+   "Identity_568"
+  ],
+  [
+   "Identity",
+   "Identity_569"
+  ],
+  [
+   "Identity",
+   "Identity_570"
+  ],
+  [
+   "Constant",
+   "Constant_844"
+  ],
+  [
+   "Constant",
+   "Constant_846"
+  ],
+  [
+   "Constant",
+   "Constant_848"
+  ],
+  [
+   "Constant",
+   "Constant_867"
+  ],
+  [
+   "Constant",
+   "Constant_869"
+  ],
+  [
+   "Constant",
+   "Constant_871"
+  ],
+  [
+   "Constant",
+   "Constant_884"
+  ],
+  [
+   "Constant",
+   "Constant_886"
+  ],
+  [
+   "Constant",
+   "Constant_894"
+  ],
+  [
+   "Constant",
+   "Constant_922"
+  ],
+  [
+   "Constant",
+   "Constant_924"
+  ]
+ ],
+ "onnx_against_pytorch_cpu": [
+  {
+   "image": "000000323496.jpg",
+   "position_in_batch": 0,
+   "confident": 15,
+   "max_logit_diff": 5.7220458984375e-05,
+   "max_box_diff": 8.642673492431641e-07
+  },
+  {
+   "image": "000000479155.jpg",
+   "position_in_batch": 1,
+   "confident": 12,
+   "max_logit_diff": 0.00011730194091796875,
+   "max_box_diff": 1.2218952178955078e-06
+  },
+  {
+   "image": "000000068078.jpg",
+   "position_in_batch": 0,
+   "confident": 5,
+   "max_logit_diff": 4.863739013671875e-05,
+   "max_box_diff": 1.0728836059570312e-06
+  },
+  {
+   "image": "000000340451.jpg",
+   "position_in_batch": 1,
+   "confident": 4,
+   "max_logit_diff": 0.00012874603271484375,
+   "max_box_diff": 8.940696716308594e-07
+  }
+ ]
+}
