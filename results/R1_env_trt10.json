@@ -1,0 +1,33 @@
+{
+ "date": "2026-12-18T21:57:34+03:00",
+ "environment": "trt10",
+ "python": "3.11.9",
+ "conda_exit": 0,
+ "pip_exit": 0,
+ "pip_check_exit": 0,
+ "install_seconds": 753,
+ "c_free_gb_before": 132,
+ "packages": 42,
+ "not_in_constraints": [],
+ "in_constraints_not_needed": [
+  "cuda-python==12.9.11"
+ ],
+ "imports": {
+  "package torch": "2.14.1+cu126",
+  "package tensorrt": "10.16.1.11",
+  "package onnx": "1.21.0",
+  "package onnxruntime": "1.30.0",
+  "package pycocotools": "ok",
+  "script common": "ok",
+  "script pipeline": "ok",
+  "script eval_coco": "ok"
+ },
+ "added_after_first_test": {
+  "nvidia-ml-py": "13.620.70",
+  "reason": "latency.py records the clock with it; installed into the same environment, pip check repeated",
+  "imports": {
+   "script latency": "ok",
+   "script gpu_clock": "ok"
+  }
+ }
+}

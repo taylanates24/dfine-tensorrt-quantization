@@ -7,5 +7,6 @@ tensorrt-cu12==10.16.1.11
 onnx==1.21.0
 onnxruntime==1.30.0
 pycocotools==2.0.11
+nvidia-ml-py==13.620.70
 scipy==1.17.1
 pillow==13.0.0
