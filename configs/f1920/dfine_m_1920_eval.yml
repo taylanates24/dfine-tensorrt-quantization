@@ -1,0 +1,18 @@
+# D-FINE-M at 1920x1088 (width x height) for evaluation: upstream's M configuration, only the input size changed.
+# Used for the "before" mAP of the 640-trained COCO weights and for evaluating fine-tuned weights. The decoder's anchors
+# and the encoder's position embedding are built for this size at construction (see scripts/d2b_run.py load_model).
+__include__: ['../../third_party/D-FINE/configs/dfine/dfine_hgnetv2_m_coco.yml']
+
+eval_spatial_size: [1088, 1920] # h w
+
+HGNetv2:
+  pretrained: False
+
+val_dataloader:
+  dataset:
+    img_folder: data/coco/val2017/
+    ann_file: data/coco/annotations/instances_val2017.json
+    transforms:
+      ops:
+        - {type: Resize, size: [1088, 1920], }
+        - {type: ConvertPILImage, dtype: 'float32', scale: True}
