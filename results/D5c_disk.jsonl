@@ -1,0 +1,11 @@
+{"date": "2026-12-18T20:34:39+03:00", "step": "latency-d5c-640-b2", "c_free_gb": 151}
+{"date": "2026-12-18T21:40:00+03:00", "step": "latency-d5c-640-b3", "c_free_gb": 132}
+{"date": "2026-12-18T21:57:38+03:00", "step": "latency-d5c-1920-b1", "c_free_gb": 118}
+{"date": "2026-12-18T22:37:42+03:00", "step": "latency-d5c-1920-b2", "c_free_gb": 115}
+{"date": "2026-12-18T22:48:59+03:00", "step": "latency-d5c-1920-b3", "c_free_gb": 118}
+{"date": "2026-12-18T23:29:59+03:00", "step": "ultralytics-export-1920-main", "c_free_gb": 113}
+{"date": "2026-12-18T23:33:20+03:00", "step": "count-1920-main", "c_free_gb": 117}
+{"date": "2026-12-19T00:02:31+03:00", "step": "ultralytics-export-1920-patched", "c_free_gb": 114}
+{"date": "2026-12-19T00:05:53+03:00", "step": "count-1920-patched", "c_free_gb": 117}
+{"date": "2026-12-19T00:32:40+03:00", "step": "capsource-16", "c_free_gb": 114}
+{"date": "2026-12-19T00:38:54+03:00", "step": "capsource-16-first1", "c_free_gb": 117}
