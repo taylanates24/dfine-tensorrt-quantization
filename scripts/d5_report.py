@@ -10,6 +10,9 @@
   attn    d5_attncheck.py detection rows: TensorRT build 1 against ONNX Runtime and build 2 against build 1 on 100 val
           images, the reasons of the unmatched detections, non-finite values, fused mha layers
   gates   d5_attncheck.py map rows: the mAP stop rules
+  repeats 640x640 latency per build and repeat: model-only, CUDA Graph model-only, end-to-end (the two-mode repeats)
+  heads   the quantized score path of the head and the score cap it sets (results/D5_head_scales.json)
+  quant   ModelOpt runs of the INT8 models: time, peak memory, Q/DQ count (results/D5_quantize_*_n500.json)
 Latency per build: the median of its three repeats; per configuration the median over the three builds, with the
 fastest and slowest build in brackets. GPU memory is repeat 1 of each build (docs/protocol.md). Sessions: "day" is the
 round of fp32, fp16 and int8-entropy; "night" the round of fp16 again and int8-ultralytics, every latency row after the
@@ -24,10 +27,11 @@ from statistics import median
 
 from common import RESULTS_DIR
 
-TAG = re.compile(r"^D5_yolo26m_(fp32|fp16|int8)_tf32-(on|off)-(640x640|1088x1920)-([a-z0-9-]+?)-b(\d)_trt-(build|eval|latency)_(\d{8}-\d{6})")
+TAG = re.compile(r"^D5_yolo26m_(fp32|fp16|int8)_tf32-(on|off)-(640x640|1088x1920)-([a-z0-9+-]+?)-b(\d)_trt-(build|eval|latency)_(\d{8}-\d{6})")
 NAMES = {"fp32": "FP32 (TF32 off)", "fp16": "FP16 (AutoCast)", "int8-entropy": "INT8, entropy (D2 settings)",
          "int8-ultralytics": "INT8, Ultralytics recipe", "int8-entropy-attnfp16": "INT8 entropy, attention FP16 (1920 set)",
-         "int8-ultralytics-attnfp16": "INT8 Ultralytics, attention FP16 (1920 set)"}
+         "int8-ultralytics-attnfp16": "INT8 Ultralytics, attention FP16 (1920 set)",
+         "int8-entropy+score-fp16": "INT8 entropy + score path float (D5b)", "int8-ultralytics+score-fp16": "INT8 Ultralytics + score path float (D5b)"}
 ORDER = list(NAMES)
 
 
@@ -209,9 +213,46 @@ def gates_table():
     return "\n".join(lines)
 
 
+def repeats_table():
+    start = night_start()
+    lines = ["| Oturum | Yapılandırma | Build | Model-only ms r1 / r2 / r3 | Graph ms r1 / r2 / r3 | Uçtan uca ms r1 / r2 / r3 | run_id |",
+             "|---|---|---|---|---|---|---|"]
+    groups = defaultdict(list)
+    for r, p in valid("D5.jsonl"):
+        if p["kind"] == "latency" and p["size"] == "640x640":
+            groups[("gece" if p["ts"] > start else "gündüz", p["config"], p["build"])].append(r)
+    for (sess, c, b), rs in sorted(groups.items(), key=lambda x: (x[0][0] != "gündüz", ORDER.index(x[0][1]), x[0][2])):
+        rs.sort(key=lambda r: r["run_id"])
+        col = lambda k: " / ".join(f(r[k]) for r in rs)
+        lines.append(f"| {sess} | {c} | {b} | {col('lat_model_median_ms')} | {col('lat_model_graph_median_ms')} | {col('lat_e2e_median_ms')} | "
+                     f"`{rs[0]['run_id'].rsplit('_r', 1)[0]}` |")
+    return "\n".join(lines)
+
+
+def heads_table():
+    d = json.loads((RESULTS_DIR / "D5_head_scales.json").read_text())
+    lines = ["| Yapılandırma | Boyut | Q/DQ'lu skor tensörleri (model.23) | Scale | Zero point | En büyük skor |", "|---|---|---|---|---|---|"]
+    for m in d["models"]:
+        q = m["score_path_q"]
+        scales = sorted({x["scale"] for x in q})
+        lines.append(f"| {m['config']} | {m['size']} | {', '.join(x['tensor'].split('/')[-1] for x in q)} | "
+                     f"{', '.join(f(x, 6) for x in scales)} | {', '.join(sorted({str(x['zero_point']) for x in q}))} | {f(m['score_cap'], 4)} |")
+    return "\n".join(lines)
+
+
+def quant_table():
+    lines = ["| Dosya | Tarif | Boyut | Süre dk | Tepe RAM GiB | Q/DQ çifti | Q/DQ'suz quantize edilebilir düğüm |", "|---|---|---|---|---|---|---|"]
+    for path in sorted(RESULTS_DIR.glob("D5_quantize_*_n500.json")):
+        d = json.loads(path.read_text())
+        lines.append(f"| `{path.name}` | {d['variant']} | {d['size']} | {f(d['seconds'] / 60, 1)} | {f(d['peak_rss_gib'], 1)} | "
+                     f"{d['QuantizeLinear']} | {d['quantizable_type_nodes_without_qdq']} |")
+    return "\n".join(lines)
+
+
 def main():
     what = sys.argv[1] if len(sys.argv) > 1 else "all"
-    tables = {"main": main_table, "hi": hi_table, "builds": builds_table, "attn": attn_table, "gates": gates_table}
+    tables = {"main": main_table, "hi": hi_table, "builds": builds_table, "attn": attn_table, "gates": gates_table,
+              "repeats": repeats_table, "heads": heads_table, "quant": quant_table}
     for k, fn in tables.items():
         if what in (k, "all"):
             print(fn() + "\n")
