@@ -12,7 +12,13 @@ Completed steps are appended to data/d5a_yolo/logs/d5_gpu_done.txt and skipped w
 stops at the first step that fails; status 3 is a stop of the mAP rules (d5_attncheck.py map). ONNX Runtime evaluations
 use the CUDA provider and run as GPU steps (Taylan's second decision of 2026-12-17).
 Order: day block, then the Ultralytics block (CPU calibration first), as in the plan.
-"""
+
+  python scripts/d5_gpu.py --phase d5b [--dry-run]
+D5b (Taylan, 2026-12-18): the INT8 models with the head's score path in float (d5b_derive.py), both recipes and sizes,
+3 builds each, the attention check (reported only), 640x640 mAP in TensorRT and ONNX Runtime with D5's mAP stop rules,
+the check of a wider Ultralytics exclusion pattern (d5b_pattern.py), then latency rounds of the best variant by its 640x640
+TensorRT mAP with FP16 in the same rounds. The rounds are added once both evaluations exist: run the script again.
+""" 
 
 import argparse
 import shlex
@@ -84,6 +90,56 @@ def steps():
     return day + night
 
 
+D5B = [f"int8-{r}+score-fp16" for r in ("entropy", "ultralytics")]
+
+
+def best_d5b():
+    """The D5b variant with the higher 640x640 TensorRT mAP (build 1), or None while one is missing."""
+    import json
+
+    maps = {}
+    for line in (ROOT / "results" / "D5.jsonl").read_text().splitlines():
+        r = json.loads(line)
+        for c in D5B:
+            if f"-640x640-{c}-b1_trt-eval_" in r["run_id"] and r.get("status") == "valid":
+                maps[c] = r["map50_95"]
+    return max(maps, key=maps.get) if len(maps) == len(D5B) else None
+
+
+def steps_d5b():
+    out = [("d5b-derive", "cpu", [f"{PY} scripts/d5b_derive.py"]),
+           ("d5b-pattern", "cpu", [f"env CUDA_VISIBLE_DEVICES= {PY} scripts/d5b_pattern.py"])]
+    for size in SIZES:
+        for c in D5B:
+            out += [(f"build-{c}-{size}", "gpu", [run5("build", c, size)]), (f"attn-{c}-{size}", "gpu", [run5("attn", c, size)])]
+    for c in D5B:
+        out += [(f"eval-{c}-640", "gpu", [run5("eval", c, "640")]), (f"ort-{c}-640", "gpu", [run5("ort", c, "640")]),
+                (f"mapgate-{c}", "cpu", [f"{PY} scripts/d5_run.py mapgate --config {c} --size 640"])]
+    best = best_d5b()
+    if best:
+        out += rounds(["fp16", best], "-d5b")
+    else:
+        out.append(("d5b-best-pending", "stop", []))
+    return out
+
+
+def code_state(step):
+    """Before each D5b step: HEAD and the sha256 of every file outside results/ that differs from it. Commits are not
+    allowed on weekdays 04:00-19:00, so D5b's rows say -dirty; this ties each step to the exact code it ran."""
+    import hashlib
+    import json
+
+    git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    files = {}
+    for line in git("status", "--porcelain", "-uall", "--", ".", ":!results").splitlines():
+        path = ROOT / line[3:]
+        files[line[3:]] = hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else "deleted"
+    row = {"date": datetime.now(ZoneInfo("Europe/Istanbul")).isoformat(timespec="seconds"), "step": step,
+           "head": git("rev-parse", "HEAD").strip(), "uncommitted": files}
+    with open(ROOT / "results" / "D5b_code.jsonl", "a") as f:
+        f.write(json.dumps(row) + "\n")
+
+
 def now():
     return datetime.now(ZoneInfo("Europe/Istanbul")).strftime("%Y-%m-%d %H:%M:%S")
 
@@ -91,9 +147,13 @@ def now():
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--phase", choices=["d5", "d5b"], default="d5")
     args = p.parse_args()
     done = set(DONE.read_text().split()) if DONE.exists() else set()
-    for name, kind, cmds in steps():
+    for name, kind, cmds in (steps() if args.phase == "d5" else steps_d5b()):
+        if kind == "stop":
+            print(f"[{now()}] {name}: the latency rounds need both D5b evaluations; run again", flush=True)
+            return
         if name in done:
             print(f"[{now()}] skip {name} (done)", flush=True)
             continue
@@ -103,6 +163,8 @@ def main():
         print(f"[{now()}] start {name}: {wrapper} {shlex.quote(body)}", flush=True)
         if args.dry_run:
             continue
+        if args.phase == "d5b":
+            code_state(name)
         code = subprocess.run(cmd, cwd=ROOT).returncode
         print(f"[{now()}] end {name}: exit {code}", flush=True)
         if code:
