@@ -4,11 +4,11 @@
 
   ladder_640            latency and mAP of FP32, FP16 and INT8 at 640x640, D-FINE-M and YOLO26m, with and without a CUDA
                         Graph. release_data.ladder(): mAP from D1, D2, D5, D5b; latency from D1b (D-FINE-M FP32), the
-                        D2yan round (D-FINE-M FP16, INT8), D5's day round (YOLO26m FP32) and the D5b round (FP16, INT8)
+                        D2yan round (D-FINE-M FP16, INT8), D5's day round (YOLO26m FP32) and the D5c round (FP16, INT8)
   end_to_end_1920       FPS of D-FINE-M INT8 from a 1920x1080 frame to boxes, step by step. release_data.end_to_end():
                         results/U1.jsonl (steps) and results/U2.jsonl (frames in flight)
   int8_gain             latency INT8 saves against FP16 of the same round, by input size, with and without a CUDA Graph.
-                        release_data.ladder() and hires(): the D2yan round and the D5b round
+                        release_data.ladder() and hires(): the D2yan round and the D5c round
   yolo_scores_1920      scores of YOLO26m's detections at 1088x1920: FP16, INT8 with the score selection quantized and in float.
                         results/R1_yolo_scores_1920.json (r1_yolo_scores.py), cap from results/D5_head_scales.json
   camera_latency        latency with two cameras, batch 1 against batch 2. release_data.cameras(): results/U3_e2e.jsonl
@@ -55,7 +55,7 @@ def ladder_640():
     titles(fig, "What each precision buys at 640x640", "TensorRT 11.5, RTX 4080 at a locked clock, batch 1. Model-only latency, median over three engine builds.\n"
            "Accuracy on COCO val2017. The mAP axis does not start at zero.")
     legend(fig, [("single call", ORANGE), ("replayed as a CUDA Graph", BLUE)], loc="upper right", bbox_to_anchor=(0.985, 0.985), ncol=1)
-    footer(fig, "INT8: D-FINE-M with backbone, attention and box arithmetic in FP16; YOLO26m with Ultralytics' recipe and the score selection in float.\n"
+    footer(fig, "INT8: D-FINE-M with backbone, attention and box arithmetic in FP16; YOLO26m with the head's score selection and class branch in FP16.\n"
                 "FP32 and the other precisions come from different measurement rounds.")
     save(fig, "ladder_640")
 
@@ -116,7 +116,7 @@ def int8_gain():
     titles(fig, "INT8 pays off more at high resolution, and more inside a CUDA Graph",
            "Model-only latency INT8 saves against FP16 engines of the same round. Batch 1, TensorRT 11.5, RTX 4080 at a locked clock.", gap=0.07)
     legend(fig, [("single call", ORANGE), ("replayed as a CUDA Graph", BLUE)], loc="upper left", bbox_to_anchor=(0.012, 0.868), ncol=2)
-    footer(fig, "At 640x640 single calls sometimes run in a slower mode, which inflates YOLO26m's single-call value; the CUDA Graph values do not show it.")
+    footer(fig, "At 640x640 some single calls run in a slower mode, which makes the single-call values less certain; the CUDA Graph values do not show it.")
     save(fig, "int8_gain")
 
 

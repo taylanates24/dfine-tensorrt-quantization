@@ -12,7 +12,7 @@ The GPU clock is locked at 2505 MHz for every latency value here, and sampled du
 - *End-to-end*: from the decoded image or frame in host memory to the final boxes in host memory.
 - Values are `median [fastest–slowest build]`: every configuration is built three times, a build's value is the median of three repeats (1000 iterations each for model-only).
 - INT8 is compared with the FP16 engines measured in the same round. Differences between rounds are not results.
-- Without a CUDA Graph, some repeats at 640x640 fall into a slower mode. It widens the brackets (FP16: 1.0 ms between the builds of D-FINE-M, 0.5 ms for YOLO26m) and moves some medians.
+- Without a CUDA Graph, some repeats at 640x640 fall into a slower mode. It widens the brackets (FP16: 1.0 ms between the builds of D-FINE-M, 0.4 ms for YOLO26m) and moves some medians.
   The cause is not known. The CUDA Graph columns do not show it and are the better basis for the INT8 gain at 640.
 
 **Accuracy** is COCO val2017 (5000 images, pycocotools), measured on build 1. "mAP, ONNX Runtime" is the same quantized model run by ONNX Runtime, a check that TensorRT computes what the model says.
@@ -27,13 +27,14 @@ The GPU clock is locked at 2505 MHz for every latency value here, and sampled du
 | D-FINE-M | TensorRT FP16 | 0.5223 | – | – | 2.875 [2.790–3.794] | 1.786 [1.694–1.789] | – | – | mAP D1, latency D2yan round 20261217-213150 |
 | D-FINE-M | TensorRT INT8 (D2 final) | 0.5199 | 0.5203 | -0.24 | 2.661 [2.661–2.682] | 1.442 [1.442–1.455] | -7.4% | -19.3% | mAP D2, latency D2yan round 20261217-213150 |
 | YOLO26m | TensorRT FP32 | 0.5251 | – | – | 4.423 [4.405–4.425] | 4.024 [3.999–4.027] | – | – | D5, day round |
-| YOLO26m | TensorRT FP16 | 0.5248 | – | – | 2.417 [2.001–2.462] | 1.445 [1.416–1.455] | – | – | mAP D5, latency D5b round |
+| YOLO26m | TensorRT FP16 | 0.5248 | – | – | 2.019 [1.998–2.437] | 1.443 [1.426–1.444] | – | – | mAP D5, latency D5c round |
 | YOLO26m | TensorRT INT8, Ultralytics recipe | 0.5100 | 0.5099 | -1.48 | 1.774 [1.754–2.347] | 1.059 [1.046–1.070] | -26.2% | -26.6% | D5, night round |
-| YOLO26m | TensorRT INT8, recipe + score fix | 0.5119 | 0.5118 | -1.29 | 1.829 [1.815–1.857] | 1.091 [1.087–1.119] | -24.3% | -24.5% | D5b |
+| YOLO26m | TensorRT INT8, recipe + score fix | 0.5119 | 0.5118 | -1.29 | 1.812 [1.772–1.918] | 1.085 [1.081–1.116] | -10.3% | -24.8% | mAP D5b, latency D5c round |
+| YOLO26m | TensorRT INT8, recipe + score fix + class branch | 0.5205 | 0.5210 | -0.42 | 1.921 [1.910–1.934] | 1.120 [1.108–1.139] | -4.9% | -22.3% | D5c |
 
 - *D2 final*: encoder and decoder in INT8; backbone, the attention MatMuls and the box arithmetic in FP16.
 - *Ultralytics recipe*: the INT8 settings of Ultralytics 8.4.242 applied here with this repository's calibration images; not an engine exported by Ultralytics.
-- *Score fix*: the head's score selection is left in float (section 5.2).
+- *Score fix*: the head's score selection is left in float (section 5.2). *Class branch*: the head's class branch is left in float too (section 5.3); this is the main INT8 configuration.
 - PyTorch and TensorRT FP32 were measured before the CUDA Graph column existed.
 
 ## 2. High resolution, batch 1
@@ -45,8 +46,9 @@ D-FINE-M at 1920x1088 (width x height), YOLO26m at the same size.
 | D-FINE-M | TensorRT FP16 | 6.145 [6.105–6.164] | 5.134 [5.122–5.235] | 32.92 [32.39–33.49] | – | – | D2yan round 20261217-213150 |
 | D-FINE-M | TensorRT INT8 (D2 final) | 4.767 [4.721–4.784] | 3.714 [3.691–3.736] | 31.98 [31.31–32.05] | -22.4% | -27.7% | D2yan round 20261217-213150 |
 | YOLO26m | TensorRT FP32 | 17.513 [17.490–17.804] | 17.169 [17.117–17.427] | 33.32 [33.08–36.01] | – | – | D5, day round |
-| YOLO26m | TensorRT FP16 | 5.271 [5.207–5.297] | 4.901 [4.853–4.924] | 21.31 [20.93–21.47] | – | – | D5b |
-| YOLO26m | TensorRT INT8, recipe + score fix | 3.659 [3.603–3.693] | 3.211 [3.150–3.245] | 19.45 [19.43–21.73] | -30.6% | -34.5% | D5b |
+| YOLO26m | TensorRT FP16 | 5.267 [5.214–5.284] | 4.919 [4.875–4.919] | 21.23 [20.97–21.45] | – | – | D5c |
+| YOLO26m | TensorRT INT8, recipe + score fix | 3.641 [3.611–3.694] | 3.223 [3.139–3.229] | 19.37 [19.19–23.26] | -30.9% | -34.5% | D5c |
+| YOLO26m | TensorRT INT8, recipe + score fix + class branch | 3.828 [3.818–3.872] | 3.361 [3.346–3.404] | 19.65 [19.50–23.46] | -27.3% | -31.7% | D5c |
 
 Accuracy is not given here: both models are trained at 640x640. Section 6 has the accuracy of D-FINE-M weights adapted to this size.
 
@@ -113,7 +115,7 @@ A standalone reproducer without model weights: `results/NV_mha_issue/nv_mha_repr
 
 ### 5.2 INT8 caps the scores of YOLO26's NMS-free head
 
-ModelOpt quantizes the inputs of the `TopK` and `Flatten` nodes that select the detections. These tensors carry class scores, so the calibrated INT8 range becomes an upper limit for every score. Entropy calibration builds its histogram over the range of the first calibration image, and for these scores the limit stays there: just above the highest score in that one image. In this repository's calibration list the first image has no confident detection at 1088x1920, so no score can reach 0.5. Ultralytics' own export starts with another image and keeps usable scores at this size; there the limit only costs some accuracy. Detections are counted on 100 val2017 images.
+ModelOpt quantizes the inputs of the `TopK` and `Flatten` nodes that select the detections. These tensors carry class scores, so the calibrated INT8 range becomes an upper limit for every score. An INT8 score path clips the scores at the highest score of the first image in the calibration list; in this repository's list for 1920 that is 0.333. The reason is the entropy calibration of ONNX Runtime: its histogram starts with the range of the first image, and for these mostly near-zero values the smallest threshold it tries, 65/64 of that range, wins. Detections are counted on 100 val2017 images.
 
 | YOLO26m | mAP50-95 at 640 | Highest score at 640 | Highest score at 1088x1920 | Detections ≥ 0.5 at 1088x1920, TensorRT | same, ONNX Runtime |
 |---|---:|---:|---:|---:|---:|
@@ -121,14 +123,45 @@ ModelOpt quantizes the inputs of the `TopK` and `Flatten` nodes that select the 
 | INT8, Ultralytics recipe | 0.5100 | 0.975 | 0.333 | 0 | 0 |
 | INT8, recipe + score fix | 0.5119 | no cap | no cap | 504 | 503 |
 
+| Calibration | Size | Images | Highest score in the first image | Highest score the INT8 model can return |
+|---|---|---:|---:|---:|
+| this repository's list | 640x640 | 500 | 0.960 | 0.975 |
+| Ultralytics' own export | 640x640 | 500 | 0.964 | 0.979 |
+| this repository's list | 1088x1920 | 500 | 0.328 | 0.333 |
+| Ultralytics' own export | 1088x1920 | 16 | 0.917 | 0.932 |
+
+The same 16 images at 1088x1920 with only the first one exchanged: the limit moves from 0.349 to 0.925.
+
+Ultralytics' own export (`format=engine, int8=True, nms=False`, main at 8.4.246), unchanged and with the score selection left in float:
+
+|  | Q/DQ pairs on the score path | mAP50-95 at 640, Ultralytics val | mAP50-95 at 640, this repository's evaluation | Detections ≥ 0.5 at 1088x1920 | Highest score at 1088x1920 |
+|---|---:|---:|---:|---:|---:|
+| unchanged | 7 | 0.5162 | 0.5163 | 510 | 0.932 |
+| score selection in float | 0 | 0.5187 | 0.5189 | 519 | 0.957 |
+
+The 1088x1920 exports use 16 calibration images.
+
 *(link to the Ultralytics pull request: to be added if it is opened)*
+
+### 5.3 Where the rest of YOLO26m's INT8 loss sits
+
+| Block left in FP16 (everything else as in "recipe + score fix") | mAP50-95 | Points won back | Share of the loss |
+|---|---:|---:|---:|
+| none | 0.5119 | – | loss 1.29 points |
+| backbone (model.0-9) | 0.5149 | +0.31 | 24% |
+| C2PSA (model.10) | 0.5115 | -0.04 | -3% |
+| neck (model.11-22) | 0.5125 | +0.06 | 5% |
+| head (model.23) | 0.5215 | +0.96 | 75% |
+| head box branch (one2one_cv2) | 0.5120 | +0.02 | 1% |
+| head class branch (one2one_cv3) | 0.5205 | +0.87 | 67% |
 
 ## 6. D-FINE-M adapted to 1920x1088
 
-Short fine-tune of the 640x640 weights on COCO images resized to 1920x1088. COCO images are about 640 pixels wide, so this is upscaled data, not real high-resolution data. The weights are not published.
+Fine-tune of the 640x640 weights on COCO images resized to 1920x1088. COCO images are about 640 pixels wide, so this is upscaled data, not real high-resolution data. The weights are not published.
 
 | D-FINE-M, val2017 at 1920x1088 (upscaled COCO) | mAP50-95 | AP small | Phase | Row |
 |---|---:|---:|---|---|
 | 640-trained weights, PyTorch FP32 | 0.1409 | 0.0963 | F1920a | `F1920a_dfine-m_fp32_torch-eval_20261218-114446` |
+| adapted weights, PyTorch FP32 | 0.5147 | 0.3803 | F1920b | `F1920b_dfine-m_fp32_torch-eval_20261219-003811` |
 
-Not in `results/` yet: F1920b, F1920c.
+Not in `results/` yet: F1920c.

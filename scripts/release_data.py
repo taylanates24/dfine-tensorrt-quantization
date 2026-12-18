@@ -24,6 +24,7 @@ from common import RESULTS_DIR
 
 D2_FINAL = "encoder-decoder-noattn-nocoord-entropy-n500"
 D5B = "int8-ultralytics+score-fp16"
+D5C = D5B + "+h-cls-fp16"  # the main INT8 configuration of YOLO26m (Taylan, 2026-12-19)
 
 
 def jsonl(name):
@@ -93,15 +94,17 @@ def ladder():
             newest("D2_kademeli_ort.jsonl", f"int8_{D2_FINAL}\\.onnx"), "d-int8"),
         row("YOLO26m", "TensorRT FP32", "fp32", 640, ev.get("fp32"), ypick(("d5-day", "640x640", "fp32")), source="D5, day round",
             ids=yids(("d5-day", "640x640", "fp32")), key="y-fp32"),
-        row("YOLO26m", "TensorRT FP16", "fp16", 640, ev.get("fp16"), ypick(("d5b", "640x640", "fp16")), source="mAP D5, latency D5b round",
-            ids=yids(("d5b", "640x640", "fp16")), key="y-fp16"),
+        row("YOLO26m", "TensorRT FP16", "fp16", 640, ev.get("fp16"), ypick(("d5c", "640x640", "fp16")), source="mAP D5, latency D5c round",
+            ids=yids(("d5c", "640x640", "fp16")), key="y-fp16"),
         row("YOLO26m", "TensorRT FP16 ", "fp16", 640, ev.get("fp16"), ypick(("d5-night", "640x640", "fp16")), source="mAP D5, latency D5 night round",
             ids=yids(("d5-night", "640x640", "fp16")), note="the same engines in the round of the recipe row", key="y-fp16n"),
         row("YOLO26m", "TensorRT INT8, Ultralytics recipe", "int8", 640, ev.get("int8-ultralytics"),
             ypick(("d5-night", "640x640", "int8-ultralytics")), "y-fp16n", "D5, night round", yids(("d5-night", "640x640", "int8-ultralytics")),
             "scores capped at 0.975", oe.get("int8-ultralytics"), "y-int8r"),
-        row("YOLO26m", "TensorRT INT8, recipe + score fix", "int8", 640, ev.get(D5B), ypick(("d5b", "640x640", D5B)), "y-fp16", "D5b",
-            yids(("d5b", "640x640", D5B)), "the head's score selection in float", oe.get(D5B), "y-int8"),
+        row("YOLO26m", "TensorRT INT8, recipe + score fix", "int8", 640, ev.get(D5B), ypick(("d5c", "640x640", D5B)), "y-fp16", "mAP D5b, latency D5c round",
+            yids(("d5c", "640x640", D5B)), "the head's score selection in float", oe.get(D5B), "y-int8s"),
+        row("YOLO26m", "TensorRT INT8, recipe + score fix + class branch", "int8", 640, ev.get(D5C), ypick(("d5c", "640x640", D5C)), "y-fp16", "D5c",
+            yids(("d5c", "640x640", D5C)), "the main INT8 configuration: the head's class branch in float as well", oe.get(D5C), "y-int8"),
     ]
     return out
 
@@ -120,8 +123,9 @@ def hires():
         row("D-FINE-M", "TensorRT INT8 (D2 final)", "int8", 1920, None, d("d2final"), "d-fp16", f"D2yan round {rid}",
             dy[("trt11", "d2final", 1920)]["build_ids"].values(), key="d-int8"),
         row("YOLO26m", "TensorRT FP32", "fp32", 1920, None, g(("d5-day", s, "fp32")), source="D5, day round", ids=i(("d5-day", s, "fp32")), key="y-fp32"),
-        row("YOLO26m", "TensorRT FP16", "fp16", 1920, None, g(("d5b", s, "fp16")), source="D5b", ids=i(("d5b", s, "fp16")), key="y-fp16"),
-        row("YOLO26m", "TensorRT INT8, recipe + score fix", "int8", 1920, None, g(("d5b", s, D5B)), "y-fp16", "D5b", i(("d5b", s, D5B)), key="y-int8"),
+        row("YOLO26m", "TensorRT FP16", "fp16", 1920, None, g(("d5c", s, "fp16")), source="D5c", ids=i(("d5c", s, "fp16")), key="y-fp16"),
+        row("YOLO26m", "TensorRT INT8, recipe + score fix", "int8", 1920, None, g(("d5c", s, D5B)), "y-fp16", "D5c", i(("d5c", s, D5B)), key="y-int8s"),
+        row("YOLO26m", "TensorRT INT8, recipe + score fix + class branch", "int8", 1920, None, g(("d5c", s, D5C)), "y-fp16", "D5c", i(("d5c", s, D5C)), key="y-int8"),
     ]
 
 
@@ -198,6 +202,28 @@ def yolo_score():
         a = at[(c, "1088x1920")]["build1_against_reference"]
         out.append({"name": name, "config": c, "trt": a["detections"], "ort": a["reference_detections"], "cap640": caps.get((c, "640")),
                     "cap1920": caps.get((c, "1920")), "map": ev[c]["map50_95"], "map_run": ev[c]["run_id"]})
+    return out
+
+
+def first_image():
+    """D5c: the first calibration image's highest score against the score cap, and the same 16 images in another order."""
+    rows = json.loads((RESULTS_DIR / "D5c_firstimage.json").read_text())["rows"]
+    return rows, jsonl("D5c_capsource.jsonl")
+
+
+def ultralytics_export():
+    """D5c: Ultralytics main's own INT8 export, unpatched and patched."""
+    rows = jsonl("D5c_ultra.jsonl")
+    last = lambda kind, tree, size: next(r for r in reversed(rows) if (r["kind"], r["tree"], r["size"]) == (kind, tree, size))
+    out = {}
+    for t in ("main", "patched"):
+        q = {s: next(f for f in last("qdq", t, s)["onnx_files"].values() if f["qdq_pairs"]) for s in ("640", "1920")}
+        c = last("count1920", t, "1920")
+        ours = next(r for r in reversed(jsonl("D5cU.jsonl")) if f"ultra-{t}-640_trt-eval" in r["run_id"])
+        out[t] = {"score_qdq": {s: len(x["score_path_qdq"]) for s, x in q.items()}, "qdq": {s: x["qdq_pairs"] for s, x in q.items()},
+                  "val_map": last("ultralytics-val", t, "640")["map50_95"], "map": ours["map50_95"], "map_run": ours["run_id"],
+                  "detections": c["detections_score_ge_0_5"], "max_score": c["max_score"],
+                  "images_1920": round(500 * last("export", t, "1920")["fraction"])}
     return out
 
 

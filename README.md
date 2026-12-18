@@ -8,7 +8,7 @@ What each TensorRT precision step costs and buys for real-time object detection 
 | FP16 → INT8, batch 1 | mAP50-95 at 640x640 | Latency at 640x640 | Latency at 1920x1088 |
 |---|---:|---:|---:|
 | D-FINE-M | 0.5223 → 0.5199 | 1.79 → 1.44 ms (-19.3%) | 5.13 → 3.71 ms (-27.7%) |
-| YOLO26m | 0.5248 → 0.5119 | 1.44 → 1.09 ms (-24.5%) | 4.90 → 3.21 ms (-34.5%) |
+| YOLO26m | 0.5248 → 0.5205 | 1.44 → 1.12 ms (-22.3%) | 4.92 → 3.36 ms (-31.7%) |
 
 Latency is model-only with a CUDA Graph, the median over three engine builds at a locked clock.
 
@@ -24,7 +24,9 @@ End-to-end, D-FINE-M INT8 on 1920x1080 frames: **33.3 FPS** with CPU pre- and po
 Two findings came out of the measurements:
 
 - **TensorRT 11.5 can compute a fused attention wrongly, without an error.** D-FINE-M with INT8 attention drops to almost zero mAP in TensorRT 11.5 and is correct in TensorRT 10.16 and ONNX Runtime. Keeping the attention MatMuls in FP16 avoids it.
-- **INT8 can cap the scores of YOLO26's NMS-free head.** The tensors that feed the top-k selection get quantized, and the highest score the model can return is then set by the first calibration image alone. With the calibration list used here no score reached 0.5 at 1088x1920. Keeping these tensors in float removes the limit.
+- **INT8 can cap the scores of YOLO26's NMS-free head.** An INT8 score path clips the scores at the highest score of the first image in the calibration list; in the 1920 list used here that was 0.333, and no detection reached 0.5. Keeping the score selection in float removes the limit.
+
+The INT8 configuration of YOLO26m keeps the head's score selection and its class branch in float. Keeping the class branch in float is also what Ultralytics' current main branch does ([#27775](https://github.com/ultralytics/ultralytics/pull/27775)).
 
 All tables, with the ranges over the engine builds and the rows they come from, are in [docs/RESULTS.md](docs/RESULTS.md).
 
@@ -99,9 +101,9 @@ scripts/gpu_run.sh python scripts/latency.py --backend tensorrt --engine engines
 | D2b, D4, D4b | 1920x1088, CUDA Graph | `scripts/d2b_run.py`, `scripts/d4_run.py`, `scripts/d4b_run.py` |
 | D2yan | TensorRT 10.16 against 11.5 | `scripts/d2yan_run.py` |
 | NV | standalone reproducer of the attention fault, no weights needed | `results/NV_mha_issue/nv_mha_repro.py` |
-| D5, D5b | YOLO26m | `scripts/d5_export.py`, `d5_calib.py`, `d5_fp16.py`, then `scripts/d5_gpu.py` |
+| D5, D5b, D5c | YOLO26m, where its INT8 loss sits | `scripts/d5_export.py`, `d5_calib.py`, `d5_fp16.py`, then `scripts/d5_gpu.py --phase d5`, `d5b`, `d5c` |
 | U1, U2, U3 | end-to-end pipeline, frames in flight, two cameras | `scripts/u1_frames.py`, `u1_run.py round`, `u1_fused.py round`, `u2_run.py round`, `u3_engines.py`, `u3_run.py round` |
-| F1920 | adapting D-FINE-M to 1920x1088 | `scripts/f1920a_train.py`, `scripts/f1920a_eval.py` |
+| F1920 | adapting D-FINE-M to 1920x1088 | `scripts/f1920_train.py`, `scripts/f1920b_drive.py`, `scripts/f1920b_eval.py` |
 
 Each script's docstring says what it does and which files it writes. `python scripts/release_tables.py` and `python scripts/release_figures.py` rebuild the tables and figures from `results/`.
 
@@ -110,8 +112,17 @@ Each script's docstring says what it does and which files it writes. `python scr
 - One GPU, one machine, under WSL2. Phase D1b compares WSL2 with native Windows on the same GPU (`reports/D1b_2026-12-16.md`).
 - Both models are trained at 640x640. The 1920x1088 sections measure speed; only the fine-tuned weights have a meaningful accuracy there.
 - The 1920x1088 training and test images are COCO images enlarged to that size, not real high-resolution images.
-- The fine-tuned weights are not published: they were trained briefly on enlarged images to make the accuracy comparison at this size possible, and are not meant for use.
+- The fine-tuned weights are not published: they were trained on enlarged images to make the accuracy comparison at this size possible, and are not meant for use.
 - Accuracy is measured on one build per configuration.
+
+## License
+
+This repository is MIT-licensed ([LICENSE](LICENSE)), except for these files, which are under AGPL-3.0 ([LICENSES/AGPL-3.0.txt](LICENSES/AGPL-3.0.txt)):
+
+- `scripts/d5*.py` and `scripts/yolo_*.py`: `d5_yolo.py` contains lines copied from Ultralytics, and the YOLO26m scripts depend on Ultralytics or on that file.
+- `reports/D5c_ultralytics_pr/head_pattern.patch`: a patch to Ultralytics' code.
+
+Each of them says so in its first line. Third-party software, weights and data are listed in [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md).
 
 ## Layout
 

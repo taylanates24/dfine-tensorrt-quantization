@@ -92,6 +92,21 @@ def score():
                    str(r["trt"]), str(r["ort"])] for r in data.yolo_score()])
 
 
+def first_image():
+    rows, order = data.first_image()
+    who = {"D5": "this repository's list", "Ultralytics main": "Ultralytics' own export"}
+    a = table(["Calibration", "Size", "Images", "Highest score in the first image", "Highest score the INT8 model can return"],
+              [[who[r["source"]], r["size"], str(r["images"]), n(r["first_image_highest_score"]), n(r["score_cap"])] for r in rows], 2)
+    return a + (f"\n\nThe same 16 images at 1088x1920 with only the first one exchanged: the limit moves from {n(order[0]['score_cap'])} to {n(order[1]['score_cap'])}.")
+
+
+def ultralytics():
+    u = data.ultralytics_export()
+    return table(["", "Q/DQ pairs on the score path", "mAP50-95 at 640, Ultralytics val", "mAP50-95 at 640, this repository's evaluation", "Detections ≥ 0.5 at 1088x1920", "Highest score at 1088x1920"],
+                 [[{"main": "unchanged", "patched": "score selection in float"}[t], str(x["score_qdq"]["640"]), n(x["val_map"], 4), n(x["map"], 4), str(x["detections"]), n(x["max_score"])]
+                  for t, x in u.items()]) + f"\n\nThe 1088x1920 exports use {u['main']['images_1920']} calibration images."
+
+
 def blocks():
     b = data.yolo_blocks()
     if not b:
@@ -142,7 +157,7 @@ The GPU clock is locked at 2505 MHz for every latency value here, and sampled du
     parts.append("## 1. Precision ladder at 640x640, batch 1\n\n" + ladder() + "\n\n"
                  "- *D2 final*: encoder and decoder in INT8; backbone, the attention MatMuls and the box arithmetic in FP16.\n"
                  "- *Ultralytics recipe*: the INT8 settings of Ultralytics 8.4.242 applied here with this repository's calibration images; not an engine exported by Ultralytics.\n"
-                 "- *Score fix*: the head's score selection is left in float (section 5.2).\n"
+                 "- *Score fix*: the head's score selection is left in float (section 5.2). *Class branch*: the head's class branch is left in float too (section 5.3); this is the main INT8 configuration.\n"
                  "- PyTorch and TensorRT FP32 were measured before the CUDA Graph column existed.")
     parts.append("## 2. High resolution, batch 1\n\nD-FINE-M at 1920x1088 (width x height), YOLO26m at the same size.\n\n" + hires() + "\n\n"
                  "Accuracy is not given here: both models are trained at 640x640. Section 6 has the accuracy of D-FINE-M weights adapted to this size.")
@@ -158,13 +173,12 @@ The GPU clock is locked at 2505 MHz for every latency value here, and sampled du
     b = blocks()
     parts.append("### 5.2 INT8 caps the scores of YOLO26's NMS-free head\n\n"
                  "ModelOpt quantizes the inputs of the `TopK` and `Flatten` nodes that select the detections. These tensors carry class scores, so the calibrated INT8 range becomes an upper limit for every score. "
-                 "Entropy calibration builds its histogram over the range of the first calibration image, and for these scores the limit stays there: just above the highest score in that one image. "
-                 "In this repository's calibration list the first image has no confident detection at 1088x1920, so no score can reach 0.5. "
-                 "Ultralytics' own export starts with another image and keeps usable scores at this size; there the limit only costs some accuracy. "
-                 "Detections are counted on 100 val2017 images.\n\n" + score() + f"\n\n{ULTRALYTICS_PR}")
+                 "An INT8 score path clips the scores at the highest score of the first image in the calibration list; in this repository's list for 1920 that is 0.333. "
+                 "The reason is the entropy calibration of ONNX Runtime: its histogram starts with the range of the first image, and for these mostly near-zero values the smallest threshold it tries, 65/64 of that range, wins. "
+                 "Detections are counted on 100 val2017 images.\n\n" + score() + "\n\n" + first_image() + "\n\nUltralytics' own export (`format=engine, int8=True, nms=False`, main at 8.4.246), unchanged and with the score selection left in float:\n\n" + ultralytics() + f"\n\n{ULTRALYTICS_PR}")
     if b:
         parts.append("### 5.3 Where the rest of YOLO26m's INT8 loss sits\n\n" + b)
-    parts.append("## 6. D-FINE-M adapted to 1920x1088\n\nShort fine-tune of the 640x640 weights on COCO images resized to 1920x1088. COCO images are about 640 pixels wide, so this is upscaled data, not real high-resolution data. "
+    parts.append("## 6. D-FINE-M adapted to 1920x1088\n\nFine-tune of the 640x640 weights on COCO images resized to 1920x1088. COCO images are about 640 pixels wide, so this is upscaled data, not real high-resolution data. "
                  "The weights are not published.\n\n" + f1920())
     return "\n\n".join(parts) + "\n"
 
