@@ -25,11 +25,12 @@ import shlex
 import subprocess
 import sys
 from datetime import datetime
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from common import ROOT
 
-PY = "/home/taylan/projects/dfine-tensorrt-quantization/.condaenv/bin/python"
+PY = str(Path.home() / "projects/dfine-tensorrt-quantization/.condaenv/bin/python")
 DONE = ROOT / "data" / "d5a_yolo" / "logs" / "d5_gpu_done.txt"
 SIZES = ("640", "1920")
 
