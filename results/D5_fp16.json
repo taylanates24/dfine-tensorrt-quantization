@@ -1,0 +1,152 @@
+{
+ "date": "2026-12-17T16:39:57+03:00",
+ "repo_commit": "569a022736d624e7585fae06b67cfb42ce91ca69-dirty",
+ "modelopt": "0.49.0",
+ "640x640": {
+  "method": "convert_to_mixed_precision",
+  "input": "engines/D5/yolo26m_640x640_fp32.onnx",
+  "input_sha256": "c04c23cfcb17ed7f22147a50f9230a2fe691f91ce1611fe0cd653b718dfb2a6a",
+  "output": "engines/D5/yolo26m_640x640_fp16.onnx",
+  "output_sha256": "f8ba152304044931b81911d86e83eb4bbc1a93bc49479ea78ad5a9431484c64e",
+  "settings": {
+   "low_precision_type": "fp16",
+   "keep_io_types": true,
+   "calibrate_per_node": true,
+   "providers": [
+    "cpu"
+   ],
+   "data_max": 512,
+   "init_max": 65504.0
+  },
+  "calibration": {
+   "split": "train2017",
+   "seed": 0,
+   "images": 128,
+   "dir": "data/calib/d5_autocast_yolo26m_640x640_seed0_n128",
+   "preprocessing": "d5_yolo.letterbox, YOLO26 val steps"
+  },
+  "seconds": 258.0746349099936,
+  "nodes_total": 479,
+  "nodes_fp32": 18,
+  "nodes_fp16": 461,
+  "casts_in_output": 11,
+  "fp32_by_reason": {
+   "value above data_max": 18
+  },
+  "fp32_by_op_type": {
+   "GatherElements": 3,
+   "Concat": 2,
+   "TopK": 2,
+   "Unsqueeze": 2,
+   "Expand": 2,
+   "Shape": 1,
+   "Gather": 1,
+   "Mul": 1,
+   "Transpose": 1,
+   "Split": 1,
+   "Mod": 1,
+   "Div": 1
+  },
+  "fp32_nodes": [
+   {
+    "node": "/model.23/Shape",
+    "op_type": "Shape",
+    "reason": "reference IO out of range: min=1, max=8400, absmax=8400, range=[-512, 512]"
+   },
+   {
+    "node": "/model.23/Gather",
+    "op_type": "Gather",
+    "reason": "reference IO out of range: min=1, max=8400, absmax=8400, range=[-512, 512]"
+   },
+   {
+    "node": "/model.23/Mul_2",
+    "op_type": "Mul",
+    "reason": "reference IO out of range: min=-122.16160583496094, max=744.50732421875, absmax=744.50732421875, range=[-512, 512]"
+   },
+   {
+    "node": "/model.23/Concat_3",
+    "op_type": "Concat",
+    "reason": "reference IO out of range: min=-122.16160583496094, max=744.50732421875, absmax=744.50732421875, range=[-512, 512]"
+   },
+   {
+    "node": "/model.23/Transpose",
+    "op_type": "Transpose",
+    "reason": "reference IO out of range: min=-122.16160583496094, max=744.50732421875, absmax=744.50732421875, range=[-512, 512]"
+   },
+   {
+    "node": "/model.23/Split",
+    "op_type": "Split",
+    "reason": "reference IO out of range: min=-122.16160583496094, max=744.50732421875, absmax=744.50732421875, range=[-512, 512]"
+   },
+   {
+    "node": "/model.23/TopK",
+    "op_type": "TopK",
+    "reason": "reference IO out of range: min=0, max=8398, absmax=8398, range=[-512, 512]"
+   },
+   {
+    "node": "/model.23/Unsqueeze",
+    "op_type": "Unsqueeze",
+    "reason": "reference IO out of range: min=0, max=8398, absmax=8398, range=[-512, 512]"
+   },
+   {
+    "node": "/model.23/Expand",
+    "op_type": "Expand",
+    "reason": "reference IO out of range: min=0, max=8398, absmax=8398, range=[-512, 512]"
+   },
+   {
+    "node": "/model.23/GatherElements",
+    "op_type": "GatherElements",
+    "reason": "reference IO out of range: min=0, max=8398, absmax=8398, range=[-512, 512]"
+   },
+   {
+    "node": "/model.23/TopK_1",
+    "op_type": "TopK",
+    "reason": "reference IO out of range: min=0, max=23840, absmax=23840, range=[-512, 512]"
+   },
+   {
+    "node": "/model.23/Mod",
+    "op_type": "Mod",
+    "reason": "reference IO out of range: min=0, max=23840, absmax=23840, range=[-512, 512]"
+   },
+   {
+    "node": "/model.23/Div_1",
+    "op_type": "Div",
+    "reason": "reference IO out of range: min=0, max=23840, absmax=23840, range=[-512, 512]"
+   },
+   {
+    "node": "/model.23/GatherElements_1",
+    "op_type": "GatherElements",
+    "reason": "reference IO out of range: min=0, max=8398, absmax=8398, range=[-512, 512]"
+   },
+   {
+    "node": "/model.23/Unsqueeze_3",
+    "op_type": "Unsqueeze",
+    "reason": "reference IO out of range: min=0, max=8397, absmax=8397, range=[-512, 512]"
+   },
+   {
+    "node": "/model.23/Expand_1",
+    "op_type": "Expand",
+    "reason": "reference IO out of range: min=0, max=8397, absmax=8397, range=[-512, 512]"
+   },
+   {
+    "node": "/model.23/GatherElements_2",
+    "op_type": "GatherElements",
+    "reason": "reference IO out of range: min=-122.16160583496094, max=744.50732421875, absmax=744.50732421875, range=[-512, 512]"
+   },
+   {
+    "node": "/model.23/Concat_4",
+    "op_type": "Concat",
+    "reason": "reference IO out of range: min=-46.01701354980469, max=720.7526245117188, absmax=720.7526245117188, range=[-512, 512]"
+   }
+  ]
+ },
+ "1088x1920": {
+  "method": "convert_to_f16, keep_io_types, nodes_to_exclude = the FP32 nodes of 640x640 (as D2b)",
+  "input": "engines/D5/yolo26m_1088x1920_fp32.onnx",
+  "input_sha256": "0214439065394b26a3e483281c4f329ec25d2cce04478801e7be40b2394af81f",
+  "output": "engines/D5/yolo26m_1088x1920_fp16.onnx",
+  "output_sha256": "eee42ad28e23f05a20e0b345b43a4559b914cec36341ba066436afe81e59ea15",
+  "fp32_nodes": 18,
+  "names_not_in_this_graph": []
+ }
+}
