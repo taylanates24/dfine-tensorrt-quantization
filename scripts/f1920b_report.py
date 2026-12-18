@@ -39,7 +39,8 @@ def iters(name):
             for c in COMPONENTS:
                 x[c] = sum(v for k, v in x.items() if isinstance(v, float) and (k == c or k.startswith(c + "_")))
             rows.append(x)
-        return rows
+        # an iteration that a failed chunk had already written is in the file again from the resumed chunk: the last one counts
+        return sorted({r["global_iter"]: r for r in rows}.values(), key=lambda r: r["global_iter"])
 
 
 def resume(_):
