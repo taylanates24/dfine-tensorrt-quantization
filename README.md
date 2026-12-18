@@ -24,7 +24,7 @@ End-to-end, D-FINE-M INT8 on 1920x1080 frames: **33.3 FPS** with CPU pre- and po
 Two findings came out of the measurements:
 
 - **TensorRT 11.5 can compute a fused attention wrongly, without an error.** D-FINE-M with INT8 attention drops to almost zero mAP in TensorRT 11.5 and is correct in TensorRT 10.16 and ONNX Runtime. Keeping the attention MatMuls in FP16 avoids it.
-- **INT8 can cap the scores of YOLO26's NMS-free head.** The tensors that feed the top-k selection get quantized, and at 1088x1920 no score can reach 0.5 any more. Keeping them in float fixes it.
+- **INT8 can cap the scores of YOLO26's NMS-free head.** The tensors that feed the top-k selection get quantized, and the highest score the model can return is then set by the first calibration image alone. With the calibration list used here no score reached 0.5 at 1088x1920. Keeping these tensors in float removes the limit.
 
 All tables, with the ranges over the engine builds and the rows they come from, are in [docs/RESULTS.md](docs/RESULTS.md).
 

@@ -9,7 +9,7 @@
                         results/U1.jsonl (steps) and results/U2.jsonl (frames in flight)
   int8_gain             latency INT8 saves against FP16 of the same round, by input size, with and without a CUDA Graph.
                         release_data.ladder() and hires(): the D2yan round and the D5b round
-  yolo_scores_1920      scores of YOLO26m's detections at 1088x1920: FP16, Ultralytics recipe, recipe + score fix.
+  yolo_scores_1920      scores of YOLO26m's detections at 1088x1920: FP16, INT8 with the score selection quantized and in float.
                         results/R1_yolo_scores_1920.json (r1_yolo_scores.py), cap from results/D5_head_scales.json
   camera_latency        latency with two cameras, batch 1 against batch 2. release_data.cameras(): results/U3_e2e.jsonl
 A figure whose rows are missing is skipped with a message.
@@ -126,7 +126,7 @@ def yolo_scores_1920():
         return print("yolo_scores_1920 skipped: results/R1_yolo_scores_1920.json is missing")
     d = json.loads(path.read_text())
     cap = next(r["cap1920"] for r in data.yolo_score() if r["config"] == "int8-ultralytics")
-    series = [("fp16", "FP16"), ("int8-ultralytics", "INT8, Ultralytics recipe"), (data.D5B, "INT8, recipe + score fix")]
+    series = [("fp16", "FP16"), ("int8-ultralytics", "INT8, score selection quantized"), (data.D5B, "INT8, score selection in float")]
     edges = [0.1 + 0.05 * i for i in range(19)]
     fig, axes = plt.subplots(3, 1, figsize=(8.6, 6.6), sharex=True, gridspec_kw={"hspace": 0.42})
     fig.subplots_adjust(left=0.085, right=0.975, top=0.80, bottom=0.135)
@@ -145,7 +145,7 @@ def yolo_scores_1920():
     axes[1].set_ylabel("Detections per 0.05 score bin"), axes[2].set_xlabel("Score")
     titles(fig, "INT8 can cut off every score of an NMS-free head",
            f"Scores of YOLO26m's detections on {d['images']} COCO val2017 images at 1088x1920, TensorRT 11.5. Scores below 0.1 are not shown.", gap=0.05)
-    footer(fig, "The recipe's calibration puts the class scores into an INT8 range that ends at the dashed line.\nThe fix leaves the score selection in float; nothing else changes.")
+    footer(fig, "The class scores share an INT8 range that ends just above the highest score in the first calibration image; here that image had no confident detection.\nBoth INT8 models use the same calibration and differ only in the score selection.")
     save(fig, "yolo_scores_1920")
 
 

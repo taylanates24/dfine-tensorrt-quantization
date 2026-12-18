@@ -32,7 +32,7 @@ The GPU clock is locked at 2505 MHz for every latency value here, and sampled du
 | YOLO26m | TensorRT INT8, recipe + score fix | 0.5119 | 0.5118 | -1.29 | 1.829 [1.815–1.857] | 1.091 [1.087–1.119] | -24.3% | -24.5% | D5b |
 
 - *D2 final*: encoder and decoder in INT8; backbone, the attention MatMuls and the box arithmetic in FP16.
-- *Ultralytics recipe*: the INT8 settings of Ultralytics 8.4.242 with the calibration images of this repository.
+- *Ultralytics recipe*: the INT8 settings of Ultralytics 8.4.242 applied here with this repository's calibration images; not an engine exported by Ultralytics.
 - *Score fix*: the head's score selection is left in float (section 5.2).
 - PyTorch and TensorRT FP32 were measured before the CUDA Graph column existed.
 
@@ -113,7 +113,7 @@ A standalone reproducer without model weights: `results/NV_mha_issue/nv_mha_repr
 
 ### 5.2 INT8 caps the scores of YOLO26's NMS-free head
 
-ModelOpt quantizes the inputs of the `TopK` and `Flatten` nodes that select the detections. These tensors carry class scores, so the calibrated INT8 range becomes an upper limit for every score. At 1088x1920 the limit is so low that no detection reaches 0.5. Detections are counted on 100 val2017 images.
+ModelOpt quantizes the inputs of the `TopK` and `Flatten` nodes that select the detections. These tensors carry class scores, so the calibrated INT8 range becomes an upper limit for every score. Entropy calibration builds its histogram over the range of the first calibration image, and for these scores the limit stays there: just above the highest score in that one image. In this repository's calibration list the first image has no confident detection at 1088x1920, so no score can reach 0.5. Ultralytics' own export starts with another image and keeps usable scores at this size; there the limit only costs some accuracy. Detections are counted on 100 val2017 images.
 
 | YOLO26m | mAP50-95 at 640 | Highest score at 640 | Highest score at 1088x1920 | Detections ≥ 0.5 at 1088x1920, TensorRT | same, ONNX Runtime |
 |---|---:|---:|---:|---:|---:|

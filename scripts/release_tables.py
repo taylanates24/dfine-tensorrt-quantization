@@ -141,7 +141,7 @@ The GPU clock is locked at 2505 MHz for every latency value here, and sampled du
 """]
     parts.append("## 1. Precision ladder at 640x640, batch 1\n\n" + ladder() + "\n\n"
                  "- *D2 final*: encoder and decoder in INT8; backbone, the attention MatMuls and the box arithmetic in FP16.\n"
-                 "- *Ultralytics recipe*: the INT8 settings of Ultralytics 8.4.242 with the calibration images of this repository.\n"
+                 "- *Ultralytics recipe*: the INT8 settings of Ultralytics 8.4.242 applied here with this repository's calibration images; not an engine exported by Ultralytics.\n"
                  "- *Score fix*: the head's score selection is left in float (section 5.2).\n"
                  "- PyTorch and TensorRT FP32 were measured before the CUDA Graph column existed.")
     parts.append("## 2. High resolution, batch 1\n\nD-FINE-M at 1920x1088 (width x height), YOLO26m at the same size.\n\n" + hires() + "\n\n"
@@ -158,7 +158,10 @@ The GPU clock is locked at 2505 MHz for every latency value here, and sampled du
     b = blocks()
     parts.append("### 5.2 INT8 caps the scores of YOLO26's NMS-free head\n\n"
                  "ModelOpt quantizes the inputs of the `TopK` and `Flatten` nodes that select the detections. These tensors carry class scores, so the calibrated INT8 range becomes an upper limit for every score. "
-                 "At 1088x1920 the limit is so low that no detection reaches 0.5. Detections are counted on 100 val2017 images.\n\n" + score() + f"\n\n{ULTRALYTICS_PR}")
+                 "Entropy calibration builds its histogram over the range of the first calibration image, and for these scores the limit stays there: just above the highest score in that one image. "
+                 "In this repository's calibration list the first image has no confident detection at 1088x1920, so no score can reach 0.5. "
+                 "Ultralytics' own export starts with another image and keeps usable scores at this size; there the limit only costs some accuracy. "
+                 "Detections are counted on 100 val2017 images.\n\n" + score() + f"\n\n{ULTRALYTICS_PR}")
     if b:
         parts.append("### 5.3 Where the rest of YOLO26m's INT8 loss sits\n\n" + b)
     parts.append("## 6. D-FINE-M adapted to 1920x1088\n\nShort fine-tune of the 640x640 weights on COCO images resized to 1920x1088. COCO images are about 640 pixels wide, so this is upscaled data, not real high-resolution data. "
