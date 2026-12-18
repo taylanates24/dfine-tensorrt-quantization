@@ -1,3 +1,4 @@
+# License: AGPL-3.0, see LICENSES/AGPL-3.0.txt. Depends on or contains code of Ultralytics (https://github.com/ultralytics/ultralytics).
 """YOLO26 pre- and post-processing for the shared scripts, the NMS-free (one-to-one) head only.
 
 The steps are those of Ultralytics 8.4.242 `model.val(rect=False, nms=False)`, see docs/baseline_yolo26.md:

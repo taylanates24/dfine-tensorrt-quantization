@@ -1,0 +1,24 @@
+# Direct dependencies of the main environment (.condaenv), pinned. env/constraints-main.txt pins everything they pull in,
+# from the environment the measurements ran in (pip freeze of 2026-12-16, opencv added on 2026-12-18 for U1).
+# PyTorch 2.15.0 on PyPI is the CUDA 13.2 build (torch.__version__ reports 2.15.0+cu132).
+torch==2.15.0
+torchvision==0.29.2
+tensorrt==11.5.0.63
+nvidia-modelopt[onnx]==0.49.0
+onnx==1.21.0
+onnxruntime-gpu==1.30.0
+onnxslim==0.1.100
+polygraphy==0.53.6
+pycocotools==2.0.11
+cupy-cuda13x==14.2.0
+opencv-python-headless==5.1.0.95
+nvidia-ml-py==13.620.70
+matplotlib==3.11.2
+# D-FINE (third_party/D-FINE/requirements.txt at the pinned commit)
+faster-coco-eval==1.6.6
+PyYAML==6.0.5
+tensorboard==2.22.0
+scipy==1.17.1
+calflops==0.3.2
+transformers==5.27.1
+loguru==0.8.0

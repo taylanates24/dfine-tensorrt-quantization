@@ -1,3 +1,4 @@
+# License: AGPL-3.0, see LICENSES/AGPL-3.0.txt. Depends on or contains code of Ultralytics (https://github.com/ultralytics/ultralytics).
 """Names, paths and the pre-processing of D5 (YOLO26m, NMS-free head, TensorRT), for both environments.
 
 Sizes: 640x640, the protocol size, and 1088x1920 (height x width), the speed reference of D2b. Sides are multiples of 32.

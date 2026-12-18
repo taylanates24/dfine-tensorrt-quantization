@@ -1,3 +1,4 @@
+# License: AGPL-3.0, see LICENSES/AGPL-3.0.txt. Depends on or contains code of Ultralytics (https://github.com/ultralytics/ultralytics).
 """D5c: Ultralytics' own TensorRT INT8 export of YOLO26m, on its main branch without and with the head pattern patch.
 
 Nothing is installed and no environment changes: Ultralytics main runs from third_party/ultralytics (and the patched copy

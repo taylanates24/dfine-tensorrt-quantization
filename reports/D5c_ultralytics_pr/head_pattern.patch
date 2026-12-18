@@ -1,3 +1,5 @@
+License: AGPL-3.0, see LICENSES/AGPL-3.0.txt. Patch to Ultralytics' code (https://github.com/ultralytics/ultralytics).
+
 diff --git a/ultralytics/utils/export/engine.py b/ultralytics/utils/export/engine.py
 index a290a1a3e..8c6579479 100644
 --- a/ultralytics/utils/export/engine.py

@@ -1,3 +1,4 @@
+# License: AGPL-3.0, see LICENSES/AGPL-3.0.txt. Depends on or contains code of Ultralytics (https://github.com/ultralytics/ultralytics).
 """D5: ONNX export of YOLO26m with the NMS-free (one-to-one) head, CPU only, in .condaenv-yolo.
 
   source scripts/d5a_env.sh && CUDA_VISIBLE_DEVICES= scripts/d5a_yield.sh python scripts/d5_export.py

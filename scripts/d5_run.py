@@ -1,3 +1,4 @@
+# License: AGPL-3.0, see LICENSES/AGPL-3.0.txt. Depends on or contains code of Ultralytics (https://github.com/ultralytics/ultralytics).
 """D5: TensorRT engines of YOLO26m through the shared scripts, the same path as D-FINE. Every command uses the GPU:
 run it under scripts/gpu_run.sh. --dry-run prints the shared script's command and stops.
 

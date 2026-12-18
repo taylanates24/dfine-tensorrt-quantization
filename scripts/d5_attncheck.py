@@ -1,3 +1,4 @@
+# License: AGPL-3.0, see LICENSES/AGPL-3.0.txt. Depends on or contains code of Ultralytics (https://github.com/ultralytics/ultralytics).
 """D5: does a TensorRT engine compute what its ONNX model says? Build 1 against ONNX Runtime on 100 fixed val2017 images.
 
 NV (reports/NV_mha_repro_2026-12-17.md) found that TensorRT 11.5 can fuse an attention whose operand comes through a

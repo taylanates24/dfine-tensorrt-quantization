@@ -1,3 +1,4 @@
+# License: AGPL-3.0, see LICENSES/AGPL-3.0.txt. Depends on or contains code of Ultralytics (https://github.com/ultralytics/ultralytics).
 """D5b: a wider version of Ultralytics' head exclusion pattern, checked with ModelOpt. Main environment, CPU.
 
   CUDA_VISIBLE_DEVICES= scripts/d5_locked.sh python scripts/d5b_pattern.py

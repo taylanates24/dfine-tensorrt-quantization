@@ -1,3 +1,4 @@
+# License: AGPL-3.0, see LICENSES/AGPL-3.0.txt. Depends on or contains code of Ultralytics (https://github.com/ultralytics/ultralytics).
 """Facts for the D5a documents that need no GPU. Reads files only, imports neither torch nor ultralytics.
 
   .condaenv-yolo/bin/python scripts/d5a_static_check.py

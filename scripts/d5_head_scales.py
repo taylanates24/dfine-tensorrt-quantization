@@ -1,3 +1,4 @@
+# License: AGPL-3.0, see LICENSES/AGPL-3.0.txt. Depends on or contains code of Ultralytics (https://github.com/ultralytics/ultralytics).
 """D5: the quantized score path of YOLO26m's head in the INT8 Q/DQ models.
 
 The attention check of 2026-12-18 found no detection with score >= 0.5 at 1088x1920 for both INT8 models, in ONNX

@@ -1,0 +1,31 @@
+{
+ "date": "2026-12-18T21:39:56+03:00",
+ "environment": "main",
+ "python": "3.11.9",
+ "conda_exit": 0,
+ "pip_exit": 0,
+ "pip_check_exit": 0,
+ "install_seconds": 1907,
+ "c_free_gb_before": 144,
+ "packages": 111,
+ "not_in_constraints": [],
+ "in_constraints_not_needed": [],
+ "imports": {
+  "package torch": "2.15.0+cu132",
+  "package tensorrt": "11.5.0.63",
+  "package modelopt": "0.49.0",
+  "package onnx": "1.21.0",
+  "package onnxruntime": "1.30.0",
+  "package cupy": "14.2.0",
+  "package cv2": "5.1.0",
+  "package pycocotools": "ok",
+  "package polygraphy": "0.53.6",
+  "script common": "ok",
+  "script pipeline": "ok",
+  "script eval_coco": "ok",
+  "script latency": "ok",
+  "script build_trt": "ok",
+  "script layer_precision": "ok",
+  "script d2_quantize": "ok"
+ }
+}

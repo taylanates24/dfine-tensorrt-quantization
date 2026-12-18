@@ -1,3 +1,4 @@
+# License: AGPL-3.0, see LICENSES/AGPL-3.0.txt. Depends on or contains code of Ultralytics (https://github.com/ultralytics/ultralytics).
 """Tables of reports/D5_shared_eval_<date>.md. Prints Markdown.
 
   python scripts/d5_shared_report.py --d5a <path of results/D5a.jsonl> --d1-detections <folder of D1's detection files>

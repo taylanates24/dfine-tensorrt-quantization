@@ -1,3 +1,4 @@
+# License: AGPL-3.0, see LICENSES/AGPL-3.0.txt. Depends on or contains code of Ultralytics (https://github.com/ultralytics/ultralytics).
 """D5c: where YOLO26m's INT8 loss comes from. Block variants of the main INT8 model, without calibrating again. Main
 environment, CPU.
 

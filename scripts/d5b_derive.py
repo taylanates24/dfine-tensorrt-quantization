@@ -1,3 +1,4 @@
+# License: AGPL-3.0, see LICENSES/AGPL-3.0.txt. Depends on or contains code of Ultralytics (https://github.com/ultralytics/ultralytics).
 """D5b: the INT8 models of D5 with the score path of the head in float, without calibrating again. Main environment, CPU.
 
   python scripts/d5b_derive.py [--dry-run]

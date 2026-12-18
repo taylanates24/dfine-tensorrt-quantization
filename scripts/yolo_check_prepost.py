@@ -1,3 +1,4 @@
+# License: AGPL-3.0, see LICENSES/AGPL-3.0.txt. Depends on or contains code of Ultralytics (https://github.com/ultralytics/ultralytics).
 """Does yolo_pipeline.py do what Ultralytics' val does with rect=False? Two checks, in .condaenv-yolo:
 
   pre   every val2017 image through yolo_pipeline.load + preprocess and through Ultralytics' val dataset

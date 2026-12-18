@@ -1,3 +1,4 @@
+# License: AGPL-3.0, see LICENSES/AGPL-3.0.txt. Depends on or contains code of Ultralytics (https://github.com/ultralytics/ultralytics).
 """D5: calibration images for ModelOpt, pre-processed with YOLO26's own steps (d5_yolo.letterbox), CPU only.
 
   source scripts/d5a_env.sh && scripts/d5a_yield.sh python scripts/d5_calib.py

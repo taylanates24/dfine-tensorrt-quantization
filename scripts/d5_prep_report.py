@@ -1,3 +1,4 @@
+# License: AGPL-3.0, see LICENSES/AGPL-3.0.txt. Depends on or contains code of Ultralytics (https://github.com/ultralytics/ultralytics).
 """Tables of reports/D5_hazirlik_<date>.md from results/D5_export.json, D5_exclusions.json, D5_calib.json, D5_fp16.json
 D5_quantize_ultralytics_*.json (timing trials) and D5_derive_*.json. Prints Markdown.
 The plan table comes from scripts/d5_plan.py.
