@@ -2,6 +2,14 @@
 
 Package licenses are those declared in the metadata of the installed versions. License texts: `LICENSES/AGPL-3.0.txt`, `LICENSES/Apache-2.0.txt`.
 
+## Files under AGPL-3.0
+
+Each says so in its first line; the rest of the repository is MIT.
+
+- `scripts/d5*.py`, `scripts/yolo_*.py`
+- `scripts/release_data.py`, `scripts/release_tables.py`, `scripts/release_figures.py`, `scripts/linkedin_sources.py`, `scripts/r1_yolo_scores.py`, which import them
+- `reports/D5c_ultralytics_pr/head_pattern.patch`
+
 ## Contained in this repository
 
 | What | Where | Origin and license |

@@ -1,3 +1,4 @@
+# License: AGPL-3.0, see LICENSES/AGPL-3.0.txt. Depends on or contains code of Ultralytics (https://github.com/ultralytics/ultralytics).
 """R1: the detection scores of YOLO26m's engines at 1088x1920, for docs/figures/yolo_scores_1920.
 
   source scripts/d5a_env.sh && python scripts/r1_yolo_scores.py --engines <folder with the D5 engines>

@@ -1,3 +1,4 @@
+# License: AGPL-3.0, see LICENSES/AGPL-3.0.txt. Depends on or contains code of Ultralytics (https://github.com/ultralytics/ultralytics).
 """R1: write docs/RESULTS.md, and the result block of README.md, from results/ (release_data.py).
 
   python scripts/release_tables.py            write both files (main environment)

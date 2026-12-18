@@ -1,3 +1,4 @@
+# License: AGPL-3.0, see LICENSES/AGPL-3.0.txt. Depends on or contains code of Ultralytics (https://github.com/ultralytics/ultralytics).
 """R1: the figures of the release and of the write-up, docs/figures/*.png and *.svg, from results/ (release_data.py).
 
   python scripts/release_figures.py [name ...]      (main environment)

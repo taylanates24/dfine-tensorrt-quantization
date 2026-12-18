@@ -1,3 +1,4 @@
+# License: AGPL-3.0, see LICENSES/AGPL-3.0.txt. Depends on or contains code of Ultralytics (https://github.com/ultralytics/ultralytics).
 """R1: the numbers of docs/RESULTS.md and docs/figures/, read from results/ only.
 
 release_tables.py and release_figures.py share this module, and it reuses the collect functions of the phase report

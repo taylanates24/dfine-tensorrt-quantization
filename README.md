@@ -120,6 +120,7 @@ Each script's docstring says what it does and which files it writes. `python scr
 This repository is MIT-licensed ([LICENSE](LICENSE)), except for these files, which are under AGPL-3.0 ([LICENSES/AGPL-3.0.txt](LICENSES/AGPL-3.0.txt)):
 
 - `scripts/d5*.py` and `scripts/yolo_*.py`: `d5_yolo.py` contains lines copied from Ultralytics, and the YOLO26m scripts depend on Ultralytics or on that file.
+- `scripts/release_data.py`, `release_tables.py`, `release_figures.py`, `linkedin_sources.py` and `r1_yolo_scores.py`: they import the scripts above.
 - `reports/D5c_ultralytics_pr/head_pattern.patch`: a patch to Ultralytics' code.
 
 Each of them says so in its first line. Third-party software, weights and data are listed in [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md).
