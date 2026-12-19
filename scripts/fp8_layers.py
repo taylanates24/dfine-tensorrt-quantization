@@ -30,6 +30,11 @@ COMPUTE_TYPES = {"CaskConvolution", "correlation", "gemm", "CaskGemmConvolution"
 MATMUL_OPS = ("Conv", "MatMul", "Gemm")
 
 
+def is_compute(layer):
+    """A layer with a convolution or matrix product: TensorRT's kernel types, and the generated fused MHA kernel (_gemm_mha_v2)."""
+    return layer["LayerType"] in COMPUTE_TYPES or "mha" in layer["Name"].lower()
+
+
 def node_names(layer):
     found = re.findall(r"\[ONNX Layer: ([^\]]+)\]", layer.get("Metadata") or "")
     if found:
@@ -73,14 +78,15 @@ def analyze(run_id, record):
         for name in node_names(layer):
             by_node.setdefault(name, []).append(layer)
     intended = {**{n: "FP8" for n in record["fp8_node_names"]}, **{n: "INT8" for n in record["int8_node_names"]}}
-    compute = Counter(kernel_class(layer) for layer in layers if layer["LayerType"] in COMPUTE_TYPES)
+    compute = Counter(kernel_class(layer) for layer in layers if is_compute(layer))
+    mha = Counter(kernel_class(layer) for layer in layers if "mha" in layer["Name"].lower())
     table, missed = Counter(), []
     for name, kind in sorted(intended.items()):
         op = ops.get(name)
         if op not in MATMUL_OPS:
             table[(kind, "pointwise or other op", "-")] += 1
             continue
-        host = [layer for layer in by_node.get(name, []) if layer["LayerType"] in COMPUTE_TYPES]
+        host = [layer for layer in by_node.get(name, []) if is_compute(layer)]
         if not host:
             actual = "no compute layer of its own"
             host_names = [layer["Name"] for layer in by_node.get(name, [])]
@@ -93,7 +99,7 @@ def analyze(run_id, record):
                            "tactic": (host[0].get("TacticName") if host else None)})
     return {
         "build_run_id": run_id, "layers": len(layers), "summary": info["summary"],
-        "compute_layers_by_kernel_class": dict(compute),
+        "compute_layers_by_kernel_class": dict(compute), "fused_mha_layers_by_class": dict(mha),
         "intended_vs_actual": [{"intended": k, "op": o, "actual": a, "nodes": n} for (k, o, a), n in sorted(table.items())],
         "intended_but_not_that_kernel": missed,
     }
@@ -116,7 +122,7 @@ def main():
             continue
         result = analyze(ids[-1], record) | {"config": name}
         out.append(result)
-        print(name, ids[-1], result["summary"]["layers"], result["compute_layers_by_kernel_class"])
+        print(name, ids[-1], result["summary"]["layers"], result["compute_layers_by_kernel_class"], "fused MHA:", result["fused_mha_layers_by_class"])
         for row in result["intended_vs_actual"]:
             print("   ", row)
         for m in result["intended_but_not_that_kernel"][:6]:
