@@ -28,6 +28,13 @@ Two findings came out of the measurements:
 
 The INT8 configuration of YOLO26m keeps the head's score selection and its class branch in float. Keeping the class branch in float is also what Ultralytics' current main branch does ([#27775](https://github.com/ultralytics/ultralytics/pull/27775)).
 
+Two notes on the D-FINE-M INT8 numbers:
+
+<!-- NOTES:START (scripts/release_tables.py) -->
+- On the 1920x1088-adapted D-FINE-M, INT8 (D2 final) reaches mAP50-95 0.5041 against 0.5142 for FP16, a loss of 1.01 points. A diagnostic variant that leaves the first half of the encoder in FP16 reaches 0.5124, a loss of 0.19 points; its speed was not measured.
+- The INT8 loss of D-FINE-M at 640x640 is 0.24 points for the calibration list used here, but changing only the first image of that list moved it between 0.19 and 0.99 points; the main number did not change.
+<!-- NOTES:END -->
+
 All tables, with the ranges over the engine builds and the rows they come from, are in [docs/RESULTS.md](docs/RESULTS.md).
 
 ## Hardware and software

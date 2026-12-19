@@ -233,7 +233,7 @@ def f1920():
     for (name, r, phase), key in zip(rows, ("before", "after", "trt_fp32", "trt_fp16", "trt_int8")):
         phase = phase or "F1920c"
         add("7_f1920", key, r["map50_95"] if r else "not available yet", "mAP50-95", f"D-FINE-M at 1920x1088, COCO val2017 enlarged to that size, {name}",
-            {"report": {"F1920a": "reports/F1920a_2026-12-18.md", "F1920b": "reports/F1920b_2026-12-19.md"}.get(phase, phase), "run_ids": [r["run_id"]] if r else []}, input="1920x1088")
+            {"report": {"F1920a": "reports/F1920a_2026-12-18.md", "F1920b": "reports/F1920b_2026-12-19.md", "F1920c": "reports/F1920c_2026-12-19.md"}.get(phase, phase), "run_ids": [r["run_id"]] if r else []}, input="1920x1088")
 
 
 FIGURES = {

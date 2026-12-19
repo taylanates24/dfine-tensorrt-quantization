@@ -16,6 +16,7 @@ from common import ROOT
 
 OUT, README = ROOT / "docs" / "RESULTS.md", ROOT / "README.md"
 START, END = "<!-- RESULTS:START (scripts/release_tables.py) -->", "<!-- RESULTS:END -->"
+NSTART, NEND = "<!-- NOTES:START (scripts/release_tables.py) -->", "<!-- NOTES:END -->"
 NVIDIA_ISSUE = "*(link to the NVIDIA issue: to be added when it is filed)*"
 ULTRALYTICS_PR = "*(link to the Ultralytics pull request: to be added if it is opened)*"
 
@@ -132,6 +133,23 @@ def f1920():
     return out
 
 
+def notes():
+    """The two sentences about F1920c's diagnosis variant and D2c (README and docs/RESULTS.md); numbers from results/."""
+    out = {}
+    diag = data.f1920_diag()
+    if diag:
+        fp16, var = diag
+        main = data.f1920()[0][4][1]
+        out["diag"] = (f"On the 1920x1088-adapted D-FINE-M, INT8 (D2 final) reaches mAP50-95 {main['map50_95']:.4f} against {fp16['map50_95']:.4f} for FP16, a loss of {(fp16['map50_95'] - main['map50_95']) * 100:.2f} points. "
+                       f"A diagnostic variant that leaves the first half of the encoder in FP16 reaches {var['map50_95']:.4f}, a loss of {(fp16['map50_95'] - var['map50_95']) * 100:.2f} points; its speed was not measured.")
+    c = data.d2c()
+    if c:
+        lo, hi = min(c["loss"].values()), max(c["loss"].values())
+        out["d2c"] = (f"The INT8 loss of D-FINE-M at 640x640 is {c['loss']['D2']:.2f} points for the calibration list used here, but changing only the first image of that list "
+                      f"moved it between {lo:.2f} and {hi:.2f} points; the main number did not change.")
+    return out
+
+
 def results_md():
     v = data.versions()
     rows, bad = data.off_lock()
@@ -180,7 +198,9 @@ The GPU clock is locked at 2505 MHz for every latency value here, and sampled du
     if b:
         parts.append("### 5.3 Where the rest of YOLO26m's INT8 loss sits\n\n" + b)
     parts.append("## 6. D-FINE-M adapted to 1920x1088\n\nFine-tune of the 640x640 weights on COCO images resized to 1920x1088. COCO images are about 640 pixels wide, so this is upscaled data, not real high-resolution data. "
-                 "The weights are not published.\n\n" + f1920())
+                 "The weights are not published.\n\n" + f1920() + (f"\n\n{notes()['diag']}" if "diag" in notes() else ""))
+    if "d2c" in notes():
+        parts.append("## 7. How much the INT8 loss depends on the calibration list\n\n" + notes()["d2c"])
     return "\n\n".join(parts) + "\n"
 
 
@@ -208,6 +228,10 @@ def main():
     outputs = {OUT: results_md()}
     if START in text and END in text:
         outputs[README] = text[:text.index(START)] + START + "\n" + readme_block() + "\n" + text[text.index(END):]
+    if NSTART in text and NEND in text:
+        base = outputs.get(README, text)
+        n = notes()
+        outputs[README] = base[:base.index(NSTART)] + NSTART + "\n" + "\n".join(f"- {n[k]}" for k in ("diag", "d2c") if k in n) + "\n" + base[base.index(NEND):]
     if args.check:
         stale = [str(p.relative_to(ROOT)) for p, t in outputs.items() if not p.exists() or p.read_text() != t]
         print("stale:" if stale else "up to date", *stale)
