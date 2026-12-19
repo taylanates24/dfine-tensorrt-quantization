@@ -163,5 +163,19 @@ Fine-tune of the 640x640 weights on COCO images resized to 1920x1088. COCO image
 |---|---:|---:|---|---|
 | 640-trained weights, PyTorch FP32 | 0.1409 | 0.0963 | F1920a | `F1920a_dfine-m_fp32_torch-eval_20261218-114446` |
 | adapted weights, PyTorch FP32 | 0.5147 | 0.3803 | F1920b | `F1920b_dfine-m_fp32_torch-eval_20261219-003811` |
+| adapted weights, TensorRT FP32 | 0.5146 | 0.3806 | F1920c | `F1920c_dfine-m_fp32_tf32-off-1920x1088-f1920-b1_trt-eval_20261219-020439` |
+| adapted weights, TensorRT FP16 | 0.5142 | 0.3790 | F1920c | `F1920c_dfine-m_fp16_tf32-on-1920x1088-f1920-autocast-b1_trt-eval_20261219-020655` |
+| adapted weights, TensorRT INT8 (D2 final) | 0.5041 | 0.3693 | F1920c | `F1920c_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-eval_20261219-020906` |
 
-Not in `results/` yet: F1920c.
+| Engines, one round | Model-only ms | Model-only ms, CUDA Graph |
+|---|---:|---:|
+| 640-trained weights, FP16 | 6.181 [6.117–6.268] | 5.156 [5.147–5.237] |
+| 640-trained weights, INT8 | 4.768 [4.764–4.775] | 3.708 [3.703–3.725] |
+| adapted weights, FP16 | 6.140 [6.136–6.172] | 5.153 [5.111–5.219] |
+| adapted weights, INT8 | 4.805 [4.761–4.818] | 3.723 [3.719–3.789] |
+
+On the 1920x1088-adapted D-FINE-M, INT8 (D2 final) reaches mAP50-95 0.5041 against 0.5142 for FP16, a loss of 1.01 points. A diagnostic variant that leaves the first half of the encoder in FP16 reaches 0.5124, a loss of 0.19 points; its speed was not measured.
+
+## 7. How much the INT8 loss depends on the calibration list
+
+The INT8 loss of D-FINE-M at 640x640 is 0.24 points for the calibration list used here, but changing only the first image of that list moved it between 0.19 and 0.99 points; the main number did not change.

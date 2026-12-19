@@ -265,6 +265,23 @@ def f1920():
     return out, {k: {m: stats(v) for m, v in d.items()} for k, d in lat.items()}
 
 
+def f1920_diag():
+    """F1920c's diagnosis variant that keeps the first half of the encoder in FP16 (INT8 only in the PAN half and the decoder), and its FP16 reference."""
+    fp16 = newest("F1920c.jsonl", "fp16_tf32-on-1920x1088-f1920-autocast-b1_trt-eval")
+    var = newest("F1920c_diag.jsonl", "diag-pan-decoder-b1_trt-eval")
+    return (fp16, var) if fp16 and var else None
+
+
+def d2c():
+    """D2c: mAP loss against FP16 of D2 final at 640x640, and with only the first calibration image changed (two alternatives)."""
+    import d2c_report
+    fp16 = next((r for r in jsonl("D1.jsonl") if "fp16_tf32-on-autocast_trt-eval" in r["run_id"]), None)
+    rows = [(k, t) for k, t, _ in d2c_report.maps() if t]
+    if not fp16 or len(rows) < 3:
+        return None
+    return {"fp16": fp16, "loss": {k: (fp16["map50_95"] - t["map50_95"]) * 100 for k, t in rows}}
+
+
 def versions():
     """Software and hardware of the main latency rows."""
     r = next(x for x in reversed(jsonl("D5.jsonl")) if "_trt-latency_" in x["run_id"])
