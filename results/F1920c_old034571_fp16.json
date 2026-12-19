@@ -1,0 +1,14 @@
+{
+ "date": "2026-12-18T17:57:46+03:00",
+ "repo_commit": "5cf3a0944bea251ab607340aa9bdb90b4e29b221-dirty",
+ "file": "engines/F1920c/dfine-m_1920x1088_f1920_fp16.onnx",
+ "sha256": "9ee490c777a11b3bfdd210ba3367a2926b9c3d2085e59e259e1e85525d49c0a4",
+ "source": "engines/F1920c/dfine-m_1920x1088_f1920_fp32.onnx",
+ "source_sha256": "a224468c1a885f9c16dda86f12450055a9bbe03e61349e2195f7912cb7e7abaf",
+ "fp32_nodes_from": "results/autocast_D1.json",
+ "fp32_nodes": 73,
+ "names_not_in_this_graph": [],
+ "precision_differs_from_d2b_fp16": [],
+ "status": "invalid",
+ "note": "Weights of checkpoints/F1920/step2/iter_034571.pth (the interim best of F1920b). Not used: on 2026-12-18 the project owner decided to finish step 2 of F1920b first and to make F1920c again with the new best checkpoint. The ONNX files were moved to engines/F1920c/old_iter034571/."
+}

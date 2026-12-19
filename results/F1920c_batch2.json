@@ -1,0 +1,119 @@
+{
+ "date": "2026-12-19T02:49:09+03:00",
+ "repo_commit": "719f8cb0ac6b6a526c2dd4be778939d4eccfcc35-dirty",
+ "export": {
+  "weights": "checkpoints/F1920/best.pth",
+  "weights_sha256": "dc687a15544f9c3947dd6204b34f57384804baa41bc5b965a02a07f4cfefb50d",
+  "weights_from": "step2",
+  "global_iter": 59142,
+  "eval_spatial_size": [
+   1088,
+   1920
+  ],
+  "loaded_from_checkpoint_size_keys": [
+   "decoder.anchors",
+   "decoder.valid_mask"
+  ],
+  "anchors_max_diff_from_own_calculation": 0.00045680999755859375,
+  "anchors_same_invalid_positions": true,
+  "position_embedding_max_diff_from_own_calculation": 0.0,
+  "date": "2026-12-19T02:48:42+03:00",
+  "repo_commit": "719f8cb0ac6b6a526c2dd4be778939d4eccfcc35-dirty",
+  "batch": 2,
+  "file": "engines/F1920c/dfine-m_1920x1088_f1920_fp32_b2.onnx",
+  "sha256": "ffc7eeda2c4939dd5f2601ddd0277bd493b12e1f811b722f12253f1960409114",
+  "nodes": 2154,
+  "same_node_names_as_d2b": false
+ },
+ "export_onnx_against_pytorch_cpu": [
+  {
+   "image": "000000323496.jpg",
+   "confident": 21,
+   "max_logit_diff": 1.6689300537109375e-05,
+   "max_box_diff": 2.384185791015625e-07
+  },
+  {
+   "image": "000000479155.jpg",
+   "confident": 55,
+   "max_logit_diff": 3.427267074584961e-05,
+   "max_box_diff": 2.980232238769531e-07
+  },
+  {
+   "image": "000000068078.jpg",
+   "confident": 4,
+   "max_logit_diff": 2.288818359375e-05,
+   "max_box_diff": 8.940696716308594e-08
+  },
+  {
+   "image": "000000340451.jpg",
+   "confident": 5,
+   "max_logit_diff": 2.47955322265625e-05,
+   "max_box_diff": 1.1920928955078125e-07
+  }
+ ],
+ "output": "engines/F1920c/dfine-m_int8_f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500_b2.onnx",
+ "output_sha256": "779409e56e784aa4e458ac3a5645839de513886b8b600b68ce1012594e3f885d",
+ "scales_from": "F1920c_quantize_f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500.json",
+ "nodes_left_out": 110,
+ "scale_initializers_copied": 280,
+ "against_batch1": {
+  "precision_differs": [],
+  "only_in_batch1": [
+   "Identity_566",
+   "Identity_568",
+   "Identity_570",
+   "Identity_565",
+   "Identity_567",
+   "Identity_569",
+   "Identity_562",
+   "Identity_563",
+   "Identity_564",
+   "/model/decoder/Gather_8",
+   "/model/decoder/Gather_7"
+  ],
+  "only_in_new": [
+   "Identity_578",
+   "Identity_580",
+   "Identity_582",
+   "Identity_577",
+   "Identity_579",
+   "Identity_581",
+   "Identity_574",
+   "Identity_575",
+   "Identity_576",
+   "/model/decoder/Expand",
+   "/model/decoder/Tile",
+   "/model/decoder/Shape_11",
+   "/model/decoder/Shape_13",
+   "/model/decoder/Gather_10",
+   "/model/decoder/Gather_9"
+  ],
+  "activation_scales_differ": [],
+  "weight_scales_differ": [],
+  "quantized_inputs_differ": [],
+  "quantized_tensors": [
+   263,
+   263
+  ],
+  "q_and_dq_scale_unequal": []
+ },
+ "deleted": [
+  [
+   "engines/F1920c/dfine-m_1920x1088_f1920_fp32_b2.onnx",
+   80265468
+  ],
+  [
+   "engines/F1920c/dfine-m_int8_f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500_b2.onnx",
+   42116499
+  ],
+  [
+   "engines/F1920c_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-bs2-b1_trt-build_20261219-025129.engine",
+   513929772
+  ],
+  [
+   "engines/F1920c_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-bs2-b1_trt-build_20261219-025129.json",
+   724
+  ]
+ ],
+ "deleted_at": "2026-12-19T02:53:32+03:00"
+}

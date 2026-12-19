@@ -1,0 +1,46 @@
+{"date": "2026-12-19T00:39:17+03:00", "step": "export", "c_free_gb": 117}
+{"date": "2026-12-19T00:40:55+03:00", "step": "fp16", "c_free_gb": 117}
+{"date": "2026-12-19T00:41:10+03:00", "step": "quantize", "c_free_gb": 117}
+{"date": "2026-12-19T01:47:45+03:00", "step": "derive", "c_free_gb": 117}
+{"date": "2026-12-19T01:47:47+03:00", "step": "build --precision fp32 --index 1", "c_free_gb": 117}
+{"date": "2026-12-19T01:49:05+03:00", "step": "build --precision fp16 --index 1", "c_free_gb": 117}
+{"date": "2026-12-19T01:51:19+03:00", "step": "build --precision fp16 --index 2", "c_free_gb": 117}
+{"date": "2026-12-19T01:53:32+03:00", "step": "build --precision fp16 --index 3", "c_free_gb": 117}
+{"date": "2026-12-19T01:55:47+03:00", "step": "build --precision int8 --index 1", "c_free_gb": 117}
+{"date": "2026-12-19T01:57:59+03:00", "step": "build --precision int8 --index 2", "c_free_gb": 117}
+{"date": "2026-12-19T02:00:14+03:00", "step": "build --precision int8 --index 3", "c_free_gb": 117}
+{"date": "2026-12-19T02:02:26+03:00", "step": "eval --precision fp32 --index 1", "c_free_gb": 117}
+{"date": "2026-12-19T02:05:22+03:00", "step": "eval --precision fp16 --index 1", "c_free_gb": 117}
+{"date": "2026-12-19T02:07:37+03:00", "step": "eval --precision int8 --index 1", "c_free_gb": 117}
+{"date": "2026-12-19T02:09:47+03:00", "step": "ort", "c_free_gb": 117}
+{"date": "2026-12-19T02:15:54+03:00", "step": "diag encoder-only", "c_free_gb": 117}
+{"date": "2026-12-19T02:20:16+03:00", "step": "diag decoder-only", "c_free_gb": 117}
+{"date": "2026-12-19T02:25:50+03:00", "step": "diag pan-decoder", "c_free_gb": 117}
+{"date": "2026-12-19T02:30:54+03:00", "step": "scripts/f1920c_run.py eval --precision int8 --index 2", "c_free_gb": 117}
+{"date": "2026-12-19T02:33:05+03:00", "step": "scripts/f1920c_run.py eval --precision int8 --index 3", "c_free_gb": 117}
+{"date": "2026-12-19T02:35:15+03:00", "step": "scripts/f1920c_run.py paths --precision int8 --path pil", "c_free_gb": 117}
+{"date": "2026-12-19T02:37:32+03:00", "step": "scripts/f1920c_run.py paths --precision int8 --path opencv", "c_free_gb": 117}
+{"date": "2026-12-19T02:39:45+03:00", "step": "scripts/f1920c_run.py paths --precision int8 --path gpu", "c_free_gb": 117}
+{"date": "2026-12-19T02:41:18+03:00", "step": "scripts/f1920c_run.py paths --precision fp16 --path pil", "c_free_gb": 117}
+{"date": "2026-12-19T02:43:40+03:00", "step": "scripts/f1920c_run.py paths --precision fp16 --path opencv", "c_free_gb": 117}
+{"date": "2026-12-19T02:45:59+03:00", "step": "scripts/f1920c_run.py paths --precision fp16 --path gpu", "c_free_gb": 117}
+{"date": "2026-12-19T02:47:38+03:00", "step": "scripts/f1920c_run.py buildcheck --precision int8", "c_free_gb": 117}
+{"date": "2026-12-19T02:48:02+03:00", "step": "scripts/f1920c_run.py buildcheck --precision fp16", "c_free_gb": 117}
+{"date": "2026-12-19T02:48:25+03:00", "step": "scripts/f1920c_run.py batch2", "c_free_gb": 117}
+{"date": "2026-12-19T02:49:10+03:00", "step": "scripts/f1920c_run.py build2", "c_free_gb": 117}
+{"date": "2026-12-19T02:51:29+03:00", "step": "scripts/f1920c_run.py eval --precision int8 --batch 2", "c_free_gb": 117}
+{"date": "2026-12-19T02:53:32+03:00", "step": "scripts/f1920c_run.py round", "c_free_gb": 117}
+{"date": "2026-12-19T03:27:19+03:00", "step": "scripts/f1920c_e2e.py check --precision int8 --configs ref buf3", "c_free_gb": 117}
+{"date": "2026-12-19T03:27:34+03:00", "step": "scripts/f1920c_e2e.py check --precision fp16 --configs ref buf3", "c_free_gb": 117}
+{"date": "2026-12-19T03:27:49+03:00", "step": "scripts/f1920c_e2e.py measure --config ref --engine engines/F1920c_dfine-m_fp16_tf32-on-1920x1088-f1920-autocast-b1_trt-build_20261219-015118.engine --build 1 --modes max --note F1920c end-to-end", "c_free_gb": 117}
+{"date": "2026-12-19T03:28:18+03:00", "step": "scripts/f1920c_e2e.py measure --config buf3 --engine engines/F1920c_dfine-m_fp16_tf32-on-1920x1088-f1920-autocast-b1_trt-build_20261219-015118.engine --build 1 --modes max --note F1920c end-to-end", "c_free_gb": 117}
+{"date": "2026-12-19T03:28:47+03:00", "step": "scripts/f1920c_e2e.py measure --config ref --engine engines/F1920c_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-build_20261219-015757.engine --build 1 --modes max --note F1920c end-to-end", "c_free_gb": 117}
+{"date": "2026-12-19T03:29:12+03:00", "step": "scripts/f1920c_e2e.py measure --config buf3 --engine engines/F1920c_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-build_20261219-015757.engine --build 1 --modes max --note F1920c end-to-end", "c_free_gb": 117}
+{"date": "2026-12-19T03:29:37+03:00", "step": "scripts/f1920c_e2e.py measure --config ref --engine engines/F1920c_dfine-m_fp16_tf32-on-1920x1088-f1920-autocast-b2_trt-build_20261219-015331.engine --build 2 --modes max --note F1920c end-to-end", "c_free_gb": 117}
+{"date": "2026-12-19T03:30:06+03:00", "step": "scripts/f1920c_e2e.py measure --config buf3 --engine engines/F1920c_dfine-m_fp16_tf32-on-1920x1088-f1920-autocast-b2_trt-build_20261219-015331.engine --build 2 --modes max --note F1920c end-to-end", "c_free_gb": 117}
+{"date": "2026-12-19T03:30:35+03:00", "step": "scripts/f1920c_e2e.py measure --config ref --engine engines/F1920c_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b2_trt-build_20261219-020013.engine --build 2 --modes max --note F1920c end-to-end", "c_free_gb": 117}
+{"date": "2026-12-19T03:31:00+03:00", "step": "scripts/f1920c_e2e.py measure --config buf3 --engine engines/F1920c_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b2_trt-build_20261219-020013.engine --build 2 --modes max --note F1920c end-to-end", "c_free_gb": 117}
+{"date": "2026-12-19T03:31:25+03:00", "step": "scripts/f1920c_e2e.py measure --config ref --engine engines/F1920c_dfine-m_fp16_tf32-on-1920x1088-f1920-autocast-b3_trt-build_20261219-015546.engine --build 3 --modes max --note F1920c end-to-end", "c_free_gb": 117}
+{"date": "2026-12-19T03:31:55+03:00", "step": "scripts/f1920c_e2e.py measure --config buf3 --engine engines/F1920c_dfine-m_fp16_tf32-on-1920x1088-f1920-autocast-b3_trt-build_20261219-015546.engine --build 3 --modes max --note F1920c end-to-end", "c_free_gb": 117}
+{"date": "2026-12-19T03:32:24+03:00", "step": "scripts/f1920c_e2e.py measure --config ref --engine engines/F1920c_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b3_trt-build_20261219-020225.engine --build 3 --modes max --note F1920c end-to-end", "c_free_gb": 117}
+{"date": "2026-12-19T03:32:49+03:00", "step": "scripts/f1920c_e2e.py measure --config buf3 --engine engines/F1920c_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b3_trt-build_20261219-020225.engine --build 3 --modes max --note F1920c end-to-end", "c_free_gb": 117}

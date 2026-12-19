@@ -1,0 +1,52 @@
+{
+ "weights": "checkpoints/F1920/best.pth",
+ "weights_sha256": "ec2ad087600c0aa4cae10bd9643f315ae5002300e08f7b24c904e133f4bc6633",
+ "weights_from": "step2",
+ "global_iter": 34571,
+ "eval_spatial_size": [
+  1088,
+  1920
+ ],
+ "loaded_from_checkpoint_size_keys": [
+  "decoder.anchors",
+  "decoder.valid_mask"
+ ],
+ "anchors_max_diff_from_own_calculation": 0.00045680999755859375,
+ "anchors_same_invalid_positions": true,
+ "position_embedding_max_diff_from_own_calculation": 0.0,
+ "date": "2026-12-18T17:53:40+03:00",
+ "repo_commit": "5cf3a0944bea251ab607340aa9bdb90b4e29b221-dirty",
+ "batch": 1,
+ "file": "engines/F1920c/dfine-m_1920x1088_f1920_fp32.onnx",
+ "sha256": "a224468c1a885f9c16dda86f12450055a9bbe03e61349e2195f7912cb7e7abaf",
+ "nodes": 2125,
+ "same_node_names_as_d2b": true,
+ "onnx_against_pytorch_cpu": [
+  {
+   "image": "000000323496.jpg",
+   "confident": 17,
+   "max_logit_diff": 2.86102294921875e-05,
+   "max_box_diff": 1.1920928955078125e-07
+  },
+  {
+   "image": "000000479155.jpg",
+   "confident": 65,
+   "max_logit_diff": 4.094839096069336e-05,
+   "max_box_diff": 2.086162567138672e-07
+  },
+  {
+   "image": "000000068078.jpg",
+   "confident": 4,
+   "max_logit_diff": 1.71661376953125e-05,
+   "max_box_diff": 5.960464477539063e-08
+  },
+  {
+   "image": "000000340451.jpg",
+   "confident": 5,
+   "max_logit_diff": 3.337860107421875e-05,
+   "max_box_diff": 3.5762786865234375e-07
+  }
+ ],
+ "status": "invalid",
+ "note": "Weights of checkpoints/F1920/step2/iter_034571.pth (the interim best of F1920b). Not used: on 2026-12-18 the project owner decided to finish step 2 of F1920b first and to make F1920c again with the new best checkpoint. The ONNX files were moved to engines/F1920c/old_iter034571/."
+}

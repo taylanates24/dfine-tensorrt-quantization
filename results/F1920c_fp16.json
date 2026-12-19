@@ -1,0 +1,12 @@
+{
+ "date": "2026-12-19T00:41:09+03:00",
+ "repo_commit": "719f8cb0ac6b6a526c2dd4be778939d4eccfcc35-dirty",
+ "file": "engines/F1920c/dfine-m_1920x1088_f1920_fp16.onnx",
+ "sha256": "75d5d97e6f070d4ef4adbeb3f7667ea00eecc03fb13cde141b5782ff27cb8263",
+ "source": "engines/F1920c/dfine-m_1920x1088_f1920_fp32.onnx",
+ "source_sha256": "31237c043187004816e4cb7fece867d540f11874c93057c82290d07ff6d6b582",
+ "fp32_nodes_from": "results/autocast_D1.json",
+ "fp32_nodes": 73,
+ "names_not_in_this_graph": [],
+ "precision_differs_from_d2b_fp16": []
+}

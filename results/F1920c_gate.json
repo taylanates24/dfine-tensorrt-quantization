@@ -1,0 +1,15 @@
+{
+ "points": {
+  "PyTorch FP32": 51.46533715589878,
+  "TensorRT FP32": 51.45824860252429,
+  "TensorRT FP16": 51.42403001145597,
+  "TensorRT INT8": 50.41386225298573,
+  "ONNX Runtime INT8": 50.51487762484648
+ },
+ "fp16_minus_fp32": -0.034218591068324145,
+ "trt_int8_minus_ort": -0.10101537186074694,
+ "int8_loss_against_fp16": 1.0101677584702387,
+ "new_fp16_list_needed": false,
+ "stop": false,
+ "diagnosis_needed": true
+}
