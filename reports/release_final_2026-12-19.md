@@ -71,7 +71,7 @@ Yok. D2c'nin diğer iki önerisi (kaybın yeri, 1920'de aynı deneme) yayından 
 - `feature/release-final`: master'dan açıldı, rapor commit'inden sonra master'a `--no-ff` ile merge edilecek (onay vardı). Merge sonrası branch silinir.
 - `feature/r1-release`, `feature/r1-release-clean`, `feature/r1-release-final` ve `feature/r1-publish`'e dokunulmadı. Push yapılmadı, origin'e dokunulmadı.
 - Bekleyen commit: yok.
-- \`git branch --no-merged master\`: yalnızca \`feature/r1-release\`, \`feature/r1-release-clean\`, \`feature/r1-release-final\` (hiçbir zaman merge edilmeyecek) ve bu branch. Diğer feature branch'leri master'a merge edilmiş; worktree'leri duruyor, silinmedi.
+- `git branch --no-merged master`: yalnızca `feature/r1-release`, `feature/r1-release-clean`, `feature/r1-release-final` (hiçbir zaman merge edilmeyecek) ve bu branch. Diğer feature branch'leri master'a merge edilmiş; worktree'leri duruyor, silinmedi.
 
 ## 12. Sonraki adım
 
