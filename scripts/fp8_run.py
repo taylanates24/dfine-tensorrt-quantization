@@ -36,7 +36,8 @@ EXPERIMENT = "FP8"
 HI = "1920x1088"
 PY = Path(sys.executable)  # the main environment, which started this process
 CONFIGS = ("fp8-full", "fp8-full-coord", "fp8-fp16", "fp8-int8", "fp8-int8-fp16")
-PRECISION = {"fp8-full": "fp8", "fp8-full-coord": "fp8", "fp8-fp16": "fp8", "fp8-int8": "mixed", "fp8-int8-fp16": "mixed"}
+EXTRA = ("fp8-bb", "fp8-attn")  # diagnosis configurations, one build each, accuracy only
+PRECISION = {"fp8-bb": "fp8", "fp8-attn": "fp8", "fp8-full": "fp8", "fp8-full-coord": "fp8", "fp8-fp16": "fp8", "fp8-int8": "mixed", "fp8-int8-fp16": "mixed"}
 D2_FINAL = "encoder-decoder-noattn-nocoord-entropy-n500"
 LOCK_MHZ = 2505
 
@@ -141,6 +142,13 @@ def ort(args):
     d2_diag.main()
 
 
+def profile(args):
+    """Per-layer times (IProfiler, 200 runs, locked clock) summed per block and precision, results/FP8_profile.jsonl."""
+    from d2_kademeli import profile_engines
+
+    profile_engines(args.engines, 200, out=f"{EXPERIMENT}_profile.jsonl")
+
+
 def latency_engine(args):
     import d4_run
 
@@ -202,7 +210,7 @@ def round_(args):
 
 def main():
     steps = {"quantize": quantize, "mix": mix, "build": build, "eval": evaluate, "ort": ort, "latency-engine": latency_engine,
-             "graph": graph, "check": check, "round": round_}
+             "graph": graph, "check": check, "round": round_, "profile": profile}
     p = argparse.ArgumentParser()
     p.add_argument("step", choices=steps)
     p.add_argument("--config", default="")
@@ -210,6 +218,7 @@ def main():
     p.add_argument("--size", type=int, choices=[640, 1920], default=640)
     p.add_argument("--index", type=int, choices=[1, 2, 3], default=1)
     p.add_argument("--engine")
+    p.add_argument("--engines", nargs="*", default=[])
     p.add_argument("--build", type=int, default=0)
     p.add_argument("--round", default="")
     p.add_argument("--note", default="")
@@ -218,8 +227,8 @@ def main():
     p.add_argument("--repeats", type=int, default=3)
     p.add_argument("--capture-mode", choices=["global", "thread_local", "relaxed"], default="global")
     args = p.parse_args()
-    if args.step in ("build", "ort") and args.config not in CONFIGS:
-        p.error(f"--config is one of {CONFIGS}")
+    if args.step in ("build", "ort") and args.config not in CONFIGS + EXTRA:
+        p.error(f"--config is one of {CONFIGS + EXTRA}")
     steps[args.step](args)
 
 

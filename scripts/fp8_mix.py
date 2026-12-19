@@ -23,6 +23,8 @@ Kept sets (names of the quantized nodes of each kind):
   fp8-fp16         FP8 base nodes without BB, ATT, COORD
   fp8-int8         FP8: BB and ATT of the FP8 base; INT8: the 150 nodes of D2 final (encoder and decoder, no ATT, no COORD)
   fp8-int8-fp16    FP8: ATT; INT8: the 150 nodes of D2 final
+  fp8-bb           diagnosis: fp8-full without FP8 attention MatMuls (backbone, encoder, decoder FP8, ATT and COORD FP16)
+  fp8-attn         diagnosis: fp8-fp16 with FP8 attention MatMuls (encoder, decoder, ATT FP8, backbone and COORD FP16)
 
 Writes engines/FP8_onnx/dfine-m_<name>.onnx and results/<experiment>_mix_<name>.json.
 """
@@ -42,7 +44,7 @@ ATT = r".*self_attn/MatMul_[34]$"
 COORD = [r"/model/decoder/decoder/(Add|Clip)(_\d+)?$", r".*cross_attn/(Add|Mul_\d+)$"]
 BB = r"/model/backbone/"
 OUT_DIR = ROOT / "engines" / "FP8_onnx"
-CONFIGS = ("fp8-full", "fp8-full-coord", "fp8-fp16", "fp8-int8", "fp8-int8-fp16")
+CONFIGS = ("fp8-full", "fp8-full-coord", "fp8-fp16", "fp8-int8", "fp8-int8-fp16", "fp8-bb", "fp8-attn")
 
 
 def match(name, patterns):
@@ -64,6 +66,10 @@ def kept_sets(config, fp8_nodes, int8_final):
         return set(fp8), set()
     if config == "fp8-fp16":
         return {n for n in nocoord if not match(n, [BB, ATT])}, set()
+    if config == "fp8-bb":
+        return {n for n in nocoord if not match(n, [ATT])}, set()
+    if config == "fp8-attn":
+        return {n for n in nocoord if not match(n, [BB])}, set()
     if config == "fp8-int8":
         return {n for n in nocoord if match(n, [BB, ATT])}, set(int8_final)
     if config == "fp8-int8-fp16":
