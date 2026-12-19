@@ -3135,37 +3135,43 @@
   {
    "id": "7_f1920.trt_fp32",
    "group": "7_f1920",
-   "value": "not available yet",
+   "value": 0.5145824860252429,
    "unit": "mAP50-95",
    "what": "D-FINE-M at 1920x1088, COCO val2017 enlarged to that size, adapted weights, TensorRT FP32",
    "input": "1920x1088",
    "source": {
-    "report": "F1920c",
-    "run_ids": []
+    "report": "reports/F1920c_2026-12-19.md",
+    "run_ids": [
+     "F1920c_dfine-m_fp32_tf32-off-1920x1088-f1920-b1_trt-eval_20261219-020439"
+    ]
    }
   },
   {
    "id": "7_f1920.trt_fp16",
    "group": "7_f1920",
-   "value": "not available yet",
+   "value": 0.5142403001145597,
    "unit": "mAP50-95",
    "what": "D-FINE-M at 1920x1088, COCO val2017 enlarged to that size, adapted weights, TensorRT FP16",
    "input": "1920x1088",
    "source": {
-    "report": "F1920c",
-    "run_ids": []
+    "report": "reports/F1920c_2026-12-19.md",
+    "run_ids": [
+     "F1920c_dfine-m_fp16_tf32-on-1920x1088-f1920-autocast-b1_trt-eval_20261219-020655"
+    ]
    }
   },
   {
    "id": "7_f1920.trt_int8",
    "group": "7_f1920",
-   "value": "not available yet",
+   "value": 0.5041386225298573,
    "unit": "mAP50-95",
    "what": "D-FINE-M at 1920x1088, COCO val2017 enlarged to that size, adapted weights, TensorRT INT8 (D2 final)",
    "input": "1920x1088",
    "source": {
-    "report": "F1920c",
-    "run_ids": []
+    "report": "reports/F1920c_2026-12-19.md",
+    "run_ids": [
+     "F1920c_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-eval_20261219-020906"
+    ]
    }
   }
  ],
