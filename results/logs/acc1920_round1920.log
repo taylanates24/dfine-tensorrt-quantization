@@ -1,0 +1,21 @@
+C:\                 953G  841G      113G  89% /mnt/c
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.870
+FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-full-b1_trt-eval_20261219-220913
+C:\                 953G  841G      113G  89% /mnt/c
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.871
+FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-fp16-b1_trt-eval_20261219-221127
+C:\                 953G  841G      113G  89% /mnt/c
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.872
+FP8_dfine-m_fp16_tf32-on-1920x1088-f1920-autocast-b1_trt-eval_20261219-221345
+C:\                 953G  841G      112G  89% /mnt/c
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.866
+FP8_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-eval_20261219-221600
+C:\                 953G  842G      112G  89% /mnt/c
+Sat Dec 19 22:16:44 +03 2026
+graph 1 4.313 off-lock 0 / 52
+plain 2 5.231 off-lock 0 / 63
+graph 2 4.293 off-lock 0 / 52
+plain 3 5.196 off-lock 0 / 63
+graph 3 4.302 off-lock 0 / 52
+CHAIN-DONE
+Sat Dec 19 23:10:26 +03 2026

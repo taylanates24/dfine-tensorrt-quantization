@@ -1,0 +1,1563 @@
+{
+ "date": "2026-12-19T23:19:30+03:00",
+ "engines": [
+  {
+   "build_run_id": "FP8_dfine-m_fp8_tf32-on-fp8-full-b1_trt-build_20261219-210628",
+   "layers": 465,
+   "summary": {
+    "layers": {
+     "FP8+Half": 232,
+     "sync": 96,
+     "Half": 95,
+     "FP8": 37,
+     "Float+Half": 5
+    },
+    "tf32_kernels": 0
+   },
+   "compute_layers_by_kernel_class": {
+    "Half": 38,
+    "FP8": 146
+   },
+   "fused_mha_layers_by_class": {
+    "FP8": 5
+   },
+   "fused_mha_layers": [
+    {
+     "name": "_gemm_mha_v2_myl6_132",
+     "inputs": [
+      "FP8",
+      "FP8",
+      "FP8"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/encoder/encoder.0/layers.0/self_attn/MatMul_4",
+      "/model/encoder/encoder.0/layers.0/self_attn/Softmax",
+      "/model/encoder/encoder.0/layers.0/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl6_268",
+     "inputs": [
+      "FP8",
+      "FP8",
+      "FP8"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.0/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.0/self_attn/Softmax",
+      "/model/decoder/decoder/layers.0/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl6_321",
+     "inputs": [
+      "FP8",
+      "FP8",
+      "FP8"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.1/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.1/self_attn/Softmax",
+      "/model/decoder/decoder/layers.1/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl6_367",
+     "inputs": [
+      "FP8",
+      "FP8",
+      "FP8"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.2/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.2/self_attn/Softmax",
+      "/model/decoder/decoder/layers.2/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl6_413",
+     "inputs": [
+      "FP8",
+      "FP8",
+      "FP8"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.3/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.3/self_attn/Softmax",
+      "/model/decoder/decoder/layers.3/self_attn/MatMul_3"
+     ]
+    }
+   ],
+   "intended_vs_actual": [
+    {
+     "intended": "FP8",
+     "op": "Conv",
+     "actual": "FP8",
+     "nodes": 93
+    },
+    {
+     "intended": "FP8",
+     "op": "Gemm",
+     "actual": "FP8",
+     "nodes": 5
+    },
+    {
+     "intended": "FP8",
+     "op": "MatMul",
+     "actual": "FP8",
+     "nodes": 67
+    },
+    {
+     "intended": "FP8",
+     "op": "MatMul",
+     "actual": "Half",
+     "nodes": 1
+    },
+    {
+     "intended": "FP8",
+     "op": "pointwise or other op",
+     "actual": "-",
+     "nodes": 21
+    }
+   ],
+   "intended_but_not_that_kernel": [
+    {
+     "node": "/model/decoder/decoder/dec_score_head.3/MatMul",
+     "op": "MatMul",
+     "intended": "FP8",
+     "actual": "Half",
+     "layers": [
+      "__myl_FcMulCastCastMulAdd_myl8_8"
+     ],
+     "tactic": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x32x64_stage5_warpsize2x2x1_tensor16x8x16_by_fusion_tactic"
+    }
+   ],
+   "config": "fp8-full"
+  },
+  {
+   "build_run_id": "FP8_dfine-m_fp8_tf32-on-fp8-full-coord-b1_trt-build_20261219-205956",
+   "layers": 465,
+   "summary": {
+    "layers": {
+     "FP8+Half": 232,
+     "sync": 96,
+     "Half": 95,
+     "FP8": 37,
+     "Float+Half": 5
+    },
+    "tf32_kernels": 0
+   },
+   "compute_layers_by_kernel_class": {
+    "Half": 38,
+    "FP8": 146
+   },
+   "fused_mha_layers_by_class": {
+    "FP8": 5
+   },
+   "fused_mha_layers": [
+    {
+     "name": "_gemm_mha_v2_myl6_132",
+     "inputs": [
+      "FP8",
+      "FP8",
+      "FP8"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/encoder/encoder.0/layers.0/self_attn/MatMul_4",
+      "/model/encoder/encoder.0/layers.0/self_attn/Softmax",
+      "/model/encoder/encoder.0/layers.0/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl6_268",
+     "inputs": [
+      "FP8",
+      "FP8",
+      "FP8"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.0/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.0/self_attn/Softmax",
+      "/model/decoder/decoder/layers.0/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl6_321",
+     "inputs": [
+      "FP8",
+      "FP8",
+      "FP8"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.1/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.1/self_attn/Softmax",
+      "/model/decoder/decoder/layers.1/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl6_367",
+     "inputs": [
+      "FP8",
+      "FP8",
+      "FP8"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.2/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.2/self_attn/Softmax",
+      "/model/decoder/decoder/layers.2/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl6_413",
+     "inputs": [
+      "FP8",
+      "FP8",
+      "FP8"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.3/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.3/self_attn/Softmax",
+      "/model/decoder/decoder/layers.3/self_attn/MatMul_3"
+     ]
+    }
+   ],
+   "intended_vs_actual": [
+    {
+     "intended": "FP8",
+     "op": "Conv",
+     "actual": "FP8",
+     "nodes": 93
+    },
+    {
+     "intended": "FP8",
+     "op": "Gemm",
+     "actual": "FP8",
+     "nodes": 5
+    },
+    {
+     "intended": "FP8",
+     "op": "MatMul",
+     "actual": "FP8",
+     "nodes": 67
+    },
+    {
+     "intended": "FP8",
+     "op": "MatMul",
+     "actual": "Half",
+     "nodes": 1
+    },
+    {
+     "intended": "FP8",
+     "op": "pointwise or other op",
+     "actual": "-",
+     "nodes": 49
+    }
+   ],
+   "intended_but_not_that_kernel": [
+    {
+     "node": "/model/decoder/decoder/dec_score_head.3/MatMul",
+     "op": "MatMul",
+     "intended": "FP8",
+     "actual": "Half",
+     "layers": [
+      "__myl_FcMulCastCastMulAdd_myl8_8"
+     ],
+     "tactic": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x32x64_stage5_warpsize2x2x1_tensor16x8x16_by_fusion_tactic"
+    }
+   ],
+   "config": "fp8-full-coord"
+  },
+  {
+   "build_run_id": "FP8_dfine-m_fp8_tf32-on-fp8-fp16-b1_trt-build_20261219-210151",
+   "layers": 457,
+   "summary": {
+    "layers": {
+     "Half": 173,
+     "FP8+Half": 171,
+     "sync": 84,
+     "FP8": 22,
+     "Float+Half": 5,
+     "noop": 2
+    },
+    "tf32_kernels": 0
+   },
+   "compute_layers_by_kernel_class": {
+    "Half": 76,
+    "FP8": 108
+   },
+   "fused_mha_layers_by_class": {
+    "FP8": 5
+   },
+   "fused_mha_layers": [
+    {
+     "name": "_gemm_mha_v2_myl8_126",
+     "inputs": [
+      "Half",
+      "Half",
+      "Half"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/encoder/encoder.0/layers.0/self_attn/MatMul_4",
+      "/model/encoder/encoder.0/layers.0/self_attn/Softmax",
+      "/model/encoder/encoder.0/layers.0/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl8_263",
+     "inputs": [
+      "Half",
+      "Half",
+      "Half"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.0/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.0/self_attn/Softmax",
+      "/model/decoder/decoder/layers.0/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl8_315",
+     "inputs": [
+      "Half",
+      "Half",
+      "Half"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.1/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.1/self_attn/Softmax",
+      "/model/decoder/decoder/layers.1/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl8_360",
+     "inputs": [
+      "Half",
+      "Half",
+      "Half"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.2/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.2/self_attn/Softmax",
+      "/model/decoder/decoder/layers.2/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl8_405",
+     "inputs": [
+      "Half",
+      "Half",
+      "Half"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.3/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.3/self_attn/Softmax",
+      "/model/decoder/decoder/layers.3/self_attn/MatMul_3"
+     ]
+    }
+   ],
+   "intended_vs_actual": [
+    {
+     "intended": "FP8",
+     "op": "Conv",
+     "actual": "FP8",
+     "nodes": 55
+    },
+    {
+     "intended": "FP8",
+     "op": "Gemm",
+     "actual": "FP8",
+     "nodes": 5
+    },
+    {
+     "intended": "FP8",
+     "op": "MatMul",
+     "actual": "FP8",
+     "nodes": 57
+    },
+    {
+     "intended": "FP8",
+     "op": "MatMul",
+     "actual": "Half",
+     "nodes": 1
+    },
+    {
+     "intended": "FP8",
+     "op": "pointwise or other op",
+     "actual": "-",
+     "nodes": 19
+    }
+   ],
+   "intended_but_not_that_kernel": [
+    {
+     "node": "/model/decoder/decoder/dec_score_head.3/MatMul",
+     "op": "MatMul",
+     "intended": "FP8",
+     "actual": "Half",
+     "layers": [
+      "__myl_FcMulCastCastMulAdd_myl10_8"
+     ],
+     "tactic": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize32x32x64_stage6_warpsize2x2x1_tensor16x8x16_by_fusion_tactic"
+    }
+   ],
+   "config": "fp8-fp16"
+  },
+  {
+   "build_run_id": "FP8_dfine-m_fp8_tf32-on-fp8-bb-b1_trt-build_20261219-231308",
+   "layers": 446,
+   "summary": {
+    "layers": {
+     "FP8+Half": 248,
+     "Half": 87,
+     "sync": 84,
+     "FP8": 22,
+     "Float+Half": 4,
+     "FP8+Float+Half": 1
+    },
+    "tf32_kernels": 0
+   },
+   "compute_layers_by_kernel_class": {
+    "Half": 37,
+    "FP8": 147
+   },
+   "fused_mha_layers_by_class": {
+    "FP8": 5
+   },
+   "fused_mha_layers": [
+    {
+     "name": "_gemm_mha_v2_myl6_117",
+     "inputs": [
+      "Half",
+      "Half",
+      "Half"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/encoder/encoder.0/layers.0/self_attn/MatMul_4",
+      "/model/encoder/encoder.0/layers.0/self_attn/Softmax",
+      "/model/encoder/encoder.0/layers.0/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl6_254",
+     "inputs": [
+      "Half",
+      "Half",
+      "Half"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.0/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.0/self_attn/Softmax",
+      "/model/decoder/decoder/layers.0/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl6_306",
+     "inputs": [
+      "Half",
+      "Half",
+      "Half"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.1/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.1/self_attn/Softmax",
+      "/model/decoder/decoder/layers.1/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl6_351",
+     "inputs": [
+      "Half",
+      "Half",
+      "Half"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.2/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.2/self_attn/Softmax",
+      "/model/decoder/decoder/layers.2/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl6_396",
+     "inputs": [
+      "Half",
+      "Half",
+      "Half"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.3/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.3/self_attn/Softmax",
+      "/model/decoder/decoder/layers.3/self_attn/MatMul_3"
+     ]
+    }
+   ],
+   "intended_vs_actual": [
+    {
+     "intended": "FP8",
+     "op": "Conv",
+     "actual": "FP8",
+     "nodes": 93
+    },
+    {
+     "intended": "FP8",
+     "op": "Gemm",
+     "actual": "FP8",
+     "nodes": 5
+    },
+    {
+     "intended": "FP8",
+     "op": "MatMul",
+     "actual": "FP8",
+     "nodes": 58
+    },
+    {
+     "intended": "FP8",
+     "op": "pointwise or other op",
+     "actual": "-",
+     "nodes": 21
+    }
+   ],
+   "intended_but_not_that_kernel": [],
+   "config": "fp8-bb"
+  },
+  {
+   "build_run_id": "FP8_dfine-m_fp8_tf32-on-fp8-attn-b1_trt-build_20261219-231516",
+   "layers": 466,
+   "summary": {
+    "layers": {
+     "Half": 172,
+     "FP8+Half": 156,
+     "sync": 96,
+     "FP8": 37,
+     "Float+Half": 5
+    },
+    "tf32_kernels": 0
+   },
+   "compute_layers_by_kernel_class": {
+    "Half": 76,
+    "FP8": 108
+   },
+   "fused_mha_layers_by_class": {
+    "FP8": 5
+   },
+   "fused_mha_layers": [
+    {
+     "name": "_gemm_mha_v2_myl6_133",
+     "inputs": [
+      "FP8",
+      "FP8",
+      "FP8"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/encoder/encoder.0/layers.0/self_attn/MatMul_4",
+      "/model/encoder/encoder.0/layers.0/self_attn/Softmax",
+      "/model/encoder/encoder.0/layers.0/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl6_269",
+     "inputs": [
+      "FP8",
+      "FP8",
+      "FP8"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.0/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.0/self_attn/Softmax",
+      "/model/decoder/decoder/layers.0/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl6_322",
+     "inputs": [
+      "FP8",
+      "FP8",
+      "FP8"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.1/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.1/self_attn/Softmax",
+      "/model/decoder/decoder/layers.1/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl6_368",
+     "inputs": [
+      "FP8",
+      "FP8",
+      "FP8"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.2/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.2/self_attn/Softmax",
+      "/model/decoder/decoder/layers.2/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl6_414",
+     "inputs": [
+      "FP8",
+      "FP8",
+      "FP8"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.3/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.3/self_attn/Softmax",
+      "/model/decoder/decoder/layers.3/self_attn/MatMul_3"
+     ]
+    }
+   ],
+   "intended_vs_actual": [
+    {
+     "intended": "FP8",
+     "op": "Conv",
+     "actual": "FP8",
+     "nodes": 55
+    },
+    {
+     "intended": "FP8",
+     "op": "Gemm",
+     "actual": "FP8",
+     "nodes": 5
+    },
+    {
+     "intended": "FP8",
+     "op": "MatMul",
+     "actual": "FP8",
+     "nodes": 67
+    },
+    {
+     "intended": "FP8",
+     "op": "MatMul",
+     "actual": "Half",
+     "nodes": 1
+    },
+    {
+     "intended": "FP8",
+     "op": "pointwise or other op",
+     "actual": "-",
+     "nodes": 19
+    }
+   ],
+   "intended_but_not_that_kernel": [
+    {
+     "node": "/model/decoder/decoder/dec_score_head.3/MatMul",
+     "op": "MatMul",
+     "intended": "FP8",
+     "actual": "Half",
+     "layers": [
+      "__myl_FcMulCastCastMulAdd_myl8_8"
+     ],
+     "tactic": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize32x32x64_stage6_warpsize2x2x1_tensor16x8x16_by_fusion_tactic"
+    }
+   ],
+   "config": "fp8-attn"
+  },
+  {
+   "build_run_id": "FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-full-b1_trt-build_20261219-220038",
+   "layers": 360,
+   "summary": {
+    "layers": {
+     "FP8+Half": 232,
+     "Half": 82,
+     "FP8": 39,
+     "Float+Half": 7
+    },
+    "tf32_kernels": 0
+   },
+   "compute_layers_by_kernel_class": {
+    "Half": 38,
+    "FP8": 146
+   },
+   "fused_mha_layers_by_class": {
+    "FP8": 5
+   },
+   "fused_mha_layers": [
+    {
+     "name": "_gemm_mha_v2_myl7_111",
+     "inputs": [
+      "FP8",
+      "FP8",
+      "FP8"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/encoder/encoder.0/layers.0/self_attn/MatMul_4",
+      "/model/encoder/encoder.0/layers.0/self_attn/Softmax",
+      "/model/encoder/encoder.0/layers.0/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl7_230",
+     "inputs": [
+      "FP8",
+      "FP8",
+      "FP8"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.0/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.0/self_attn/Softmax",
+      "/model/decoder/decoder/layers.0/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl7_262",
+     "inputs": [
+      "FP8",
+      "FP8",
+      "FP8"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.1/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.1/self_attn/Softmax",
+      "/model/decoder/decoder/layers.1/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl7_291",
+     "inputs": [
+      "FP8",
+      "FP8",
+      "FP8"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.2/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.2/self_attn/Softmax",
+      "/model/decoder/decoder/layers.2/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl7_320",
+     "inputs": [
+      "FP8",
+      "FP8",
+      "FP8"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.3/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.3/self_attn/Softmax",
+      "/model/decoder/decoder/layers.3/self_attn/MatMul_3"
+     ]
+    }
+   ],
+   "intended_vs_actual": [
+    {
+     "intended": "FP8",
+     "op": "Conv",
+     "actual": "FP8",
+     "nodes": 93
+    },
+    {
+     "intended": "FP8",
+     "op": "Gemm",
+     "actual": "FP8",
+     "nodes": 5
+    },
+    {
+     "intended": "FP8",
+     "op": "MatMul",
+     "actual": "FP8",
+     "nodes": 67
+    },
+    {
+     "intended": "FP8",
+     "op": "MatMul",
+     "actual": "Half",
+     "nodes": 1
+    },
+    {
+     "intended": "FP8",
+     "op": "pointwise or other op",
+     "actual": "-",
+     "nodes": 21
+    }
+   ],
+   "intended_but_not_that_kernel": [
+    {
+     "node": "/model/decoder/decoder/dec_score_head.3/MatMul",
+     "op": "MatMul",
+     "intended": "FP8",
+     "actual": "Half",
+     "layers": [
+      "__myl_FcMulCastCastMulAdd_myl9_8"
+     ],
+     "tactic": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize32x32x64_stage6_warpsize2x2x1_tensor16x8x16_by_fusion_tactic"
+    }
+   ],
+   "config": "f1920-1920x1088-fp8-full"
+  },
+  {
+   "build_run_id": "FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-full-coord-b1_trt-build_20261219-220241",
+   "layers": 360,
+   "summary": {
+    "layers": {
+     "FP8+Half": 233,
+     "Half": 81,
+     "FP8": 39,
+     "Float+Half": 6,
+     "FP8+Float+Half": 1
+    },
+    "tf32_kernels": 0
+   },
+   "compute_layers_by_kernel_class": {
+    "Half": 37,
+    "FP8": 147
+   },
+   "fused_mha_layers_by_class": {
+    "FP8": 5
+   },
+   "fused_mha_layers": [
+    {
+     "name": "_gemm_mha_v2_myl7_111",
+     "inputs": [
+      "FP8",
+      "FP8",
+      "FP8"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/encoder/encoder.0/layers.0/self_attn/MatMul_4",
+      "/model/encoder/encoder.0/layers.0/self_attn/Softmax",
+      "/model/encoder/encoder.0/layers.0/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl7_230",
+     "inputs": [
+      "FP8",
+      "FP8",
+      "FP8"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.0/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.0/self_attn/Softmax",
+      "/model/decoder/decoder/layers.0/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl7_262",
+     "inputs": [
+      "FP8",
+      "FP8",
+      "FP8"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.1/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.1/self_attn/Softmax",
+      "/model/decoder/decoder/layers.1/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl7_291",
+     "inputs": [
+      "FP8",
+      "FP8",
+      "FP8"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.2/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.2/self_attn/Softmax",
+      "/model/decoder/decoder/layers.2/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl7_320",
+     "inputs": [
+      "FP8",
+      "FP8",
+      "FP8"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.3/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.3/self_attn/Softmax",
+      "/model/decoder/decoder/layers.3/self_attn/MatMul_3"
+     ]
+    }
+   ],
+   "intended_vs_actual": [
+    {
+     "intended": "FP8",
+     "op": "Conv",
+     "actual": "FP8",
+     "nodes": 93
+    },
+    {
+     "intended": "FP8",
+     "op": "Gemm",
+     "actual": "FP8",
+     "nodes": 5
+    },
+    {
+     "intended": "FP8",
+     "op": "MatMul",
+     "actual": "FP8",
+     "nodes": 68
+    },
+    {
+     "intended": "FP8",
+     "op": "pointwise or other op",
+     "actual": "-",
+     "nodes": 49
+    }
+   ],
+   "intended_but_not_that_kernel": [],
+   "config": "f1920-1920x1088-fp8-full-coord"
+  },
+  {
+   "build_run_id": "FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-fp16-b1_trt-build_20261219-220440",
+   "layers": 362,
+   "summary": {
+    "layers": {
+     "FP8+Half": 171,
+     "Half": 160,
+     "FP8": 24,
+     "Float+Half": 7
+    },
+    "tf32_kernels": 0
+   },
+   "compute_layers_by_kernel_class": {
+    "Half": 76,
+    "FP8": 108
+   },
+   "fused_mha_layers_by_class": {
+    "FP8": 5
+   },
+   "fused_mha_layers": [
+    {
+     "name": "_gemm_mha_v2_myl7_109",
+     "inputs": [
+      "Half",
+      "Half",
+      "Half"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/encoder/encoder.0/layers.0/self_attn/MatMul_4",
+      "/model/encoder/encoder.0/layers.0/self_attn/Softmax",
+      "/model/encoder/encoder.0/layers.0/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl7_229",
+     "inputs": [
+      "Half",
+      "Half",
+      "Half"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.0/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.0/self_attn/Softmax",
+      "/model/decoder/decoder/layers.0/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl7_262",
+     "inputs": [
+      "Half",
+      "Half",
+      "Half"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.1/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.1/self_attn/Softmax",
+      "/model/decoder/decoder/layers.1/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl7_292",
+     "inputs": [
+      "Half",
+      "Half",
+      "Half"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.2/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.2/self_attn/Softmax",
+      "/model/decoder/decoder/layers.2/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl7_322",
+     "inputs": [
+      "Half",
+      "Half",
+      "Half"
+     ],
+     "outputs": [
+      "FP8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.3/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.3/self_attn/Softmax",
+      "/model/decoder/decoder/layers.3/self_attn/MatMul_3"
+     ]
+    }
+   ],
+   "intended_vs_actual": [
+    {
+     "intended": "FP8",
+     "op": "Conv",
+     "actual": "FP8",
+     "nodes": 55
+    },
+    {
+     "intended": "FP8",
+     "op": "Gemm",
+     "actual": "FP8",
+     "nodes": 5
+    },
+    {
+     "intended": "FP8",
+     "op": "MatMul",
+     "actual": "FP8",
+     "nodes": 57
+    },
+    {
+     "intended": "FP8",
+     "op": "MatMul",
+     "actual": "Half",
+     "nodes": 1
+    },
+    {
+     "intended": "FP8",
+     "op": "pointwise or other op",
+     "actual": "-",
+     "nodes": 19
+    }
+   ],
+   "intended_but_not_that_kernel": [
+    {
+     "node": "/model/decoder/decoder/dec_score_head.3/MatMul",
+     "op": "MatMul",
+     "intended": "FP8",
+     "actual": "Half",
+     "layers": [
+      "__myl_FcMulCastCastMulAdd_myl9_8"
+     ],
+     "tactic": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize32x32x64_stage6_warpsize2x2x1_tensor16x8x16_by_fusion_tactic"
+    }
+   ],
+   "config": "f1920-1920x1088-fp8-fp16"
+  },
+  {
+   "build_run_id": "D1_dfine-m_fp16_tf32-on-autocast_trt-build_20261216-084515",
+   "layers": 427,
+   "summary": {
+    "layers": {
+     "Half": 310,
+     "sync": 51,
+     "noop": 45,
+     "Float+Half": 19,
+     "Float": 2
+    },
+    "tf32_kernels": 1
+   },
+   "compute_layers_by_kernel_class": {
+    "Half": 180,
+    "Float": 1
+   },
+   "fused_mha_layers_by_class": {
+    "Half": 4
+   },
+   "fused_mha_layers": [
+    {
+     "name": "_gemm_mha_v2_myl232_22",
+     "inputs": [
+      "Half",
+      "Half",
+      "Half"
+     ],
+     "outputs": [
+      "Half"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.0/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.0/self_attn/Softmax",
+      "/model/decoder/decoder/layers.0/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl232_62",
+     "inputs": [
+      "Half",
+      "Half",
+      "Half"
+     ],
+     "outputs": [
+      "Half"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.1/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.1/self_attn/Softmax",
+      "/model/decoder/decoder/layers.1/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl232_100",
+     "inputs": [
+      "Half",
+      "Half",
+      "Half"
+     ],
+     "outputs": [
+      "Half"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.2/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.2/self_attn/Softmax",
+      "/model/decoder/decoder/layers.2/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl232_138",
+     "inputs": [
+      "Half",
+      "Half",
+      "Half"
+     ],
+     "outputs": [
+      "Half"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.3/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.3/self_attn/Softmax",
+      "/model/decoder/decoder/layers.3/self_attn/MatMul_3"
+     ]
+    }
+   ],
+   "intended_vs_actual": [],
+   "intended_but_not_that_kernel": [],
+   "config": "fp16"
+  },
+  {
+   "build_run_id": "D2_kademeli_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-build_20261216-223540",
+   "layers": 417,
+   "summary": {
+    "layers": {
+     "Half": 147,
+     "Int8": 102,
+     "Half+Int8": 67,
+     "sync": 49,
+     "noop": 25,
+     "Float+Int8": 12,
+     "Float+Half+Int8": 8,
+     "Float+Half": 7
+    },
+    "tf32_kernels": 0
+   },
+   "compute_layers_by_kernel_class": {
+    "Half": 71,
+    "INT8": 121
+   },
+   "fused_mha_layers_by_class": {
+    "INT8": 5
+   },
+   "fused_mha_layers": [
+    {
+     "name": "_gemm_mha_v2_myl129_5",
+     "inputs": [
+      "Half",
+      "Half",
+      "Half"
+     ],
+     "outputs": [
+      "Int8"
+     ],
+     "onnx_nodes": [
+      "/model/encoder/encoder.0/layers.0/self_attn/Reshape_3_output_0_QuantizeLinear",
+      "/model/encoder/encoder.0/layers.0/self_attn/MatMul_4",
+      "/model/encoder/encoder.0/layers.0/self_attn/Softmax",
+      "/model/encoder/encoder.0/layers.0/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl214_28",
+     "inputs": [
+      "Half",
+      "Half",
+      "Half"
+     ],
+     "outputs": [
+      "Int8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.0/self_attn/Reshape_3_output_0_QuantizeLinear",
+      "/model/decoder/decoder/layers.0/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.0/self_attn/Softmax",
+      "/model/decoder/decoder/layers.0/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl214_70",
+     "inputs": [
+      "Half",
+      "Half",
+      "Half"
+     ],
+     "outputs": [
+      "Int8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.1/self_attn/Reshape_3_output_0_QuantizeLinear",
+      "/model/decoder/decoder/layers.1/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.1/self_attn/Softmax",
+      "/model/decoder/decoder/layers.1/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl214_111",
+     "inputs": [
+      "Half",
+      "Half",
+      "Half"
+     ],
+     "outputs": [
+      "Int8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.2/self_attn/Reshape_3_output_0_QuantizeLinear",
+      "/model/decoder/decoder/layers.2/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.2/self_attn/Softmax",
+      "/model/decoder/decoder/layers.2/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl214_152",
+     "inputs": [
+      "Half",
+      "Half",
+      "Half"
+     ],
+     "outputs": [
+      "Int8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.3/self_attn/Reshape_3_output_0_QuantizeLinear",
+      "/model/decoder/decoder/layers.3/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.3/self_attn/Softmax",
+      "/model/decoder/decoder/layers.3/self_attn/MatMul_3"
+     ]
+    }
+   ],
+   "intended_vs_actual": [],
+   "intended_but_not_that_kernel": [],
+   "config": "int8-d2final"
+  },
+  {
+   "build_run_id": "F1920c_dfine-m_fp16_tf32-on-1920x1088-f1920-autocast-b1_trt-build_20261219-015118",
+   "layers": 406,
+   "summary": {
+    "layers": {
+     "Half": 301,
+     "sync": 53,
+     "noop": 33,
+     "Float+Half": 17,
+     "Float": 2
+    },
+    "tf32_kernels": 1
+   },
+   "compute_layers_by_kernel_class": {
+    "Half": 178,
+    "Float": 1
+   },
+   "fused_mha_layers_by_class": {
+    "Half": 4
+   },
+   "fused_mha_layers": [
+    {
+     "name": "_gemm_mha_v2_myl204_28",
+     "inputs": [
+      "Half",
+      "Half",
+      "Half"
+     ],
+     "outputs": [
+      "Half"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.0/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.0/self_attn/Softmax",
+      "/model/decoder/decoder/layers.0/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl204_69",
+     "inputs": [
+      "Half",
+      "Half",
+      "Half"
+     ],
+     "outputs": [
+      "Half"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.1/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.1/self_attn/Softmax",
+      "/model/decoder/decoder/layers.1/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl204_107",
+     "inputs": [
+      "Half",
+      "Half",
+      "Half"
+     ],
+     "outputs": [
+      "Half"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.2/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.2/self_attn/Softmax",
+      "/model/decoder/decoder/layers.2/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl204_145",
+     "inputs": [
+      "Half",
+      "Half",
+      "Half"
+     ],
+     "outputs": [
+      "Half"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.3/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.3/self_attn/Softmax",
+      "/model/decoder/decoder/layers.3/self_attn/MatMul_3"
+     ]
+    }
+   ],
+   "intended_vs_actual": [],
+   "intended_but_not_that_kernel": [],
+   "config": "fp16-1920"
+  },
+  {
+   "build_run_id": "F1920c_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-build_20261219-015757",
+   "layers": 408,
+   "summary": {
+    "layers": {
+     "Half": 141,
+     "Int8": 104,
+     "Half+Int8": 66,
+     "sync": 49,
+     "noop": 21,
+     "Float+Int8": 12,
+     "Float+Half+Int8": 8,
+     "Float+Half": 7
+    },
+    "tf32_kernels": 0
+   },
+   "compute_layers_by_kernel_class": {
+    "Half": 69,
+    "INT8": 121
+   },
+   "fused_mha_layers_by_class": {
+    "INT8": 5
+   },
+   "fused_mha_layers": [
+    {
+     "name": "_gemm_mha_v2_myl117_6",
+     "inputs": [
+      "Half",
+      "Half",
+      "Half"
+     ],
+     "outputs": [
+      "Int8"
+     ],
+     "onnx_nodes": [
+      "/model/encoder/encoder.0/layers.0/self_attn/Reshape_3_output_0_QuantizeLinear",
+      "/model/encoder/encoder.0/layers.0/self_attn/MatMul_4",
+      "/model/encoder/encoder.0/layers.0/self_attn/Softmax",
+      "/model/encoder/encoder.0/layers.0/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl202_30",
+     "inputs": [
+      "Half",
+      "Half",
+      "Half"
+     ],
+     "outputs": [
+      "Int8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.0/self_attn/Reshape_3_output_0_QuantizeLinear",
+      "/model/decoder/decoder/layers.0/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.0/self_attn/Softmax",
+      "/model/decoder/decoder/layers.0/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl202_72",
+     "inputs": [
+      "Half",
+      "Half",
+      "Half"
+     ],
+     "outputs": [
+      "Int8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.1/self_attn/Reshape_3_output_0_QuantizeLinear",
+      "/model/decoder/decoder/layers.1/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.1/self_attn/Softmax",
+      "/model/decoder/decoder/layers.1/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl202_113",
+     "inputs": [
+      "Half",
+      "Half",
+      "Half"
+     ],
+     "outputs": [
+      "Int8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.2/self_attn/Reshape_3_output_0_QuantizeLinear",
+      "/model/decoder/decoder/layers.2/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.2/self_attn/Softmax",
+      "/model/decoder/decoder/layers.2/self_attn/MatMul_3"
+     ]
+    },
+    {
+     "name": "_gemm_mha_v2_myl202_154",
+     "inputs": [
+      "Half",
+      "Half",
+      "Half"
+     ],
+     "outputs": [
+      "Int8"
+     ],
+     "onnx_nodes": [
+      "/model/decoder/decoder/layers.3/self_attn/Reshape_3_output_0_QuantizeLinear",
+      "/model/decoder/decoder/layers.3/self_attn/MatMul_4",
+      "/model/decoder/decoder/layers.3/self_attn/Softmax",
+      "/model/decoder/decoder/layers.3/self_attn/MatMul_3"
+     ]
+    }
+   ],
+   "intended_vs_actual": [],
+   "intended_but_not_that_kernel": [],
+   "config": "int8-d2final-1920"
+  }
+ ]
+}

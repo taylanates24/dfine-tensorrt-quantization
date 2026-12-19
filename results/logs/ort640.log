@@ -1,0 +1,18 @@
+C:\                 953G  840G      114G  89% /mnt/c
+Sat Dec 19 21:18:39 +03 2026
+ "label": "onnxruntime fp8-full",
+ "map50_95": 0.5128711949925006,
+C:\                 953G  840G      114G  89% /mnt/c
+Sat Dec 19 21:22:23 +03 2026
+ "label": "onnxruntime fp8-full-coord",
+ "map50_95": 0.377149986461373,
+C:\                 953G  840G      114G  89% /mnt/c
+Sat Dec 19 21:26:12 +03 2026
+ "label": "onnxruntime fp8-int8",
+ "map50_95": 0.5119895557251654,
+C:\                 953G  840G      114G  89% /mnt/c
+Sat Dec 19 21:29:56 +03 2026
+ "label": "onnxruntime fp8-int8-fp16",
+ "map50_95": 0.5197234536938653,
+ORT-DONE
+Sat Dec 19 21:33:28 +03 2026

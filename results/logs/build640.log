@@ -1,0 +1,61 @@
+C:\                 953G  839G      115G  88% /mnt/c
+clock during the build: locked {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+/home/taylan/projects/dfine-tq-worktrees/fp8/results/layers/FP8_dfine-m_fp8_tf32-on-fp8-full-b1_trt-build_20261219-205802.json {"layers": {"FP8+Half": 232, "sync": 96, "Half": 95, "FP8": 37, "Float+Half": 5, "noop": 2}, "tf32_kernels": 0}
+/home/taylan/projects/dfine-tq-worktrees/fp8/engines/FP8_dfine-m_fp8_tf32-on-fp8-full-b1_trt-build_20261219-205802.engine 61.2 MiB, 28.4 s
+C:\                 953G  839G      115G  88% /mnt/c
+clock during the build: locked {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+/home/taylan/projects/dfine-tq-worktrees/fp8/results/layers/FP8_dfine-m_fp8_tf32-on-fp8-full-b2_trt-build_20261219-205840.json {"layers": {"FP8+Half": 232, "sync": 96, "Half": 95, "FP8": 37, "Float+Half": 5}, "tf32_kernels": 0}
+/home/taylan/projects/dfine-tq-worktrees/fp8/engines/FP8_dfine-m_fp8_tf32-on-fp8-full-b2_trt-build_20261219-205840.engine 61.1 MiB, 28.3 s
+C:\                 953G  839G      115G  88% /mnt/c
+clock during the build: locked {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+/home/taylan/projects/dfine-tq-worktrees/fp8/results/layers/FP8_dfine-m_fp8_tf32-on-fp8-full-b3_trt-build_20261219-205917.json {"layers": {"FP8+Half": 232, "sync": 96, "Half": 84, "FP8": 37, "Float+Half": 5, "noop": 2}, "tf32_kernels": 0}
+/home/taylan/projects/dfine-tq-worktrees/fp8/engines/FP8_dfine-m_fp8_tf32-on-fp8-full-b3_trt-build_20261219-205917.engine 61.0 MiB, 28.3 s
+C:\                 953G  839G      115G  88% /mnt/c
+clock during the build: locked {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+/home/taylan/projects/dfine-tq-worktrees/fp8/results/layers/FP8_dfine-m_fp8_tf32-on-fp8-full-coord-b1_trt-build_20261219-205956.json {"layers": {"FP8+Half": 232, "sync": 96, "Half": 95, "FP8": 37, "Float+Half": 5}, "tf32_kernels": 0}
+/home/taylan/projects/dfine-tq-worktrees/fp8/engines/FP8_dfine-m_fp8_tf32-on-fp8-full-coord-b1_trt-build_20261219-205956.engine 61.1 MiB, 28.9 s
+C:\                 953G  839G      115G  88% /mnt/c
+clock during the build: locked {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+/home/taylan/projects/dfine-tq-worktrees/fp8/results/layers/FP8_dfine-m_fp8_tf32-on-fp8-full-coord-b2_trt-build_20261219-210033.json {"layers": {"FP8+Half": 232, "sync": 96, "Half": 83, "FP8": 37, "Float+Half": 5}, "tf32_kernels": 0}
+/home/taylan/projects/dfine-tq-worktrees/fp8/engines/FP8_dfine-m_fp8_tf32-on-fp8-full-coord-b2_trt-build_20261219-210033.engine 61.1 MiB, 28.5 s
+C:\                 953G  839G      115G  88% /mnt/c
+clock during the build: locked {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+/home/taylan/projects/dfine-tq-worktrees/fp8/results/layers/FP8_dfine-m_fp8_tf32-on-fp8-full-coord-b3_trt-build_20261219-210114.json {"layers": {"FP8+Half": 233, "sync": 96, "Half": 82, "FP8": 37, "Float+Half": 4, "FP8+Float+Half": 1}, "tf32_kernels": 0}
+/home/taylan/projects/dfine-tq-worktrees/fp8/engines/FP8_dfine-m_fp8_tf32-on-fp8-full-coord-b3_trt-build_20261219-210114.engine 61.1 MiB, 31.7 s
+C:\                 953G  839G      115G  89% /mnt/c
+clock during the build: locked {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+/home/taylan/projects/dfine-tq-worktrees/fp8/results/layers/FP8_dfine-m_fp8_tf32-on-fp8-fp16-b1_trt-build_20261219-210151.json {"layers": {"Half": 173, "FP8+Half": 171, "sync": 84, "FP8": 22, "Float+Half": 5, "noop": 2}, "tf32_kernels": 0}
+/home/taylan/projects/dfine-tq-worktrees/fp8/engines/FP8_dfine-m_fp8_tf32-on-fp8-fp16-b1_trt-build_20261219-210151.engine 66.7 MiB, 27.9 s
+C:\                 953G  839G      115G  89% /mnt/c
+clock during the build: locked {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+/home/taylan/projects/dfine-tq-worktrees/fp8/results/layers/FP8_dfine-m_fp8_tf32-on-fp8-fp16-b2_trt-build_20261219-210228.json {"layers": {"FP8+Half": 171, "Half": 161, "sync": 84, "FP8": 22, "Float+Half": 5}, "tf32_kernels": 0}
+/home/taylan/projects/dfine-tq-worktrees/fp8/engines/FP8_dfine-m_fp8_tf32-on-fp8-fp16-b2_trt-build_20261219-210228.engine 66.4 MiB, 27.1 s
+C:\                 953G  839G      115G  89% /mnt/c
+clock during the build: locked {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+/home/taylan/projects/dfine-tq-worktrees/fp8/results/layers/FP8_dfine-m_fp8_tf32-on-fp8-fp16-b3_trt-build_20261219-210304.json {"layers": {"Half": 173, "FP8+Half": 171, "sync": 84, "FP8": 22, "Float+Half": 5}, "tf32_kernels": 0}
+/home/taylan/projects/dfine-tq-worktrees/fp8/engines/FP8_dfine-m_fp8_tf32-on-fp8-fp16-b3_trt-build_20261219-210304.engine 66.6 MiB, 27.5 s
+C:\                 953G  839G      115G  89% /mnt/c
+GPU before build: {'util_pct': '0', 'mem_used_mib': '5'}
+clock during the build: locked {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+build failed
+C:\                 953G  839G      115G  89% /mnt/c
+GPU before build: {'util_pct': '0', 'mem_used_mib': '5'}
+clock during the build: locked {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+build failed
+C:\                 953G  839G      115G  89% /mnt/c
+GPU before build: {'util_pct': '0', 'mem_used_mib': '5'}
+clock during the build: locked {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+build failed
+C:\                 953G  839G      115G  89% /mnt/c
+GPU before build: {'util_pct': '0', 'mem_used_mib': '5'}
+clock during the build: locked {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+build failed
+C:\                 953G  839G      115G  89% /mnt/c
+GPU before build: {'util_pct': '0', 'mem_used_mib': '5'}
+clock during the build: locked {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+build failed
+C:\                 953G  839G      115G  89% /mnt/c
+GPU before build: {'util_pct': '0', 'mem_used_mib': '5'}
+clock during the build: locked {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+build failed
+ALL-DONE

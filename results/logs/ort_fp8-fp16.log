@@ -1,0 +1,49 @@
+loading annotations into memory...
+Done (t=0.27s)
+creating index...
+index created!
+0/5000
+1000/5000
+2000/5000
+3000/5000
+4000/5000
+Loading and preparing results...
+DONE (t=1.65s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=29.95s).
+Accumulating evaluation results...
+DONE (t=7.14s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.522
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.697
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.563
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.331
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.564
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.701
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.387
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.655
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.720
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.540
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.766
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.888
+{
+ "date": "2026-12-19T21:18:33+03:00",
+ "repo_commit": "61bfc41d3a9c7ddb0ab67c4176628bb999bb8d53",
+ "label": "onnxruntime fp8-fp16",
+ "onnx": "engines/FP8_onnx/dfine-m_fp8-fp16.onnx",
+ "backend": "ort",
+ "providers": [
+  "CUDAExecutionProvider",
+  "CPUExecutionProvider"
+ ],
+ "exposed": [],
+ "non_finite": {},
+ "images": 5000,
+ "map50_95": 0.5215825656241555,
+ "map50": 0.6967688550192356,
+ "ap_small": 0.33105071920087015,
+ "ap_medium": 0.5642563537283423,
+ "ap_large": 0.7010969134818135
+}
