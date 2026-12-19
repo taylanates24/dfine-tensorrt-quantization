@@ -1,0 +1,50 @@
+{
+ "weights": "checkpoints/F1920/best.pth",
+ "weights_sha256": "dc687a15544f9c3947dd6204b34f57384804baa41bc5b965a02a07f4cfefb50d",
+ "weights_from": "step2",
+ "global_iter": 59142,
+ "eval_spatial_size": [
+  1088,
+  1920
+ ],
+ "loaded_from_checkpoint_size_keys": [
+  "decoder.anchors",
+  "decoder.valid_mask"
+ ],
+ "anchors_max_diff_from_own_calculation": 0.00045680999755859375,
+ "anchors_same_invalid_positions": true,
+ "position_embedding_max_diff_from_own_calculation": 0.0,
+ "date": "2026-12-19T00:40:54+03:00",
+ "repo_commit": "719f8cb0ac6b6a526c2dd4be778939d4eccfcc35-dirty",
+ "batch": 1,
+ "file": "engines/F1920c/dfine-m_1920x1088_f1920_fp32.onnx",
+ "sha256": "31237c043187004816e4cb7fece867d540f11874c93057c82290d07ff6d6b582",
+ "nodes": 2125,
+ "same_node_names_as_d2b": true,
+ "onnx_against_pytorch_cpu": [
+  {
+   "image": "000000323496.jpg",
+   "confident": 21,
+   "max_logit_diff": 1.7404556274414062e-05,
+   "max_box_diff": 1.1920928955078125e-07
+  },
+  {
+   "image": "000000479155.jpg",
+   "confident": 55,
+   "max_logit_diff": 3.4928321838378906e-05,
+   "max_box_diff": 2.384185791015625e-07
+  },
+  {
+   "image": "000000068078.jpg",
+   "confident": 4,
+   "max_logit_diff": 1.621246337890625e-05,
+   "max_box_diff": 1.1920928955078125e-07
+  },
+  {
+   "image": "000000340451.jpg",
+   "confident": 5,
+   "max_logit_diff": 4.291534423828125e-05,
+   "max_box_diff": 8.940696716308594e-08
+  }
+ ]
+}
