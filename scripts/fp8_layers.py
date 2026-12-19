@@ -100,6 +100,10 @@ def analyze(run_id, record):
     return {
         "build_run_id": run_id, "layers": len(layers), "summary": info["summary"],
         "compute_layers_by_kernel_class": dict(compute), "fused_mha_layers_by_class": dict(mha),
+        "fused_mha_layers": [{"name": layer["Name"], "inputs": [t.get("Datatype") for t in layer.get("Inputs", [])],
+                              "outputs": [t.get("Datatype") for t in layer.get("Outputs", [])],
+                              "onnx_nodes": [n for n in node_names(layer) if n.startswith("/model")]}
+                             for layer in layers if "mha" in layer["Name"].lower()],
         "intended_vs_actual": [{"intended": k, "op": o, "actual": a, "nodes": n} for (k, o, a), n in sorted(table.items())],
         "intended_but_not_that_kernel": missed,
     }
