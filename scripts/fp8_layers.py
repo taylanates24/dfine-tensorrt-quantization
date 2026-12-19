@@ -69,10 +69,11 @@ def kernel_class(layer):
 
 
 def analyze(run_id, record):
+    """record: the fp8_mix record of the engine's Q/DQ model, or None for a reference engine (no node mapping)."""
     info = json.loads((LAYERS_DIR / f"{run_id}.json").read_text())
     layers = info["Layers"]
-    model = onnx.load(str(ROOT / record["output"]), load_external_data=False)
-    ops = {n.name: n.op_type for n in model.graph.node}
+    ops = {n.name: n.op_type for n in onnx.load(str(ROOT / record["output"]), load_external_data=False).graph.node} if record else {}
+    record = record or {"fp8_node_names": [], "int8_node_names": []}
     by_node = {}
     for layer in layers:
         for name in node_names(layer):
@@ -111,7 +112,8 @@ def analyze(run_id, record):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--configs", nargs="+", required=True, help="config names as in results/FP8_mix_<name>.json")
+    p.add_argument("--configs", nargs="*", default=[], help="config names as in results/FP8_mix_<name>.json")
+    p.add_argument("--refs", nargs="*", default=[], help="reference engines, name=build_run_id (no node mapping)")
     p.add_argument("--index", type=int, default=1)
     p.add_argument("--out", default="FP8_layer_precision.json")
     args = p.parse_args()
@@ -131,6 +133,11 @@ def main():
             print("   ", row)
         for m in result["intended_but_not_that_kernel"][:6]:
             print("    missed:", m)
+    for ref in args.refs:
+        name, run_id = ref.split("=", 1)
+        result = analyze(run_id, None) | {"config": name}
+        out.append(result)
+        print(name, run_id, result["summary"]["layers"], result["compute_layers_by_kernel_class"], "fused MHA:", result["fused_mha_layers_by_class"])
     (RESULTS_DIR / args.out).write_text(json.dumps({"date": now().isoformat(timespec="seconds"), "engines": out}, indent=1) + "\n")
 
 

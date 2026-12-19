@@ -35,7 +35,6 @@ from common import LAYERS_DIR, RESULTS_DIR, ROOT, now
 EXPERIMENT = "FP8"
 HI = "1920x1088"
 PY = ROOT / ".condaenv" / "bin" / "python"
-F1920C = Path.home() / "projects" / "dfine-tq-worktrees" / "f1920c"  # results of the 1920 references, read only
 CONFIGS = ("fp8-full", "fp8-full-coord", "fp8-fp16", "fp8-int8", "fp8-int8-fp16")
 PRECISION = {"fp8-full": "fp8", "fp8-full-coord": "fp8", "fp8-fp16": "fp8", "fp8-int8": "mixed", "fp8-int8-fp16": "mixed"}
 D2_FINAL = "encoder-decoder-noattn-nocoord-entropy-n500"
@@ -45,10 +44,10 @@ LOCK_MHZ = 2505
 SIZES = {
     640: {"fp32": "engines/dfine-m_fp32.onnx", "source_record": None, "fp8_tag": "max-n500",
           "int8_base": "D2_quantize_entropy-n500.json", "int8_final": f"D2_kademeli_quantize_{D2_FINAL}.json"},
-    1920: {"fp32": "engines/F1920c/dfine-m_1920x1088_f1920_fp32.onnx", "source_record": str(F1920C / "results/F1920c_export.json"),
+    1920: {"fp32": "engines/F1920c/dfine-m_1920x1088_f1920_fp32.onnx", "source_record": "results/F1920c_export.json",
            "fp8_tag": f"f1920-{HI}-max-n500",
-           "int8_base": str(F1920C / "results/F1920c_quantize_f1920-1920x1088-entropy-n500.json"),
-           "int8_final": str(F1920C / f"results/F1920c_quantize_f1920-1920x1088-{D2_FINAL}.json")},
+           "int8_base": "F1920c_quantize_f1920-1920x1088-entropy-n500.json",
+           "int8_final": f"F1920c_quantize_f1920-1920x1088-{D2_FINAL}.json"},
 }
 
 
@@ -64,11 +63,6 @@ def rows(name=f"{EXPERIMENT}.jsonl"):
 def py(*cmd):
     print(now().strftime("%H:%M:%S"), " ".join(map(str, cmd)), flush=True)
     subprocess.run([str(PY), *map(str, cmd)], cwd=ROOT, check=True, env=os.environ | {"PYTHONNOUSERSITE": "1"})
-
-
-def record_path(name):
-    """Quantization record: a path of another worktree as it is, a name in results/."""
-    return Path(name) if Path(name).is_absolute() else RESULTS_DIR / name
 
 
 def quantize(args):
@@ -175,7 +169,7 @@ def reference_builds(kind, size):
 
     if size == 640:
         return d4_run.group("fp16" if kind == "fp16" else "d2final")
-    path = F1920C / "results" / "F1920c.jsonl"
+    path = RESULTS_DIR / "F1920c.jsonl"
     precision, pat = ("fp16", "-autocast") if kind == "fp16" else ("int8", f"-{D2_FINAL}")
     out = {}
     for line in open(path):
