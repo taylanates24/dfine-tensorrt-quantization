@@ -203,6 +203,25 @@ def main_table(r640, r1920):
               f"{cells[640]} | {cells[1920]} | {diff[(640, 'fp16')]} | {diff[(1920, 'fp16')]} | {diff[(640, 'int8-d2final')]} | {diff[(1920, 'int8-d2final')]} | {lay} |")
 
 
+DIAG = [("fp8-fp16", "backbone FP16, encoder+decoder FP8, attention FP16"), ("fp8-attn", "backbone FP16, encoder+decoder FP8, attention FP8"),
+        ("fp8-bb", "backbone FP8, encoder+decoder FP8, attention FP16"), ("fp8-full", "backbone FP8, encoder+decoder FP8, attention FP8")]
+
+
+def diag():
+    ref = trt_map("fp16", 640)["map50_95"]
+    print("| Yapılandırma | Backbone / encoder+decoder / attention | mAP50-95 TensorRT 640 (build 1) | FP16'ya göre (puan) | run_id |\n|---|---|---:|---:|---|")
+    for n, what in DIAG:
+        t = trt_map(n, 640)
+        print(f"| {n} | {what} | {f(t and t['map50_95'], 4)} | {points(t and t['map50_95'], ref)} | `{t['run_id'] if t else '–'}` |")
+
+
+def graphcheck():
+    rows = [r for r in jsonl("FP8_graph_check.jsonl") if r["status"] == "valid"]
+    print("| Engine | Girdi | Bayt bayt aynı girdi | En büyük mutlak fark |\n|---|---:|---:|---|")
+    for r in rows:
+        print(f"| `{r['engine'].removeprefix('engines/')}` | {r['inputs']} | {r['byte_identical_inputs']} | {r['max_abs_diff']} |")
+
+
 def ids():
     print("| Ne | run_id |\n|---|---|")
     for s in (640, 1920):
@@ -217,14 +236,19 @@ def ids():
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("table", choices=["interim", "layers", "speed", "main", "ids"])
+    p.add_argument("table", choices=["interim", "layers", "speed", "main", "ids", "diag", "graphcheck"])
     p.add_argument("--size", type=int, default=640)
     p.add_argument("--round", default="")
     p.add_argument("--round640", default="")
     p.add_argument("--round1920", default="")
     args = p.parse_args()
-    {"interim": interim, "layers": layers, "ids": ids}.get(args.table, lambda: None)() if args.table in ("interim", "layers", "ids") else (
-        speed(args.size, args.round) if args.table == "speed" else main_table(args.round640, args.round1920))
+    simple = {"interim": interim, "layers": layers, "ids": ids, "diag": diag, "graphcheck": graphcheck}
+    if args.table in simple:
+        simple[args.table]()
+    elif args.table == "speed":
+        speed(args.size, args.round)
+    else:
+        main_table(args.round640, args.round1920)
 
 
 if __name__ == "__main__":
