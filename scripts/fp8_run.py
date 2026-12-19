@@ -34,7 +34,7 @@ from common import LAYERS_DIR, RESULTS_DIR, ROOT, now
 
 EXPERIMENT = "FP8"
 HI = "1920x1088"
-PY = ROOT / ".condaenv" / "bin" / "python"
+PY = Path(sys.executable)  # the main environment, which started this process
 CONFIGS = ("fp8-full", "fp8-full-coord", "fp8-fp16", "fp8-int8", "fp8-int8-fp16")
 PRECISION = {"fp8-full": "fp8", "fp8-full-coord": "fp8", "fp8-fp16": "fp8", "fp8-int8": "mixed", "fp8-int8-fp16": "mixed"}
 D2_FINAL = "encoder-decoder-noattn-nocoord-entropy-n500"
