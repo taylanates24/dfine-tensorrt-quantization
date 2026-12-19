@@ -1,4 +1,4 @@
-# FP8 ara durum: 640 doğruluğu (20 Aralık'a kalan geceden, 19 Aralık 2026 21:58)
+# FP8 ara durum: 640 doğruluğu ve hızı (19 Aralık 2026, 21:58)
 
 Kısa ara not. Final rapor `reports/FP8_2026-12-20.md`. Tüm sayılar `scripts/fp8_report.py` ile `results/` dosyalarından üretildi.
 
