@@ -1,0 +1,179 @@
+{
+ "date": "2026-12-18T04:27:44+03:00",
+ "models": [
+  {
+   "config": "int8-entropy",
+   "size": "640",
+   "onnx": "engines/D5/yolo26m_640x640_int8-entropy-n500.onnx",
+   "score_path_q": [
+    {
+     "tensor": "/model.23/ReduceMax_output_0",
+     "scale": 0.0076751708984375,
+     "zero_point": 0,
+     "zero_point_dtype": "int8",
+     "max_value": 0.9747467041015625
+    },
+    {
+     "tensor": "/model.23/GatherElements_output_0",
+     "scale": 0.0076751708984375,
+     "zero_point": 0,
+     "zero_point_dtype": "int8",
+     "max_value": 0.9747467041015625
+    },
+    {
+     "tensor": "/model.23/Flatten_output_0",
+     "scale": 0.0076751708984375,
+     "zero_point": 0,
+     "zero_point_dtype": "int8",
+     "max_value": 0.9747467041015625
+    }
+   ],
+   "score_cap": 0.9747467041015625
+  },
+  {
+   "config": "int8-entropy",
+   "size": "1920",
+   "onnx": "engines/D5/yolo26m_1088x1920_int8-entropy-n500.onnx",
+   "score_path_q": [
+    {
+     "tensor": "/model.23/ReduceMax_output_0",
+     "scale": 0.0026226043701171875,
+     "zero_point": 0,
+     "zero_point_dtype": "int8",
+     "max_value": 0.3330707550048828
+    },
+    {
+     "tensor": "/model.23/GatherElements_output_0",
+     "scale": 0.0026226043701171875,
+     "zero_point": 0,
+     "zero_point_dtype": "int8",
+     "max_value": 0.3330707550048828
+    },
+    {
+     "tensor": "/model.23/Flatten_output_0",
+     "scale": 0.0026226043701171875,
+     "zero_point": 0,
+     "zero_point_dtype": "int8",
+     "max_value": 0.3330707550048828
+    }
+   ],
+   "score_cap": 0.3330707550048828
+  },
+  {
+   "config": "int8-ultralytics",
+   "size": "640",
+   "onnx": "engines/D5/yolo26m_640x640_int8-ultralytics-n500.onnx",
+   "score_path_q": [
+    {
+     "tensor": "/model.23/ReduceMax_output_0",
+     "scale": 0.0076751708984375,
+     "zero_point": 0,
+     "zero_point_dtype": "int8",
+     "max_value": 0.9747467041015625
+    },
+    {
+     "tensor": "/model.23/GatherElements_output_0",
+     "scale": 0.0076751708984375,
+     "zero_point": 0,
+     "zero_point_dtype": "int8",
+     "max_value": 0.9747467041015625
+    },
+    {
+     "tensor": "/model.23/Flatten_output_0",
+     "scale": 0.0076751708984375,
+     "zero_point": 0,
+     "zero_point_dtype": "int8",
+     "max_value": 0.9747467041015625
+    }
+   ],
+   "score_cap": 0.9747467041015625
+  },
+  {
+   "config": "int8-ultralytics",
+   "size": "1920",
+   "onnx": "engines/D5/yolo26m_1088x1920_int8-ultralytics-n500.onnx",
+   "score_path_q": [
+    {
+     "tensor": "/model.23/ReduceMax_output_0",
+     "scale": 0.0026226043701171875,
+     "zero_point": 0,
+     "zero_point_dtype": "int8",
+     "max_value": 0.3330707550048828
+    },
+    {
+     "tensor": "/model.23/GatherElements_output_0",
+     "scale": 0.0026226043701171875,
+     "zero_point": 0,
+     "zero_point_dtype": "int8",
+     "max_value": 0.3330707550048828
+    },
+    {
+     "tensor": "/model.23/Flatten_output_0",
+     "scale": 0.0026226043701171875,
+     "zero_point": 0,
+     "zero_point_dtype": "int8",
+     "max_value": 0.3330707550048828
+    }
+   ],
+   "score_cap": 0.3330707550048828
+  },
+  {
+   "config": "int8-entropy-attnfp16",
+   "size": "640",
+   "onnx": "engines/D5/yolo26m_640x640_int8-entropy-attnfp16-n500.onnx",
+   "score_path_q": [
+    {
+     "tensor": "/model.23/ReduceMax_output_0",
+     "scale": 0.0076751708984375,
+     "zero_point": 0,
+     "zero_point_dtype": "int8",
+     "max_value": 0.9747467041015625
+    },
+    {
+     "tensor": "/model.23/GatherElements_output_0",
+     "scale": 0.0076751708984375,
+     "zero_point": 0,
+     "zero_point_dtype": "int8",
+     "max_value": 0.9747467041015625
+    },
+    {
+     "tensor": "/model.23/Flatten_output_0",
+     "scale": 0.0076751708984375,
+     "zero_point": 0,
+     "zero_point_dtype": "int8",
+     "max_value": 0.9747467041015625
+    }
+   ],
+   "score_cap": 0.9747467041015625
+  },
+  {
+   "config": "int8-ultralytics-attnfp16",
+   "size": "640",
+   "onnx": "engines/D5/yolo26m_640x640_int8-ultralytics-attnfp16-n500.onnx",
+   "score_path_q": [
+    {
+     "tensor": "/model.23/ReduceMax_output_0",
+     "scale": 0.0076751708984375,
+     "zero_point": 0,
+     "zero_point_dtype": "int8",
+     "max_value": 0.9747467041015625
+    },
+    {
+     "tensor": "/model.23/GatherElements_output_0",
+     "scale": 0.0076751708984375,
+     "zero_point": 0,
+     "zero_point_dtype": "int8",
+     "max_value": 0.9747467041015625
+    },
+    {
+     "tensor": "/model.23/Flatten_output_0",
+     "scale": 0.0076751708984375,
+     "zero_point": 0,
+     "zero_point_dtype": "int8",
+     "max_value": 0.9747467041015625
+    }
+   ],
+   "score_cap": 0.9747467041015625
+  }
+ ]
+}

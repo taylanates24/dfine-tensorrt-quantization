@@ -1,0 +1,9 @@
+# TensorRT 10 side environment (.condaenv-trt10): only the D2yan and NV comparisons with TensorRT 10.16.
+#   conda env create -p ./.condaenv-trt10 -f env/environment-trt10.yml
+#   ./.condaenv-trt10/bin/python -m pip install -r env/requirements-trt10.txt -c env/constraints-trt10.txt
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11.9
+  - pip

@@ -1,0 +1,2252 @@
+{
+ "date": "2026-12-18T14:28:33+03:00",
+ "models": [
+  {
+   "model": "heads/yolo26n.onnx",
+   "end_to_end": false,
+   "head_index": 23,
+   "nodes": 368,
+   "patterns": {
+    "original": ".*/model\\.23/((?!.*/conv/).*/Conv(Transpose)?$|dfl/)",
+    "pr27775": ".*/one2one_cv3\\.",
+    "wide": ".*/model\\.23/((?!.*/conv/).*/Conv(Transpose)?$|dfl/|[^/]+$)",
+    "narrow": ".*/model\\.23/(TopK|Flatten)(_\\d+)?$"
+   },
+   "matched": {
+    "original": 6,
+    "pr27775": 0,
+    "wide": 25,
+    "narrow": 0
+   },
+   "wide_extra": [
+    {
+     "node": "/model.23/Add_1",
+     "op": "Add",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Add_2",
+     "op": "Add",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_1",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_2",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_3",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Div_1",
+     "op": "Div",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Mul_2",
+     "op": "Mul",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_1",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_2",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_3",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_4",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_5",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Sigmoid",
+     "op": "Sigmoid",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Slice",
+     "op": "Slice",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Slice_1",
+     "op": "Slice",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Sub",
+     "op": "Sub",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Sub_1",
+     "op": "Sub",
+     "quantized_by_default": false
+    }
+   ],
+   "wide_extra_ops": {
+    "Reshape": 6,
+    "Concat": 4,
+    "Add": 2,
+    "Slice": 2,
+    "Sub": 2,
+    "Div": 1,
+    "Mul": 1,
+    "Sigmoid": 1
+   },
+   "wide_extra_quantizable_ops": [
+    "Add",
+    "Concat",
+    "Mul",
+    "Reshape",
+    "Sigmoid",
+    "Slice"
+   ],
+   "narrow_extra": [],
+   "narrow_extra_ops": {},
+   "narrow_extra_quantizable_ops": [],
+   "qdq_pairs": {
+    "main": 211,
+    "main+narrow": 211,
+    "main+wide": 211
+   },
+   "main+narrow_qdq_removed": {},
+   "main+narrow_qdq_added": [],
+   "main+wide_qdq_removed": {},
+   "main+wide_qdq_added": []
+  },
+  {
+   "model": "heads/yolo26n-seg.onnx",
+   "end_to_end": false,
+   "head_index": 23,
+   "nodes": 416,
+   "patterns": {
+    "original": ".*/model\\.23/((?!.*/conv/).*/Conv(Transpose)?$|dfl/)",
+    "pr27775": ".*/one2one_cv3\\.",
+    "wide": ".*/model\\.23/((?!.*/conv/).*/Conv(Transpose)?$|dfl/|[^/]+$)",
+    "narrow": ".*/model\\.23/(TopK|Flatten)(_\\d+)?$"
+   },
+   "matched": {
+    "original": 10,
+    "pr27775": 0,
+    "wide": 33,
+    "narrow": 0
+   },
+   "wide_extra": [
+    {
+     "node": "/model.23/Add_1",
+     "op": "Add",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Add_2",
+     "op": "Add",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_1",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_2",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_3",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_4",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Div_1",
+     "op": "Div",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Mul_2",
+     "op": "Mul",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_1",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_2",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_3",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_4",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_5",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_6",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_7",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_8",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Sigmoid",
+     "op": "Sigmoid",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Slice",
+     "op": "Slice",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Slice_1",
+     "op": "Slice",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Sub",
+     "op": "Sub",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Sub_1",
+     "op": "Sub",
+     "quantized_by_default": false
+    }
+   ],
+   "wide_extra_ops": {
+    "Reshape": 9,
+    "Concat": 5,
+    "Add": 2,
+    "Slice": 2,
+    "Sub": 2,
+    "Div": 1,
+    "Mul": 1,
+    "Sigmoid": 1
+   },
+   "wide_extra_quantizable_ops": [
+    "Add",
+    "Concat",
+    "Mul",
+    "Reshape",
+    "Sigmoid",
+    "Slice"
+   ],
+   "narrow_extra": [],
+   "narrow_extra_ops": {},
+   "narrow_extra_quantizable_ops": [],
+   "qdq_pairs": {
+    "main": 232,
+    "main+narrow": 232,
+    "main+wide": 232
+   },
+   "main+narrow_qdq_removed": {},
+   "main+narrow_qdq_added": [],
+   "main+wide_qdq_removed": {},
+   "main+wide_qdq_added": []
+  },
+  {
+   "model": "heads/yolo26n-pose.onnx",
+   "end_to_end": false,
+   "head_index": 23,
+   "nodes": 401,
+   "patterns": {
+    "original": ".*/model\\.23/((?!.*/conv/).*/Conv(Transpose)?$|dfl/)",
+    "pr27775": ".*/one2one_cv3\\.",
+    "wide": ".*/model\\.23/((?!.*/conv/).*/Conv(Transpose)?$|dfl/|[^/]+$)",
+    "narrow": ".*/model\\.23/(TopK|Flatten)(_\\d+)?$"
+   },
+   "matched": {
+    "original": 9,
+    "pr27775": 0,
+    "wide": 40,
+    "narrow": 0
+   },
+   "wide_extra": [
+    {
+     "node": "/model.23/Add_1",
+     "op": "Add",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Add_2",
+     "op": "Add",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Add_3",
+     "op": "Add",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_1",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_2",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_3",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_4",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_5",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Div_1",
+     "op": "Div",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Mul_2",
+     "op": "Mul",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Mul_3",
+     "op": "Mul",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_1",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_10",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_2",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_3",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_4",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_5",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_6",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_7",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_8",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_9",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Sigmoid",
+     "op": "Sigmoid",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Sigmoid_1",
+     "op": "Sigmoid",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Slice",
+     "op": "Slice",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Slice_1",
+     "op": "Slice",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Slice_2",
+     "op": "Slice",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Slice_3",
+     "op": "Slice",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Sub",
+     "op": "Sub",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Sub_1",
+     "op": "Sub",
+     "quantized_by_default": false
+    }
+   ],
+   "wide_extra_ops": {
+    "Reshape": 11,
+    "Concat": 6,
+    "Slice": 4,
+    "Add": 3,
+    "Mul": 2,
+    "Sigmoid": 2,
+    "Sub": 2,
+    "Div": 1
+   },
+   "wide_extra_quantizable_ops": [
+    "Add",
+    "Concat",
+    "Mul",
+    "Reshape",
+    "Sigmoid",
+    "Slice"
+   ],
+   "narrow_extra": [],
+   "narrow_extra_ops": {},
+   "narrow_extra_quantizable_ops": [],
+   "qdq_pairs": {
+    "main": 220,
+    "main+narrow": 220,
+    "main+wide": 220
+   },
+   "main+narrow_qdq_removed": {},
+   "main+narrow_qdq_added": [],
+   "main+wide_qdq_removed": {},
+   "main+wide_qdq_added": []
+  },
+  {
+   "model": "heads/yolo26n-obb.onnx",
+   "end_to_end": false,
+   "head_index": 23,
+   "nodes": 401,
+   "patterns": {
+    "original": ".*/model\\.23/((?!.*/conv/).*/Conv(Transpose)?$|dfl/)",
+    "pr27775": ".*/one2one_cv3\\.",
+    "wide": ".*/model\\.23/((?!.*/conv/).*/Conv(Transpose)?$|dfl/|[^/]+$)",
+    "narrow": ".*/model\\.23/(TopK|Flatten)(_\\d+)?$"
+   },
+   "matched": {
+    "original": 9,
+    "pr27775": 0,
+    "wide": 40,
+    "narrow": 0
+   },
+   "wide_extra": [
+    {
+     "node": "/model.23/Add",
+     "op": "Add",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Add_1",
+     "op": "Add",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Add_2",
+     "op": "Add",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_1",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_2",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_3",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_4",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_5",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Cos",
+     "op": "Cos",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Div",
+     "op": "Div",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Mul",
+     "op": "Mul",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Mul_1",
+     "op": "Mul",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Mul_2",
+     "op": "Mul",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Mul_3",
+     "op": "Mul",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Mul_4",
+     "op": "Mul",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_1",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_2",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_3",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_4",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_5",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_6",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_7",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_8",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Sigmoid",
+     "op": "Sigmoid",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Sin",
+     "op": "Sin",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Split",
+     "op": "Split",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Split_1",
+     "op": "Split",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Sub",
+     "op": "Sub",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Sub_1",
+     "op": "Sub",
+     "quantized_by_default": false
+    }
+   ],
+   "wide_extra_ops": {
+    "Reshape": 9,
+    "Concat": 6,
+    "Mul": 5,
+    "Add": 3,
+    "Split": 2,
+    "Sub": 2,
+    "Cos": 1,
+    "Div": 1,
+    "Sigmoid": 1,
+    "Sin": 1
+   },
+   "wide_extra_quantizable_ops": [
+    "Add",
+    "Concat",
+    "Mul",
+    "Reshape",
+    "Sigmoid",
+    "Split"
+   ],
+   "narrow_extra": [],
+   "narrow_extra_ops": {},
+   "narrow_extra_quantizable_ops": [],
+   "qdq_pairs": {
+    "main": 222,
+    "main+narrow": 222,
+    "main+wide": 220
+   },
+   "main+narrow_qdq_removed": {},
+   "main+narrow_qdq_added": [],
+   "main+wide_qdq_removed": {
+    "/model.23/Mul_2_output_0": [
+     "/model.23/Add"
+    ],
+    "/model.23/Mul_3_output_0": [
+     "/model.23/Add"
+    ]
+   },
+   "main+wide_qdq_added": []
+  },
+  {
+   "model": "heads/yolo26n-cls.onnx",
+   "end_to_end": false,
+   "head_index": 10,
+   "nodes": 144,
+   "patterns": {
+    "original": ".*/model\\.10/((?!.*/conv/).*/Conv(Transpose)?$|dfl/)",
+    "pr27775": ".*/one2one_cv3\\.",
+    "wide": ".*/model\\.10/((?!.*/conv/).*/Conv(Transpose)?$|dfl/|[^/]+$)",
+    "narrow": ".*/model\\.10/(TopK|Flatten)(_\\d+)?$"
+   },
+   "matched": {
+    "original": 0,
+    "pr27775": 0,
+    "wide": 2,
+    "narrow": 1
+   },
+   "wide_extra": [
+    {
+     "node": "/model.10/Flatten",
+     "op": "Flatten",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.10/Softmax",
+     "op": "Softmax",
+     "quantized_by_default": true
+    }
+   ],
+   "wide_extra_ops": {
+    "Flatten": 1,
+    "Softmax": 1
+   },
+   "wide_extra_quantizable_ops": [
+    "Flatten",
+    "Softmax"
+   ],
+   "narrow_extra": [
+    {
+     "node": "/model.10/Flatten",
+     "op": "Flatten",
+     "quantized_by_default": true
+    }
+   ],
+   "narrow_extra_ops": {
+    "Flatten": 1
+   },
+   "narrow_extra_quantizable_ops": [
+    "Flatten"
+   ],
+   "qdq_pairs": {
+    "main": 89,
+    "main+narrow": 88,
+    "main+wide": 88
+   },
+   "main+narrow_qdq_removed": {
+    "/model.10/pool/GlobalAveragePool_output_0": [
+     "/model.10/Flatten"
+    ]
+   },
+   "main+narrow_qdq_added": [],
+   "main+wide_qdq_removed": {
+    "/model.10/pool/GlobalAveragePool_output_0": [
+     "/model.10/Flatten"
+    ]
+   },
+   "main+wide_qdq_added": []
+  },
+  {
+   "model": "heads_e2e/yolo26n.onnx",
+   "end_to_end": true,
+   "head_index": 23,
+   "nodes": 384,
+   "patterns": {
+    "original": ".*/model\\.23/((?!.*/conv/).*/Conv(Transpose)?$|dfl/)",
+    "pr27775": ".*/one2one_cv3\\.",
+    "wide": ".*/model\\.23/((?!.*/conv/).*/Conv(Transpose)?$|dfl/|[^/]+$)",
+    "narrow": ".*/model\\.23/(TopK|Flatten)(_\\d+)?$"
+   },
+   "matched": {
+    "original": 6,
+    "pr27775": 39,
+    "wide": 41,
+    "narrow": 3
+   },
+   "wide_extra": [
+    {
+     "node": "/model.23/Add_1",
+     "op": "Add",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Cast",
+     "op": "Cast",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Concat",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_1",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_2",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_3",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_4",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Div_1",
+     "op": "Div",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Expand",
+     "op": "Expand",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Expand_1",
+     "op": "Expand",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Flatten",
+     "op": "Flatten",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/GatherElements",
+     "op": "GatherElements",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/GatherElements_1",
+     "op": "GatherElements",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/GatherElements_2",
+     "op": "GatherElements",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Mod",
+     "op": "Mod",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Mul_2",
+     "op": "Mul",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/ReduceMax",
+     "op": "ReduceMax",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Reshape",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_1",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_2",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_3",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_4",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_5",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Sigmoid",
+     "op": "Sigmoid",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Slice",
+     "op": "Slice",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Slice_1",
+     "op": "Slice",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Split",
+     "op": "Split",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Sub",
+     "op": "Sub",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/TopK",
+     "op": "TopK",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/TopK_1",
+     "op": "TopK",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Transpose",
+     "op": "Transpose",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Unsqueeze",
+     "op": "Unsqueeze",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Unsqueeze_1",
+     "op": "Unsqueeze",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Unsqueeze_2",
+     "op": "Unsqueeze",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Unsqueeze_3",
+     "op": "Unsqueeze",
+     "quantized_by_default": true
+    }
+   ],
+   "wide_extra_ops": {
+    "Reshape": 6,
+    "Concat": 5,
+    "Unsqueeze": 4,
+    "GatherElements": 3,
+    "Expand": 2,
+    "Slice": 2,
+    "TopK": 2,
+    "Add": 1,
+    "Cast": 1,
+    "Div": 1,
+    "Flatten": 1,
+    "Mod": 1,
+    "Mul": 1,
+    "ReduceMax": 1,
+    "Sigmoid": 1,
+    "Split": 1,
+    "Sub": 1,
+    "Transpose": 1
+   },
+   "wide_extra_quantizable_ops": [
+    "Add",
+    "Concat",
+    "Flatten",
+    "GatherElements",
+    "Mul",
+    "Reshape",
+    "Sigmoid",
+    "Slice",
+    "Split",
+    "TopK",
+    "Transpose",
+    "Unsqueeze"
+   ],
+   "narrow_extra": [
+    {
+     "node": "/model.23/Flatten",
+     "op": "Flatten",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/TopK",
+     "op": "TopK",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/TopK_1",
+     "op": "TopK",
+     "quantized_by_default": true
+    }
+   ],
+   "narrow_extra_ops": {
+    "TopK": 2,
+    "Flatten": 1
+   },
+   "narrow_extra_quantizable_ops": [
+    "Flatten",
+    "TopK"
+   ],
+   "qdq_pairs": {
+    "main": 193,
+    "main+narrow": 190,
+    "main+wide": 190
+   },
+   "main+narrow_qdq_removed": {
+    "/model.23/Flatten_output_0": [
+     "/model.23/TopK_1"
+    ],
+    "/model.23/GatherElements_output_0": [
+     "/model.23/Flatten"
+    ],
+    "/model.23/ReduceMax_output_0": [
+     "/model.23/TopK"
+    ]
+   },
+   "main+narrow_qdq_added": [],
+   "main+wide_qdq_removed": {
+    "/model.23/Flatten_output_0": [
+     "/model.23/TopK_1"
+    ],
+    "/model.23/GatherElements_output_0": [
+     "/model.23/Flatten"
+    ],
+    "/model.23/ReduceMax_output_0": [
+     "/model.23/TopK"
+    ]
+   },
+   "main+wide_qdq_added": []
+  },
+  {
+   "model": "heads_e2e/yolo26n-seg.onnx",
+   "end_to_end": true,
+   "head_index": 23,
+   "nodes": 436,
+   "patterns": {
+    "original": ".*/model\\.23/((?!.*/conv/).*/Conv(Transpose)?$|dfl/)",
+    "pr27775": ".*/one2one_cv3\\.",
+    "wide": ".*/model\\.23/((?!.*/conv/).*/Conv(Transpose)?$|dfl/|[^/]+$)",
+    "narrow": ".*/model\\.23/(TopK|Flatten)(_\\d+)?$"
+   },
+   "matched": {
+    "original": 10,
+    "pr27775": 39,
+    "wide": 53,
+    "narrow": 3
+   },
+   "wide_extra": [
+    {
+     "node": "/model.23/Add_1",
+     "op": "Add",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Cast",
+     "op": "Cast",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Concat",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_1",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_2",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_3",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_4",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_5",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Div_1",
+     "op": "Div",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Expand",
+     "op": "Expand",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Expand_1",
+     "op": "Expand",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Expand_2",
+     "op": "Expand",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Flatten",
+     "op": "Flatten",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/GatherElements",
+     "op": "GatherElements",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/GatherElements_1",
+     "op": "GatherElements",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/GatherElements_2",
+     "op": "GatherElements",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/GatherElements_3",
+     "op": "GatherElements",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Mod",
+     "op": "Mod",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Mul_2",
+     "op": "Mul",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/ReduceMax",
+     "op": "ReduceMax",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Reshape",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_1",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_2",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_3",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_4",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_5",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_6",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_7",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_8",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Sigmoid",
+     "op": "Sigmoid",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Slice",
+     "op": "Slice",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Slice_1",
+     "op": "Slice",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Slice_2",
+     "op": "Slice",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Slice_3",
+     "op": "Slice",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Slice_4",
+     "op": "Slice",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Sub",
+     "op": "Sub",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/TopK",
+     "op": "TopK",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/TopK_1",
+     "op": "TopK",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Transpose",
+     "op": "Transpose",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Unsqueeze",
+     "op": "Unsqueeze",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Unsqueeze_1",
+     "op": "Unsqueeze",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Unsqueeze_2",
+     "op": "Unsqueeze",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Unsqueeze_3",
+     "op": "Unsqueeze",
+     "quantized_by_default": true
+    }
+   ],
+   "wide_extra_ops": {
+    "Reshape": 9,
+    "Concat": 6,
+    "Slice": 5,
+    "GatherElements": 4,
+    "Unsqueeze": 4,
+    "Expand": 3,
+    "TopK": 2,
+    "Add": 1,
+    "Cast": 1,
+    "Div": 1,
+    "Flatten": 1,
+    "Mod": 1,
+    "Mul": 1,
+    "ReduceMax": 1,
+    "Sigmoid": 1,
+    "Sub": 1,
+    "Transpose": 1
+   },
+   "wide_extra_quantizable_ops": [
+    "Add",
+    "Concat",
+    "Flatten",
+    "GatherElements",
+    "Mul",
+    "Reshape",
+    "Sigmoid",
+    "Slice",
+    "TopK",
+    "Transpose",
+    "Unsqueeze"
+   ],
+   "narrow_extra": [
+    {
+     "node": "/model.23/Flatten",
+     "op": "Flatten",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/TopK",
+     "op": "TopK",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/TopK_1",
+     "op": "TopK",
+     "quantized_by_default": true
+    }
+   ],
+   "narrow_extra_ops": {
+    "TopK": 2,
+    "Flatten": 1
+   },
+   "narrow_extra_quantizable_ops": [
+    "Flatten",
+    "TopK"
+   ],
+   "qdq_pairs": {
+    "main": 214,
+    "main+narrow": 211,
+    "main+wide": 211
+   },
+   "main+narrow_qdq_removed": {
+    "/model.23/Flatten_output_0": [
+     "/model.23/TopK_1"
+    ],
+    "/model.23/GatherElements_output_0": [
+     "/model.23/Flatten"
+    ],
+    "/model.23/ReduceMax_output_0": [
+     "/model.23/TopK"
+    ]
+   },
+   "main+narrow_qdq_added": [],
+   "main+wide_qdq_removed": {
+    "/model.23/Flatten_output_0": [
+     "/model.23/TopK_1"
+    ],
+    "/model.23/GatherElements_output_0": [
+     "/model.23/Flatten"
+    ],
+    "/model.23/ReduceMax_output_0": [
+     "/model.23/TopK"
+    ]
+   },
+   "main+wide_qdq_added": []
+  },
+  {
+   "model": "heads_e2e/yolo26n-pose.onnx",
+   "end_to_end": true,
+   "head_index": 23,
+   "nodes": 421,
+   "patterns": {
+    "original": ".*/model\\.23/((?!.*/conv/).*/Conv(Transpose)?$|dfl/)",
+    "pr27775": ".*/one2one_cv3\\.",
+    "wide": ".*/model\\.23/((?!.*/conv/).*/Conv(Transpose)?$|dfl/|[^/]+$)",
+    "narrow": ".*/model\\.23/(TopK|Flatten)(_\\d+)?$"
+   },
+   "matched": {
+    "original": 9,
+    "pr27775": 39,
+    "wide": 60,
+    "narrow": 3
+   },
+   "wide_extra": [
+    {
+     "node": "/model.23/Add_1",
+     "op": "Add",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Add_2",
+     "op": "Add",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Cast",
+     "op": "Cast",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Concat",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_1",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_2",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_3",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_4",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_5",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_6",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Div_1",
+     "op": "Div",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Expand",
+     "op": "Expand",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Expand_1",
+     "op": "Expand",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Expand_2",
+     "op": "Expand",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Flatten",
+     "op": "Flatten",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/GatherElements",
+     "op": "GatherElements",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/GatherElements_1",
+     "op": "GatherElements",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/GatherElements_2",
+     "op": "GatherElements",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/GatherElements_3",
+     "op": "GatherElements",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Mod",
+     "op": "Mod",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Mul_2",
+     "op": "Mul",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Mul_3",
+     "op": "Mul",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/ReduceMax",
+     "op": "ReduceMax",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Reshape",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_1",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_10",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_2",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_3",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_4",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_5",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_6",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_7",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_8",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_9",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Sigmoid",
+     "op": "Sigmoid",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Sigmoid_1",
+     "op": "Sigmoid",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Slice",
+     "op": "Slice",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Slice_1",
+     "op": "Slice",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Slice_2",
+     "op": "Slice",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Slice_3",
+     "op": "Slice",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Slice_4",
+     "op": "Slice",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Slice_5",
+     "op": "Slice",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Slice_6",
+     "op": "Slice",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Sub",
+     "op": "Sub",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/TopK",
+     "op": "TopK",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/TopK_1",
+     "op": "TopK",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Transpose",
+     "op": "Transpose",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Unsqueeze",
+     "op": "Unsqueeze",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Unsqueeze_1",
+     "op": "Unsqueeze",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Unsqueeze_2",
+     "op": "Unsqueeze",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Unsqueeze_3",
+     "op": "Unsqueeze",
+     "quantized_by_default": true
+    }
+   ],
+   "wide_extra_ops": {
+    "Reshape": 11,
+    "Concat": 7,
+    "Slice": 7,
+    "GatherElements": 4,
+    "Unsqueeze": 4,
+    "Expand": 3,
+    "Add": 2,
+    "Mul": 2,
+    "Sigmoid": 2,
+    "TopK": 2,
+    "Cast": 1,
+    "Div": 1,
+    "Flatten": 1,
+    "Mod": 1,
+    "ReduceMax": 1,
+    "Sub": 1,
+    "Transpose": 1
+   },
+   "wide_extra_quantizable_ops": [
+    "Add",
+    "Concat",
+    "Flatten",
+    "GatherElements",
+    "Mul",
+    "Reshape",
+    "Sigmoid",
+    "Slice",
+    "TopK",
+    "Transpose",
+    "Unsqueeze"
+   ],
+   "narrow_extra": [
+    {
+     "node": "/model.23/Flatten",
+     "op": "Flatten",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/TopK",
+     "op": "TopK",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/TopK_1",
+     "op": "TopK",
+     "quantized_by_default": true
+    }
+   ],
+   "narrow_extra_ops": {
+    "TopK": 2,
+    "Flatten": 1
+   },
+   "narrow_extra_quantizable_ops": [
+    "Flatten",
+    "TopK"
+   ],
+   "qdq_pairs": {
+    "main": 202,
+    "main+narrow": 199,
+    "main+wide": 199
+   },
+   "main+narrow_qdq_removed": {
+    "/model.23/Flatten_output_0": [
+     "/model.23/TopK_1"
+    ],
+    "/model.23/GatherElements_output_0": [
+     "/model.23/Flatten"
+    ],
+    "/model.23/ReduceMax_output_0": [
+     "/model.23/TopK"
+    ]
+   },
+   "main+narrow_qdq_added": [],
+   "main+wide_qdq_removed": {
+    "/model.23/Flatten_output_0": [
+     "/model.23/TopK_1"
+    ],
+    "/model.23/GatherElements_output_0": [
+     "/model.23/Flatten"
+    ],
+    "/model.23/ReduceMax_output_0": [
+     "/model.23/TopK"
+    ]
+   },
+   "main+wide_qdq_added": []
+  },
+  {
+   "model": "heads_e2e/yolo26n-obb.onnx",
+   "end_to_end": true,
+   "head_index": 23,
+   "nodes": 423,
+   "patterns": {
+    "original": ".*/model\\.23/((?!.*/conv/).*/Conv(Transpose)?$|dfl/)",
+    "pr27775": ".*/one2one_cv3\\.",
+    "wide": ".*/model\\.23/((?!.*/conv/).*/Conv(Transpose)?$|dfl/|[^/]+$)",
+    "narrow": ".*/model\\.23/(TopK|Flatten)(_\\d+)?$"
+   },
+   "matched": {
+    "original": 9,
+    "pr27775": 39,
+    "wide": 62,
+    "narrow": 3
+   },
+   "wide_extra": [
+    {
+     "node": "/model.23/Add",
+     "op": "Add",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Add_1",
+     "op": "Add",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Add_2",
+     "op": "Add",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Cast",
+     "op": "Cast",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Concat",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_1",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_2",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_3",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_4",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_5",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Concat_6",
+     "op": "Concat",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Cos",
+     "op": "Cos",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Div",
+     "op": "Div",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Div_1",
+     "op": "Div",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Expand",
+     "op": "Expand",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Expand_1",
+     "op": "Expand",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Flatten",
+     "op": "Flatten",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/GatherElements",
+     "op": "GatherElements",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/GatherElements_1",
+     "op": "GatherElements",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/GatherElements_2",
+     "op": "GatherElements",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/GatherElements_3",
+     "op": "GatherElements",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Mod",
+     "op": "Mod",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Mul",
+     "op": "Mul",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Mul_1",
+     "op": "Mul",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Mul_2",
+     "op": "Mul",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Mul_3",
+     "op": "Mul",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Mul_4",
+     "op": "Mul",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/ReduceMax",
+     "op": "ReduceMax",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Reshape",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_1",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_2",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_3",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_4",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_5",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_6",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_7",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Reshape_8",
+     "op": "Reshape",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Sigmoid",
+     "op": "Sigmoid",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Sin",
+     "op": "Sin",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Slice",
+     "op": "Slice",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Slice_1",
+     "op": "Slice",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Slice_2",
+     "op": "Slice",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Split",
+     "op": "Split",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Split_1",
+     "op": "Split",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Sub",
+     "op": "Sub",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/Sub_1",
+     "op": "Sub",
+     "quantized_by_default": false
+    },
+    {
+     "node": "/model.23/TopK",
+     "op": "TopK",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/TopK_1",
+     "op": "TopK",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Transpose",
+     "op": "Transpose",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Unsqueeze",
+     "op": "Unsqueeze",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Unsqueeze_1",
+     "op": "Unsqueeze",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Unsqueeze_2",
+     "op": "Unsqueeze",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/Unsqueeze_3",
+     "op": "Unsqueeze",
+     "quantized_by_default": true
+    }
+   ],
+   "wide_extra_ops": {
+    "Reshape": 9,
+    "Concat": 7,
+    "Mul": 5,
+    "GatherElements": 4,
+    "Unsqueeze": 4,
+    "Add": 3,
+    "Slice": 3,
+    "Div": 2,
+    "Expand": 2,
+    "Split": 2,
+    "Sub": 2,
+    "TopK": 2,
+    "Cast": 1,
+    "Cos": 1,
+    "Flatten": 1,
+    "Mod": 1,
+    "ReduceMax": 1,
+    "Sigmoid": 1,
+    "Sin": 1,
+    "Transpose": 1
+   },
+   "wide_extra_quantizable_ops": [
+    "Add",
+    "Concat",
+    "Flatten",
+    "GatherElements",
+    "Mul",
+    "Reshape",
+    "Sigmoid",
+    "Slice",
+    "Split",
+    "TopK",
+    "Transpose",
+    "Unsqueeze"
+   ],
+   "narrow_extra": [
+    {
+     "node": "/model.23/Flatten",
+     "op": "Flatten",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/TopK",
+     "op": "TopK",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.23/TopK_1",
+     "op": "TopK",
+     "quantized_by_default": true
+    }
+   ],
+   "narrow_extra_ops": {
+    "TopK": 2,
+    "Flatten": 1
+   },
+   "narrow_extra_quantizable_ops": [
+    "Flatten",
+    "TopK"
+   ],
+   "qdq_pairs": {
+    "main": 204,
+    "main+narrow": 201,
+    "main+wide": 199
+   },
+   "main+narrow_qdq_removed": {
+    "/model.23/Flatten_output_0": [
+     "/model.23/TopK_1"
+    ],
+    "/model.23/GatherElements_output_0": [
+     "/model.23/Flatten"
+    ],
+    "/model.23/ReduceMax_output_0": [
+     "/model.23/TopK"
+    ]
+   },
+   "main+narrow_qdq_added": [],
+   "main+wide_qdq_removed": {
+    "/model.23/Flatten_output_0": [
+     "/model.23/TopK_1"
+    ],
+    "/model.23/GatherElements_output_0": [
+     "/model.23/Flatten"
+    ],
+    "/model.23/Mul_2_output_0": [
+     "/model.23/Add"
+    ],
+    "/model.23/Mul_3_output_0": [
+     "/model.23/Add"
+    ],
+    "/model.23/ReduceMax_output_0": [
+     "/model.23/TopK"
+    ]
+   },
+   "main+wide_qdq_added": []
+  },
+  {
+   "model": "heads_e2e/yolo26n-cls.onnx",
+   "end_to_end": false,
+   "head_index": 10,
+   "nodes": 144,
+   "patterns": {
+    "original": ".*/model\\.10/((?!.*/conv/).*/Conv(Transpose)?$|dfl/)",
+    "pr27775": ".*/one2one_cv3\\.",
+    "wide": ".*/model\\.10/((?!.*/conv/).*/Conv(Transpose)?$|dfl/|[^/]+$)",
+    "narrow": ".*/model\\.10/(TopK|Flatten)(_\\d+)?$"
+   },
+   "matched": {
+    "original": 0,
+    "pr27775": 0,
+    "wide": 2,
+    "narrow": 1
+   },
+   "wide_extra": [
+    {
+     "node": "/model.10/Flatten",
+     "op": "Flatten",
+     "quantized_by_default": true
+    },
+    {
+     "node": "/model.10/Softmax",
+     "op": "Softmax",
+     "quantized_by_default": true
+    }
+   ],
+   "wide_extra_ops": {
+    "Flatten": 1,
+    "Softmax": 1
+   },
+   "wide_extra_quantizable_ops": [
+    "Flatten",
+    "Softmax"
+   ],
+   "narrow_extra": [
+    {
+     "node": "/model.10/Flatten",
+     "op": "Flatten",
+     "quantized_by_default": true
+    }
+   ],
+   "narrow_extra_ops": {
+    "Flatten": 1
+   },
+   "narrow_extra_quantizable_ops": [
+    "Flatten"
+   ],
+   "qdq_pairs": {
+    "main": 89,
+    "main+narrow": 88,
+    "main+wide": 88
+   },
+   "main+narrow_qdq_removed": {
+    "/model.10/pool/GlobalAveragePool_output_0": [
+     "/model.10/Flatten"
+    ]
+   },
+   "main+narrow_qdq_added": [],
+   "main+wide_qdq_removed": {
+    "/model.10/pool/GlobalAveragePool_output_0": [
+     "/model.10/Flatten"
+    ]
+   },
+   "main+wide_qdq_added": []
+  }
+ ],
+ "quantized_by_default": [
+  "Add",
+  "ArgMax",
+  "AveragePool",
+  "BatchNormalization",
+  "Clip",
+  "Concat",
+  "Conv",
+  "ConvTranspose",
+  "CumSum",
+  "EmbedLayerNormalization",
+  "Flatten",
+  "Gather",
+  "GatherElements",
+  "Gemm",
+  "GlobalAveragePool",
+  "InstanceNormalization",
+  "LayerNormalization",
+  "LeakyRelu",
+  "MatMul",
+  "MaxPool",
+  "Mul",
+  "Pad",
+  "Relu",
+  "Reshape",
+  "Resize",
+  "Sigmoid",
+  "Slice",
+  "Softmax",
+  "Split",
+  "Squeeze",
+  "TopK",
+  "Transpose",
+  "Unsqueeze",
+  "Where"
+ ]
+}

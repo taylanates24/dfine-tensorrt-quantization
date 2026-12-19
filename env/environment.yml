@@ -1,0 +1,9 @@
+# Main environment: conda-forge only (no Anaconda defaults), Python pinned; everything else comes from pip.
+#   conda env create -p ./.condaenv -f env/environment.yml
+#   ./.condaenv/bin/python -m pip install -r env/requirements-main.txt -c env/constraints-main.txt
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11.9
+  - pip

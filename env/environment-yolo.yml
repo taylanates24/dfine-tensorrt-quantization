@@ -1,0 +1,9 @@
+# YOLO26m environment (.condaenv-yolo): D5's evaluation and latency with OpenCV and Ultralytics 8.4.242 (AGPL-3.0).
+#   conda env create -p ./.condaenv-yolo -f env/environment-yolo.yml
+#   ./.condaenv-yolo/bin/python -m pip install -r env/requirements-yolo.txt -c env/constraints-yolo.txt
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11.9
+  - pip

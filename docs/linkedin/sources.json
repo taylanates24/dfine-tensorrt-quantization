@@ -1,0 +1,3413 @@
+{
+ "generated_by": "scripts/linkedin_sources.py",
+ "notes": [
+  "Reformat layers: the step from 3 to 31 FP16-to-INT8 reformats in the backbone belongs to D4's variant with only the downsample and aggregation convolutions in INT8, not to a backbone that is INT8 as a whole. Both are listed in group 3.",
+  "Waterfall: the gain from 3 frames in flight is measured inside U2's round, which starts from its own measurement of one frame at a time, so that bar does not start exactly where the last U1 step ends.",
+  "GPU ceiling: one value is for the whole frame graph (pre-processing, engine, post-processing), the other for the engine alone. The frame-graph ceiling comes from a separate CUDA event measurement; the measured throughput with 3 frames in flight is slightly above it, so call it an estimate, not a hard limit.",
+  "YOLO26m, INT8 recipe row: its speed comes from another round than the other INT8 rows; compare it only through its own vs_fp16 value."
+ ],
+ "entries": [
+  {
+   "id": "1_end_to_end.int8.0_b0.fps",
+   "group": "1_end_to_end",
+   "value": 33.338530296792996,
+   "unit": "FPS",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. After step 0: CPU path: PIL resize, pageable copies, CPU post-processing",
+   "precision": "int8",
+   "cuda_graph": false,
+   "measured": "end-to-end",
+   "step": 0,
+   "low": 32.86145118093172,
+   "high": 33.4024906951417,
+   "source": {
+    "report": "reports/U1_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U1_b0_int8_b1_20261218-000434_latency_r1",
+     "U1_b0_int8_b1_20261218-000434_latency_r2",
+     "U1_b0_int8_b1_20261218-000434_latency_r3",
+     "U1_b0_int8_b2_20261218-002206_latency_r1",
+     "U1_b0_int8_b2_20261218-002206_latency_r2",
+     "U1_b0_int8_b2_20261218-002206_latency_r3",
+     "U1_b0_int8_b3_20261218-003949_latency_r1",
+     "U1_b0_int8_b3_20261218-003949_latency_r2",
+     "U1_b0_int8_b3_20261218-003949_latency_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.int8.0_b0.latency",
+   "group": "1_end_to_end",
+   "value": 29.657884999778616,
+   "unit": "ms",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. Latency of one frame after step 0: CPU path: PIL resize, pageable copies, CPU post-processing",
+   "precision": "int8",
+   "cuda_graph": false,
+   "measured": "end-to-end",
+   "step": 0,
+   "low": 29.645135999999184,
+   "high": 30.136746499920264,
+   "source": {
+    "report": "reports/U1_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U1_b0_int8_b1_20261218-000434_latency_r1",
+     "U1_b0_int8_b1_20261218-000434_latency_r2",
+     "U1_b0_int8_b1_20261218-000434_latency_r3",
+     "U1_b0_int8_b2_20261218-002206_latency_r1",
+     "U1_b0_int8_b2_20261218-002206_latency_r2",
+     "U1_b0_int8_b2_20261218-002206_latency_r3",
+     "U1_b0_int8_b3_20261218-003949_latency_r1",
+     "U1_b0_int8_b3_20261218-003949_latency_r2",
+     "U1_b0_int8_b3_20261218-003949_latency_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.int8.1_pinned.fps",
+   "group": "1_end_to_end",
+   "value": 35.619398202071636,
+   "unit": "FPS",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. After step 1: + pinned memory, asynchronous copy",
+   "precision": "int8",
+   "cuda_graph": false,
+   "measured": "end-to-end",
+   "step": 1,
+   "low": 34.99331436544029,
+   "high": 35.68391904454729,
+   "source": {
+    "report": "reports/U1_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U1_pinned_int8_b1_20261218-000831_latency_r1",
+     "U1_pinned_int8_b1_20261218-000831_latency_r2",
+     "U1_pinned_int8_b1_20261218-000831_latency_r3",
+     "U1_pinned_int8_b2_20261218-002603_latency_r1",
+     "U1_pinned_int8_b2_20261218-002603_latency_r2",
+     "U1_pinned_int8_b2_20261218-002603_latency_r3",
+     "U1_pinned_int8_b3_20261218-004349_latency_r1",
+     "U1_pinned_int8_b3_20261218-004349_latency_r2",
+     "U1_pinned_int8_b3_20261218-004349_latency_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.int8.1_pinned.latency",
+   "group": "1_end_to_end",
+   "value": 27.973828000085632,
+   "unit": "ms",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. Latency of one frame after step 1: + pinned memory, asynchronous copy",
+   "precision": "int8",
+   "cuda_graph": false,
+   "measured": "end-to-end",
+   "step": 1,
+   "low": 27.857598499963387,
+   "high": 28.443469500189167,
+   "source": {
+    "report": "reports/U1_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U1_pinned_int8_b1_20261218-000831_latency_r1",
+     "U1_pinned_int8_b1_20261218-000831_latency_r2",
+     "U1_pinned_int8_b1_20261218-000831_latency_r3",
+     "U1_pinned_int8_b2_20261218-002603_latency_r1",
+     "U1_pinned_int8_b2_20261218-002603_latency_r2",
+     "U1_pinned_int8_b2_20261218-002603_latency_r3",
+     "U1_pinned_int8_b3_20261218-004349_latency_r1",
+     "U1_pinned_int8_b3_20261218-004349_latency_r2",
+     "U1_pinned_int8_b3_20261218-004349_latency_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.int8.2_gpupre.fps",
+   "group": "1_end_to_end",
+   "value": 149.48208057121124,
+   "unit": "FPS",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. After step 2: + pre-processing on the GPU",
+   "precision": "int8",
+   "cuda_graph": false,
+   "measured": "end-to-end",
+   "step": 2,
+   "low": 149.05382620257646,
+   "high": 150.08151814247003,
+   "source": {
+    "report": "reports/U1_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U1_gpupre_int8_b1_20261218-000913_latency_r1",
+     "U1_gpupre_int8_b1_20261218-000913_latency_r2",
+     "U1_gpupre_int8_b1_20261218-000913_latency_r3",
+     "U1_gpupre_int8_b2_20261218-002644_latency_r1",
+     "U1_gpupre_int8_b2_20261218-002644_latency_r2",
+     "U1_gpupre_int8_b2_20261218-002644_latency_r3",
+     "U1_gpupre_int8_b3_20261218-004430_latency_r1",
+     "U1_gpupre_int8_b3_20261218-004430_latency_r2",
+     "U1_gpupre_int8_b3_20261218-004430_latency_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.int8.2_gpupre.latency",
+   "group": "1_end_to_end",
+   "value": 6.6648369999029455,
+   "unit": "ms",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. Latency of one frame after step 2: + pre-processing on the GPU",
+   "precision": "int8",
+   "cuda_graph": false,
+   "measured": "end-to-end",
+   "step": 2,
+   "low": 6.652856500068083,
+   "high": 6.688172499934808,
+   "source": {
+    "report": "reports/U1_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U1_gpupre_int8_b1_20261218-000913_latency_r1",
+     "U1_gpupre_int8_b1_20261218-000913_latency_r2",
+     "U1_gpupre_int8_b1_20261218-000913_latency_r3",
+     "U1_gpupre_int8_b2_20261218-002644_latency_r1",
+     "U1_gpupre_int8_b2_20261218-002644_latency_r2",
+     "U1_gpupre_int8_b2_20261218-002644_latency_r3",
+     "U1_gpupre_int8_b3_20261218-004430_latency_r1",
+     "U1_gpupre_int8_b3_20261218-004430_latency_r2",
+     "U1_gpupre_int8_b3_20261218-004430_latency_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.int8.3_gpupost.fps",
+   "group": "1_end_to_end",
+   "value": 151.01762342862224,
+   "unit": "FPS",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. After step 3: + post-processing on the GPU",
+   "precision": "int8",
+   "cuda_graph": false,
+   "measured": "end-to-end",
+   "step": 3,
+   "low": 150.65799831055466,
+   "high": 151.5595844684195,
+   "source": {
+    "report": "reports/U1_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U1_gpupost_int8_b1_20261218-000954_latency_r1",
+     "U1_gpupost_int8_b1_20261218-000954_latency_r2",
+     "U1_gpupost_int8_b1_20261218-000954_latency_r3",
+     "U1_gpupost_int8_b2_20261218-002726_latency_r1",
+     "U1_gpupost_int8_b2_20261218-002726_latency_r2",
+     "U1_gpupost_int8_b2_20261218-002726_latency_r3",
+     "U1_gpupost_int8_b3_20261218-004512_latency_r1",
+     "U1_gpupost_int8_b3_20261218-004512_latency_r2",
+     "U1_gpupost_int8_b3_20261218-004512_latency_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.int8.3_gpupost.latency",
+   "group": "1_end_to_end",
+   "value": 6.606429500152444,
+   "unit": "ms",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. Latency of one frame after step 3: + post-processing on the GPU",
+   "precision": "int8",
+   "cuda_graph": false,
+   "measured": "end-to-end",
+   "step": 3,
+   "low": 6.581960000175968,
+   "high": 6.619156000056137,
+   "source": {
+    "report": "reports/U1_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U1_gpupost_int8_b1_20261218-000954_latency_r1",
+     "U1_gpupost_int8_b1_20261218-000954_latency_r2",
+     "U1_gpupost_int8_b1_20261218-000954_latency_r3",
+     "U1_gpupost_int8_b2_20261218-002726_latency_r1",
+     "U1_gpupost_int8_b2_20261218-002726_latency_r2",
+     "U1_gpupost_int8_b2_20261218-002726_latency_r3",
+     "U1_gpupost_int8_b3_20261218-004512_latency_r1",
+     "U1_gpupost_int8_b3_20261218-004512_latency_r2",
+     "U1_gpupost_int8_b3_20261218-004512_latency_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.int8.4_graph.fps",
+   "group": "1_end_to_end",
+   "value": 183.99768931271632,
+   "unit": "FPS",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. After step 4: + one CUDA Graph for the whole frame",
+   "precision": "int8",
+   "cuda_graph": true,
+   "measured": "end-to-end",
+   "step": 4,
+   "low": 183.40785866208878,
+   "high": 184.50369352784313,
+   "source": {
+    "report": "reports/U1_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U1_graph_int8_b1_20261218-001030_latency_r1",
+     "U1_graph_int8_b1_20261218-001030_latency_r2",
+     "U1_graph_int8_b1_20261218-001030_latency_r3",
+     "U1_graph_int8_b2_20261218-002801_latency_r1",
+     "U1_graph_int8_b2_20261218-002801_latency_r2",
+     "U1_graph_int8_b2_20261218-002801_latency_r3",
+     "U1_graph_int8_b3_20261218-004547_latency_r1",
+     "U1_graph_int8_b3_20261218-004547_latency_r2",
+     "U1_graph_int8_b3_20261218-004547_latency_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.int8.4_graph.latency",
+   "group": "1_end_to_end",
+   "value": 5.412342499994338,
+   "unit": "ms",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. Latency of one frame after step 4: + one CUDA Graph for the whole frame",
+   "precision": "int8",
+   "cuda_graph": true,
+   "measured": "end-to-end",
+   "step": 4,
+   "low": 5.394481499934045,
+   "high": 5.427728999961801,
+   "source": {
+    "report": "reports/U1_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U1_graph_int8_b1_20261218-001030_latency_r1",
+     "U1_graph_int8_b1_20261218-001030_latency_r2",
+     "U1_graph_int8_b1_20261218-001030_latency_r3",
+     "U1_graph_int8_b2_20261218-002801_latency_r1",
+     "U1_graph_int8_b2_20261218-002801_latency_r2",
+     "U1_graph_int8_b2_20261218-002801_latency_r3",
+     "U1_graph_int8_b3_20261218-004547_latency_r1",
+     "U1_graph_int8_b3_20261218-004547_latency_r2",
+     "U1_graph_int8_b3_20261218-004547_latency_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.int8.5_fused.fps",
+   "group": "1_end_to_end",
+   "value": 211.70711072807367,
+   "unit": "FPS",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. After step 5: + fused pre-processing kernel",
+   "precision": "int8",
+   "cuda_graph": true,
+   "measured": "end-to-end",
+   "step": 5,
+   "low": 209.8632139966087,
+   "high": 211.83465742996154,
+   "source": {
+    "report": "reports/U1_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U1_fused_int8_b1_20261218-005048_latency_r1",
+     "U1_fused_int8_b1_20261218-005048_latency_r2",
+     "U1_fused_int8_b1_20261218-005048_latency_r3",
+     "U1_fused_int8_b2_20261218-005200_latency_r1",
+     "U1_fused_int8_b2_20261218-005200_latency_r2",
+     "U1_fused_int8_b2_20261218-005200_latency_r3",
+     "U1_fused_int8_b3_20261218-005312_latency_r1",
+     "U1_fused_int8_b3_20261218-005312_latency_r2",
+     "U1_fused_int8_b3_20261218-005312_latency_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.int8.5_fused.latency",
+   "group": "1_end_to_end",
+   "value": 4.695982499924867,
+   "unit": "ms",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. Latency of one frame after step 5: + fused pre-processing kernel",
+   "precision": "int8",
+   "cuda_graph": true,
+   "measured": "end-to-end",
+   "step": 5,
+   "low": 4.688176999934512,
+   "high": 4.730910000034783,
+   "source": {
+    "report": "reports/U1_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U1_fused_int8_b1_20261218-005048_latency_r1",
+     "U1_fused_int8_b1_20261218-005048_latency_r2",
+     "U1_fused_int8_b1_20261218-005048_latency_r3",
+     "U1_fused_int8_b2_20261218-005200_latency_r1",
+     "U1_fused_int8_b2_20261218-005200_latency_r2",
+     "U1_fused_int8_b2_20261218-005200_latency_r3",
+     "U1_fused_int8_b3_20261218-005312_latency_r1",
+     "U1_fused_int8_b3_20261218-005312_latency_r2",
+     "U1_fused_int8_b3_20261218-005312_latency_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.int8.b0_preprocessing",
+   "group": "1_end_to_end",
+   "value": 19.330419000198162,
+   "unit": "ms",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. CPU pre-processing of step 0 (PIL resize, to tensor, float / 255), from the separate stage measurement, not from the latency runs",
+   "precision": "int8",
+   "cuda_graph": false,
+   "measured": "stage of the end-to-end path",
+   "source": {
+    "report": "reports/U1_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U1_b0_int8_b1_20261218-000434_stages_r1",
+     "U1_b0_int8_b2_20261218-002206_stages_r1",
+     "U1_b0_int8_b3_20261218-003949_stages_r1"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.int8.u2_ref.fps",
+   "group": "1_end_to_end",
+   "value": 209.44276049338026,
+   "unit": "FPS",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. Highest throughput, frames always available: one frame at a time, the last U1 step measured again in U2's round",
+   "precision": "int8",
+   "cuda_graph": true,
+   "measured": "end-to-end",
+   "low": 208.02440785660542,
+   "high": 209.50234283231438,
+   "source": {
+    "report": "reports/U2_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U2_ref_int8_b1_20261218-011807_max_r1",
+     "U2_ref_int8_b1_20261218-011807_max_r2",
+     "U2_ref_int8_b1_20261218-011807_max_r3",
+     "U2_ref_int8_b2_20261218-013728_max_r1",
+     "U2_ref_int8_b2_20261218-013728_max_r2",
+     "U2_ref_int8_b2_20261218-013728_max_r3",
+     "U2_ref_int8_b3_20261218-015649_max_r1",
+     "U2_ref_int8_b3_20261218-015649_max_r2",
+     "U2_ref_int8_b3_20261218-015649_max_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.int8.u2_ref.latency",
+   "group": "1_end_to_end",
+   "value": 4.751084500185243,
+   "unit": "ms",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. Latency of one frame at that load: one frame at a time, the last U1 step measured again in U2's round",
+   "precision": "int8",
+   "cuda_graph": true,
+   "measured": "end-to-end",
+   "low": 4.742562499814085,
+   "high": 4.778400500072166,
+   "source": {
+    "report": "reports/U2_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U2_ref_int8_b1_20261218-011807_max_r1",
+     "U2_ref_int8_b1_20261218-011807_max_r2",
+     "U2_ref_int8_b1_20261218-011807_max_r3",
+     "U2_ref_int8_b2_20261218-013728_max_r1",
+     "U2_ref_int8_b2_20261218-013728_max_r2",
+     "U2_ref_int8_b2_20261218-013728_max_r3",
+     "U2_ref_int8_b3_20261218-015649_max_r1",
+     "U2_ref_int8_b3_20261218-015649_max_r2",
+     "U2_ref_int8_b3_20261218-015649_max_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.int8.u2_buf2.fps",
+   "group": "1_end_to_end",
+   "value": 237.8050426765699,
+   "unit": "FPS",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. Highest throughput, frames always available: 2 frames in flight, one thread",
+   "precision": "int8",
+   "cuda_graph": true,
+   "measured": "end-to-end",
+   "low": 235.7479876606349,
+   "high": 240.73469252676284,
+   "source": {
+    "report": "reports/U2_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U2_buf2_int8_b1_20261218-012001_max_r1",
+     "U2_buf2_int8_b1_20261218-012001_max_r2",
+     "U2_buf2_int8_b1_20261218-012001_max_r3",
+     "U2_buf2_int8_b2_20261218-013922_max_r1",
+     "U2_buf2_int8_b2_20261218-013922_max_r2",
+     "U2_buf2_int8_b2_20261218-013922_max_r3",
+     "U2_buf2_int8_b3_20261218-015843_max_r1",
+     "U2_buf2_int8_b3_20261218-015843_max_r2",
+     "U2_buf2_int8_b3_20261218-015843_max_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.int8.u2_buf2.latency",
+   "group": "1_end_to_end",
+   "value": 8.459564999611757,
+   "unit": "ms",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. Latency of one frame at that load: 2 frames in flight, one thread",
+   "precision": "int8",
+   "cuda_graph": true,
+   "measured": "end-to-end",
+   "low": 8.453167499283154,
+   "high": 8.517645999745582,
+   "source": {
+    "report": "reports/U2_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U2_buf2_int8_b1_20261218-012001_max_r1",
+     "U2_buf2_int8_b1_20261218-012001_max_r2",
+     "U2_buf2_int8_b1_20261218-012001_max_r3",
+     "U2_buf2_int8_b2_20261218-013922_max_r1",
+     "U2_buf2_int8_b2_20261218-013922_max_r2",
+     "U2_buf2_int8_b2_20261218-013922_max_r3",
+     "U2_buf2_int8_b3_20261218-015843_max_r1",
+     "U2_buf2_int8_b3_20261218-015843_max_r2",
+     "U2_buf2_int8_b3_20261218-015843_max_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.int8.u2_buf3.fps",
+   "group": "1_end_to_end",
+   "value": 244.51407625564843,
+   "unit": "FPS",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. Highest throughput, frames always available: 3 frames in flight, one thread",
+   "precision": "int8",
+   "cuda_graph": true,
+   "measured": "end-to-end",
+   "low": 243.84528942022175,
+   "high": 245.59923815586131,
+   "source": {
+    "report": "reports/U2_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U2_buf3_int8_b1_20261218-012154_max_r1",
+     "U2_buf3_int8_b1_20261218-012154_max_r2",
+     "U2_buf3_int8_b1_20261218-012154_max_r3",
+     "U2_buf3_int8_b2_20261218-014115_max_r1",
+     "U2_buf3_int8_b2_20261218-014115_max_r2",
+     "U2_buf3_int8_b2_20261218-014115_max_r3",
+     "U2_buf3_int8_b3_20261218-020036_max_r1",
+     "U2_buf3_int8_b3_20261218-020036_max_r2",
+     "U2_buf3_int8_b3_20261218-020036_max_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.int8.u2_buf3.latency",
+   "group": "1_end_to_end",
+   "value": 12.125886500143679,
+   "unit": "ms",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. Latency of one frame at that load: 3 frames in flight, one thread",
+   "precision": "int8",
+   "cuda_graph": true,
+   "measured": "end-to-end",
+   "low": 12.084356500054128,
+   "high": 12.126068500037945,
+   "source": {
+    "report": "reports/U2_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U2_buf3_int8_b1_20261218-012154_max_r1",
+     "U2_buf3_int8_b1_20261218-012154_max_r2",
+     "U2_buf3_int8_b1_20261218-012154_max_r3",
+     "U2_buf3_int8_b2_20261218-014115_max_r1",
+     "U2_buf3_int8_b2_20261218-014115_max_r2",
+     "U2_buf3_int8_b2_20261218-014115_max_r3",
+     "U2_buf3_int8_b3_20261218-020036_max_r1",
+     "U2_buf3_int8_b3_20261218-020036_max_r2",
+     "U2_buf3_int8_b3_20261218-020036_max_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.int8.gpu_time_frame_graph",
+   "group": "1_end_to_end",
+   "value": 4.108591794967651,
+   "unit": "ms",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. GPU time of one replay of the whole frame graph (pre-processing, engine, post-processing), CUDA events",
+   "precision": "int8",
+   "cuda_graph": true,
+   "measured": "GPU time",
+   "source": {
+    "report": "reports/U2_2026-12-18.md, 2.2",
+    "run_ids": [
+     "U1_fused_int8_b1_20261218-005048_stages_r1",
+     "U1_fused_int8_b2_20261218-005200_stages_r1",
+     "U1_fused_int8_b3_20261218-005312_stages_r1"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.int8.gpu_ceiling_frame_graph",
+   "group": "1_end_to_end",
+   "value": 243.39239571690607,
+   "unit": "FPS",
+   "what": "Ceiling if the GPU ran only that frame graph back to back",
+   "precision": "int8",
+   "cuda_graph": true,
+   "derived": "1000 / GPU time of the frame graph",
+   "source": {
+    "report": "reports/U2_2026-12-18.md, 2.2",
+    "run_ids": [
+     "U1_fused_int8_b1_20261218-005048_stages_r1",
+     "U1_fused_int8_b2_20261218-005200_stages_r1",
+     "U1_fused_int8_b3_20261218-005312_stages_r1"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.int8.gpu_ceiling_engine_only",
+   "group": "1_end_to_end",
+   "value": 269.2530755688294,
+   "unit": "FPS",
+   "what": "Ceiling of the engine alone at 1920x1088, batch 1, without pre- and post-processing, as a CUDA Graph",
+   "precision": "int8",
+   "cuda_graph": true,
+   "derived": "1000 / model-only latency with a CUDA Graph (3.7139780033612624 ms)",
+   "source": {
+    "report": "reports/D2yan_2026-12-17.md, 2",
+    "run_ids": [
+     "D2b_dfine-m_int8_tf32-on-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-build_20261217-022943",
+     "D2b_dfine-m_int8_tf32-on-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b2_trt-build_20261217-024318",
+     "D2b_dfine-m_int8_tf32-on-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b3_trt-build_20261217-024911"
+    ],
+    "file": "results/D2yan_graph.jsonl"
+   }
+  },
+  {
+   "id": "1_end_to_end.fp16.0_b0.fps",
+   "group": "1_end_to_end",
+   "value": 31.9453504031352,
+   "unit": "FPS",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. After step 0: CPU path: PIL resize, pageable copies, CPU post-processing",
+   "precision": "fp16",
+   "cuda_graph": false,
+   "measured": "end-to-end",
+   "step": 0,
+   "low": 31.91175829220167,
+   "high": 31.98921594497674,
+   "source": {
+    "report": "reports/U1_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U1_b0_fp16_b1_20261217-235535_latency_r1",
+     "U1_b0_fp16_b1_20261217-235535_latency_r2",
+     "U1_b0_fp16_b1_20261217-235535_latency_r3",
+     "U1_b0_fp16_b2_20261218-001309_latency_r1",
+     "U1_b0_fp16_b2_20261218-001309_latency_r2",
+     "U1_b0_fp16_b2_20261218-001309_latency_r3",
+     "U1_b0_fp16_b3_20261218-003041_latency_r1",
+     "U1_b0_fp16_b3_20261218-003041_latency_r2",
+     "U1_b0_fp16_b3_20261218-003041_latency_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.fp16.0_b0.latency",
+   "group": "1_end_to_end",
+   "value": 31.113793500026077,
+   "unit": "ms",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. Latency of one frame after step 0: CPU path: PIL resize, pageable copies, CPU post-processing",
+   "precision": "fp16",
+   "cuda_graph": false,
+   "measured": "end-to-end",
+   "step": 0,
+   "low": 31.063990999882662,
+   "high": 31.224643500081584,
+   "source": {
+    "report": "reports/U1_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U1_b0_fp16_b1_20261217-235535_latency_r1",
+     "U1_b0_fp16_b1_20261217-235535_latency_r2",
+     "U1_b0_fp16_b1_20261217-235535_latency_r3",
+     "U1_b0_fp16_b2_20261218-001309_latency_r1",
+     "U1_b0_fp16_b2_20261218-001309_latency_r2",
+     "U1_b0_fp16_b2_20261218-001309_latency_r3",
+     "U1_b0_fp16_b3_20261218-003041_latency_r1",
+     "U1_b0_fp16_b3_20261218-003041_latency_r2",
+     "U1_b0_fp16_b3_20261218-003041_latency_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.fp16.1_pinned.fps",
+   "group": "1_end_to_end",
+   "value": 34.07706180288253,
+   "unit": "FPS",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. After step 1: + pinned memory, asynchronous copy",
+   "precision": "fp16",
+   "cuda_graph": false,
+   "measured": "end-to-end",
+   "step": 1,
+   "low": 33.13571391153978,
+   "high": 35.199137181074136,
+   "source": {
+    "report": "reports/U1_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U1_pinned_fp16_b1_20261217-235942_latency_r1",
+     "U1_pinned_fp16_b1_20261217-235942_latency_r2",
+     "U1_pinned_fp16_b1_20261217-235942_latency_r3",
+     "U1_pinned_fp16_b2_20261218-001712_latency_r1",
+     "U1_pinned_fp16_b2_20261218-001712_latency_r2",
+     "U1_pinned_fp16_b2_20261218-001712_latency_r3",
+     "U1_pinned_fp16_b3_20261218-003456_latency_r1",
+     "U1_pinned_fp16_b3_20261218-003456_latency_r2",
+     "U1_pinned_fp16_b3_20261218-003456_latency_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.fp16.1_pinned.latency",
+   "group": "1_end_to_end",
+   "value": 29.200649500012332,
+   "unit": "ms",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. Latency of one frame after step 1: + pinned memory, asynchronous copy",
+   "precision": "fp16",
+   "cuda_graph": false,
+   "measured": "end-to-end",
+   "step": 1,
+   "low": 28.3109044999037,
+   "high": 30.073249000224678,
+   "source": {
+    "report": "reports/U1_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U1_pinned_fp16_b1_20261217-235942_latency_r1",
+     "U1_pinned_fp16_b1_20261217-235942_latency_r2",
+     "U1_pinned_fp16_b1_20261217-235942_latency_r3",
+     "U1_pinned_fp16_b2_20261218-001712_latency_r1",
+     "U1_pinned_fp16_b2_20261218-001712_latency_r2",
+     "U1_pinned_fp16_b2_20261218-001712_latency_r3",
+     "U1_pinned_fp16_b3_20261218-003456_latency_r1",
+     "U1_pinned_fp16_b3_20261218-003456_latency_r2",
+     "U1_pinned_fp16_b3_20261218-003456_latency_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.fp16.2_gpupre.fps",
+   "group": "1_end_to_end",
+   "value": 123.89686779004155,
+   "unit": "FPS",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. After step 2: + pre-processing on the GPU",
+   "precision": "fp16",
+   "cuda_graph": false,
+   "measured": "end-to-end",
+   "step": 2,
+   "low": 123.82542590707274,
+   "high": 124.48586153460259,
+   "source": {
+    "report": "reports/U1_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U1_gpupre_fp16_b1_20261218-000030_latency_r1",
+     "U1_gpupre_fp16_b1_20261218-000030_latency_r2",
+     "U1_gpupre_fp16_b1_20261218-000030_latency_r3",
+     "U1_gpupre_fp16_b2_20261218-001800_latency_r1",
+     "U1_gpupre_fp16_b2_20261218-001800_latency_r2",
+     "U1_gpupre_fp16_b2_20261218-001800_latency_r3",
+     "U1_gpupre_fp16_b3_20261218-003545_latency_r1",
+     "U1_gpupre_fp16_b3_20261218-003545_latency_r2",
+     "U1_gpupre_fp16_b3_20261218-003545_latency_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.fp16.2_gpupre.latency",
+   "group": "1_end_to_end",
+   "value": 8.048337999980504,
+   "unit": "ms",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. Latency of one frame after step 2: + pre-processing on the GPU",
+   "precision": "fp16",
+   "cuda_graph": false,
+   "measured": "end-to-end",
+   "step": 2,
+   "low": 8.010109999986526,
+   "high": 8.0745720001687,
+   "source": {
+    "report": "reports/U1_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U1_gpupre_fp16_b1_20261218-000030_latency_r1",
+     "U1_gpupre_fp16_b1_20261218-000030_latency_r2",
+     "U1_gpupre_fp16_b1_20261218-000030_latency_r3",
+     "U1_gpupre_fp16_b2_20261218-001800_latency_r1",
+     "U1_gpupre_fp16_b2_20261218-001800_latency_r2",
+     "U1_gpupre_fp16_b2_20261218-001800_latency_r3",
+     "U1_gpupre_fp16_b3_20261218-003545_latency_r1",
+     "U1_gpupre_fp16_b3_20261218-003545_latency_r2",
+     "U1_gpupre_fp16_b3_20261218-003545_latency_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.fp16.3_gpupost.fps",
+   "group": "1_end_to_end",
+   "value": 124.82413680282299,
+   "unit": "FPS",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. After step 3: + post-processing on the GPU",
+   "precision": "fp16",
+   "cuda_graph": false,
+   "measured": "end-to-end",
+   "step": 3,
+   "low": 124.65335542596641,
+   "high": 125.04869627572967,
+   "source": {
+    "report": "reports/U1_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U1_gpupost_fp16_b1_20261218-000118_latency_r1",
+     "U1_gpupost_fp16_b1_20261218-000118_latency_r2",
+     "U1_gpupost_fp16_b1_20261218-000118_latency_r3",
+     "U1_gpupost_fp16_b2_20261218-001848_latency_r1",
+     "U1_gpupost_fp16_b2_20261218-001848_latency_r2",
+     "U1_gpupost_fp16_b2_20261218-001848_latency_r3",
+     "U1_gpupost_fp16_b3_20261218-003633_latency_r1",
+     "U1_gpupost_fp16_b3_20261218-003633_latency_r2",
+     "U1_gpupost_fp16_b3_20261218-003633_latency_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.fp16.3_gpupost.latency",
+   "group": "1_end_to_end",
+   "value": 8.000458999958937,
+   "unit": "ms",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. Latency of one frame after step 3: + post-processing on the GPU",
+   "precision": "fp16",
+   "cuda_graph": false,
+   "measured": "end-to-end",
+   "step": 3,
+   "low": 7.979272000056881,
+   "high": 8.004354999911811,
+   "source": {
+    "report": "reports/U1_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U1_gpupost_fp16_b1_20261218-000118_latency_r1",
+     "U1_gpupost_fp16_b1_20261218-000118_latency_r2",
+     "U1_gpupost_fp16_b1_20261218-000118_latency_r3",
+     "U1_gpupost_fp16_b2_20261218-001848_latency_r1",
+     "U1_gpupost_fp16_b2_20261218-001848_latency_r2",
+     "U1_gpupost_fp16_b2_20261218-001848_latency_r3",
+     "U1_gpupost_fp16_b3_20261218-003633_latency_r1",
+     "U1_gpupost_fp16_b3_20261218-003633_latency_r2",
+     "U1_gpupost_fp16_b3_20261218-003633_latency_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.fp16.4_graph.fps",
+   "group": "1_end_to_end",
+   "value": 145.1902040383783,
+   "unit": "FPS",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. After step 4: + one CUDA Graph for the whole frame",
+   "precision": "fp16",
+   "cuda_graph": true,
+   "measured": "end-to-end",
+   "step": 4,
+   "low": 143.46801319915716,
+   "high": 145.61334160073838,
+   "source": {
+    "report": "reports/U1_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U1_graph_fp16_b1_20261218-000200_latency_r1",
+     "U1_graph_fp16_b1_20261218-000200_latency_r2",
+     "U1_graph_fp16_b1_20261218-000200_latency_r3",
+     "U1_graph_fp16_b2_20261218-001931_latency_r1",
+     "U1_graph_fp16_b2_20261218-001931_latency_r2",
+     "U1_graph_fp16_b2_20261218-001931_latency_r3",
+     "U1_graph_fp16_b3_20261218-003716_latency_r1",
+     "U1_graph_fp16_b3_20261218-003716_latency_r2",
+     "U1_graph_fp16_b3_20261218-003716_latency_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.fp16.4_graph.latency",
+   "group": "1_end_to_end",
+   "value": 6.845548000114832,
+   "unit": "ms",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. Latency of one frame after step 4: + one CUDA Graph for the whole frame",
+   "precision": "fp16",
+   "cuda_graph": true,
+   "measured": "end-to-end",
+   "step": 4,
+   "low": 6.8301670000892045,
+   "high": 6.930685000043013,
+   "source": {
+    "report": "reports/U1_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U1_graph_fp16_b1_20261218-000200_latency_r1",
+     "U1_graph_fp16_b1_20261218-000200_latency_r2",
+     "U1_graph_fp16_b1_20261218-000200_latency_r3",
+     "U1_graph_fp16_b2_20261218-001931_latency_r1",
+     "U1_graph_fp16_b2_20261218-001931_latency_r2",
+     "U1_graph_fp16_b2_20261218-001931_latency_r3",
+     "U1_graph_fp16_b3_20261218-003716_latency_r1",
+     "U1_graph_fp16_b3_20261218-003716_latency_r2",
+     "U1_graph_fp16_b3_20261218-003716_latency_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.fp16.5_fused.fps",
+   "group": "1_end_to_end",
+   "value": 160.69739486292815,
+   "unit": "FPS",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. After step 5: + fused pre-processing kernel",
+   "precision": "fp16",
+   "cuda_graph": true,
+   "measured": "end-to-end",
+   "step": 5,
+   "low": 158.41080292922078,
+   "high": 162.74017898215695,
+   "source": {
+    "report": "reports/U1_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U1_fused_fp16_b1_20261218-005015_latency_r1",
+     "U1_fused_fp16_b1_20261218-005015_latency_r2",
+     "U1_fused_fp16_b1_20261218-005015_latency_r3",
+     "U1_fused_fp16_b2_20261218-005127_latency_r1",
+     "U1_fused_fp16_b2_20261218-005127_latency_r2",
+     "U1_fused_fp16_b2_20261218-005127_latency_r3",
+     "U1_fused_fp16_b3_20261218-005239_latency_r1",
+     "U1_fused_fp16_b3_20261218-005239_latency_r2",
+     "U1_fused_fp16_b3_20261218-005239_latency_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.fp16.5_fused.latency",
+   "group": "1_end_to_end",
+   "value": 6.192906999785919,
+   "unit": "ms",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. Latency of one frame after step 5: + fused pre-processing kernel",
+   "precision": "fp16",
+   "cuda_graph": true,
+   "measured": "end-to-end",
+   "step": 5,
+   "low": 6.10032050008158,
+   "high": 6.2563655005760666,
+   "source": {
+    "report": "reports/U1_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U1_fused_fp16_b1_20261218-005015_latency_r1",
+     "U1_fused_fp16_b1_20261218-005015_latency_r2",
+     "U1_fused_fp16_b1_20261218-005015_latency_r3",
+     "U1_fused_fp16_b2_20261218-005127_latency_r1",
+     "U1_fused_fp16_b2_20261218-005127_latency_r2",
+     "U1_fused_fp16_b2_20261218-005127_latency_r3",
+     "U1_fused_fp16_b3_20261218-005239_latency_r1",
+     "U1_fused_fp16_b3_20261218-005239_latency_r2",
+     "U1_fused_fp16_b3_20261218-005239_latency_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.fp16.b0_preprocessing",
+   "group": "1_end_to_end",
+   "value": 19.381626500035054,
+   "unit": "ms",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. CPU pre-processing of step 0 (PIL resize, to tensor, float / 255), from the separate stage measurement, not from the latency runs",
+   "precision": "fp16",
+   "cuda_graph": false,
+   "measured": "stage of the end-to-end path",
+   "source": {
+    "report": "reports/U1_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U1_b0_fp16_b1_20261217-235535_stages_r1",
+     "U1_b0_fp16_b2_20261218-001309_stages_r1",
+     "U1_b0_fp16_b3_20261218-003041_stages_r1"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.fp16.u2_ref.fps",
+   "group": "1_end_to_end",
+   "value": 160.87521235212284,
+   "unit": "FPS",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. Highest throughput, frames always available: one frame at a time, the last U1 step measured again in U2's round",
+   "precision": "fp16",
+   "cuda_graph": true,
+   "measured": "end-to-end",
+   "low": 160.18668322657214,
+   "high": 162.53634246179726,
+   "source": {
+    "report": "reports/U2_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U2_ref_fp16_b1_20261218-010821_max_r1",
+     "U2_ref_fp16_b1_20261218-010821_max_r2",
+     "U2_ref_fp16_b1_20261218-010821_max_r3",
+     "U2_ref_fp16_b2_20261218-012742_max_r1",
+     "U2_ref_fp16_b2_20261218-012742_max_r2",
+     "U2_ref_fp16_b2_20261218-012742_max_r3",
+     "U2_ref_fp16_b3_20261218-014703_max_r1",
+     "U2_ref_fp16_b3_20261218-014703_max_r2",
+     "U2_ref_fp16_b3_20261218-014703_max_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.fp16.u2_ref.latency",
+   "group": "1_end_to_end",
+   "value": 6.179648999932397,
+   "unit": "ms",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. Latency of one frame at that load: one frame at a time, the last U1 step measured again in U2's round",
+   "precision": "fp16",
+   "cuda_graph": true,
+   "measured": "end-to-end",
+   "low": 6.1312779998843325,
+   "high": 6.2086405000627565,
+   "source": {
+    "report": "reports/U2_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U2_ref_fp16_b1_20261218-010821_max_r1",
+     "U2_ref_fp16_b1_20261218-010821_max_r2",
+     "U2_ref_fp16_b1_20261218-010821_max_r3",
+     "U2_ref_fp16_b2_20261218-012742_max_r1",
+     "U2_ref_fp16_b2_20261218-012742_max_r2",
+     "U2_ref_fp16_b2_20261218-012742_max_r3",
+     "U2_ref_fp16_b3_20261218-014703_max_r1",
+     "U2_ref_fp16_b3_20261218-014703_max_r2",
+     "U2_ref_fp16_b3_20261218-014703_max_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.fp16.u2_buf2.fps",
+   "group": "1_end_to_end",
+   "value": 179.201845752619,
+   "unit": "FPS",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. Highest throughput, frames always available: 2 frames in flight, one thread",
+   "precision": "fp16",
+   "cuda_graph": true,
+   "measured": "end-to-end",
+   "low": 177.03251191121853,
+   "high": 180.61301823699992,
+   "source": {
+    "report": "reports/U2_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U2_buf2_fp16_b1_20261218-011018_max_r1",
+     "U2_buf2_fp16_b1_20261218-011018_max_r2",
+     "U2_buf2_fp16_b1_20261218-011018_max_r3",
+     "U2_buf2_fp16_b2_20261218-012939_max_r1",
+     "U2_buf2_fp16_b2_20261218-012939_max_r2",
+     "U2_buf2_fp16_b2_20261218-012939_max_r3",
+     "U2_buf2_fp16_b3_20261218-014900_max_r1",
+     "U2_buf2_fp16_b3_20261218-014900_max_r2",
+     "U2_buf2_fp16_b3_20261218-014900_max_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.fp16.u2_buf2.latency",
+   "group": "1_end_to_end",
+   "value": 11.153540999657707,
+   "unit": "ms",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. Latency of one frame at that load: 2 frames in flight, one thread",
+   "precision": "fp16",
+   "cuda_graph": true,
+   "measured": "end-to-end",
+   "low": 11.052644999836048,
+   "high": 11.308877999908873,
+   "source": {
+    "report": "reports/U2_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U2_buf2_fp16_b1_20261218-011018_max_r1",
+     "U2_buf2_fp16_b1_20261218-011018_max_r2",
+     "U2_buf2_fp16_b1_20261218-011018_max_r3",
+     "U2_buf2_fp16_b2_20261218-012939_max_r1",
+     "U2_buf2_fp16_b2_20261218-012939_max_r2",
+     "U2_buf2_fp16_b2_20261218-012939_max_r3",
+     "U2_buf2_fp16_b3_20261218-014900_max_r1",
+     "U2_buf2_fp16_b3_20261218-014900_max_r2",
+     "U2_buf2_fp16_b3_20261218-014900_max_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.fp16.u2_buf3.fps",
+   "group": "1_end_to_end",
+   "value": 180.39986040369988,
+   "unit": "FPS",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. Highest throughput, frames always available: 3 frames in flight, one thread",
+   "precision": "fp16",
+   "cuda_graph": true,
+   "measured": "end-to-end",
+   "low": 177.8706056483685,
+   "high": 183.06426217342405,
+   "source": {
+    "report": "reports/U2_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U2_buf3_fp16_b1_20261218-011216_max_r1",
+     "U2_buf3_fp16_b1_20261218-011216_max_r2",
+     "U2_buf3_fp16_b1_20261218-011216_max_r3",
+     "U2_buf3_fp16_b2_20261218-013136_max_r1",
+     "U2_buf3_fp16_b2_20261218-013136_max_r2",
+     "U2_buf3_fp16_b2_20261218-013136_max_r3",
+     "U2_buf3_fp16_b3_20261218-015058_max_r1",
+     "U2_buf3_fp16_b3_20261218-015058_max_r2",
+     "U2_buf3_fp16_b3_20261218-015058_max_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.fp16.u2_buf3.latency",
+   "group": "1_end_to_end",
+   "value": 16.5509150001526,
+   "unit": "ms",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. Latency of one frame at that load: 3 frames in flight, one thread",
+   "precision": "fp16",
+   "cuda_graph": true,
+   "measured": "end-to-end",
+   "low": 16.204499000195938,
+   "high": 16.5627344999848,
+   "source": {
+    "report": "reports/U2_2026-12-18.md, 2.1",
+    "run_ids": [
+     "U2_buf3_fp16_b1_20261218-011216_max_r1",
+     "U2_buf3_fp16_b1_20261218-011216_max_r2",
+     "U2_buf3_fp16_b1_20261218-011216_max_r3",
+     "U2_buf3_fp16_b2_20261218-013136_max_r1",
+     "U2_buf3_fp16_b2_20261218-013136_max_r2",
+     "U2_buf3_fp16_b2_20261218-013136_max_r3",
+     "U2_buf3_fp16_b3_20261218-015058_max_r1",
+     "U2_buf3_fp16_b3_20261218-015058_max_r2",
+     "U2_buf3_fp16_b3_20261218-015058_max_r3"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.fp16.gpu_time_frame_graph",
+   "group": "1_end_to_end",
+   "value": 5.588063955307007,
+   "unit": "ms",
+   "what": "D-FINE-M, 1920x1080 decoded RGB frame in host memory to boxes in host memory, network input 1920x1088, batch 1. GPU time of one replay of the whole frame graph (pre-processing, engine, post-processing), CUDA events",
+   "precision": "fp16",
+   "cuda_graph": true,
+   "measured": "GPU time",
+   "source": {
+    "report": "reports/U2_2026-12-18.md, 2.2",
+    "run_ids": [
+     "U1_fused_fp16_b1_20261218-005015_stages_r1",
+     "U1_fused_fp16_b2_20261218-005127_stages_r1",
+     "U1_fused_fp16_b3_20261218-005239_stages_r1"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.fp16.gpu_ceiling_frame_graph",
+   "group": "1_end_to_end",
+   "value": 178.95285522820404,
+   "unit": "FPS",
+   "what": "Ceiling if the GPU ran only that frame graph back to back",
+   "precision": "fp16",
+   "cuda_graph": true,
+   "derived": "1000 / GPU time of the frame graph",
+   "source": {
+    "report": "reports/U2_2026-12-18.md, 2.2",
+    "run_ids": [
+     "U1_fused_fp16_b1_20261218-005015_stages_r1",
+     "U1_fused_fp16_b2_20261218-005127_stages_r1",
+     "U1_fused_fp16_b3_20261218-005239_stages_r1"
+    ]
+   }
+  },
+  {
+   "id": "1_end_to_end.fp16.gpu_ceiling_engine_only",
+   "group": "1_end_to_end",
+   "value": 194.78018335088512,
+   "unit": "FPS",
+   "what": "Ceiling of the engine alone at 1920x1088, batch 1, without pre- and post-processing, as a CUDA Graph",
+   "precision": "fp16",
+   "cuda_graph": true,
+   "derived": "1000 / model-only latency with a CUDA Graph (5.133992497576401 ms)",
+   "source": {
+    "report": "reports/D2yan_2026-12-17.md, 2",
+    "run_ids": [
+     "D2b_dfine-m_fp16_tf32-on-1920x1088-autocast-b1_trt-build_20261217-015713",
+     "D2b_dfine-m_fp16_tf32-on-1920x1088-autocast-b2_trt-build_20261217-024100",
+     "D2b_dfine-m_fp16_tf32-on-1920x1088-autocast-b3_trt-build_20261217-024653"
+    ],
+    "file": "results/D2yan_graph.jsonl"
+   }
+  },
+  {
+   "id": "2_cuda_graph.640.fp16.plain",
+   "group": "2_cuda_graph",
+   "value": 2.8753239967045374,
+   "unit": "ms",
+   "what": "D-FINE-M, 640x640, batch 1, FP16, model-only latency",
+   "precision": "fp16",
+   "cuda_graph": false,
+   "measured": "model-only",
+   "input": 640,
+   "low": 2.7901020002900623,
+   "high": 3.7940315014566295,
+   "source": {
+    "report": "reports/D2yan_2026-12-17.md, 2",
+    "round": "20261217-213150",
+    "file": "results/D2yan.jsonl",
+    "run_ids": [
+     "D1_dfine-m_fp16_tf32-on-autocast_trt-build_20261216-084515",
+     "D1b_dfine-m_fp16_tf32-on-autocast-wsl2-b1_trt-build_20261216-194555",
+     "D1b_dfine-m_fp16_tf32-on-autocast-wsl2-b2_trt-build_20261216-194740"
+    ]
+   }
+  },
+  {
+   "id": "2_cuda_graph.640.fp16.graph",
+   "group": "2_cuda_graph",
+   "value": 1.7856429913081229,
+   "unit": "ms",
+   "what": "D-FINE-M, 640x640, batch 1, FP16, model-only latency",
+   "precision": "fp16",
+   "cuda_graph": true,
+   "measured": "model-only",
+   "input": 640,
+   "low": 1.693881997198332,
+   "high": 1.7885885026771575,
+   "source": {
+    "report": "reports/D2yan_2026-12-17.md, 2",
+    "round": "20261217-213150",
+    "file": "results/D2yan_graph.jsonl",
+    "run_ids": [
+     "D1_dfine-m_fp16_tf32-on-autocast_trt-build_20261216-084515",
+     "D1b_dfine-m_fp16_tf32-on-autocast-wsl2-b1_trt-build_20261216-194555",
+     "D1b_dfine-m_fp16_tf32-on-autocast-wsl2-b2_trt-build_20261216-194740"
+    ]
+   }
+  },
+  {
+   "id": "2_cuda_graph.640.int8.plain",
+   "group": "2_cuda_graph",
+   "value": 2.661170503415633,
+   "unit": "ms",
+   "what": "D-FINE-M, 640x640, batch 1, INT8 (D2 final), model-only latency",
+   "precision": "int8",
+   "cuda_graph": false,
+   "measured": "model-only",
+   "input": 640,
+   "low": 2.6606034953147173,
+   "high": 2.681566998944618,
+   "source": {
+    "report": "reports/D2yan_2026-12-17.md, 2",
+    "round": "20261217-213150",
+    "file": "results/D2yan.jsonl",
+    "run_ids": [
+     "D2_kademeli_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-build_20261216-223540",
+     "D2_kademeli_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b2_trt-build_20261216-223900",
+     "D2_kademeli_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b3_trt-build_20261216-224045"
+    ]
+   }
+  },
+  {
+   "id": "2_cuda_graph.640.int8.graph",
+   "group": "2_cuda_graph",
+   "value": 1.441879001504276,
+   "unit": "ms",
+   "what": "D-FINE-M, 640x640, batch 1, INT8 (D2 final), model-only latency",
+   "precision": "int8",
+   "cuda_graph": true,
+   "measured": "model-only",
+   "input": 640,
+   "low": 1.4417049969779328,
+   "high": 1.4549250045092776,
+   "source": {
+    "report": "reports/D2yan_2026-12-17.md, 2",
+    "round": "20261217-213150",
+    "file": "results/D2yan_graph.jsonl",
+    "run_ids": [
+     "D2_kademeli_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-build_20261216-223540",
+     "D2_kademeli_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b2_trt-build_20261216-223900",
+     "D2_kademeli_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b3_trt-build_20261216-224045"
+    ]
+   }
+  },
+  {
+   "id": "2_cuda_graph.640.int8_gain.plain",
+   "group": "2_cuda_graph",
+   "value": -7.447977811695294,
+   "unit": "%",
+   "what": "D-FINE-M at 640, batch 1: INT8 against FP16, model-only, same round",
+   "cuda_graph": false,
+   "measured": "model-only",
+   "input": 640,
+   "derived": "(INT8 / FP16 - 1) x 100",
+   "source": {
+    "report": "reports/D2yan_2026-12-17.md, 2",
+    "round": "20261217-213150"
+   }
+  },
+  {
+   "id": "2_cuda_graph.640.int8_gain.graph",
+   "group": "2_cuda_graph",
+   "value": -19.251552044679045,
+   "unit": "%",
+   "what": "D-FINE-M at 640, batch 1: INT8 against FP16, model-only, same round",
+   "cuda_graph": true,
+   "measured": "model-only",
+   "input": 640,
+   "derived": "(INT8 / FP16 - 1) x 100",
+   "source": {
+    "report": "reports/D2yan_2026-12-17.md, 2",
+    "round": "20261217-213150"
+   }
+  },
+  {
+   "id": "2_cuda_graph.1920.fp16.plain",
+   "group": "2_cuda_graph",
+   "value": 6.1449219938367605,
+   "unit": "ms",
+   "what": "D-FINE-M, 1920x1088, batch 1, FP16, model-only latency",
+   "precision": "fp16",
+   "cuda_graph": false,
+   "measured": "model-only",
+   "input": 1920,
+   "low": 6.105421001848299,
+   "high": 6.164265505503863,
+   "source": {
+    "report": "reports/D2yan_2026-12-17.md, 2",
+    "round": "20261217-213150",
+    "file": "results/D2yan.jsonl",
+    "run_ids": [
+     "D2b_dfine-m_fp16_tf32-on-1920x1088-autocast-b1_trt-build_20261217-015713",
+     "D2b_dfine-m_fp16_tf32-on-1920x1088-autocast-b2_trt-build_20261217-024100",
+     "D2b_dfine-m_fp16_tf32-on-1920x1088-autocast-b3_trt-build_20261217-024653"
+    ]
+   }
+  },
+  {
+   "id": "2_cuda_graph.1920.fp16.graph",
+   "group": "2_cuda_graph",
+   "value": 5.133992497576401,
+   "unit": "ms",
+   "what": "D-FINE-M, 1920x1088, batch 1, FP16, model-only latency",
+   "precision": "fp16",
+   "cuda_graph": true,
+   "measured": "model-only",
+   "input": 1920,
+   "low": 5.122376001963858,
+   "high": 5.235172000539023,
+   "source": {
+    "report": "reports/D2yan_2026-12-17.md, 2",
+    "round": "20261217-213150",
+    "file": "results/D2yan_graph.jsonl",
+    "run_ids": [
+     "D2b_dfine-m_fp16_tf32-on-1920x1088-autocast-b1_trt-build_20261217-015713",
+     "D2b_dfine-m_fp16_tf32-on-1920x1088-autocast-b2_trt-build_20261217-024100",
+     "D2b_dfine-m_fp16_tf32-on-1920x1088-autocast-b3_trt-build_20261217-024653"
+    ]
+   }
+  },
+  {
+   "id": "2_cuda_graph.1920.int8.plain",
+   "group": "2_cuda_graph",
+   "value": 4.7672215005150065,
+   "unit": "ms",
+   "what": "D-FINE-M, 1920x1088, batch 1, INT8 (D2 final), model-only latency",
+   "precision": "int8",
+   "cuda_graph": false,
+   "measured": "model-only",
+   "input": 1920,
+   "low": 4.721260498627089,
+   "high": 4.784427997947205,
+   "source": {
+    "report": "reports/D2yan_2026-12-17.md, 2",
+    "round": "20261217-213150",
+    "file": "results/D2yan.jsonl",
+    "run_ids": [
+     "D2b_dfine-m_int8_tf32-on-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-build_20261217-022943",
+     "D2b_dfine-m_int8_tf32-on-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b2_trt-build_20261217-024318",
+     "D2b_dfine-m_int8_tf32-on-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b3_trt-build_20261217-024911"
+    ]
+   }
+  },
+  {
+   "id": "2_cuda_graph.1920.int8.graph",
+   "group": "2_cuda_graph",
+   "value": 3.7139780033612624,
+   "unit": "ms",
+   "what": "D-FINE-M, 1920x1088, batch 1, INT8 (D2 final), model-only latency",
+   "precision": "int8",
+   "cuda_graph": true,
+   "measured": "model-only",
+   "input": 1920,
+   "low": 3.6913564981659874,
+   "high": 3.7363410083344206,
+   "source": {
+    "report": "reports/D2yan_2026-12-17.md, 2",
+    "round": "20261217-213150",
+    "file": "results/D2yan_graph.jsonl",
+    "run_ids": [
+     "D2b_dfine-m_int8_tf32-on-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-build_20261217-022943",
+     "D2b_dfine-m_int8_tf32-on-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b2_trt-build_20261217-024318",
+     "D2b_dfine-m_int8_tf32-on-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b3_trt-build_20261217-024911"
+    ]
+   }
+  },
+  {
+   "id": "2_cuda_graph.1920.int8_gain.plain",
+   "group": "2_cuda_graph",
+   "value": -22.42014617441135,
+   "unit": "%",
+   "what": "D-FINE-M at 1920, batch 1: INT8 against FP16, model-only, same round",
+   "cuda_graph": false,
+   "measured": "model-only",
+   "input": 1920,
+   "derived": "(INT8 / FP16 - 1) x 100",
+   "source": {
+    "report": "reports/D2yan_2026-12-17.md, 2",
+    "round": "20261217-213150"
+   }
+  },
+  {
+   "id": "2_cuda_graph.1920.int8_gain.graph",
+   "group": "2_cuda_graph",
+   "value": -27.659068354413908,
+   "unit": "%",
+   "what": "D-FINE-M at 1920, batch 1: INT8 against FP16, model-only, same round",
+   "cuda_graph": true,
+   "measured": "model-only",
+   "input": 1920,
+   "derived": "(INT8 / FP16 - 1) x 100",
+   "source": {
+    "report": "reports/D2yan_2026-12-17.md, 2",
+    "round": "20261217-213150"
+   }
+  },
+  {
+   "id": "3_dfine_accuracy.fp32",
+   "group": "3_dfine_accuracy",
+   "value": 0.5227866222984233,
+   "unit": "mAP50-95",
+   "what": "D-FINE-M, 640x640, COCO val2017 (5000 images), TensorRT FP32",
+   "input": 640,
+   "precision": "fp32",
+   "source": {
+    "report": "reports/D1_2026-12-16.md",
+    "run_ids": [
+     "D1_dfine-m_fp32_tf32-off_trt-eval_20261216-084835"
+    ]
+   }
+  },
+  {
+   "id": "3_dfine_accuracy.fp16",
+   "group": "3_dfine_accuracy",
+   "value": 0.522314904481935,
+   "unit": "mAP50-95",
+   "what": "D-FINE-M, 640x640, COCO val2017 (5000 images), TensorRT FP16 (AutoCast)",
+   "input": 640,
+   "precision": "fp16",
+   "source": {
+    "report": "reports/D1_2026-12-16.md",
+    "run_ids": [
+     "D1_dfine-m_fp16_tf32-on-autocast_trt-eval_20261216-085134"
+    ]
+   }
+  },
+  {
+   "id": "3_dfine_accuracy.int8_d2final",
+   "group": "3_dfine_accuracy",
+   "value": 0.5199224037555431,
+   "unit": "mAP50-95",
+   "what": "D-FINE-M, 640x640, COCO val2017 (5000 images), INT8, D2 final: encoder and decoder INT8; backbone, attention MatMuls and box arithmetic FP16",
+   "input": 640,
+   "precision": "int8",
+   "source": {
+    "report": "reports/D2_2026-12-17.md",
+    "run_ids": [
+     "D2_kademeli_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-eval_20261216-223628"
+    ]
+   }
+  },
+  {
+   "id": "3_dfine_accuracy.int8_d2final.loss",
+   "group": "3_dfine_accuracy",
+   "value": -0.23925007263918552,
+   "unit": "points",
+   "what": "INT8, D2 final: encoder and decoder INT8; backbone, attention MatMuls and box arithmetic FP16: change against FP16",
+   "derived": "(mAP - mAP of FP16) x 100",
+   "source": {
+    "report": "reports/D2_2026-12-17.md",
+    "run_ids": [
+     "D2_kademeli_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-eval_20261216-223628"
+    ]
+   }
+  },
+  {
+   "id": "3_dfine_accuracy.int8_backbone_only",
+   "group": "3_dfine_accuracy",
+   "value": 0.5162489444753929,
+   "unit": "mAP50-95",
+   "what": "D-FINE-M, 640x640, COCO val2017 (5000 images), only the backbone INT8",
+   "input": 640,
+   "precision": "int8",
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2",
+    "run_ids": [
+     "D2_kademeli_dfine-m_int8_tf32-on-backbone-entropy-n500-b1_trt-eval_20261216-205253"
+    ]
+   }
+  },
+  {
+   "id": "3_dfine_accuracy.int8_backbone_only.loss",
+   "group": "3_dfine_accuracy",
+   "value": -0.6065960006542026,
+   "unit": "points",
+   "what": "only the backbone INT8: change against FP16",
+   "derived": "(mAP - mAP of FP16) x 100",
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2",
+    "run_ids": [
+     "D2_kademeli_dfine-m_int8_tf32-on-backbone-entropy-n500-b1_trt-eval_20261216-205253"
+    ]
+   }
+  },
+  {
+   "id": "3_dfine_accuracy.int8_full_coord_int8",
+   "group": "3_dfine_accuracy",
+   "value": 0.488144016963392,
+   "unit": "mAP50-95",
+   "what": "D-FINE-M, 640x640, COCO val2017 (5000 images), everything INT8 except the attention MatMuls, box arithmetic INT8",
+   "input": 640,
+   "precision": "int8",
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2",
+    "run_ids": [
+     "D2_kademeli_dfine-m_int8_tf32-on-full-noattn-entropy-n500-b1_trt-eval_20261216-221209"
+    ]
+   }
+  },
+  {
+   "id": "3_dfine_accuracy.int8_full_coord_int8.loss",
+   "group": "3_dfine_accuracy",
+   "value": -3.4170887518542967,
+   "unit": "points",
+   "what": "everything INT8 except the attention MatMuls, box arithmetic INT8: change against FP16",
+   "derived": "(mAP - mAP of FP16) x 100",
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2",
+    "run_ids": [
+     "D2_kademeli_dfine-m_int8_tf32-on-full-noattn-entropy-n500-b1_trt-eval_20261216-221209"
+    ]
+   }
+  },
+  {
+   "id": "3_dfine_accuracy.int8_full_coord_fp16",
+   "group": "3_dfine_accuracy",
+   "value": 0.5141037104969035,
+   "unit": "mAP50-95",
+   "what": "D-FINE-M, 640x640, COCO val2017 (5000 images), everything INT8 except the attention MatMuls, box arithmetic FP16",
+   "input": 640,
+   "precision": "int8",
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2",
+    "run_ids": [
+     "D2_kademeli_dfine-m_int8_tf32-on-full-noattn-nocoord-entropy-n500-b1_trt-eval_20261216-222413"
+    ]
+   }
+  },
+  {
+   "id": "3_dfine_accuracy.int8_full_coord_fp16.loss",
+   "group": "3_dfine_accuracy",
+   "value": -0.8211193985031451,
+   "unit": "points",
+   "what": "everything INT8 except the attention MatMuls, box arithmetic FP16: change against FP16",
+   "derived": "(mAP - mAP of FP16) x 100",
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2",
+    "run_ids": [
+     "D2_kademeli_dfine-m_int8_tf32-on-full-noattn-nocoord-entropy-n500-b1_trt-eval_20261216-222413"
+    ]
+   }
+  },
+  {
+   "id": "3_dfine_accuracy.reformat.fp16.quantize_in_backbone",
+   "group": "3_dfine_accuracy",
+   "value": 0,
+   "unit": "layers",
+   "what": "FP16 engine: FP16-to-INT8 reformat layers inside the backbone, 640x640, batch 1 (median over 3 build(s), layer dump and IProfiler times)",
+   "input": 640,
+   "source": {
+    "report": "reports/D2_2026-12-17.md, 2.5",
+    "file": [
+     "D2_reformat.json",
+     "D4_reformat.json"
+    ],
+    "engines": [
+     "engines/D1_dfine-m_fp16_tf32-on-autocast_trt-build_20261216-084515.engine",
+     "engines/D1b_dfine-m_fp16_tf32-on-autocast-wsl2-b1_trt-build_20261216-194555.engine",
+     "engines/D1b_dfine-m_fp16_tf32-on-autocast-wsl2-b2_trt-build_20261216-194740.engine"
+    ]
+   }
+  },
+  {
+   "id": "3_dfine_accuracy.reformat.fp16.all_in_backbone",
+   "group": "3_dfine_accuracy",
+   "value": 18,
+   "unit": "layers",
+   "what": "FP16 engine: all reformat layers inside the backbone (median over 3 build(s), layer dump and IProfiler times)",
+   "input": 640,
+   "source": {
+    "report": "reports/D2_2026-12-17.md, 2.5",
+    "file": [
+     "D2_reformat.json",
+     "D4_reformat.json"
+    ],
+    "engines": [
+     "engines/D1_dfine-m_fp16_tf32-on-autocast_trt-build_20261216-084515.engine",
+     "engines/D1b_dfine-m_fp16_tf32-on-autocast-wsl2-b1_trt-build_20261216-194555.engine",
+     "engines/D1b_dfine-m_fp16_tf32-on-autocast-wsl2-b2_trt-build_20261216-194740.engine"
+    ]
+   }
+  },
+  {
+   "id": "3_dfine_accuracy.reformat.fp16.ms_in_backbone",
+   "group": "3_dfine_accuracy",
+   "value": 0.22542256014654408,
+   "unit": "ms",
+   "what": "FP16 engine: time of those reformat layers (median over 3 build(s), layer dump and IProfiler times)",
+   "input": 640,
+   "source": {
+    "report": "reports/D2_2026-12-17.md, 2.5",
+    "file": [
+     "D2_reformat.json",
+     "D4_reformat.json"
+    ],
+    "engines": [
+     "engines/D1_dfine-m_fp16_tf32-on-autocast_trt-build_20261216-084515.engine",
+     "engines/D1b_dfine-m_fp16_tf32-on-autocast-wsl2-b1_trt-build_20261216-194555.engine",
+     "engines/D1b_dfine-m_fp16_tf32-on-autocast-wsl2-b2_trt-build_20261216-194740.engine"
+    ]
+   }
+  },
+  {
+   "id": "3_dfine_accuracy.reformat.backbone_int8.quantize_in_backbone",
+   "group": "3_dfine_accuracy",
+   "value": 19,
+   "unit": "layers",
+   "what": "whole backbone INT8: FP16-to-INT8 reformat layers inside the backbone, 640x640, batch 1 (median over 3 build(s), layer dump and IProfiler times)",
+   "input": 640,
+   "source": {
+    "report": "reports/D2_2026-12-17.md, 2.5",
+    "file": [
+     "D2_reformat.json"
+    ],
+    "engines": [
+     "engines/D2_kademeli_dfine-m_int8_tf32-on-backbone-entropy-n500-b1_trt-build_20261216-205159.engine",
+     "engines/D2_kademeli_dfine-m_int8_tf32-on-backbone-entropy-n500-b2_trt-build_20261216-205556.engine",
+     "engines/D2_kademeli_dfine-m_int8_tf32-on-backbone-entropy-n500-b3_trt-build_20261216-205813.engine"
+    ]
+   }
+  },
+  {
+   "id": "3_dfine_accuracy.reformat.backbone_int8.all_in_backbone",
+   "group": "3_dfine_accuracy",
+   "value": 45,
+   "unit": "layers",
+   "what": "whole backbone INT8: all reformat layers inside the backbone (median over 3 build(s), layer dump and IProfiler times)",
+   "input": 640,
+   "source": {
+    "report": "reports/D2_2026-12-17.md, 2.5",
+    "file": [
+     "D2_reformat.json"
+    ],
+    "engines": [
+     "engines/D2_kademeli_dfine-m_int8_tf32-on-backbone-entropy-n500-b1_trt-build_20261216-205159.engine",
+     "engines/D2_kademeli_dfine-m_int8_tf32-on-backbone-entropy-n500-b2_trt-build_20261216-205556.engine",
+     "engines/D2_kademeli_dfine-m_int8_tf32-on-backbone-entropy-n500-b3_trt-build_20261216-205813.engine"
+    ]
+   }
+  },
+  {
+   "id": "3_dfine_accuracy.reformat.backbone_int8.ms_in_backbone",
+   "group": "3_dfine_accuracy",
+   "value": 0.6108726413419939,
+   "unit": "ms",
+   "what": "whole backbone INT8: time of those reformat layers (median over 3 build(s), layer dump and IProfiler times)",
+   "input": 640,
+   "source": {
+    "report": "reports/D2_2026-12-17.md, 2.5",
+    "file": [
+     "D2_reformat.json"
+    ],
+    "engines": [
+     "engines/D2_kademeli_dfine-m_int8_tf32-on-backbone-entropy-n500-b1_trt-build_20261216-205159.engine",
+     "engines/D2_kademeli_dfine-m_int8_tf32-on-backbone-entropy-n500-b2_trt-build_20261216-205556.engine",
+     "engines/D2_kademeli_dfine-m_int8_tf32-on-backbone-entropy-n500-b3_trt-build_20261216-205813.engine"
+    ]
+   }
+  },
+  {
+   "id": "3_dfine_accuracy.reformat.d2final.quantize_in_backbone",
+   "group": "3_dfine_accuracy",
+   "value": 3,
+   "unit": "layers",
+   "what": "D2 final, backbone FP16: FP16-to-INT8 reformat layers inside the backbone, 640x640, batch 1 (median over 3 build(s), layer dump and IProfiler times)",
+   "input": 640,
+   "source": {
+    "report": "reports/D2_2026-12-17.md, 2.5",
+    "file": [
+     "D2_reformat.json",
+     "D4_reformat.json"
+    ],
+    "engines": [
+     "engines/D2_kademeli_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-build_20261216-223540.engine",
+     "engines/D2_kademeli_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b2_trt-build_20261216-223900.engine",
+     "engines/D2_kademeli_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b3_trt-build_20261216-224045.engine"
+    ]
+   }
+  },
+  {
+   "id": "3_dfine_accuracy.reformat.d2final.all_in_backbone",
+   "group": "3_dfine_accuracy",
+   "value": 17,
+   "unit": "layers",
+   "what": "D2 final, backbone FP16: all reformat layers inside the backbone (median over 3 build(s), layer dump and IProfiler times)",
+   "input": 640,
+   "source": {
+    "report": "reports/D2_2026-12-17.md, 2.5",
+    "file": [
+     "D2_reformat.json",
+     "D4_reformat.json"
+    ],
+    "engines": [
+     "engines/D2_kademeli_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-build_20261216-223540.engine",
+     "engines/D2_kademeli_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b2_trt-build_20261216-223900.engine",
+     "engines/D2_kademeli_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b3_trt-build_20261216-224045.engine"
+    ]
+   }
+  },
+  {
+   "id": "3_dfine_accuracy.reformat.d2final.ms_in_backbone",
+   "group": "3_dfine_accuracy",
+   "value": 0.212860000700457,
+   "unit": "ms",
+   "what": "D2 final, backbone FP16: time of those reformat layers (median over 3 build(s), layer dump and IProfiler times)",
+   "input": 640,
+   "source": {
+    "report": "reports/D2_2026-12-17.md, 2.5",
+    "file": [
+     "D2_reformat.json",
+     "D4_reformat.json"
+    ],
+    "engines": [
+     "engines/D2_kademeli_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-build_20261216-223540.engine",
+     "engines/D2_kademeli_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b2_trt-build_20261216-223900.engine",
+     "engines/D2_kademeli_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b3_trt-build_20261216-224045.engine"
+    ]
+   }
+  },
+  {
+   "id": "3_dfine_accuracy.reformat.backbone_dsagg_int8.quantize_in_backbone",
+   "group": "3_dfine_accuracy",
+   "value": 31,
+   "unit": "layers",
+   "what": "D2 final plus only the backbone's downsample and aggregation convolutions INT8: FP16-to-INT8 reformat layers inside the backbone, 640x640, batch 1 (median over 1 build(s), layer dump and IProfiler times)",
+   "input": 640,
+   "source": {
+    "report": "reports/D4_2026-12-17.md, 5",
+    "file": [
+     "D4_reformat.json"
+    ],
+    "engines": [
+     "engines/D4_dfine-m_int8_tf32-on-bb-dsagg-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-build_20261217-092137.engine"
+    ]
+   }
+  },
+  {
+   "id": "3_dfine_accuracy.reformat.backbone_dsagg_int8.all_in_backbone",
+   "group": "3_dfine_accuracy",
+   "value": 39,
+   "unit": "layers",
+   "what": "D2 final plus only the backbone's downsample and aggregation convolutions INT8: all reformat layers inside the backbone (median over 1 build(s), layer dump and IProfiler times)",
+   "input": 640,
+   "source": {
+    "report": "reports/D4_2026-12-17.md, 5",
+    "file": [
+     "D4_reformat.json"
+    ],
+    "engines": [
+     "engines/D4_dfine-m_int8_tf32-on-bb-dsagg-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-build_20261217-092137.engine"
+    ]
+   }
+  },
+  {
+   "id": "3_dfine_accuracy.reformat.backbone_dsagg_int8.ms_in_backbone",
+   "group": "3_dfine_accuracy",
+   "value": 0.47441168200224626,
+   "unit": "ms",
+   "what": "D2 final plus only the backbone's downsample and aggregation convolutions INT8: time of those reformat layers (median over 1 build(s), layer dump and IProfiler times)",
+   "input": 640,
+   "source": {
+    "report": "reports/D4_2026-12-17.md, 5",
+    "file": [
+     "D4_reformat.json"
+    ],
+    "engines": [
+     "engines/D4_dfine-m_int8_tf32-on-bb-dsagg-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-build_20261217-092137.engine"
+    ]
+   }
+  },
+  {
+   "id": "4_tensorrt_regression.trt_11_5",
+   "group": "4_tensorrt_regression",
+   "value": 0.021090356561403265,
+   "unit": "mAP50-95",
+   "what": "D-FINE-M, 640x640, attention MatMuls INT8, TensorRT 11.5.0.63",
+   "input": 640,
+   "precision": "int8",
+   "source": {
+    "report": "reports/D2yan_2026-12-17.md, 2",
+    "run_ids": [
+     "D2yan_dfine-m_int8_tf32-on-encoder-decoder-nocoord-entropy-n500-b1_trt-eval_20261217-213023"
+    ]
+   }
+  },
+  {
+   "id": "4_tensorrt_regression.trt_10_16",
+   "group": "4_tensorrt_regression",
+   "value": 0.5176851594255483,
+   "unit": "mAP50-95",
+   "what": "D-FINE-M, 640x640, attention MatMuls INT8, TensorRT 10.16.1.11",
+   "input": 640,
+   "precision": "int8",
+   "source": {
+    "report": "reports/D2yan_2026-12-17.md, 2",
+    "run_ids": [
+     "D2yan_dfine-m_int8_tf32-on-trt10-encoder-decoder-nocoord-entropy-n500-b1_trt-eval_20261217-211851"
+    ]
+   }
+  },
+  {
+   "id": "4_tensorrt_regression.onnxruntime",
+   "group": "4_tensorrt_regression",
+   "value": 0.5177819166455827,
+   "unit": "mAP50-95",
+   "what": "the same Q/DQ model in ONNX Runtime (CUDA provider)",
+   "input": 640,
+   "precision": "int8",
+   "source": {
+    "report": "reports/D2yan_2026-12-17.md, 2",
+    "file": "results/D2yan_ort.jsonl",
+    "onnx": "engines/D2_onnx/dfine-m_int8_encoder-decoder-nocoord-entropy-n500.onnx"
+   }
+  },
+  {
+   "id": "4_tensorrt_regression.same_onnx",
+   "group": "4_tensorrt_regression",
+   "value": true,
+   "unit": "yes/no",
+   "what": "Both TensorRT versions built the same ONNX file (sha256 f3477e134d8b68772ecbee35778b545856281a65560bdb10a979c04c0b00ff34)",
+   "source": {
+    "report": "reports/D2yan_2026-12-17.md, 2",
+    "run_ids": [
+     "D2yan_dfine-m_int8_tf32-on-encoder-decoder-nocoord-entropy-n500-b1_trt-build_20261217-212941",
+     "D2yan_dfine-m_int8_tf32-on-trt10-encoder-decoder-nocoord-entropy-n500-b1_trt-build_20261217-204402",
+     "D2yan_dfine-m_int8_tf32-on-trt10-encoder-decoder-nocoord-entropy-n500-b2_trt-build_20261217-204534",
+     "D2yan_dfine-m_int8_tf32-on-trt10-encoder-decoder-nocoord-entropy-n500-b3_trt-build_20261217-204705"
+    ]
+   }
+  },
+  {
+   "id": "4_tensorrt_regression.repro.trt_11_5.error_vs_numpy",
+   "group": "4_tensorrt_regression",
+   "value": [
+    1.4089645029130689,
+    1.4089645029130689,
+    1.4089645029130689
+   ],
+   "unit": "relative error, one value per build",
+   "what": "23-node INT8 attention with random weights (400 tokens, 8 heads of 32, batch 1), TensorRT 11.5.0.63: against NumPy",
+   "precision": "int8",
+   "source": {
+    "report": "reports/NV_mha_repro_2026-12-17.md, 2",
+    "file": "results/NV_mha_runs.jsonl",
+    "row": "label trt11-v2, condition base"
+   }
+  },
+  {
+   "id": "4_tensorrt_regression.repro.trt_11_5.error_vs_onnxruntime",
+   "group": "4_tensorrt_regression",
+   "value": [
+    1.4090744674682625,
+    1.4090744674682625,
+    1.4090744674682625
+   ],
+   "unit": "relative error, one value per build",
+   "what": "23-node INT8 attention with random weights (400 tokens, 8 heads of 32, batch 1), TensorRT 11.5.0.63: against ONNX Runtime",
+   "precision": "int8",
+   "source": {
+    "report": "reports/NV_mha_repro_2026-12-17.md, 2",
+    "file": "results/NV_mha_runs.jsonl",
+    "row": "label trt11-v2, condition base"
+   }
+  },
+  {
+   "id": "4_tensorrt_regression.repro.trt_11_5.wrong_builds",
+   "group": "4_tensorrt_regression",
+   "value": 3,
+   "unit": "builds",
+   "what": "23-node INT8 attention with random weights (400 tokens, 8 heads of 32, batch 1), TensorRT 11.5.0.63: builds with a wrong result",
+   "source": {
+    "report": "reports/NV_mha_repro_2026-12-17.md, 2",
+    "file": "results/NV_mha_runs.jsonl",
+    "row": "label trt11-v2, condition base"
+   }
+  },
+  {
+   "id": "4_tensorrt_regression.repro.trt_11_5.builds",
+   "group": "4_tensorrt_regression",
+   "value": 3,
+   "unit": "builds",
+   "what": "23-node INT8 attention with random weights (400 tokens, 8 heads of 32, batch 1), TensorRT 11.5.0.63: builds made",
+   "source": {
+    "report": "reports/NV_mha_repro_2026-12-17.md, 2",
+    "file": "results/NV_mha_runs.jsonl",
+    "row": "label trt11-v2, condition base"
+   }
+  },
+  {
+   "id": "4_tensorrt_regression.repro.trt_10_16.error_vs_numpy",
+   "group": "4_tensorrt_regression",
+   "value": [
+    0.026970275734520485,
+    0.026970275734520485,
+    0.026970275734520485
+   ],
+   "unit": "relative error, one value per build",
+   "what": "23-node INT8 attention with random weights (400 tokens, 8 heads of 32, batch 1), TensorRT 10.16.1.11: against NumPy",
+   "precision": "int8",
+   "source": {
+    "report": "reports/NV_mha_repro_2026-12-17.md, 2",
+    "file": "results/NV_mha_runs.jsonl",
+    "row": "label trt10, condition base"
+   }
+  },
+  {
+   "id": "4_tensorrt_regression.repro.trt_10_16.error_vs_onnxruntime",
+   "group": "4_tensorrt_regression",
+   "value": [
+    0.027006750962738336,
+    0.027006750962738336,
+    0.027006750962738336
+   ],
+   "unit": "relative error, one value per build",
+   "what": "23-node INT8 attention with random weights (400 tokens, 8 heads of 32, batch 1), TensorRT 10.16.1.11: against ONNX Runtime",
+   "precision": "int8",
+   "source": {
+    "report": "reports/NV_mha_repro_2026-12-17.md, 2",
+    "file": "results/NV_mha_runs.jsonl",
+    "row": "label trt10, condition base"
+   }
+  },
+  {
+   "id": "4_tensorrt_regression.repro.trt_10_16.wrong_builds",
+   "group": "4_tensorrt_regression",
+   "value": 0,
+   "unit": "builds",
+   "what": "23-node INT8 attention with random weights (400 tokens, 8 heads of 32, batch 1), TensorRT 10.16.1.11: builds with a wrong result",
+   "source": {
+    "report": "reports/NV_mha_repro_2026-12-17.md, 2",
+    "file": "results/NV_mha_runs.jsonl",
+    "row": "label trt10, condition base"
+   }
+  },
+  {
+   "id": "4_tensorrt_regression.repro.trt_10_16.builds",
+   "group": "4_tensorrt_regression",
+   "value": 3,
+   "unit": "builds",
+   "what": "23-node INT8 attention with random weights (400 tokens, 8 heads of 32, batch 1), TensorRT 10.16.1.11: builds made",
+   "source": {
+    "report": "reports/NV_mha_repro_2026-12-17.md, 2",
+    "file": "results/NV_mha_runs.jsonl",
+    "row": "label trt10, condition base"
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.640x640.y-fp32.map",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 0.5250572636554978,
+   "unit": "mAP50-95",
+   "what": "YOLO26m, NMS-free head, this repository's models and calibration list, not an engine exported by Ultralytics. TensorRT FP32, COCO val2017",
+   "input": "640x640",
+   "precision": "fp32",
+   "source": {
+    "report": "D5, day round",
+    "run_ids": [
+     "D5_yolo26m_fp32_tf32-off-640x640-fp32-b1_trt-eval_20261218-021159"
+    ]
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.640x640.y-fp32.plain",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 4.42250649939524,
+   "unit": "ms",
+   "what": "YOLO26m, NMS-free head, this repository's models and calibration list, not an engine exported by Ultralytics. TensorRT FP32, batch 1, model-only latency",
+   "cuda_graph": false,
+   "measured": "model-only",
+   "input": "640x640",
+   "precision": "fp32",
+   "low": 4.405387999213417,
+   "high": 4.4252255001993035,
+   "source": {
+    "report": "D5, day round",
+    "run_ids": [
+     "D5_yolo26m_fp32_tf32-off-640x640-fp32-b1_trt-latency_20261218-021633",
+     "D5_yolo26m_fp32_tf32-off-640x640-fp32-b2_trt-latency_20261218-022119",
+     "D5_yolo26m_fp32_tf32-off-640x640-fp32-b3_trt-latency_20261218-022238"
+    ]
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.640x640.y-fp32.graph",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 4.024253500574559,
+   "unit": "ms",
+   "what": "YOLO26m, NMS-free head, this repository's models and calibration list, not an engine exported by Ultralytics. TensorRT FP32, batch 1, model-only latency",
+   "cuda_graph": true,
+   "measured": "model-only",
+   "input": "640x640",
+   "precision": "fp32",
+   "low": 3.999254000518704,
+   "high": 4.027014500024961,
+   "source": {
+    "report": "D5, day round",
+    "run_ids": [
+     "D5_yolo26m_fp32_tf32-off-640x640-fp32-b1_trt-latency_20261218-021633",
+     "D5_yolo26m_fp32_tf32-off-640x640-fp32-b2_trt-latency_20261218-022119",
+     "D5_yolo26m_fp32_tf32-off-640x640-fp32-b3_trt-latency_20261218-022238"
+    ]
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.640x640.y-fp16.map",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 0.52475996093127,
+   "unit": "mAP50-95",
+   "what": "YOLO26m, NMS-free head, this repository's models and calibration list, not an engine exported by Ultralytics. TensorRT FP16, COCO val2017",
+   "input": "640x640",
+   "precision": "fp16",
+   "source": {
+    "report": "mAP D5, latency D5c round",
+    "run_ids": [
+     "D5_yolo26m_fp16_tf32-on-640x640-fp16-b1_trt-eval_20261218-021254"
+    ]
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.640x640.y-fp16.plain",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 2.0191660000818956,
+   "unit": "ms",
+   "what": "YOLO26m, NMS-free head, this repository's models and calibration list, not an engine exported by Ultralytics. TensorRT FP16, batch 1, model-only latency",
+   "cuda_graph": false,
+   "measured": "model-only",
+   "input": "640x640",
+   "precision": "fp16",
+   "low": 1.997865503653884,
+   "high": 2.4370495002585812,
+   "source": {
+    "report": "mAP D5, latency D5c round",
+    "run_ids": [
+     "D5_yolo26m_fp16_tf32-on-640x640-fp16-b1_trt-latency_20261218-175811",
+     "D5_yolo26m_fp16_tf32-on-640x640-fp16-b2_trt-latency_20261218-203836",
+     "D5_yolo26m_fp16_tf32-on-640x640-fp16-b3_trt-latency_20261218-214028"
+    ]
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.640x640.y-fp16.graph",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 1.4428420000740516,
+   "unit": "ms",
+   "what": "YOLO26m, NMS-free head, this repository's models and calibration list, not an engine exported by Ultralytics. TensorRT FP16, batch 1, model-only latency",
+   "cuda_graph": true,
+   "measured": "model-only",
+   "input": "640x640",
+   "precision": "fp16",
+   "low": 1.4264784999795665,
+   "high": 1.4441179955611005,
+   "source": {
+    "report": "mAP D5, latency D5c round",
+    "run_ids": [
+     "D5_yolo26m_fp16_tf32-on-640x640-fp16-b1_trt-latency_20261218-175811",
+     "D5_yolo26m_fp16_tf32-on-640x640-fp16-b2_trt-latency_20261218-203836",
+     "D5_yolo26m_fp16_tf32-on-640x640-fp16-b3_trt-latency_20261218-214028"
+    ]
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.640x640.y-fp16n.plain",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 2.4050795000221115,
+   "unit": "ms",
+   "what": "YOLO26m, NMS-free head, this repository's models and calibration list, not an engine exported by Ultralytics. TensorRT FP16, batch 1, model-only latency",
+   "cuda_graph": false,
+   "measured": "model-only",
+   "input": "640x640",
+   "precision": "fp16",
+   "low": 1.9878969987985329,
+   "high": 2.440303500407026,
+   "source": {
+    "report": "mAP D5, latency D5 night round",
+    "run_ids": [
+     "D5_yolo26m_fp16_tf32-on-640x640-fp16-b1_trt-latency_20261218-040817",
+     "D5_yolo26m_fp16_tf32-on-640x640-fp16-b2_trt-latency_20261218-041049",
+     "D5_yolo26m_fp16_tf32-on-640x640-fp16-b3_trt-latency_20261218-041143"
+    ]
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.640x640.y-fp16n.graph",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 1.4426005000132136,
+   "unit": "ms",
+   "what": "YOLO26m, NMS-free head, this repository's models and calibration list, not an engine exported by Ultralytics. TensorRT FP16, batch 1, model-only latency",
+   "cuda_graph": true,
+   "measured": "model-only",
+   "input": "640x640",
+   "precision": "fp16",
+   "low": 1.4049740002519684,
+   "high": 1.4603265008190647,
+   "source": {
+    "report": "mAP D5, latency D5 night round",
+    "run_ids": [
+     "D5_yolo26m_fp16_tf32-on-640x640-fp16-b1_trt-latency_20261218-040817",
+     "D5_yolo26m_fp16_tf32-on-640x640-fp16-b2_trt-latency_20261218-041049",
+     "D5_yolo26m_fp16_tf32-on-640x640-fp16-b3_trt-latency_20261218-041143"
+    ]
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.640x640.y-int8r.map",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 0.5099665181792669,
+   "unit": "mAP50-95",
+   "what": "YOLO26m, NMS-free head, this repository's models and calibration list, not an engine exported by Ultralytics. TensorRT INT8, Ultralytics recipe, COCO val2017",
+   "input": "640x640",
+   "precision": "int8",
+   "source": {
+    "report": "D5, night round",
+    "run_ids": [
+     "D5_yolo26m_int8_tf32-on-640x640-int8-ultralytics-b1_trt-eval_20261218-040521"
+    ]
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.640x640.y-int8r.plain",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 1.7741809988365276,
+   "unit": "ms",
+   "what": "YOLO26m, NMS-free head, this repository's models and calibration list, not an engine exported by Ultralytics. TensorRT INT8, Ultralytics recipe, batch 1, model-only latency",
+   "cuda_graph": false,
+   "measured": "model-only",
+   "input": "640x640",
+   "precision": "int8",
+   "low": 1.7544129996167612,
+   "high": 2.3468535000574775,
+   "source": {
+    "report": "D5, night round",
+    "run_ids": [
+     "D5_yolo26m_int8_tf32-on-640x640-int8-ultralytics-b1_trt-latency_20261218-040909",
+     "D5_yolo26m_int8_tf32-on-640x640-int8-ultralytics-b2_trt-latency_20261218-040959",
+     "D5_yolo26m_int8_tf32-on-640x640-int8-ultralytics-b3_trt-latency_20261218-041236"
+    ]
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.640x640.y-int8r.plain.vs_fp16",
+   "group": "5a_yolo26_own_pipeline",
+   "value": -26.231918786043607,
+   "unit": "%",
+   "what": "TensorRT INT8, Ultralytics recipe against FP16 of the same round, model-only",
+   "cuda_graph": false,
+   "derived": "(INT8 / FP16 - 1) x 100",
+   "input": "640x640",
+   "precision": "int8",
+   "source": {
+    "report": "D5, night round"
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.640x640.y-int8r.graph",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 1.058945499607944,
+   "unit": "ms",
+   "what": "YOLO26m, NMS-free head, this repository's models and calibration list, not an engine exported by Ultralytics. TensorRT INT8, Ultralytics recipe, batch 1, model-only latency",
+   "cuda_graph": true,
+   "measured": "model-only",
+   "input": "640x640",
+   "precision": "int8",
+   "low": 1.046429500092927,
+   "high": 1.0695319997466868,
+   "source": {
+    "report": "D5, night round",
+    "run_ids": [
+     "D5_yolo26m_int8_tf32-on-640x640-int8-ultralytics-b1_trt-latency_20261218-040909",
+     "D5_yolo26m_int8_tf32-on-640x640-int8-ultralytics-b2_trt-latency_20261218-040959",
+     "D5_yolo26m_int8_tf32-on-640x640-int8-ultralytics-b3_trt-latency_20261218-041236"
+    ]
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.640x640.y-int8r.graph.vs_fp16",
+   "group": "5a_yolo26_own_pipeline",
+   "value": -26.59468095302584,
+   "unit": "%",
+   "what": "TensorRT INT8, Ultralytics recipe against FP16 of the same round, model-only",
+   "cuda_graph": true,
+   "derived": "(INT8 / FP16 - 1) x 100",
+   "input": "640x640",
+   "precision": "int8",
+   "source": {
+    "report": "D5, night round"
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.640x640.y-int8s.map",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 0.5118576747525936,
+   "unit": "mAP50-95",
+   "what": "YOLO26m, NMS-free head, this repository's models and calibration list, not an engine exported by Ultralytics. TensorRT INT8, recipe + score fix, COCO val2017",
+   "input": "640x640",
+   "precision": "int8",
+   "source": {
+    "report": "mAP D5b, latency D5c round",
+    "run_ids": [
+     "D5_yolo26m_int8_tf32-on-640x640-int8-ultralytics+score-fp16-b1_trt-eval_20261218-112834"
+    ]
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.640x640.y-int8s.plain",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 1.8118379999805256,
+   "unit": "ms",
+   "what": "YOLO26m, NMS-free head, this repository's models and calibration list, not an engine exported by Ultralytics. TensorRT INT8, recipe + score fix, batch 1, model-only latency",
+   "cuda_graph": false,
+   "measured": "model-only",
+   "input": "640x640",
+   "precision": "int8",
+   "low": 1.7715555004542693,
+   "high": 1.9176635005351272,
+   "source": {
+    "report": "mAP D5b, latency D5c round",
+    "run_ids": [
+     "D5_yolo26m_int8_tf32-on-640x640-int8-ultralytics+score-fp16-b1_trt-latency_20261218-175904",
+     "D5_yolo26m_int8_tf32-on-640x640-int8-ultralytics+score-fp16-b2_trt-latency_20261218-203745",
+     "D5_yolo26m_int8_tf32-on-640x640-int8-ultralytics+score-fp16-b3_trt-latency_20261218-214123"
+    ]
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.640x640.y-int8s.plain.vs_fp16",
+   "group": "5a_yolo26_own_pipeline",
+   "value": -10.268001743935907,
+   "unit": "%",
+   "what": "TensorRT INT8, recipe + score fix against FP16 of the same round, model-only",
+   "cuda_graph": false,
+   "derived": "(INT8 / FP16 - 1) x 100",
+   "input": "640x640",
+   "precision": "int8",
+   "source": {
+    "report": "mAP D5b, latency D5c round"
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.640x640.y-int8s.graph",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 1.0851314999626993,
+   "unit": "ms",
+   "what": "YOLO26m, NMS-free head, this repository's models and calibration list, not an engine exported by Ultralytics. TensorRT INT8, recipe + score fix, batch 1, model-only latency",
+   "cuda_graph": true,
+   "measured": "model-only",
+   "input": "640x640",
+   "precision": "int8",
+   "low": 1.0813320041052066,
+   "high": 1.1156314994877903,
+   "source": {
+    "report": "mAP D5b, latency D5c round",
+    "run_ids": [
+     "D5_yolo26m_int8_tf32-on-640x640-int8-ultralytics+score-fp16-b1_trt-latency_20261218-175904",
+     "D5_yolo26m_int8_tf32-on-640x640-int8-ultralytics+score-fp16-b2_trt-latency_20261218-203745",
+     "D5_yolo26m_int8_tf32-on-640x640-int8-ultralytics+score-fp16-b3_trt-latency_20261218-214123"
+    ]
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.640x640.y-int8s.graph.vs_fp16",
+   "group": "5a_yolo26_own_pipeline",
+   "value": -24.79207703220404,
+   "unit": "%",
+   "what": "TensorRT INT8, recipe + score fix against FP16 of the same round, model-only",
+   "cuda_graph": true,
+   "derived": "(INT8 / FP16 - 1) x 100",
+   "input": "640x640",
+   "precision": "int8",
+   "source": {
+    "report": "mAP D5b, latency D5c round"
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.640x640.y-int8.map",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 0.5205148092814594,
+   "unit": "mAP50-95",
+   "what": "YOLO26m, NMS-free head, this repository's models and calibration list, not an engine exported by Ultralytics. TensorRT INT8, recipe + score fix + class branch, COCO val2017",
+   "input": "640x640",
+   "precision": "int8",
+   "source": {
+    "report": "D5c",
+    "run_ids": [
+     "D5_yolo26m_int8_tf32-on-640x640-int8-ultralytics+score-fp16+h-cls-fp16-b1_trt-eval_20261218-165432"
+    ]
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.640x640.y-int8.plain",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 1.920909500313428,
+   "unit": "ms",
+   "what": "YOLO26m, NMS-free head, this repository's models and calibration list, not an engine exported by Ultralytics. TensorRT INT8, recipe + score fix + class branch, batch 1, model-only latency",
+   "cuda_graph": false,
+   "measured": "model-only",
+   "input": "640x640",
+   "precision": "int8",
+   "low": 1.9095160023425706,
+   "high": 1.9343789999766159,
+   "source": {
+    "report": "D5c",
+    "run_ids": [
+     "D5_yolo26m_int8_tf32-on-640x640-int8-ultralytics+score-fp16+h-cls-fp16-b1_trt-latency_20261218-180142",
+     "D5_yolo26m_int8_tf32-on-640x640-int8-ultralytics+score-fp16+h-cls-fp16-b2_trt-latency_20261218-203504",
+     "D5_yolo26m_int8_tf32-on-640x640-int8-ultralytics+score-fp16+h-cls-fp16-b3_trt-latency_20261218-214403"
+    ]
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.640x640.y-int8.plain.vs_fp16",
+   "group": "5a_yolo26_own_pipeline",
+   "value": -4.8661922677225355,
+   "unit": "%",
+   "what": "TensorRT INT8, recipe + score fix + class branch against FP16 of the same round, model-only",
+   "cuda_graph": false,
+   "derived": "(INT8 / FP16 - 1) x 100",
+   "input": "640x640",
+   "precision": "int8",
+   "source": {
+    "report": "D5c"
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.640x640.y-int8.graph",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 1.1204365000594407,
+   "unit": "ms",
+   "what": "YOLO26m, NMS-free head, this repository's models and calibration list, not an engine exported by Ultralytics. TensorRT INT8, recipe + score fix + class branch, batch 1, model-only latency",
+   "cuda_graph": true,
+   "measured": "model-only",
+   "input": "640x640",
+   "precision": "int8",
+   "low": 1.1082529999839608,
+   "high": 1.1393720001251495,
+   "source": {
+    "report": "D5c",
+    "run_ids": [
+     "D5_yolo26m_int8_tf32-on-640x640-int8-ultralytics+score-fp16+h-cls-fp16-b1_trt-latency_20261218-180142",
+     "D5_yolo26m_int8_tf32-on-640x640-int8-ultralytics+score-fp16+h-cls-fp16-b2_trt-latency_20261218-203504",
+     "D5_yolo26m_int8_tf32-on-640x640-int8-ultralytics+score-fp16+h-cls-fp16-b3_trt-latency_20261218-214403"
+    ]
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.640x640.y-int8.graph.vs_fp16",
+   "group": "5a_yolo26_own_pipeline",
+   "value": -22.345170157097172,
+   "unit": "%",
+   "what": "TensorRT INT8, recipe + score fix + class branch against FP16 of the same round, model-only",
+   "cuda_graph": true,
+   "derived": "(INT8 / FP16 - 1) x 100",
+   "input": "640x640",
+   "precision": "int8",
+   "source": {
+    "report": "D5c"
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.1088x1920.y-fp32.plain",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 17.513234000944067,
+   "unit": "ms",
+   "what": "YOLO26m, NMS-free head, this repository's models and calibration list, not an engine exported by Ultralytics. TensorRT FP32, batch 1, model-only latency",
+   "cuda_graph": false,
+   "measured": "model-only",
+   "input": "1088x1920",
+   "precision": "fp32",
+   "low": 17.48977900024329,
+   "high": 17.80384799985768,
+   "source": {
+    "report": "D5, day round",
+    "run_ids": [
+     "D5_yolo26m_fp32_tf32-off-1088x1920-fp32-b1_trt-latency_20261218-022542",
+     "D5_yolo26m_fp32_tf32-off-1088x1920-fp32-b2_trt-latency_20261218-023924",
+     "D5_yolo26m_fp32_tf32-off-1088x1920-fp32-b3_trt-latency_20261218-024400"
+    ]
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.1088x1920.y-fp32.graph",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 17.169425500469515,
+   "unit": "ms",
+   "what": "YOLO26m, NMS-free head, this repository's models and calibration list, not an engine exported by Ultralytics. TensorRT FP32, batch 1, model-only latency",
+   "cuda_graph": true,
+   "measured": "model-only",
+   "input": "1088x1920",
+   "precision": "fp32",
+   "low": 17.116534500928537,
+   "high": 17.426906000764575,
+   "source": {
+    "report": "D5, day round",
+    "run_ids": [
+     "D5_yolo26m_fp32_tf32-off-1088x1920-fp32-b1_trt-latency_20261218-022542",
+     "D5_yolo26m_fp32_tf32-off-1088x1920-fp32-b2_trt-latency_20261218-023924",
+     "D5_yolo26m_fp32_tf32-off-1088x1920-fp32-b3_trt-latency_20261218-024400"
+    ]
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.1088x1920.y-fp16.plain",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 5.267095000363042,
+   "unit": "ms",
+   "what": "YOLO26m, NMS-free head, this repository's models and calibration list, not an engine exported by Ultralytics. TensorRT FP16, batch 1, model-only latency",
+   "cuda_graph": false,
+   "measured": "model-only",
+   "input": "1088x1920",
+   "precision": "fp16",
+   "low": 5.21402900085377,
+   "high": 5.283939000037208,
+   "source": {
+    "report": "D5c",
+    "run_ids": [
+     "D5_yolo26m_fp16_tf32-on-1088x1920-fp16-b1_trt-latency_20261218-215807",
+     "D5_yolo26m_fp16_tf32-on-1088x1920-fp16-b2_trt-latency_20261218-224634",
+     "D5_yolo26m_fp16_tf32-on-1088x1920-fp16-b3_trt-latency_20261218-224924"
+    ]
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.1088x1920.y-fp16.graph",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 4.918649999581248,
+   "unit": "ms",
+   "what": "YOLO26m, NMS-free head, this repository's models and calibration list, not an engine exported by Ultralytics. TensorRT FP16, batch 1, model-only latency",
+   "cuda_graph": true,
+   "measured": "model-only",
+   "input": "1088x1920",
+   "precision": "fp16",
+   "low": 4.875239500506723,
+   "high": 4.918773500321549,
+   "source": {
+    "report": "D5c",
+    "run_ids": [
+     "D5_yolo26m_fp16_tf32-on-1088x1920-fp16-b1_trt-latency_20261218-215807",
+     "D5_yolo26m_fp16_tf32-on-1088x1920-fp16-b2_trt-latency_20261218-224634",
+     "D5_yolo26m_fp16_tf32-on-1088x1920-fp16-b3_trt-latency_20261218-224924"
+    ]
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.1088x1920.y-int8s.plain",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 3.641448499820399,
+   "unit": "ms",
+   "what": "YOLO26m, NMS-free head, this repository's models and calibration list, not an engine exported by Ultralytics. TensorRT INT8, recipe + score fix, batch 1, model-only latency",
+   "cuda_graph": false,
+   "measured": "model-only",
+   "input": "1088x1920",
+   "precision": "int8",
+   "low": 3.610845998991863,
+   "high": 3.6937514996679965,
+   "source": {
+    "report": "D5c",
+    "run_ids": [
+     "D5_yolo26m_int8_tf32-on-1088x1920-int8-ultralytics+score-fp16-b1_trt-latency_20261218-220028",
+     "D5_yolo26m_int8_tf32-on-1088x1920-int8-ultralytics+score-fp16-b2_trt-latency_20261218-224431",
+     "D5_yolo26m_int8_tf32-on-1088x1920-int8-ultralytics+score-fp16-b3_trt-latency_20261218-225148"
+    ]
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.1088x1920.y-int8s.plain.vs_fp16",
+   "group": "5a_yolo26_own_pipeline",
+   "value": -30.864195546702568,
+   "unit": "%",
+   "what": "TensorRT INT8, recipe + score fix against FP16 of the same round, model-only",
+   "cuda_graph": false,
+   "derived": "(INT8 / FP16 - 1) x 100",
+   "input": "1088x1920",
+   "precision": "int8",
+   "source": {
+    "report": "D5c"
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.1088x1920.y-int8s.graph",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 3.223279000394541,
+   "unit": "ms",
+   "what": "YOLO26m, NMS-free head, this repository's models and calibration list, not an engine exported by Ultralytics. TensorRT INT8, recipe + score fix, batch 1, model-only latency",
+   "cuda_graph": true,
+   "measured": "model-only",
+   "input": "1088x1920",
+   "precision": "int8",
+   "low": 3.138957000373921,
+   "high": 3.228861499337654,
+   "source": {
+    "report": "D5c",
+    "run_ids": [
+     "D5_yolo26m_int8_tf32-on-1088x1920-int8-ultralytics+score-fp16-b1_trt-latency_20261218-220028",
+     "D5_yolo26m_int8_tf32-on-1088x1920-int8-ultralytics+score-fp16-b2_trt-latency_20261218-224431",
+     "D5_yolo26m_int8_tf32-on-1088x1920-int8-ultralytics+score-fp16-b3_trt-latency_20261218-225148"
+    ]
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.1088x1920.y-int8s.graph.vs_fp16",
+   "group": "5a_yolo26_own_pipeline",
+   "value": -34.46821789171914,
+   "unit": "%",
+   "what": "TensorRT INT8, recipe + score fix against FP16 of the same round, model-only",
+   "cuda_graph": true,
+   "derived": "(INT8 / FP16 - 1) x 100",
+   "input": "1088x1920",
+   "precision": "int8",
+   "source": {
+    "report": "D5c"
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.1088x1920.y-int8.plain",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 3.827733999969496,
+   "unit": "ms",
+   "what": "YOLO26m, NMS-free head, this repository's models and calibration list, not an engine exported by Ultralytics. TensorRT INT8, recipe + score fix + class branch, batch 1, model-only latency",
+   "cuda_graph": false,
+   "measured": "model-only",
+   "input": "1088x1920",
+   "precision": "int8",
+   "low": 3.8184639997780323,
+   "high": 3.8720319998901687,
+   "source": {
+    "report": "D5c",
+    "run_ids": [
+     "D5_yolo26m_int8_tf32-on-1088x1920-int8-ultralytics+score-fp16+h-cls-fp16-b1_trt-latency_20261218-220651",
+     "D5_yolo26m_int8_tf32-on-1088x1920-int8-ultralytics+score-fp16+h-cls-fp16-b2_trt-latency_20261218-223808",
+     "D5_yolo26m_int8_tf32-on-1088x1920-int8-ultralytics+score-fp16+h-cls-fp16-b3_trt-latency_20261218-225846"
+    ]
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.1088x1920.y-int8.plain.vs_fp16",
+   "group": "5a_yolo26_own_pipeline",
+   "value": -27.327416731506382,
+   "unit": "%",
+   "what": "TensorRT INT8, recipe + score fix + class branch against FP16 of the same round, model-only",
+   "cuda_graph": false,
+   "derived": "(INT8 / FP16 - 1) x 100",
+   "input": "1088x1920",
+   "precision": "int8",
+   "source": {
+    "report": "D5c"
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.1088x1920.y-int8.graph",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 3.360911499839858,
+   "unit": "ms",
+   "what": "YOLO26m, NMS-free head, this repository's models and calibration list, not an engine exported by Ultralytics. TensorRT INT8, recipe + score fix + class branch, batch 1, model-only latency",
+   "cuda_graph": true,
+   "measured": "model-only",
+   "input": "1088x1920",
+   "precision": "int8",
+   "low": 3.3464764992459095,
+   "high": 3.4044574999825272,
+   "source": {
+    "report": "D5c",
+    "run_ids": [
+     "D5_yolo26m_int8_tf32-on-1088x1920-int8-ultralytics+score-fp16+h-cls-fp16-b1_trt-latency_20261218-220651",
+     "D5_yolo26m_int8_tf32-on-1088x1920-int8-ultralytics+score-fp16+h-cls-fp16-b2_trt-latency_20261218-223808",
+     "D5_yolo26m_int8_tf32-on-1088x1920-int8-ultralytics+score-fp16+h-cls-fp16-b3_trt-latency_20261218-225846"
+    ]
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.1088x1920.y-int8.graph.vs_fp16",
+   "group": "5a_yolo26_own_pipeline",
+   "value": -31.67004157388733,
+   "unit": "%",
+   "what": "TensorRT INT8, recipe + score fix + class branch against FP16 of the same round, model-only",
+   "cuda_graph": true,
+   "derived": "(INT8 / FP16 - 1) x 100",
+   "input": "1088x1920",
+   "precision": "int8",
+   "source": {
+    "report": "D5c"
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.1088x1920.scores.fp16.ge_0_5",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 491,
+   "unit": "detections",
+   "what": "YOLO26m, NMS-free head, this repository's models and calibration list, not an engine exported by Ultralytics. FP16: detections with score >= 0.5 on 100 COCO val2017 images",
+   "input": "1088x1920",
+   "source": {
+    "report": "reports/R1_2026-12-19.md, 2",
+    "file": "results/R1_yolo_scores_1920.json",
+    "engine": "D5_yolo26m_fp16_tf32-on-1088x1920-fp16-b1_trt-build_20261218-020556.engine"
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.1088x1920.scores.fp16.max",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 0.96337890625,
+   "unit": "score",
+   "what": "YOLO26m, NMS-free head, this repository's models and calibration list, not an engine exported by Ultralytics. FP16: highest score on those images",
+   "input": "1088x1920",
+   "source": {
+    "report": "reports/R1_2026-12-19.md, 2",
+    "file": "results/R1_yolo_scores_1920.json",
+    "engine": "D5_yolo26m_fp16_tf32-on-1088x1920-fp16-b1_trt-build_20261218-020556.engine"
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.1088x1920.scores.int8-ultralytics.ge_0_5",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 0,
+   "unit": "detections",
+   "what": "YOLO26m, NMS-free head, this repository's models and calibration list, not an engine exported by Ultralytics. INT8, recipe: detections with score >= 0.5 on 100 COCO val2017 images",
+   "input": "1088x1920",
+   "source": {
+    "report": "reports/R1_2026-12-19.md, 2",
+    "file": "results/R1_yolo_scores_1920.json",
+    "engine": "D5_yolo26m_int8_tf32-on-1088x1920-int8-ultralytics-b1_trt-build_20261218-040218.engine"
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.1088x1920.scores.int8-ultralytics.max",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 0.3330078125,
+   "unit": "score",
+   "what": "YOLO26m, NMS-free head, this repository's models and calibration list, not an engine exported by Ultralytics. INT8, recipe: highest score on those images",
+   "input": "1088x1920",
+   "source": {
+    "report": "reports/R1_2026-12-19.md, 2",
+    "file": "results/R1_yolo_scores_1920.json",
+    "engine": "D5_yolo26m_int8_tf32-on-1088x1920-int8-ultralytics-b1_trt-build_20261218-040218.engine"
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.1088x1920.scores.int8-ultralytics+score-fp16.ge_0_5",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 504,
+   "unit": "detections",
+   "what": "YOLO26m, NMS-free head, this repository's models and calibration list, not an engine exported by Ultralytics. INT8, recipe + score fix: detections with score >= 0.5 on 100 COCO val2017 images",
+   "input": "1088x1920",
+   "source": {
+    "report": "reports/R1_2026-12-19.md, 2",
+    "file": "results/R1_yolo_scores_1920.json",
+    "engine": "D5_yolo26m_int8_tf32-on-1088x1920-int8-ultralytics+score-fp16-b1_trt-build_20261218-112222.engine"
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.1088x1920.scores.int8-ultralytics+score-fp16.max",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 0.95166015625,
+   "unit": "score",
+   "what": "YOLO26m, NMS-free head, this repository's models and calibration list, not an engine exported by Ultralytics. INT8, recipe + score fix: highest score on those images",
+   "input": "1088x1920",
+   "source": {
+    "report": "reports/R1_2026-12-19.md, 2",
+    "file": "results/R1_yolo_scores_1920.json",
+    "engine": "D5_yolo26m_int8_tf32-on-1088x1920-int8-ultralytics+score-fp16-b1_trt-build_20261218-112222.engine"
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.640x640.first_image.highest_score",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 0.9599118232727051,
+   "unit": "score",
+   "what": "YOLO26m FP32, own list: highest score in the first calibration image",
+   "input": "640x640",
+   "images": 500,
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2 and 5",
+    "file": "results/D5c_firstimage.json",
+    "first_image": "0000_000000522195.npy"
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.640x640.first_image.score_limit",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 0.9747467041015625,
+   "unit": "score",
+   "what": "YOLO26m INT8, own list: highest score the model can return",
+   "input": "640x640",
+   "images": 500,
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2 and 5",
+    "file": "results/D5c_firstimage.json",
+    "first_image": "0000_000000522195.npy"
+   }
+  },
+  {
+   "id": "5b_yolo26_ultralytics_export.640x640.first_image.highest_score",
+   "group": "5b_yolo26_ultralytics_export",
+   "value": 0.9642533659934998,
+   "unit": "score",
+   "what": "YOLO26m FP32, Ultralytics' own export: highest score in the first calibration image",
+   "input": "640x640",
+   "images": 500,
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2 and 5",
+    "file": "results/D5c_firstimage.json",
+    "first_image": "000000062552.jpg"
+   }
+  },
+  {
+   "id": "5b_yolo26_ultralytics_export.640x640.first_image.score_limit",
+   "group": "5b_yolo26_ultralytics_export",
+   "value": 0.9791069030761719,
+   "unit": "score",
+   "what": "YOLO26m INT8, Ultralytics' own export: highest score the model can return",
+   "input": "640x640",
+   "images": 500,
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2 and 5",
+    "file": "results/D5c_firstimage.json",
+    "first_image": "000000062552.jpg"
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.1088x1920.first_image.highest_score",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 0.32795727252960205,
+   "unit": "score",
+   "what": "YOLO26m FP32, own list: highest score in the first calibration image",
+   "input": "1088x1920",
+   "images": 500,
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2 and 5",
+    "file": "results/D5c_firstimage.json",
+    "first_image": "0000_000000522195.npy"
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.1088x1920.first_image.score_limit",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 0.3330707550048828,
+   "unit": "score",
+   "what": "YOLO26m INT8, own list: highest score the model can return",
+   "input": "1088x1920",
+   "images": 500,
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2 and 5",
+    "file": "results/D5c_firstimage.json",
+    "first_image": "0000_000000522195.npy"
+   }
+  },
+  {
+   "id": "5b_yolo26_ultralytics_export.1088x1920.first_image.highest_score",
+   "group": "5b_yolo26_ultralytics_export",
+   "value": 0.9171115159988403,
+   "unit": "score",
+   "what": "YOLO26m FP32, Ultralytics' own export: highest score in the first calibration image",
+   "input": "1088x1920",
+   "images": 16,
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2 and 5",
+    "file": "results/D5c_firstimage.json",
+    "first_image": "000000017057.jpg"
+   }
+  },
+  {
+   "id": "5b_yolo26_ultralytics_export.1088x1920.first_image.score_limit",
+   "group": "5b_yolo26_ultralytics_export",
+   "value": 0.9316291809082031,
+   "unit": "score",
+   "what": "YOLO26m INT8, Ultralytics' own export: highest score the model can return",
+   "input": "1088x1920",
+   "images": 16,
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2 and 5",
+    "file": "results/D5c_firstimage.json",
+    "first_image": "000000017057.jpg"
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.1088x1920.reordered.0",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 0.3485736846923828,
+   "unit": "score",
+   "what": "YOLO26m INT8 with 16 own calibration images, original order: highest score the model can return",
+   "input": "1088x1920",
+   "images": 16,
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2 and 5",
+    "file": "results/D5c_capsource.jsonl",
+    "first_image": "0000_000000522195.npy"
+   }
+  },
+  {
+   "id": "5a_yolo26_own_pipeline.1088x1920.reordered.1",
+   "group": "5a_yolo26_own_pipeline",
+   "value": 0.9248466491699219,
+   "unit": "score",
+   "what": "YOLO26m INT8 with 16 own calibration images, only the first image exchanged: highest score the model can return",
+   "input": "1088x1920",
+   "images": 16,
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2 and 5",
+    "file": "results/D5c_capsource.jsonl",
+    "first_image": "0001_000000414122.npy"
+   }
+  },
+  {
+   "id": "5b_yolo26_ultralytics_export.640.main.score_path_qdq",
+   "group": "5b_yolo26_ultralytics_export",
+   "value": 7,
+   "unit": "Q/DQ pairs",
+   "what": "YOLO26m exported by Ultralytics main (8.4.246), format=engine, int8=True, nms=False, unchanged: Q/DQ pairs on the score path",
+   "input": "640",
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2",
+    "file": "results/D5c_ultra.jsonl"
+   }
+  },
+  {
+   "id": "5b_yolo26_ultralytics_export.1920.main.score_path_qdq",
+   "group": "5b_yolo26_ultralytics_export",
+   "value": 7,
+   "unit": "Q/DQ pairs",
+   "what": "YOLO26m exported by Ultralytics main (8.4.246), format=engine, int8=True, nms=False, unchanged: Q/DQ pairs on the score path",
+   "input": "1920",
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2",
+    "file": "results/D5c_ultra.jsonl"
+   }
+  },
+  {
+   "id": "5b_yolo26_ultralytics_export.640.main.map_ultralytics_val",
+   "group": "5b_yolo26_ultralytics_export",
+   "value": 0.5162007238921668,
+   "unit": "mAP50-95",
+   "what": "YOLO26m exported by Ultralytics main (8.4.246), format=engine, int8=True, nms=False, unchanged: COCO val2017, Ultralytics' own val",
+   "input": "640x640",
+   "precision": "int8",
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2",
+    "file": "results/D5c_ultra.jsonl"
+   }
+  },
+  {
+   "id": "5b_yolo26_ultralytics_export.640.main.map_shared_eval",
+   "group": "5b_yolo26_ultralytics_export",
+   "value": 0.5163131517055034,
+   "unit": "mAP50-95",
+   "what": "YOLO26m exported by Ultralytics main (8.4.246), format=engine, int8=True, nms=False, unchanged: COCO val2017, this repository's evaluation",
+   "input": "640x640",
+   "precision": "int8",
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2",
+    "run_ids": [
+     "D5cU_yolo26m_int8_ultra-main-640_trt-eval_20261218-152426"
+    ]
+   }
+  },
+  {
+   "id": "5b_yolo26_ultralytics_export.1920.main.ge_0_5",
+   "group": "5b_yolo26_ultralytics_export",
+   "value": 510,
+   "unit": "detections",
+   "what": "YOLO26m exported by Ultralytics main (8.4.246), format=engine, int8=True, nms=False, unchanged, 16 calibration images: detections with score >= 0.5 on 100 COCO val2017 images",
+   "input": "1088x1920",
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2",
+    "file": "results/D5c_ultra.jsonl"
+   }
+  },
+  {
+   "id": "5b_yolo26_ultralytics_export.1920.main.max",
+   "group": "5b_yolo26_ultralytics_export",
+   "value": 0.931640625,
+   "unit": "score",
+   "what": "YOLO26m exported by Ultralytics main (8.4.246), format=engine, int8=True, nms=False, unchanged, 16 calibration images: highest score on those images",
+   "input": "1088x1920",
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2",
+    "file": "results/D5c_ultra.jsonl"
+   }
+  },
+  {
+   "id": "5b_yolo26_ultralytics_export.640.patched.score_path_qdq",
+   "group": "5b_yolo26_ultralytics_export",
+   "value": 0,
+   "unit": "Q/DQ pairs",
+   "what": "YOLO26m exported by Ultralytics main (8.4.246), format=engine, int8=True, nms=False, with the patch: Q/DQ pairs on the score path",
+   "input": "640",
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2",
+    "file": "results/D5c_ultra.jsonl"
+   }
+  },
+  {
+   "id": "5b_yolo26_ultralytics_export.1920.patched.score_path_qdq",
+   "group": "5b_yolo26_ultralytics_export",
+   "value": 0,
+   "unit": "Q/DQ pairs",
+   "what": "YOLO26m exported by Ultralytics main (8.4.246), format=engine, int8=True, nms=False, with the patch: Q/DQ pairs on the score path",
+   "input": "1920",
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2",
+    "file": "results/D5c_ultra.jsonl"
+   }
+  },
+  {
+   "id": "5b_yolo26_ultralytics_export.640.patched.map_ultralytics_val",
+   "group": "5b_yolo26_ultralytics_export",
+   "value": 0.5186696958112301,
+   "unit": "mAP50-95",
+   "what": "YOLO26m exported by Ultralytics main (8.4.246), format=engine, int8=True, nms=False, with the patch: COCO val2017, Ultralytics' own val",
+   "input": "640x640",
+   "precision": "int8",
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2",
+    "file": "results/D5c_ultra.jsonl"
+   }
+  },
+  {
+   "id": "5b_yolo26_ultralytics_export.640.patched.map_shared_eval",
+   "group": "5b_yolo26_ultralytics_export",
+   "value": 0.5189254002443832,
+   "unit": "mAP50-95",
+   "what": "YOLO26m exported by Ultralytics main (8.4.246), format=engine, int8=True, nms=False, with the patch: COCO val2017, this repository's evaluation",
+   "input": "640x640",
+   "precision": "int8",
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2",
+    "run_ids": [
+     "D5cU_yolo26m_int8_ultra-patched-640_trt-eval_20261218-152233"
+    ]
+   }
+  },
+  {
+   "id": "5b_yolo26_ultralytics_export.1920.patched.ge_0_5",
+   "group": "5b_yolo26_ultralytics_export",
+   "value": 519,
+   "unit": "detections",
+   "what": "YOLO26m exported by Ultralytics main (8.4.246), format=engine, int8=True, nms=False, with the patch, 16 calibration images: detections with score >= 0.5 on 100 COCO val2017 images",
+   "input": "1088x1920",
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2",
+    "file": "results/D5c_ultra.jsonl"
+   }
+  },
+  {
+   "id": "5b_yolo26_ultralytics_export.1920.patched.max",
+   "group": "5b_yolo26_ultralytics_export",
+   "value": 0.95654296875,
+   "unit": "score",
+   "what": "YOLO26m exported by Ultralytics main (8.4.246), format=engine, int8=True, nms=False, with the patch, 16 calibration images: highest score on those images",
+   "input": "1088x1920",
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2",
+    "file": "results/D5c_ultra.jsonl"
+   }
+  },
+  {
+   "id": "6_yolo26_blocks.loss",
+   "group": "6_yolo26_blocks",
+   "value": 1.2902286178676392,
+   "unit": "points",
+   "what": "YOLO26m INT8 (recipe + score fix) against FP16, 640x640",
+   "derived": "(FP16 - INT8) x 100",
+   "input": 640,
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2"
+   }
+  },
+  {
+   "id": "6_yolo26_blocks.backbone.map",
+   "group": "6_yolo26_blocks",
+   "value": 0.5149393029911412,
+   "unit": "mAP50-95",
+   "what": "YOLO26m INT8 (recipe + score fix), only this block in FP16: backbone (model.0-9); 640x640, COCO val2017",
+   "input": 640,
+   "precision": "int8",
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2",
+    "run_ids": [
+     "D5_yolo26m_int8_tf32-on-640x640-int8-ultralytics+score-fp16+backbone-fp16-b1_trt-eval_20261218-132232"
+    ]
+   }
+  },
+  {
+   "id": "6_yolo26_blocks.backbone.share",
+   "group": "6_yolo26_blocks",
+   "value": 23.884358135232155,
+   "unit": "% of the loss",
+   "what": "share of the loss won back: backbone (model.0-9)",
+   "derived": "(mAP - base) / (FP16 - base) x 100",
+   "input": 640,
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2",
+    "run_ids": [
+     "D5_yolo26m_int8_tf32-on-640x640-int8-ultralytics+score-fp16+backbone-fp16-b1_trt-eval_20261218-132232"
+    ]
+   }
+  },
+  {
+   "id": "6_yolo26_blocks.c2psa.map",
+   "group": "6_yolo26_blocks",
+   "value": 0.5114624935105367,
+   "unit": "mAP50-95",
+   "what": "YOLO26m INT8 (recipe + score fix), only this block in FP16: C2PSA (model.10); 640x640, COCO val2017",
+   "input": 640,
+   "precision": "int8",
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2",
+    "run_ids": [
+     "D5_yolo26m_int8_tf32-on-640x640-int8-ultralytics+score-fp16+c2psa-fp16-b1_trt-eval_20261218-133109"
+    ]
+   }
+  },
+  {
+   "id": "6_yolo26_blocks.c2psa.share",
+   "group": "6_yolo26_blocks",
+   "value": -3.06287766822253,
+   "unit": "% of the loss",
+   "what": "share of the loss won back: C2PSA (model.10)",
+   "derived": "(mAP - base) / (FP16 - base) x 100",
+   "input": 640,
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2",
+    "run_ids": [
+     "D5_yolo26m_int8_tf32-on-640x640-int8-ultralytics+score-fp16+c2psa-fp16-b1_trt-eval_20261218-133109"
+    ]
+   }
+  },
+  {
+   "id": "6_yolo26_blocks.neck.map",
+   "group": "6_yolo26_blocks",
+   "value": 0.5124880106425074,
+   "unit": "mAP50-95",
+   "what": "YOLO26m INT8 (recipe + score fix), only this block in FP16: neck (model.11-22); 640x640, COCO val2017",
+   "input": 640,
+   "precision": "int8",
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2",
+    "run_ids": [
+     "D5_yolo26m_int8_tf32-on-640x640-int8-ultralytics+score-fp16+neck-fp16-b1_trt-eval_20261218-145127"
+    ]
+   }
+  },
+  {
+   "id": "6_yolo26_blocks.neck.share",
+   "group": "6_yolo26_blocks",
+   "value": 4.885458911580703,
+   "unit": "% of the loss",
+   "what": "share of the loss won back: neck (model.11-22)",
+   "derived": "(mAP - base) / (FP16 - base) x 100",
+   "input": 640,
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2",
+    "run_ids": [
+     "D5_yolo26m_int8_tf32-on-640x640-int8-ultralytics+score-fp16+neck-fp16-b1_trt-eval_20261218-145127"
+    ]
+   }
+  },
+  {
+   "id": "6_yolo26_blocks.head.map",
+   "group": "6_yolo26_blocks",
+   "value": 0.521486365463753,
+   "unit": "mAP50-95",
+   "what": "YOLO26m INT8 (recipe + score fix), only this block in FP16: head (model.23); 640x640, COCO val2017",
+   "input": 640,
+   "precision": "int8",
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2",
+    "run_ids": [
+     "D5_yolo26m_int8_tf32-on-640x640-int8-ultralytics+score-fp16+head-fp16-b1_trt-eval_20261218-155107"
+    ]
+   }
+  },
+  {
+   "id": "6_yolo26_blocks.head.share",
+   "group": "6_yolo26_blocks",
+   "value": 74.62778749298552,
+   "unit": "% of the loss",
+   "what": "share of the loss won back: head (model.23)",
+   "derived": "(mAP - base) / (FP16 - base) x 100",
+   "input": 640,
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2",
+    "run_ids": [
+     "D5_yolo26m_int8_tf32-on-640x640-int8-ultralytics+score-fp16+head-fp16-b1_trt-eval_20261218-155107"
+    ]
+   }
+  },
+  {
+   "id": "6_yolo26_blocks.h-box.map",
+   "group": "6_yolo26_blocks",
+   "value": 0.512043099392084,
+   "unit": "mAP50-95",
+   "what": "YOLO26m INT8 (recipe + score fix), only this block in FP16: head box branch (one2one_cv2); 640x640, COCO val2017",
+   "input": 640,
+   "precision": "int8",
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2",
+    "run_ids": [
+     "D5_yolo26m_int8_tf32-on-640x640-int8-ultralytics+score-fp16+h-box-fp16-b1_trt-eval_20261218-162208"
+    ]
+   }
+  },
+  {
+   "id": "6_yolo26_blocks.h-box.share",
+   "group": "6_yolo26_blocks",
+   "value": 1.4371456106507812,
+   "unit": "% of the loss",
+   "what": "share of the loss won back: head box branch (one2one_cv2)",
+   "derived": "(mAP - base) / (FP16 - base) x 100",
+   "input": 640,
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2",
+    "run_ids": [
+     "D5_yolo26m_int8_tf32-on-640x640-int8-ultralytics+score-fp16+h-box-fp16-b1_trt-eval_20261218-162208"
+    ]
+   }
+  },
+  {
+   "id": "6_yolo26_blocks.h-cls.map",
+   "group": "6_yolo26_blocks",
+   "value": 0.5205148092814594,
+   "unit": "mAP50-95",
+   "what": "YOLO26m INT8 (recipe + score fix), only this block in FP16: head class branch (one2one_cv3); 640x640, COCO val2017",
+   "input": 640,
+   "precision": "int8",
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2",
+    "run_ids": [
+     "D5_yolo26m_int8_tf32-on-640x640-int8-ultralytics+score-fp16+h-cls-fp16-b1_trt-eval_20261218-165432"
+    ]
+   }
+  },
+  {
+   "id": "6_yolo26_blocks.h-cls.share",
+   "group": "6_yolo26_blocks",
+   "value": 67.09767872901081,
+   "unit": "% of the loss",
+   "what": "share of the loss won back: head class branch (one2one_cv3)",
+   "derived": "(mAP - base) / (FP16 - base) x 100",
+   "input": 640,
+   "source": {
+    "report": "reports/D5c_2026-12-19.md, 2",
+    "run_ids": [
+     "D5_yolo26m_int8_tf32-on-640x640-int8-ultralytics+score-fp16+h-cls-fp16-b1_trt-eval_20261218-165432"
+    ]
+   }
+  },
+  {
+   "id": "7_f1920.before",
+   "group": "7_f1920",
+   "value": 0.1409214243414985,
+   "unit": "mAP50-95",
+   "what": "D-FINE-M at 1920x1088, COCO val2017 enlarged to that size, 640-trained weights, PyTorch FP32",
+   "input": "1920x1088",
+   "source": {
+    "report": "reports/F1920a_2026-12-18.md",
+    "run_ids": [
+     "F1920a_dfine-m_fp32_torch-eval_20261218-114446"
+    ]
+   }
+  },
+  {
+   "id": "7_f1920.after",
+   "group": "7_f1920",
+   "value": 0.5146533715589878,
+   "unit": "mAP50-95",
+   "what": "D-FINE-M at 1920x1088, COCO val2017 enlarged to that size, adapted weights, PyTorch FP32",
+   "input": "1920x1088",
+   "source": {
+    "report": "reports/F1920b_2026-12-19.md",
+    "run_ids": [
+     "F1920b_dfine-m_fp32_torch-eval_20261219-003811"
+    ]
+   }
+  },
+  {
+   "id": "7_f1920.trt_fp32",
+   "group": "7_f1920",
+   "value": "not available yet",
+   "unit": "mAP50-95",
+   "what": "D-FINE-M at 1920x1088, COCO val2017 enlarged to that size, adapted weights, TensorRT FP32",
+   "input": "1920x1088",
+   "source": {
+    "report": "F1920c",
+    "run_ids": []
+   }
+  },
+  {
+   "id": "7_f1920.trt_fp16",
+   "group": "7_f1920",
+   "value": "not available yet",
+   "unit": "mAP50-95",
+   "what": "D-FINE-M at 1920x1088, COCO val2017 enlarged to that size, adapted weights, TensorRT FP16",
+   "input": "1920x1088",
+   "source": {
+    "report": "F1920c",
+    "run_ids": []
+   }
+  },
+  {
+   "id": "7_f1920.trt_int8",
+   "group": "7_f1920",
+   "value": "not available yet",
+   "unit": "mAP50-95",
+   "what": "D-FINE-M at 1920x1088, COCO val2017 enlarged to that size, adapted weights, TensorRT INT8 (D2 final)",
+   "input": "1920x1088",
+   "source": {
+    "report": "F1920c",
+    "run_ids": []
+   }
+  }
+ ],
+ "charts": {
+  "waterfall_fps": {
+   "int8": [
+    {
+     "label": "CPU path: PIL resize, pageable copies, CPU post-processing",
+     "kind": "total",
+     "start": 0,
+     "end": 33.338530296792996
+    },
+    {
+     "label": "+ pinned memory, asynchronous copy",
+     "kind": "step",
+     "start": 33.338530296792996,
+     "end": 35.619398202071636
+    },
+    {
+     "label": "+ pre-processing on the GPU",
+     "kind": "step",
+     "start": 35.619398202071636,
+     "end": 149.48208057121124
+    },
+    {
+     "label": "+ post-processing on the GPU",
+     "kind": "step",
+     "start": 149.48208057121124,
+     "end": 151.01762342862224
+    },
+    {
+     "label": "+ one CUDA Graph for the whole frame",
+     "kind": "step",
+     "start": 151.01762342862224,
+     "end": 183.99768931271632
+    },
+    {
+     "label": "+ fused pre-processing kernel",
+     "kind": "step",
+     "start": 183.99768931271632,
+     "end": 211.70711072807367
+    },
+    {
+     "label": "one frame at a time (total after the last step)",
+     "kind": "total",
+     "start": 0,
+     "end": 211.70711072807367
+    },
+    {
+     "label": "3 frames in flight, gain inside U2's own round",
+     "kind": "step",
+     "start": 209.44276049338026,
+     "end": 244.51407625564843
+    },
+    {
+     "label": "3 frames in flight (total)",
+     "kind": "total",
+     "start": 0,
+     "end": 244.51407625564843
+    }
+   ],
+   "fp16": [
+    {
+     "label": "CPU path: PIL resize, pageable copies, CPU post-processing",
+     "kind": "total",
+     "start": 0,
+     "end": 31.9453504031352
+    },
+    {
+     "label": "+ pinned memory, asynchronous copy",
+     "kind": "step",
+     "start": 31.9453504031352,
+     "end": 34.07706180288253
+    },
+    {
+     "label": "+ pre-processing on the GPU",
+     "kind": "step",
+     "start": 34.07706180288253,
+     "end": 123.89686779004155
+    },
+    {
+     "label": "+ post-processing on the GPU",
+     "kind": "step",
+     "start": 123.89686779004155,
+     "end": 124.82413680282299
+    },
+    {
+     "label": "+ one CUDA Graph for the whole frame",
+     "kind": "step",
+     "start": 124.82413680282299,
+     "end": 145.1902040383783
+    },
+    {
+     "label": "+ fused pre-processing kernel",
+     "kind": "step",
+     "start": 145.1902040383783,
+     "end": 160.69739486292815
+    },
+    {
+     "label": "one frame at a time (total after the last step)",
+     "kind": "total",
+     "start": 0,
+     "end": 160.69739486292815
+    },
+    {
+     "label": "3 frames in flight, gain inside U2's own round",
+     "kind": "step",
+     "start": 160.87521235212284,
+     "end": 180.39986040369988
+    },
+    {
+     "label": "3 frames in flight (total)",
+     "kind": "total",
+     "start": 0,
+     "end": 180.39986040369988
+    }
+   ]
+  },
+  "cuda_graph": [
+   {
+    "input": 640,
+    "cuda_graph": false,
+    "fp16_ms": 2.8753239967045374,
+    "int8_ms": 2.661170503415633,
+    "int8_vs_fp16_pct": -7.447977811695294
+   },
+   {
+    "input": 640,
+    "cuda_graph": true,
+    "fp16_ms": 1.7856429913081229,
+    "int8_ms": 1.441879001504276,
+    "int8_vs_fp16_pct": -19.251552044679045
+   },
+   {
+    "input": 1920,
+    "cuda_graph": false,
+    "fp16_ms": 6.1449219938367605,
+    "int8_ms": 4.7672215005150065,
+    "int8_vs_fp16_pct": -22.42014617441135
+   },
+   {
+    "input": 1920,
+    "cuda_graph": true,
+    "fp16_ms": 5.133992497576401,
+    "int8_ms": 3.7139780033612624,
+    "int8_vs_fp16_pct": -27.659068354413908
+   }
+  ],
+  "dfine_accuracy": [
+   {
+    "label": "TensorRT FP32",
+    "map": 0.5227866222984233
+   },
+   {
+    "label": "TensorRT FP16 (AutoCast)",
+    "map": 0.522314904481935
+   },
+   {
+    "label": "INT8, D2 final: encoder and decoder INT8; backbone, attention MatMuls and box arithmetic FP16",
+    "map": 0.5199224037555431
+   },
+   {
+    "label": "only the backbone INT8",
+    "map": 0.5162489444753929
+   },
+   {
+    "label": "everything INT8 except the attention MatMuls, box arithmetic INT8",
+    "map": 0.488144016963392
+   },
+   {
+    "label": "everything INT8 except the attention MatMuls, box arithmetic FP16",
+    "map": 0.5141037104969035
+   }
+  ],
+  "yolo_accuracy": [
+   {
+    "label": "TensorRT FP32",
+    "map": 0.5250572636554978
+   },
+   {
+    "label": "TensorRT FP16",
+    "map": 0.52475996093127
+   },
+   {
+    "label": "TensorRT INT8, Ultralytics recipe",
+    "map": 0.5099665181792669
+   },
+   {
+    "label": "TensorRT INT8, recipe + score fix",
+    "map": 0.5118576747525936
+   },
+   {
+    "label": "TensorRT INT8, recipe + score fix + class branch",
+    "map": 0.5205148092814594
+   }
+  ],
+  "first_image": [
+   {
+    "calibration": "own list",
+    "input": "640x640",
+    "images": 500,
+    "first_image_highest_score": 0.9599118232727051,
+    "score_limit": 0.9747467041015625
+   },
+   {
+    "calibration": "Ultralytics' own export",
+    "input": "640x640",
+    "images": 500,
+    "first_image_highest_score": 0.9642533659934998,
+    "score_limit": 0.9791069030761719
+   },
+   {
+    "calibration": "own list",
+    "input": "1088x1920",
+    "images": 500,
+    "first_image_highest_score": 0.32795727252960205,
+    "score_limit": 0.3330707550048828
+   },
+   {
+    "calibration": "Ultralytics' own export",
+    "input": "1088x1920",
+    "images": 16,
+    "first_image_highest_score": 0.9171115159988403,
+    "score_limit": 0.9316291809082031
+   }
+  ],
+  "first_image_reordered": [
+   {
+    "order": "original",
+    "score_limit": 0.3485736846923828
+   },
+   {
+    "order": "first image exchanged",
+    "score_limit": 0.9248466491699219
+   }
+  ]
+ },
+ "figures": {
+  "ladder_640": "mAP: D1, D2_kademeli, D5 and D5c rows; latency: D1b (D-FINE-M FP32), D2yan round (D-FINE-M FP16 and INT8), D5 day round (YOLO26m FP32), D5c round (YOLO26m FP16 and INT8). Entries 2_cuda_graph.640.*, 3_dfine_accuracy.*, 5a_yolo26_own_pipeline.640x640.*",
+  "end_to_end_1920": "results/U1.jsonl and results/U2.jsonl, INT8. Entries 1_end_to_end.int8.*",
+  "int8_gain": "D2yan round (D-FINE-M) and D5c round (YOLO26m). Entries 2_cuda_graph.*.int8_gain.* and 5a_yolo26_own_pipeline.*.y-int8.*.vs_fp16",
+  "yolo_scores_1920": "results/R1_yolo_scores_1920.json, limit from results/D5_head_scales.json. Entries 5a_yolo26_own_pipeline.1088x1920.scores.*",
+  "camera_latency": "results/U3_e2e.jsonl, INT8, 3 frames or batches in flight; not used in this file"
+ }
+}

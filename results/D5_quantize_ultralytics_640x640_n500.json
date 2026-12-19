@@ -1,0 +1,88 @@
+{
+ "date": "2026-12-18T03:02:58+03:00",
+ "timing_trial": false,
+ "repo_commit": "dd3512ac6bd40a54b4d6e6f65f75341447a30ae1",
+ "modelopt": "0.49.0",
+ "onnxruntime": "1.30.0",
+ "variant": "ultralytics",
+ "size": "640x640",
+ "input": "engines/D5/yolo26m_640x640_fp32.onnx",
+ "input_sha256": "c04c23cfcb17ed7f22147a50f9230a2fe691f91ce1611fe0cd653b718dfb2a6a",
+ "output": "engines/D5/yolo26m_640x640_int8-ultralytics-n500.onnx",
+ "output_sha256": "4ae0c26e6ad57544f08091674ceb4e610146446fda523e13b779382ccbb021bf",
+ "options": {
+  "calibration_method": "entropy",
+  "calibration_eps": [
+   "cpu"
+  ],
+  "nodes_to_exclude": [
+   ".*/model\\.23/((?!.*/conv/).*/Conv(Transpose)?$|dfl/)"
+  ],
+  "high_precision_dtype": "fp16"
+ },
+ "quantize_mode": "int8",
+ "calibration": {
+  "split": "train2017",
+  "seed": 0,
+  "images": 500,
+  "dir": "data/calib/d5_yolo26m_640x640_seed0_n500",
+  "preprocessing": "d5_yolo.letterbox, YOLO26 val steps",
+  "reader": "d5_yolo.CalibReader, one image per batch"
+ },
+ "excluded_by_pattern": [
+  "/model.23/one2one_cv2.0/one2one_cv2.0.2/Conv",
+  "/model.23/one2one_cv2.1/one2one_cv2.1.2/Conv",
+  "/model.23/one2one_cv2.2/one2one_cv2.2.2/Conv",
+  "/model.23/one2one_cv3.0/one2one_cv3.0.2/Conv",
+  "/model.23/one2one_cv3.1/one2one_cv3.1.2/Conv",
+  "/model.23/one2one_cv3.2/one2one_cv3.2.2/Conv"
+ ],
+ "seconds": 624.2260880099984,
+ "peak_rss_gib": 3.0287017822265625,
+ "nodes": 947,
+ "QuantizeLinear": 234,
+ "DequantizeLinear": 234,
+ "quantizable_type_nodes": 116,
+ "quantizable_type_nodes_without_qdq": 6,
+ "nodes_without_qdq": [
+  "/model.23/one2one_cv2.0/one2one_cv2.0.2/Conv",
+  "/model.23/one2one_cv3.0/one2one_cv3.0.2/Conv",
+  "/model.23/one2one_cv2.1/one2one_cv2.1.2/Conv",
+  "/model.23/one2one_cv3.1/one2one_cv3.1.2/Conv",
+  "/model.23/one2one_cv2.2/one2one_cv2.2.2/Conv",
+  "/model.23/one2one_cv3.2/one2one_cv3.2.2/Conv"
+ ],
+ "op_types": {
+  "QuantizeLinear": 234,
+  "DequantizeLinear": 234,
+  "Conv": 112,
+  "Mul": 104,
+  "Sigmoid": 98,
+  "Constant": 45,
+  "Concat": 26,
+  "Add": 24,
+  "Split": 12,
+  "Reshape": 12,
+  "Transpose": 5,
+  "MatMul": 4,
+  "Unsqueeze": 4,
+  "Cast": 3,
+  "MaxPool": 3,
+  "GatherElements": 3,
+  "ConstantOfShape": 2,
+  "Equal": 2,
+  "Where": 2,
+  "Softmax": 2,
+  "Resize": 2,
+  "Div": 2,
+  "Slice": 2,
+  "TopK": 2,
+  "Expand": 2,
+  "Shape": 1,
+  "Gather": 1,
+  "Sub": 1,
+  "ReduceMax": 1,
+  "Flatten": 1,
+  "Mod": 1
+ }
+}

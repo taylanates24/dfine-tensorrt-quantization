@@ -1,0 +1,505 @@
+{
+ "date": "2026-12-18T11:12:42+03:00",
+ "repo_commit": "dd3512ac6bd40a54b4d6e6f65f75341447a30ae1-dirty",
+ "settings": "Q/DQ pairs on the listed head tensors taken away from the D5 n500 models; no calibration, scales unchanged",
+ "paths": {
+  "640x640": {
+   "score_seeds": [
+    "/model.23/one2one_cv3.0/one2one_cv3.0.2/Conv_output_0",
+    "/model.23/one2one_cv3.1/one2one_cv3.1.2/Conv_output_0",
+    "/model.23/one2one_cv3.2/one2one_cv3.2.2/Conv_output_0"
+   ],
+   "box_seeds": [
+    "/model.23/one2one_cv2.0/one2one_cv2.0.2/Conv_output_0",
+    "/model.23/one2one_cv2.1/one2one_cv2.1.2/Conv_output_0",
+    "/model.23/one2one_cv2.2/one2one_cv2.2.2/Conv_output_0"
+   ],
+   "split": {
+    "node": "/model.23/Split",
+    "sizes": [
+     4,
+     80
+    ],
+    "box_half": "/model.23/Split_output_0",
+    "score_half": "/model.23/Split_output_1"
+   },
+   "score": [
+    {
+     "tensor": "/model.23/one2one_cv3.0/one2one_cv3.0.2/Conv_output_0",
+     "producer": "/model.23/one2one_cv3.0/one2one_cv3.0.2/Conv",
+     "op": "Conv"
+    },
+    {
+     "tensor": "/model.23/one2one_cv3.1/one2one_cv3.1.2/Conv_output_0",
+     "producer": "/model.23/one2one_cv3.1/one2one_cv3.1.2/Conv",
+     "op": "Conv"
+    },
+    {
+     "tensor": "/model.23/one2one_cv3.2/one2one_cv3.2.2/Conv_output_0",
+     "producer": "/model.23/one2one_cv3.2/one2one_cv3.2.2/Conv",
+     "op": "Conv"
+    },
+    {
+     "tensor": "/model.23/Reshape_3_output_0",
+     "producer": "/model.23/Reshape_3",
+     "op": "Reshape"
+    },
+    {
+     "tensor": "/model.23/Reshape_4_output_0",
+     "producer": "/model.23/Reshape_4",
+     "op": "Reshape"
+    },
+    {
+     "tensor": "/model.23/Reshape_5_output_0",
+     "producer": "/model.23/Reshape_5",
+     "op": "Reshape"
+    },
+    {
+     "tensor": "/model.23/Concat_1_output_0",
+     "producer": "/model.23/Concat_1",
+     "op": "Concat"
+    },
+    {
+     "tensor": "/model.23/Sigmoid_output_0",
+     "producer": "/model.23/Sigmoid",
+     "op": "Sigmoid"
+    },
+    {
+     "tensor": "/model.23/Concat_3_output_0",
+     "producer": "/model.23/Concat_3",
+     "op": "Concat"
+    },
+    {
+     "tensor": "/model.23/Transpose_output_0",
+     "producer": "/model.23/Transpose",
+     "op": "Transpose"
+    },
+    {
+     "tensor": "/model.23/Split_output_1",
+     "producer": "/model.23/Split",
+     "op": "Split"
+    },
+    {
+     "tensor": "/model.23/ReduceMax_output_0",
+     "producer": "/model.23/ReduceMax",
+     "op": "ReduceMax"
+    },
+    {
+     "tensor": "/model.23/TopK_output_0",
+     "producer": "/model.23/TopK",
+     "op": "TopK"
+    },
+    {
+     "tensor": "/model.23/TopK_output_1",
+     "producer": "/model.23/TopK",
+     "op": "TopK"
+    },
+    {
+     "tensor": "/model.23/Unsqueeze_output_0",
+     "producer": "/model.23/Unsqueeze",
+     "op": "Unsqueeze"
+    },
+    {
+     "tensor": "/model.23/Expand_output_0",
+     "producer": "/model.23/Expand",
+     "op": "Expand"
+    },
+    {
+     "tensor": "/model.23/GatherElements_output_0",
+     "producer": "/model.23/GatherElements",
+     "op": "GatherElements"
+    },
+    {
+     "tensor": "/model.23/Flatten_output_0",
+     "producer": "/model.23/Flatten",
+     "op": "Flatten"
+    },
+    {
+     "tensor": "/model.23/TopK_1_output_0",
+     "producer": "/model.23/TopK_1",
+     "op": "TopK"
+    },
+    {
+     "tensor": "/model.23/TopK_1_output_1",
+     "producer": "/model.23/TopK_1",
+     "op": "TopK"
+    },
+    {
+     "tensor": "/model.23/Unsqueeze_1_output_0",
+     "producer": "/model.23/Unsqueeze_1",
+     "op": "Unsqueeze"
+    },
+    {
+     "tensor": "/model.23/Mod_output_0",
+     "producer": "/model.23/Mod",
+     "op": "Mod"
+    },
+    {
+     "tensor": "/model.23/Unsqueeze_2_output_0",
+     "producer": "/model.23/Unsqueeze_2",
+     "op": "Unsqueeze"
+    },
+    {
+     "tensor": "/model.23/Cast_output_0",
+     "producer": "/model.23/Cast",
+     "op": "Cast"
+    },
+    {
+     "tensor": "/model.23/Div_1_output_0",
+     "producer": "/model.23/Div_1",
+     "op": "Div"
+    },
+    {
+     "tensor": "/model.23/Cast_1_output_0",
+     "producer": "/model.23/Cast_1",
+     "op": "Cast"
+    },
+    {
+     "tensor": "/model.23/Cast_2_output_0",
+     "producer": "/model.23/Cast_2",
+     "op": "Cast"
+    },
+    {
+     "tensor": "/model.23/GatherElements_1_output_0",
+     "producer": "/model.23/GatherElements_1",
+     "op": "GatherElements"
+    },
+    {
+     "tensor": "/model.23/Unsqueeze_3_output_0",
+     "producer": "/model.23/Unsqueeze_3",
+     "op": "Unsqueeze"
+    },
+    {
+     "tensor": "/model.23/Expand_1_output_0",
+     "producer": "/model.23/Expand_1",
+     "op": "Expand"
+    },
+    {
+     "tensor": "/model.23/GatherElements_2_output_0",
+     "producer": "/model.23/GatherElements_2",
+     "op": "GatherElements"
+    },
+    {
+     "tensor": "output0",
+     "producer": "/model.23/Concat_4",
+     "op": "Concat"
+    }
+   ],
+   "box": [
+    {
+     "tensor": "/model.23/one2one_cv2.0/one2one_cv2.0.2/Conv_output_0",
+     "producer": "/model.23/one2one_cv2.0/one2one_cv2.0.2/Conv",
+     "op": "Conv"
+    },
+    {
+     "tensor": "/model.23/one2one_cv2.1/one2one_cv2.1.2/Conv_output_0",
+     "producer": "/model.23/one2one_cv2.1/one2one_cv2.1.2/Conv",
+     "op": "Conv"
+    },
+    {
+     "tensor": "/model.23/one2one_cv2.2/one2one_cv2.2.2/Conv_output_0",
+     "producer": "/model.23/one2one_cv2.2/one2one_cv2.2.2/Conv",
+     "op": "Conv"
+    },
+    {
+     "tensor": "/model.23/Reshape_output_0",
+     "producer": "/model.23/Reshape",
+     "op": "Reshape"
+    },
+    {
+     "tensor": "/model.23/Reshape_1_output_0",
+     "producer": "/model.23/Reshape_1",
+     "op": "Reshape"
+    },
+    {
+     "tensor": "/model.23/Reshape_2_output_0",
+     "producer": "/model.23/Reshape_2",
+     "op": "Reshape"
+    },
+    {
+     "tensor": "/model.23/Concat_output_0",
+     "producer": "/model.23/Concat",
+     "op": "Concat"
+    },
+    {
+     "tensor": "/model.23/Shape_output_0",
+     "producer": "/model.23/Shape",
+     "op": "Shape"
+    },
+    {
+     "tensor": "/model.23/Gather_output_0",
+     "producer": "/model.23/Gather",
+     "op": "Gather"
+    },
+    {
+     "tensor": "/model.23/Add_output_0",
+     "producer": "/model.23/Add",
+     "op": "Add"
+    },
+    {
+     "tensor": "/model.23/Div_output_0",
+     "producer": "/model.23/Div",
+     "op": "Div"
+    },
+    {
+     "tensor": "/model.23/Mul_output_0",
+     "producer": "/model.23/Mul",
+     "op": "Mul"
+    },
+    {
+     "tensor": "/model.23/Slice_output_0",
+     "producer": "/model.23/Slice",
+     "op": "Slice"
+    },
+    {
+     "tensor": "/model.23/Mul_1_output_0",
+     "producer": "/model.23/Mul_1",
+     "op": "Mul"
+    },
+    {
+     "tensor": "/model.23/Slice_1_output_0",
+     "producer": "/model.23/Slice_1",
+     "op": "Slice"
+    },
+    {
+     "tensor": "/model.23/Sub_output_0",
+     "producer": "/model.23/Sub",
+     "op": "Sub"
+    },
+    {
+     "tensor": "/model.23/Add_1_output_0",
+     "producer": "/model.23/Add_1",
+     "op": "Add"
+    },
+    {
+     "tensor": "/model.23/Concat_2_output_0",
+     "producer": "/model.23/Concat_2",
+     "op": "Concat"
+    },
+    {
+     "tensor": "/model.23/Mul_2_output_0",
+     "producer": "/model.23/Mul_2",
+     "op": "Mul"
+    },
+    {
+     "tensor": "/model.23/Concat_3_output_0",
+     "producer": "/model.23/Concat_3",
+     "op": "Concat"
+    },
+    {
+     "tensor": "/model.23/Transpose_output_0",
+     "producer": "/model.23/Transpose",
+     "op": "Transpose"
+    },
+    {
+     "tensor": "/model.23/Split_output_0",
+     "producer": "/model.23/Split",
+     "op": "Split"
+    },
+    {
+     "tensor": "/model.23/GatherElements_2_output_0",
+     "producer": "/model.23/GatherElements_2",
+     "op": "GatherElements"
+    },
+    {
+     "tensor": "output0",
+     "producer": "/model.23/Concat_4",
+     "op": "Concat"
+    }
+   ]
+  }
+ },
+ "models": [
+  {
+   "recipe": "entropy",
+   "size": "640x640",
+   "source": "engines/D5/yolo26m_640x640_int8-entropy-n500.onnx",
+   "source_sha256": "4d10c101116e9467f671fd5c2b6d2905033518aaee43204ed637bc5052d951a6",
+   "score_path_qdq": [
+    "/model.23/ReduceMax_output_0",
+    "/model.23/GatherElements_output_0",
+    "/model.23/Flatten_output_0"
+   ],
+   "box_path_qdq": [],
+   "head_fp16_made": false,
+   "variants": [
+    {
+     "variant": "int8-entropy+score-fp16",
+     "stripped_tensors": [
+      "/model.23/ReduceMax_output_0",
+      "/model.23/GatherElements_output_0",
+      "/model.23/Flatten_output_0"
+     ],
+     "qdq_pairs_removed": 3,
+     "checks": {
+      "stripped_equal_listed": true,
+      "left_equal_source_minus_stripped": true,
+      "different_scales_from_source": 0,
+      "only_in_derived": [],
+      "quantized_tensors_source_derived": [
+       246,
+       243
+      ]
+     },
+     "output": "engines/D5/yolo26m_640x640_int8-entropy+score-fp16-n500.onnx",
+     "output_sha256": "9ccd2c587fcfb858580427edb1ba0ac38ff5406f954c8f08e3b196b17a796643",
+     "nodes": 965,
+     "QuantizeLinear": 243,
+     "DequantizeLinear": 243,
+     "quantizable_type_nodes": 116,
+     "quantizable_type_nodes_without_qdq": 0,
+     "nodes_without_qdq": []
+    }
+   ]
+  },
+  {
+   "recipe": "ultralytics",
+   "size": "640x640",
+   "source": "engines/D5/yolo26m_640x640_int8-ultralytics-n500.onnx",
+   "source_sha256": "4ae0c26e6ad57544f08091674ceb4e610146446fda523e13b779382ccbb021bf",
+   "score_path_qdq": [
+    "/model.23/ReduceMax_output_0",
+    "/model.23/GatherElements_output_0",
+    "/model.23/Flatten_output_0"
+   ],
+   "box_path_qdq": [],
+   "head_fp16_made": false,
+   "variants": [
+    {
+     "variant": "int8-ultralytics+score-fp16",
+     "stripped_tensors": [
+      "/model.23/ReduceMax_output_0",
+      "/model.23/GatherElements_output_0",
+      "/model.23/Flatten_output_0"
+     ],
+     "qdq_pairs_removed": 3,
+     "checks": {
+      "stripped_equal_listed": true,
+      "left_equal_source_minus_stripped": true,
+      "different_scales_from_source": 0,
+      "only_in_derived": [],
+      "quantized_tensors_source_derived": [
+       234,
+       231
+      ]
+     },
+     "output": "engines/D5/yolo26m_640x640_int8-ultralytics+score-fp16-n500.onnx",
+     "output_sha256": "bf3ccb4e485917ba2b1099d201166712e95983ea398a1f148f18d2b7c71e7e92",
+     "nodes": 941,
+     "QuantizeLinear": 231,
+     "DequantizeLinear": 231,
+     "quantizable_type_nodes": 116,
+     "quantizable_type_nodes_without_qdq": 6,
+     "nodes_without_qdq": [
+      "/model.23/one2one_cv2.0/one2one_cv2.0.2/Conv",
+      "/model.23/one2one_cv3.0/one2one_cv3.0.2/Conv",
+      "/model.23/one2one_cv2.1/one2one_cv2.1.2/Conv",
+      "/model.23/one2one_cv3.1/one2one_cv3.1.2/Conv",
+      "/model.23/one2one_cv2.2/one2one_cv2.2.2/Conv",
+      "/model.23/one2one_cv3.2/one2one_cv3.2.2/Conv"
+     ]
+    }
+   ]
+  },
+  {
+   "recipe": "entropy",
+   "size": "1088x1920",
+   "source": "engines/D5/yolo26m_1088x1920_int8-entropy-n500.onnx",
+   "source_sha256": "2b93e56c8eb79516233549b7560f26c2494b676b23b216e7a234103512c8ce5c",
+   "score_path_qdq": [
+    "/model.23/ReduceMax_output_0",
+    "/model.23/GatherElements_output_0",
+    "/model.23/Flatten_output_0"
+   ],
+   "box_path_qdq": [],
+   "head_fp16_made": false,
+   "variants": [
+    {
+     "variant": "int8-entropy+score-fp16",
+     "stripped_tensors": [
+      "/model.23/ReduceMax_output_0",
+      "/model.23/GatherElements_output_0",
+      "/model.23/Flatten_output_0"
+     ],
+     "qdq_pairs_removed": 3,
+     "checks": {
+      "stripped_equal_listed": true,
+      "left_equal_source_minus_stripped": true,
+      "different_scales_from_source": 0,
+      "only_in_derived": [],
+      "quantized_tensors_source_derived": [
+       238,
+       235
+      ]
+     },
+     "output": "engines/D5/yolo26m_1088x1920_int8-entropy+score-fp16-n500.onnx",
+     "output_sha256": "9778b71d66e5e3d66dad4a6e782c9d50bf26084c68b5e87744bed39ce3e4f7e9",
+     "nodes": 949,
+     "QuantizeLinear": 235,
+     "DequantizeLinear": 235,
+     "quantizable_type_nodes": 116,
+     "quantizable_type_nodes_without_qdq": 4,
+     "nodes_without_qdq": [
+      "/model.10/m/m.0/attn/MatMul",
+      "/model.10/m/m.0/attn/MatMul_1",
+      "/model.22/m.0/m.0.1/attn/MatMul",
+      "/model.22/m.0/m.0.1/attn/MatMul_1"
+     ]
+    }
+   ]
+  },
+  {
+   "recipe": "ultralytics",
+   "size": "1088x1920",
+   "source": "engines/D5/yolo26m_1088x1920_int8-ultralytics-n500.onnx",
+   "source_sha256": "5e9bc9133944036c353ba58fa55f1da62ff9ef78a85b065ee15086a38444a05e",
+   "score_path_qdq": [
+    "/model.23/ReduceMax_output_0",
+    "/model.23/GatherElements_output_0",
+    "/model.23/Flatten_output_0"
+   ],
+   "box_path_qdq": [],
+   "head_fp16_made": false,
+   "variants": [
+    {
+     "variant": "int8-ultralytics+score-fp16",
+     "stripped_tensors": [
+      "/model.23/ReduceMax_output_0",
+      "/model.23/GatherElements_output_0",
+      "/model.23/Flatten_output_0"
+     ],
+     "qdq_pairs_removed": 3,
+     "checks": {
+      "stripped_equal_listed": true,
+      "left_equal_source_minus_stripped": true,
+      "different_scales_from_source": 0,
+      "only_in_derived": [],
+      "quantized_tensors_source_derived": [
+       226,
+       223
+      ]
+     },
+     "output": "engines/D5/yolo26m_1088x1920_int8-ultralytics+score-fp16-n500.onnx",
+     "output_sha256": "98b6f4a908608de9b2f1a37eaad3df71d4d4b3d7ebfce05567f817e1921f8915",
+     "nodes": 925,
+     "QuantizeLinear": 223,
+     "DequantizeLinear": 223,
+     "quantizable_type_nodes": 116,
+     "quantizable_type_nodes_without_qdq": 10,
+     "nodes_without_qdq": [
+      "/model.10/m/m.0/attn/MatMul",
+      "/model.10/m/m.0/attn/MatMul_1",
+      "/model.23/one2one_cv2.0/one2one_cv2.0.2/Conv",
+      "/model.23/one2one_cv3.0/one2one_cv3.0.2/Conv",
+      "/model.23/one2one_cv2.1/one2one_cv2.1.2/Conv",
+      "/model.23/one2one_cv3.1/one2one_cv3.1.2/Conv",
+      "/model.22/m.0/m.0.1/attn/MatMul",
+      "/model.22/m.0/m.0.1/attn/MatMul_1",
+      "/model.23/one2one_cv2.2/one2one_cv2.2.2/Conv",
+      "/model.23/one2one_cv3.2/one2one_cv3.2.2/Conv"
+     ]
+    }
+   ]
+  }
+ ]
+}
