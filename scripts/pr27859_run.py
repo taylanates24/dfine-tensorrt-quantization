@@ -318,7 +318,7 @@ def four_cases(rows, f):
         v = next(r for r in old if r["kind"] == "ultralytics-val" and r["tree"] == tree)["map50_95"]
         c = next(r for r in reversed(cu) if f"ultra-{tree}-640_trt-eval" in r["run_id"] and r.get("status") == "valid")["map50_95"]
         cell[name, "c2"] = f"first `{fi['first']}` (FP32 {f(fi['first_image_highest_score'])}), cap {f(fi['score_cap']) if n else '–'}, Q/DQ {n}, mAP {f(v)} / {f(c)}"
-    for case in ("default640", "a16", "b16"):
+    for case in ("default640", "a16", "b16", "b500"):
         for tree in TREES:
             e, q, c = (last(rows, k, case, tree) for k in ("export", "qdq", "count"))
             s = f"first `{e['first_image']}` (FP32 {f(q['first_image_fp32_highest_score'])}), top score {f(c['max_score'])}, cap {f(q['score_cap_from_scales'])}, {c['detections_score_ge_0_5']} detections, Q/DQ {q['score_path_qdq_pairs']}"
@@ -329,7 +329,8 @@ def four_cases(rows, f):
     print("| Case | without | with |")
     print("|---|---|---|")
     for key, label in (("default640", "1. 640x640, default calibration (coco8, 4 images)"), ("c2", "2. 640x640, 500 images (D5c, not re-run)"),
-                       ("a16", "3. 1088x1920, A: main's own order of the 500, 16 images"), ("b16", "4. 1088x1920, B: first image 000000522195.jpg, 16 images")):
+                       ("a16", "3. 1088x1920, A: main's own order of the 500, 16 images"), ("b16", "4. 1088x1920, B: first image 000000522195.jpg, 16 images"),
+                       ("b500", "5. 1088x1920, B: first image 000000522195.jpg, 500 images")):
         print(f"| {label} | {cell['without', key]} | {cell['with', key]} |")
 
 
