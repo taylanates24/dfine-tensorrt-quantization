@@ -298,17 +298,80 @@ def run(args):
         val640(args.case, args.tree, d)
 
 
+def last(rows, kind, case, tree):
+    return next((r for r in reversed(rows) if r.get("kind") == kind and r.get("case") == case and r.get("tree") == tree), None)
+
+
+def four_cases(rows, f):
+    """The four cases of the report side by side. The 640 row with 500 images is D5c's, read from results/ and not re-run."""
+    old = [json.loads(x) for x in (ROOT / "results/D5c_ultra.jsonl").read_text().splitlines()]
+    fi = next(r for r in json.loads((ROOT / "results/D5c_firstimage.json").read_text())["rows"] if r["source"] == "Ultralytics main" and r["size"] == "640x640")
+    cu = [json.loads(x) for x in (ROOT / "results/D5cU.jsonl").read_text().splitlines()]
+    cell = {}
+    for tree, name in (("main", "without"), ("patched", "with")):
+        n = len(next(r for r in old if r["kind"] == "qdq" and r["tree"] == tree and r["size"] == "640")["onnx_files"]["yolo26m.int8.onnx"]["score_path_qdq"])
+        v = next(r for r in old if r["kind"] == "ultralytics-val" and r["tree"] == tree)["map50_95"]
+        c = next(r for r in reversed(cu) if f"ultra-{tree}-640_trt-eval" in r["run_id"] and r.get("status") == "valid")["map50_95"]
+        cell[name, "c2"] = f"first `{fi['first']}` (FP32 {f(fi['first_image_highest_score'])}), cap {f(fi['score_cap']) if n else '–'}, Q/DQ {n}, mAP {f(v)} / {f(c)}"
+    for case in ("default640", "a16", "b16"):
+        for tree in TREES:
+            e, q, c = (last(rows, k, case, tree) for k in ("export", "qdq", "count"))
+            s = f"first `{e['first_image']}` (FP32 {f(q['first_image_fp32_highest_score'])}), top score {f(c['max_score'])}, cap {f(q['score_cap_from_scales'])}, {c['detections_score_ge_0_5']} detections, Q/DQ {q['score_path_qdq_pairs']}"
+            if case == "default640":
+                v, p = last(rows, "ultralytics-val", case, tree), next(r for r in reversed(rows) if r.get("kind") is None and r.get("note", "").endswith(f"{case} {tree}"))
+                s += f", mAP {f(v['map50_95'])} / {f(p['map50_95'])}"
+            cell[tree, case] = s
+    print("| Case | without | with |")
+    print("|---|---|---|")
+    for key, label in (("default640", "1. 640x640, default calibration (coco8, 4 images)"), ("c2", "2. 640x640, 500 images (D5c, not re-run)"),
+                       ("a16", "3. 1088x1920, A: main's own order of the 500, 16 images"), ("b16", "4. 1088x1920, B: first image 000000522195.jpg, 16 images")):
+        print(f"| {label} | {cell['without', key]} | {cell['with', key]} |")
+
+
 def report(args):
+    """Markdown tables from the rows; nothing is typed by hand. Rows of earlier phases are read from results/ with their source."""
     rows = [json.loads(x) for x in OUT.read_text().splitlines()]
-    for r in rows:
-        if r.get("kind") in ("export", "qdq", "count", "ultralytics-val"):
-            print({k: v for k, v in r.items() if k not in ("date", "log", "score_path_qdq", "first_files_of_dataset", "first_drawn_names")})
+    f = lambda v, n=4: "–" if v is None else f"{v:.{n}f}"
+    if args.case == "cases":
+        return four_cases(rows, f)
+    print("| Case | Size | Tree | First image drawn | Its FP32 top score | Engine's top score | Cap from the Q/DQ scales | Detections >= 0.5 (100 val) | Q/DQ on the score path | Calibration images |")
+    print("|---|---|---|---|---:|---:|---:|---:|---:|---:|")
+    for case in ("default640", "a16", "b16", "a500", "b500"):
+        for tree in TREES:
+            e, q, c = (last(rows, k, case, tree) for k in ("export", "qdq", "count"))
+            if e is None or e["exit"]:
+                why = f"not built: memory guard stopped it at {e['killed_low_memory_gb']:.2f} GB free" if e and e.get("killed_low_memory_gb") else "not run"
+                print(f"| {case} | {SIZE[case][0]}x{SIZE[case][1]} | {tree} | {why} |||||||")
+            else:
+                print(f"| {case} | {SIZE[case][0]}x{SIZE[case][1]} | {tree} | `{e['first_image']}` | {f(q['first_image_fp32_highest_score'])} | {f(c['max_score'])} | {f(q['score_cap_from_scales'])} | "
+                      f"{c['detections_score_ge_0_5']} | {q['score_path_qdq_pairs']} | {e['images']} |")
+    print()
+    print("Existing rows of D5c (500 images at 640x640, Ultralytics main at 144501dd7, `results/D5c_ultra.jsonl`, `D5c_firstimage.json`, `D5cU.jsonl`; not re-run):")
+    print()
+    print("| Tree | First image | Its FP32 top score | Cap from the Q/DQ scales | Q/DQ on the score path | mAP50-95, Ultralytics val | mAP50-95, pycocotools |")
+    print("|---|---|---:|---:|---:|---:|---:|")
+    old = [json.loads(x) for x in (ROOT / "results/D5c_ultra.jsonl").read_text().splitlines()]
+    fi = next(r for r in json.loads((ROOT / "results/D5c_firstimage.json").read_text())["rows"] if r["source"] == "Ultralytics main" and r["size"] == "640x640")
+    cu = [json.loads(x) for x in (ROOT / "results/D5cU.jsonl").read_text().splitlines()]
+    for tree, name in (("main", "without"), ("patched", "with")):
+        q = next(r for r in old if r["kind"] == "qdq" and r["tree"] == tree and r["size"] == "640")["onnx_files"]["yolo26m.int8.onnx"]
+        v = next(r for r in old if r["kind"] == "ultralytics-val" and r["tree"] == tree)
+        c = next(r for r in reversed(cu) if f"ultra-{tree}-640_trt-eval" in r["run_id"] and r.get("status") == "valid")
+        n = len(q["score_path_qdq"])
+        print(f"| {name} | `{fi['first']}` | {f(fi['first_image_highest_score'])} | {f(fi['score_cap']) if n else '–'} | {n} | {f(v['map50_95'])} | {f(c['map50_95'])} |")
+    print()
+    print("| default640 | mAP50-95, Ultralytics val | mAP50-95, pycocotools |")
+    print("|---|---:|---:|")
+    for tree in TREES:
+        v = last(rows, "ultralytics-val", "default640", tree)
+        p = next((r for r in reversed(rows) if r.get("kind") is None and r.get("note", "").endswith(f"default640 {tree}")), None)
+        print(f"| {tree} | {f(v['map50_95'])} | {f(p['map50_95'])} |")
 
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("step", choices=["setup", "run", "report", "_export", "_count"])
-    p.add_argument("--case", choices=list(SIZE))
+    p.add_argument("--case", choices=list(SIZE) + ["cases"])
     p.add_argument("--tree", choices=list(TREES))
     p.add_argument("--size")
     p.add_argument("--data")
