@@ -250,7 +250,8 @@ def batch_of(engine_path):
 
 
 def size_of(engine_path):
-    return 1920 if HI in Path(engine_path).name else 640
+    """The variant tag of these engines is <config>-<size>-bs<N> (no 1920x1088 in the name)."""
+    return 1920 if re.search(r"-1920-bs\d", Path(engine_path).name) else 640
 
 
 def latency_step(args):
@@ -287,6 +288,7 @@ def graph_step(args):
         return [torch.stack([latency.preprocess(pil[(i + j) % len(pil)]) for j in range(args.batch)]).cuda() for i in range(len(pil))]
 
     d4b_run.EXPERIMENT = EXP
+    d4b_run.size_of = size_of  # d4b_run looks for 1920x1088 in the engine name, these engines are named -1920-bsN
     d4b_run.inputs = inputs
     d4b_run.graph(args)
 
@@ -299,11 +301,12 @@ def py(*cmd):
 def round_(args):
     plan = [(c, [engine(c, args.size, args.batch, i) for i in (1, 2, 3)]) for c in ("fp16", "int8", "fp8")]
     rid = now().strftime("%Y%m%d-%H%M%S")
-    note = f"EK batch round {rid}, size {args.size}, batch {args.batch}, engines measured in turn, latency.py then graph."
+    note = f"EK batch round {rid}, size {args.size}, batch {args.batch}, engines measured in turn, " + ("graph measurement only (plain and graph)." if args.graph_only else "latency.py then graph.")
     for i in range(3):
         for c, es in plan:
             name = f"{c}-{args.size}-bs{args.batch}"
-            py("scripts/ek_batch.py", "latency", "--engine", es[i], "--batch", args.batch, "--note", f"{name}, build {i + 1}. {note}")
+            if not args.graph_only:  # latency.py also times the end-to-end path with CPU pre-processing of N frames per call, too slow at 1920 x 8 (see the report)
+                py("scripts/ek_batch.py", "latency", "--engine", es[i], "--batch", args.batch, "--note", f"{name}, build {i + 1}. {note}")
             py("scripts/ek_batch.py", "graph", "--engine", es[i], "--batch", args.batch, "--config", name, "--build", i + 1, "--round", rid)
 
 
@@ -322,6 +325,7 @@ def main():
     p.add_argument("--iters", type=int, default=1000)
     p.add_argument("--repeats", type=int, default=3)
     p.add_argument("--capture-mode", default="global")
+    p.add_argument("--graph-only", action="store_true")
     args = p.parse_args()
     {"onnx": make_onnx, "verify": verify, "build": build, "latency": latency_step, "graph": graph_step, "round": round_}[args.step](args)
 
