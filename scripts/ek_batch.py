@@ -151,13 +151,30 @@ def verify(args):
     s1 = ort.InferenceSession(str(ROOT / rec["batch1_model"]), providers=["CUDAExecutionProvider", "CPUExecutionProvider"])
     ob = sb.run(None, {"images": np.concatenate(xs)})
     o1 = [s1.run(None, {"images": x}) for x in xs]
-    worst = [max(float(np.abs(ob[k][i] - o1[i][k][0]).max()) for i in range(args.batch)) for k in range(2)]
+    from scipy.optimize import linear_sum_assignment
+
+    # the 300 queries of two runs agree up to a permutation of the low-score ones (ties of the top-k), so every query of the batch N output is
+    # matched to one of the batch 1 output (assignment on the box and logit distance), as D2's batch check does; compared are the confident ones
+    worst, conf_n = {"logits": 0.0, "boxes": 0.0}, 0
+    for i in range(args.batch):
+        lb, bb, l1, b1 = ob[0][i], ob[1][i], o1[i][0][0], o1[i][1][0]
+        cost = np.abs(bb[:, None] - b1[None]).max(-1) + np.abs(lb[:, None] - l1[None]).max(-1)
+        _, j = linear_sum_assignment(cost)
+        conf = (1 / (1 + np.exp(-lb.max(-1)))) >= 0.3
+        conf_n += int(conf.sum())
+        if conf.any():
+            worst["logits"] = max(worst["logits"], float(np.abs(lb - l1[j])[conf].max()))
+            worst["boxes"] = max(worst["boxes"], float(np.abs(bb - b1[j])[conf].max()))
     out = {"date": now().isoformat(timespec="seconds"), "repo_commit": repo_commit(), "config": args.config, "size": args.size, "batch": args.batch,
            "runtime": "ONNX Runtime 1.30 CUDA provider", "images": args.batch, "output_shapes": [list(o.shape) for o in ob],
-           "max_abs_diff_logits": worst[0], "max_abs_diff_boxes": worst[1]}
+           "rule": "queries with a score >= 0.3, matched one to one by assignment", "confident_queries": conf_n,
+           "max_abs_diff_logits": worst["logits"], "max_abs_diff_boxes": worst["boxes"],
+           "passed": worst["boxes"] < 0.01 and worst["logits"] < 0.25}
     rec["verify"] = out
     record_path(args.config, args.size, args.batch).write_text(json.dumps(rec, indent=1) + "\n")
     print(out)
+    if not out["passed"]:
+        raise SystemExit("the batch N model differs from batch 1")
 
 
 def rows():
