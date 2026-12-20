@@ -1,0 +1,4 @@
+GPU before build: {'util_pct': '0', 'mem_used_mib': '0'}
+clock during the build: locked {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+/home/taylan/projects/dfine-tq-worktrees/ek-olcumler/results/layers/EK_dfine-m_int8_tf32-on-int8-1920-bs8-b1_trt-build_20261220-160643.json {"layers": {"Half": 146, "Int8": 102, "Half+Int8": 87, "noop": 21, "Float+Half": 7, "Float+Int8": 5, "sync": 4, "Float+Half+Int8": 1}, "tf32_kernels": 0}
+/home/taylan/projects/dfine-tq-worktrees/ek-olcumler/engines/EK_dfine-m_int8_tf32-on-int8-1920-bs8-b1_trt-build_20261220-160643.engine 1216.2 MiB, 153.9 s
