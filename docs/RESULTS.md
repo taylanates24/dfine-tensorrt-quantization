@@ -179,3 +179,21 @@ On the 1920x1088-adapted D-FINE-M, INT8 (D2 final) reaches mAP50-95 0.5041 again
 ## 7. How much the INT8 loss depends on the calibration list
 
 The INT8 loss of D-FINE-M at 640x640 is 0.24 points for the calibration list used here, but changing only the first image of that list moved it between 0.19 and 0.99 points; the main number did not change.
+
+## 8. FP8 (E4M3)
+
+Explicit Q/DQ nodes from ModelOpt, calibrated with max on the same 500 images, TensorRT strongly typed. fp8-fp16 has FP8 in the same layers that D2 final has INT8 (encoder and decoder; backbone, attention MatMuls and box arithmetic FP16).
+
+| D-FINE-M | mAP50-95 640 | Loss vs FP16, 640 (points) | mAP50-95 1920 | Loss vs FP16, 1920 (points) | Model-only ms, 640 | Model-only ms, 640, CUDA Graph | Model-only ms, 1920 | Model-only ms, 1920, CUDA Graph |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| TensorRT FP16 (AutoCast) | 0.5223 | – | 0.5142 | – | 2.825 | 1.750 | 6.154 | 5.151 |
+| TensorRT INT8 (D2 final) | 0.5199 | 0.24 | 0.5041 | 1.01 | 2.637 (-6.6%) | 1.455 (-16.8%) | 4.793 (-22.1%) | 3.748 (-27.2%) |
+| TensorRT FP8, same layers as D2 final (fp8-fp16) | 0.5207 | 0.16 | 0.5131 | 0.11 | 2.926 (+3.6%) | 1.574 (-10.1%) | 5.188 (-15.7%) | 4.288 (-16.8%) |
+| TensorRT FP8, whole network (fp8-full) | 0.5127 | 0.96 | 0.4977 | 1.65 | 2.895 (+2.5%) | 1.559 (-10.9%) | 5.175 (-15.9%) | 4.206 (-18.3%) |
+| TensorRT FP8, whole network and box arithmetic (fp8-full-coord) | 0.3771 | 14.52 | – | – | 2.876 (+1.8%) | 1.558 (-11.0%) | 5.144 (-16.4%) | 4.260 (-17.3%) |
+
+Batch 1, build 1 for mAP, median over three builds for latency, in brackets the change against FP16 of the same round (FP8 rounds 20261219-213603 and 20261219-221644). The 1920 columns use the 1920x1088-adapted weights (section 6). fp8-full-coord was not measured at 1920.
+
+Where the FP8 loss sits (640, build 1, one build each): backbone, encoder and decoder FP8 with the attention MatMuls in FP16 (fp8-bb): 0.5126; backbone FP16, encoder, decoder and attention MatMuls FP8 (fp8-attn): 0.5208.
+
+On the RTX 4080 (Ada), TensorRT 11.5 and 10.16 do not accept FP8 and INT8 in the same network (an error at build time; the engine builder allows it only on Blackwell and later), so no engine mixes the two.

@@ -33,6 +33,8 @@ Two notes on the D-FINE-M INT8 numbers:
 <!-- NOTES:START (scripts/release_tables.py) -->
 - On the 1920x1088-adapted D-FINE-M, INT8 (D2 final) reaches mAP50-95 0.5041 against 0.5142 for FP16, a loss of 1.01 points. A diagnostic variant that leaves the first half of the encoder in FP16 reaches 0.5124, a loss of 0.19 points; its speed was not measured.
 - The INT8 loss of D-FINE-M at 640x640 is 0.24 points for the calibration list used here, but changing only the first image of that list moved it between 0.19 and 0.99 points; the main number did not change.
+- FP8 (E4M3) in the layers where INT8 (D2 final) is used loses 0.16 points at 640x640 and 0.11 at 1920x1088 (adapted weights), against 0.24 and 1.01 for INT8. With a CUDA Graph it is 10.1% faster than FP16 at 640x640 and 16.8% at 1920x1088, against 16.8% and 27.2% for INT8.
+- On the RTX 4080 (Ada), TensorRT 11.5 and 10.16 do not accept FP8 and INT8 in the same network (an error at build time; the engine builder allows it only on Blackwell and later), so no engine mixes the two.
 <!-- NOTES:END -->
 
 All tables, with the ranges over the engine builds and the rows they come from, are in [docs/RESULTS.md](docs/RESULTS.md).

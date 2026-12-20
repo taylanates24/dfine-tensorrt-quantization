@@ -15,6 +15,7 @@ import re
 from collections import defaultdict
 
 import d1b_report
+import fp8_report
 import d2yan_report as d2yan
 import d5_report
 import d5b_report
@@ -296,3 +297,38 @@ def off_lock():
             if r["status"] == "valid" and "clock_samples_off_lock" in r:
                 n, bad = n + 1, bad + (r["clock_samples_off_lock"] > 0)
     return n, bad
+
+
+FP8_CONFIGS = [("fp16", "TensorRT FP16 (AutoCast)"), ("int8-d2final", "TensorRT INT8 (D2 final)"),
+               ("fp8-fp16", "TensorRT FP8, same layers as D2 final (fp8-fp16)"), ("fp8-full", "TensorRT FP8, whole network (fp8-full)"),
+               ("fp8-full-coord", "TensorRT FP8, whole network and box arithmetic (fp8-full-coord)")]
+
+
+def fp8():
+    """FP8 round (reports/FP8_2026-12-20.md): per configuration mAP and model-only latency at 640x640 and 1920x1088, batch 1, with the
+    FP16 and INT8 D2 final engines of the same latency round. Latency values are (median, lowest, highest) over three builds."""
+    lat = {s: fp8_report.latency(s, fp8_report.latest_round(s)) for s in (640, 1920)}
+    rnd = {s: fp8_report.latest_round(s) for s in (640, 1920)}
+    ref = {s: fp8_report.trt_map("fp16", s)["map50_95"] for s in (640, 1920)}
+    out = []
+    for name, label in FP8_CONFIGS:
+        r = {"name": name, "label": label, "map": {}, "map_run": {}, "loss": {}, "plain": {}, "graph": {}, "ids": []}
+        for s in (640, 1920):
+            m = fp8_report.trt_map(name, s)
+            if m:
+                r["map"][s], r["map_run"][s] = m["map50_95"], m["run_id"]
+                r["loss"][s] = (ref[s] - m["map50_95"]) * 100
+            d = lat[s].get(name)
+            r["plain"][s], r["graph"][s] = (fp8_report.stats(d["model"]), fp8_report.stats(d["graph"])) if d else (None, None)
+            r["ids"] += [x["run_id"] for x in fp8_report.jsonl("FP8.jsonl") if "_trt-latency_" in x["run_id"] and x["status"] == "valid"
+                         and (m2 := fp8_report.NOTE.search(x.get("note") or "")) and m2.group(1) == name and m2.group(2) == str(s) and m2.group(4) == rnd[s]]
+        out.append(r)
+    diag = {n: fp8_report.trt_map(n, 640) for n in ("fp8-bb", "fp8-attn")}
+    return {"rows": out, "rounds": rnd, "diag": diag}
+
+
+def fp8_gain(rows, name, size, k):
+    """Change of a configuration's latency against the FP16 row of the same round, in percent (negative: faster)."""
+    by = {r["name"]: r for r in rows}
+    a, b = by[name][k][size], by["fp16"][k][size]
+    return (a[0] / b[0] - 1) * 100 if a and b else None

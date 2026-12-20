@@ -236,6 +236,34 @@ def f1920():
             {"report": {"F1920a": "reports/F1920a_2026-12-18.md", "F1920b": "reports/F1920b_2026-12-19.md", "F1920c": "reports/F1920c_2026-12-19.md"}.get(phase, phase), "run_ids": [r["run_id"]] if r else []}, input="1920x1088")
 
 
+def fp8():
+    g, d = "8_fp8", data.fp8()
+    rows = {r["name"]: r for r in d["rows"]}
+    src = lambda r, s: {"report": "reports/FP8_2026-12-20.md", "round": d["rounds"][s], "files": ["results/FP8.jsonl", "results/FP8_graph.jsonl"], "run_ids": r["ids"]}
+    for name in ("fp8-fp16", "int8-d2final", "fp16", "fp8-full-coord"):
+        r = rows[name]
+        sizes = (640,) if name == "fp8-full-coord" else (640, 1920)
+        for s in sizes:
+            kw = dict(input=s, precision=name.split("-")[0])
+            ms = {"run_ids": [r["map_run"][s]], "report": "reports/FP8_2026-12-20.md"}
+            add(g, f"{name}.{s}.map", r["map"][s], "mAP50-95", f"D-FINE-M, {s}x{s if s == 640 else 1088}{'' if s == 640 else ' (adapted weights)'}, COCO val2017, {r['label']}", ms, **kw)
+            if name != "fp16":
+                add(g, f"{name}.{s}.loss", r["loss"][s], "points", f"{r['label']}: loss against FP16 at {s}", ms, derived="(mAP FP16 - mAP) x 100", **kw)
+        if name == "fp8-full-coord":
+            continue
+        add(g, f"{name}.1920.graph", r["graph"][1920], "ms", f"D-FINE-M, 1920x1088, batch 1, {r['label']}, model-only latency with a CUDA Graph", src(r, 1920), cuda_graph=True, measured="model-only", input=1920)
+        if name != "fp16":
+            add(g, f"{name}.1920.graph.vs_fp16", data.fp8_gain(d["rows"], name, 1920, "graph"), "%", f"{r['label']} against FP16 of the same round, 1920x1088, with a CUDA Graph",
+                src(r, 1920), cuda_graph=True, derived="(latency / FP16 latency - 1) x 100", input=1920)
+    for n in ("fp8-bb", "fp8-attn"):
+        t = d["diag"][n]
+        add(g, f"{n}.640.map", t["map50_95"], "mAP50-95", {"fp8-bb": "D-FINE-M, 640, backbone, encoder and decoder FP8, attention MatMuls FP16",
+                                                        "fp8-attn": "D-FINE-M, 640, backbone FP16, encoder, decoder and attention MatMuls FP8"}[n] + ", COCO val2017, one build",
+            {"report": "reports/FP8_2026-12-20.md", "run_ids": [t["run_id"]]}, input=640, precision="fp8")
+    return [{"config": n, "map_640": rows[n]["map"][640], "map_1920": rows[n]["map"].get(1920), "graph_1920_ms": rows[n]["graph"][1920][0] if rows[n]["graph"][1920] else None}
+            for n in ("fp16", "int8-d2final", "fp8-fp16")]
+
+
 FIGURES = {
     "ladder_640": "mAP: D1, D2_kademeli, D5 and D5c rows; latency: D1b (D-FINE-M FP32), D2yan round (D-FINE-M FP16 and INT8), D5 day round (YOLO26m FP32), D5c round (YOLO26m FP16 and INT8). Entries 2_cuda_graph.640.*, 3_dfine_accuracy.*, 5a_yolo26_own_pipeline.640x640.*",
     "end_to_end_1920": "results/U1.jsonl and results/U2.jsonl, INT8. Entries 1_end_to_end.int8.*",
@@ -277,6 +305,7 @@ def main():
     charts["yolo_accuracy"], charts["first_image"], order = yolo()
     charts["first_image_reordered"] = [{"order": "original", "score_limit": order[0]}, {"order": "first image exchanged", "score_limit": order[1]}]
     blocks(), f1920()
+    charts["fp8"] = fp8()
     dup = [k for k, n in Counter(e["id"] for e in E).items() if n > 1]
     assert not dup, dup
     empty = [e["id"] for e in E if e["value"] is None or (e["source"].get("run_ids") == [] and e["group"] != "7_f1920")]
