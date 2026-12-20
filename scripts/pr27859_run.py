@@ -56,11 +56,16 @@ def env(tree, online=False):
     return e
 
 
+def local_paths(text):
+    """Paths relative to the repository root, or to ~ outside it, so that no row carries the home folder."""
+    return text.replace(f"{ROOT}/", "").replace(str(Path.home()), "~")
+
+
 def write(row):
     row = {"date": time.strftime("%Y-%m-%dT%H:%M:%S%z"), **row}
     OUT.parent.mkdir(exist_ok=True)
     with open(OUT, "a") as f:
-        f.write(json.dumps(row) + "\n")
+        f.write(local_paths(json.dumps(row)) + "\n")
     print(json.dumps(row)[:600])
 
 
@@ -328,6 +333,11 @@ def four_cases(rows, f):
         print(f"| {label} | {cell['without', key]} | {cell['with', key]} |")
 
 
+def paths(args):
+    """One-off, Taylan's decision of 20 December: rewrite the rows already in the results file with local_paths."""
+    OUT.write_text("".join(local_paths(x) + "\n" for x in OUT.read_text().splitlines()))
+
+
 def report(args):
     """Markdown tables from the rows; nothing is typed by hand. Rows of earlier phases are read from results/ with their source."""
     rows = [json.loads(x) for x in OUT.read_text().splitlines()]
@@ -370,14 +380,14 @@ def report(args):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("step", choices=["setup", "run", "report", "_export", "_count"])
+    p.add_argument("step", choices=["setup", "run", "report", "paths", "_export", "_count"])
     p.add_argument("--case", choices=list(SIZE) + ["cases"])
     p.add_argument("--tree", choices=list(TREES))
     p.add_argument("--size")
     p.add_argument("--data")
     p.add_argument("--engine")
     a = p.parse_args()
-    {"setup": setup, "run": run, "report": report, "_export": worker, "_count": worker_count}[a.step](a)
+    {"setup": setup, "run": run, "report": report, "paths": paths, "_export": worker, "_count": worker_count}[a.step](a)
 
 
 if __name__ == "__main__":
