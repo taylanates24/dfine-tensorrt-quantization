@@ -1,0 +1,35 @@
+{
+ "date": "2026-12-19T21:06:41+03:00",
+ "what": "TensorRT builds of the two configurations that mix FP8 and INT8 Q/DQ in one network, RTX 4080 (sm89, Ada)",
+ "configs": {
+  "fp8-int8": "engines/FP8_onnx/dfine-m_fp8-int8.onnx",
+  "fp8-int8-fp16": "engines/FP8_onnx/dfine-m_fp8-int8-fp16.onnx"
+ },
+ "attempts": [
+  {
+   "tensorrt": "11.5.0.63",
+   "how": "scripts/fp8_run.py build --config <config> --index 1..3 (build_trt.build, strongly typed, locked clock); 3 builds of each config, 6 builds, all failed (results/logs/build640.log, only 'build failed' lines survive there)",
+   "result": "build failed"
+  },
+  {
+   "tensorrt": "11.5.0.63",
+   "how": "scripts/fp8_run.py build --config fp8-int8 --index 1, full output kept in results/logs/fp8-int8_b1_fail.log",
+   "result": "build failed",
+   "error": "IBuilder::buildSerializedNetwork: Error Code 9: API Usage Error (INT8 and FP8 mixed precision is allowed only when building network with kSTRONGLY_TYPED mode on Blackwell+ platforms. In buildEngine at /_src/optimizer/builder/engineBuilder.cpp:2628)"
+  },
+  {
+   "tensorrt": "11.5.0.63",
+   "how": "scripts/fp8_trt10_try.py engines/FP8_onnx/dfine-m_fp8-int8-fp16.onnx",
+   "result": "build FAILED",
+   "error": "IBuilder::buildSerializedNetwork: Error Code 9: API Usage Error (INT8 and FP8 mixed precision is allowed only when building network with kSTRONGLY_TYPED mode on Blackwell+ platforms. In buildEngine at /_src/optimizer/builder/engineBuilder.cpp:2628)"
+  },
+  {
+   "tensorrt": "10.16.1.11",
+   "how": "scripts/fp8_trt10_try.py engines/FP8_onnx/dfine-m_fp8-int8-fp16.onnx (STRONGLY_TYPED flag set)",
+   "result": "build FAILED",
+   "error": "IBuilder::buildSerializedNetwork: Error Code 9: API Usage Error (INT8 and FP8 mixed precision is allowed only when building network with kSTRONGLY_TYPED mode on Blackwell+ platforms. In buildEngine at /_src/optimizer/builder/engineBuilder.cpp:2739)"
+  }
+ ],
+ "conclusion": "The same error in 11.5 and 10.16: FP8 and INT8 Q/DQ in one network need a Blackwell GPU. Not solved, the two configurations have no engine. Their Q/DQ models are kept; ONNX Runtime can still score them.",
+ "status": "valid"
+}

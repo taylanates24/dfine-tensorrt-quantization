@@ -1,0 +1,4 @@
+[12/19/2026-21:05:26] [TRT] [E] IBuilder::buildSerializedNetwork: Error Code 9: API Usage Error (INT8 and FP8 mixed precision is allowed only when building network with kSTRONGLY_TYPED mode on Blackwell+ platforms. In buildEngine at /_src/optimizer/builder/engineBuilder.cpp:2628)
+GPU before build: {'util_pct': '0', 'mem_used_mib': '5'}
+clock during the build: locked {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+build failed

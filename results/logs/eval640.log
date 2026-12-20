@@ -1,0 +1,21 @@
+C:\                 953G  839G      115G  89% /mnt/c
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.759
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.881
+FP8_dfine-m_fp8_tf32-on-fp8-full-b1_trt-eval_20261219-210754
+C:\                 953G  839G      114G  89% /mnt/c
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.588
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.826
+FP8_dfine-m_fp8_tf32-on-fp8-full-coord-b1_trt-eval_20261219-210917
+C:\                 953G  839G      114G  89% /mnt/c
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.766
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.886
+FP8_dfine-m_fp8_tf32-on-fp8-fp16-b1_trt-eval_20261219-211042
+C:\                 953G  840G      114G  89% /mnt/c
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.766
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.885
+FP8_dfine-m_fp16_tf32-on-autocast_trt-eval_20261219-211206
+C:\                 953G  840G      114G  89% /mnt/c
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.759
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.882
+FP8_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-eval_20261219-211329
+EVAL-DONE

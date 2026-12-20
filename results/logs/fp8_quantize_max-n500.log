@@ -1,0 +1,201 @@
+2026-12-19 20:49:00,852 - [modelopt][onnx] - INFO - Starting quantization process for model: /tmp/fp8_quantize_8sgttjkd/dfine-m_fp32.onnx
+2026-12-19 20:49:00,852 - [modelopt][onnx] - INFO - Quantization mode: fp8
+2026-12-19 20:49:00,852 - [modelopt][onnx] - INFO - Preprocessing the model /tmp/fp8_quantize_8sgttjkd/dfine-m_fp32.onnx
+2026-12-19 20:49:01,626 - [modelopt][onnx] - INFO - Found 0 custom layers and 3628 tensors
+2026-12-19 20:49:02,340 - [modelopt][onnx] - INFO - No custom ops found. If that's not correct, please make sure that the 'tensorrt' python package is correctly installed and that the paths to 'libcudnn*.so' and TensorRT 'lib/' are in 'LD_LIBRARY_PATH'. If the custom op is not directly available as a plugin in TensorRT, please also make sure that the path to the compiled '.so' TensorRT plugin is also being given via the  '--trt_plugins' flag (requires TRT 10+).
+2026-12-19 20:49:02,472 - [modelopt][onnx] - INFO - Duplicating shared constants
+2026-12-19 20:49:02,623 - [modelopt][onnx] - INFO - Model is cloned to /home/taylan/projects/dfine-tq-worktrees/fp8/engines/FP8_onnx/dfine-m_fp32_named.onnx after naming the nodes
+2026-12-19 20:49:02,655 - [modelopt][onnx] - INFO - Analyzing MHA nodes for fp8 quantization
+2026-12-19 20:49:02,814 - [modelopt][onnx] - INFO - Creating ORT InferenceSession
+2026-12-19 20:49:02,814 - [modelopt][onnx] - INFO - Checking for cuDNN library
+2026-12-19 20:49:02,814 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
+2026-12-19 20:49:02,829 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
+2026-12-19 20:49:02,829 - [modelopt][onnx] - INFO - Successfully imported the `tensorrt` python package with version 11.5.0.63
+2026-12-19 20:49:02,829 - [modelopt][onnx] - INFO - Checking for cuDNN library
+2026-12-19 20:49:02,830 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
+2026-12-19 20:49:02,830 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
+2026-12-19 20:49:02,830 - [modelopt][onnx] - INFO - Successfully enabled 3 EPs for ORT: ['CPUExecutionProvider', ('CUDAExecutionProvider', {'device_id': 0}), 'TensorrtExecutionProvider']
+[1;31m2026-12-19 20:49:02.832562542 [E:onnxruntime:Default, provider_bridge_ort.cc:2367 TryGetProviderInfo_TensorRT] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1988 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/taylan/projects/dfine-tensorrt-quantization/.condaenv/lib/python3.11/site-packages/onnxruntime/capi/libonnxruntime_providers_tensorrt.so with error: libnvinfer.so.10: cannot open shared object file: No such file or directory
+[m
+[0;93m2026-12-19 20:49:03.140509509 [W:onnxruntime:, transformer_memcpy.cc:111 ApplyImpl] 4 Memcpy nodes are added to the graph main_graph for CUDAExecutionProvider. It might have negative impact on performance (including unable to run CUDA graph). Set session_options.log_severity_level=1 to see the detail logs before this message.[m
+*************** EP Error ***************
+EP Error /onnxruntime_src/onnxruntime/python/onnxruntime_pybind_state.cc:728 void onnxruntime::python::RegisterTensorRTPluginsAsCustomOps(PySessionOptions&, const onnxruntime::ProviderOptions&) Please install TensorRT libraries as mentioned in the GPU requirements page, make sure they're in the PATH or LD_LIBRARY_PATH, and that your GPU is supported.
+ when using ['CPUExecutionProvider', ('CUDAExecutionProvider', {'device_id': 0}), 'TensorrtExecutionProvider']
+Falling back to ['CUDAExecutionProvider', 'CPUExecutionProvider'] and retrying.
+****************************************
+2026-12-19 20:49:04,680 - [modelopt][onnx] - INFO - Starting FP8 quantization process
+2026-12-19 20:49:04,680 - [modelopt][onnx] - INFO - Loading ONNX model from /home/taylan/projects/dfine-tq-worktrees/fp8/engines/FP8_onnx/dfine-m_fp32_named.onnx
+2026-12-19 20:49:05,075 - [modelopt][onnx] - INFO - Detecting GEMV patterns for TRT optimization
+2026-12-19 20:49:05,273 - [modelopt][onnx] - INFO - Creating ORT InferenceSession
+2026-12-19 20:49:05,273 - [modelopt][onnx] - INFO - Checking for cuDNN library
+2026-12-19 20:49:05,274 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
+2026-12-19 20:49:05,274 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
+2026-12-19 20:49:05,274 - [modelopt][onnx] - INFO - Successfully imported the `tensorrt` python package with version 11.5.0.63
+2026-12-19 20:49:05,274 - [modelopt][onnx] - INFO - Checking for cuDNN library
+2026-12-19 20:49:05,274 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
+2026-12-19 20:49:05,274 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
+2026-12-19 20:49:05,274 - [modelopt][onnx] - INFO - Successfully enabled 3 EPs for ORT: ['CPUExecutionProvider', ('CUDAExecutionProvider', {'device_id': 0}), 'TensorrtExecutionProvider']
+[1;31m2026-12-19 20:49:05.274998302 [E:onnxruntime:Default, provider_bridge_ort.cc:2367 TryGetProviderInfo_TensorRT] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1988 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/taylan/projects/dfine-tensorrt-quantization/.condaenv/lib/python3.11/site-packages/onnxruntime/capi/libonnxruntime_providers_tensorrt.so with error: libnvinfer.so.10: cannot open shared object file: No such file or directory
+[m
+[0;93m2026-12-19 20:49:05.401151928 [W:onnxruntime:, transformer_memcpy.cc:111 ApplyImpl] 4 Memcpy nodes are added to the graph main_graph for CUDAExecutionProvider. It might have negative impact on performance (including unable to run CUDA graph). Set session_options.log_severity_level=1 to see the detail logs before this message.[m
+*************** EP Error ***************
+EP Error /onnxruntime_src/onnxruntime/python/onnxruntime_pybind_state.cc:728 void onnxruntime::python::RegisterTensorRTPluginsAsCustomOps(PySessionOptions&, const onnxruntime::ProviderOptions&) Please install TensorRT libraries as mentioned in the GPU requirements page, make sure they're in the PATH or LD_LIBRARY_PATH, and that your GPU is supported.
+ when using ['CPUExecutionProvider', ('CUDAExecutionProvider', {'device_id': 0}), 'TensorrtExecutionProvider']
+Falling back to ['CUDAExecutionProvider', 'CPUExecutionProvider'] and retrying.
+****************************************
+2026-12-19 20:49:05,734 - [modelopt][onnx] - INFO - Scanning for unsupported Conv nodes for quantization
+2026-12-19 20:49:05,735 - [modelopt][onnx] - INFO - Found 24 unsupported Conv nodes for quantization
+2026-12-19 20:49:05,735 - [modelopt][onnx] - INFO - Configuring ORT for ModelOpt ONNX quantization
+2026-12-19 20:49:05,735 - [modelopt][onnx] - INFO - Checking for cuDNN library
+2026-12-19 20:49:05,735 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
+2026-12-19 20:49:05,735 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
+2026-12-19 20:49:05,735 - [modelopt][onnx] - INFO - Successfully imported the `tensorrt` python package with version 11.5.0.63
+2026-12-19 20:49:05,735 - [modelopt][onnx] - INFO - Checking for cuDNN library
+2026-12-19 20:49:05,735 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
+2026-12-19 20:49:05,735 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
+2026-12-19 20:49:05,735 - [modelopt][onnx] - INFO - Successfully enabled 3 EPs for ORT: ['CPUExecutionProvider', ('CUDAExecutionProvider', {'device_id': 0}), 'TensorrtExecutionProvider']
+2026-12-19 20:49:05,735 - [modelopt][onnx] - INFO - Quantizable op types in the model: ['Gemm', 'MatMul', 'Conv', 'Add']
+2026-12-19 20:49:05,736 - [modelopt][onnx] - INFO - Finding nodes to quantize
+2026-12-19 20:49:05,736 - [modelopt][onnx] - INFO - Building non-residual Add input map
+2026-12-19 20:49:05,803 - [modelopt][onnx] - INFO - Searching for patterns like MHA, LayerNorm, etc
+2026-12-19 20:49:05,804 - [modelopt][onnx] - INFO - Found 15 layer norm partitions
+2026-12-19 20:49:05,804 - [modelopt][onnx] - INFO - Found 0 MHA (QK_AV) Patterns
+2026-12-19 20:49:05,804 - [modelopt][onnx] - INFO - Found 16 non-quantizable partitions
+2026-12-19 20:49:05,804 - [modelopt][onnx] - INFO - Building KGEN/CASK targeted partitions
+2026-12-19 20:49:05,807 - [modelopt][onnx] - INFO - Classifying partition nodes
+2026-12-19 20:49:05,809 - [modelopt][onnx] - INFO - Found 1 Conv->LayerNorm patterns to quantize
+2026-12-19 20:49:05,809 - [modelopt][onnx] - INFO - Found 166 quantizable partition nodes and 61 quantizable KGEN heads
+2026-12-19 20:49:05,809 - [modelopt][onnx] - INFO - Finding quantizable nodes. Initial nodes to quantize: 272
+2026-12-19 20:49:05,809 - [modelopt][onnx] - INFO - Found 0 pooling/window ops
+2026-12-19 20:49:05,809 - [modelopt][onnx] - INFO - Total number of quantizable nodes: 272
+2026-12-19 20:49:05,809 - [modelopt][onnx] - INFO - Finding concat eliminated tensors
+2026-12-19 20:49:05,955 - [modelopt][onnx] - INFO - Starting INT8 quantization with 'max' calibration
+2026-12-19 20:49:05,956 - [modelopt][onnx] - INFO - Starting static quantization
+[1;31m2026-12-19 20:49:07.529503306 [E:onnxruntime:Default, provider_bridge_ort.cc:2367 TryGetProviderInfo_TensorRT] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1988 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/taylan/projects/dfine-tensorrt-quantization/.condaenv/lib/python3.11/site-packages/onnxruntime/capi/libonnxruntime_providers_tensorrt.so with error: libnvinfer.so.10: cannot open shared object file: No such file or directory
+[m
+[0;93m2026-12-19 20:49:07.701044320 [W:onnxruntime:, transformer_memcpy.cc:111 ApplyImpl] 4 Memcpy nodes are added to the graph main_graph for CUDAExecutionProvider. It might have negative impact on performance (including unable to run CUDA graph). Set session_options.log_severity_level=1 to see the detail logs before this message.[m
+*************** EP Error ***************
+EP Error /onnxruntime_src/onnxruntime/python/onnxruntime_pybind_state.cc:728 void onnxruntime::python::RegisterTensorRTPluginsAsCustomOps(PySessionOptions&, const onnxruntime::ProviderOptions&) Please install TensorRT libraries as mentioned in the GPU requirements page, make sure they're in the PATH or LD_LIBRARY_PATH, and that your GPU is supported.
+ when using [('CPUExecutionProvider', {'arena_extend_strategy': 'kSameAsRequested'}), ('CUDAExecutionProvider', {'device_id': 0, 'arena_extend_strategy': 'kSameAsRequested'}), 'TensorrtExecutionProvider']
+Falling back to ['CUDAExecutionProvider', 'CPUExecutionProvider'] and retrying.
+****************************************
+calibration image 25/500, 2 s
+calibration image 50/500, 4 s
+calibration image 75/500, 7 s
+calibration image 100/500, 9 s
+calibration image 125/500, 11 s
+calibration image 150/500, 13 s
+calibration image 175/500, 15 s
+calibration image 200/500, 17 s
+calibration image 225/500, 19 s
+calibration image 250/500, 21 s
+calibration image 275/500, 24 s
+calibration image 300/500, 26 s
+calibration image 325/500, 28 s
+calibration image 350/500, 30 s
+calibration image 375/500, 32 s
+calibration image 400/500, 34 s
+calibration image 425/500, 36 s
+calibration image 450/500, 38 s
+calibration image 475/500, 40 s
+calibration image 500/500, 42 s
+2026-12-19 20:49:52,208 - [modelopt][onnx] - INFO - Starting post-processing of quantized model
+2026-12-19 20:49:52,400 - [modelopt][onnx] - INFO - Deleting QDQ nodes from marked inputs to make certain operations fusible
+2026-12-19 20:49:52,571 - [modelopt][onnx] - INFO - Converting float tensors to fp16
+2026-12-19 20:49:53,243 - [modelopt][onnx] - WARNING - Found QuantizeLinear/DequantizeLinear nodes. Updating minimum opset from 13 to 19.
+2026-12-19 20:49:53,262 - [modelopt][onnx] - WARNING - Shared constants were detected and duplicated accordingly.
+2026-12-19 20:49:53,638 - [modelopt][onnx] - WARNING - Did not find  in value info map! Assuming not castable
+2026-12-19 20:49:54,339 - [modelopt][onnx] - WARNING - Some initializers contain values smaller than smallest fp16 value, values will be replaced with 6.0e-08.
+2026-12-19 20:49:54,438 - [modelopt][onnx] - WARNING - Some initializers contain values larger than largest fp16 value, values will be clamped to 65504.0.
+2026-12-19 20:50:10,832 - [modelopt][onnx] - INFO - Starting INT8 to FP8 conversion
+2026-12-19 20:50:11,078 - [modelopt][onnx] - INFO - FP8 quantization completed in 66.40 seconds
+[W] colored module is not installed, will not use colors when logging. To enable colors, please install the colored module: python3 -m pip install colored
+[W] Could not convert: FLOAT8E4M3FN to a corresponding NumPy type. The original ONNX type will be preserved. 
+2026-12-19 20:50:11,276 - [modelopt][onnx] - INFO - Total number of nodes: 2844
+2026-12-19 20:50:11,276 - [modelopt][onnx] - INFO - Total number of quantized nodes: 273
+2026-12-19 20:50:11,322 - [modelopt][onnx] - INFO - Quantized onnx model is saved as /home/taylan/projects/dfine-tq-worktrees/fp8/engines/FP8_onnx/dfine-m_fp8_max-n500.onnx
+2026-12-19 20:50:11,322 - [modelopt][onnx] - INFO - Cleaning up intermediate files
+2026-12-19 20:50:11,328 - [modelopt][onnx] - INFO - Validating quantized model
+2026-12-19 20:50:11,470 - [modelopt][onnx] - INFO - Quantization process completed
+{
+ "date": "2026-12-19T20:50:11+03:00",
+ "repo_commit": "4f5429ef19f9193f0f44a207f39025e0469873e5-dirty",
+ "modelopt": "0.49.0",
+ "onnxruntime": "1.30.0",
+ "quantize_mode": "fp8",
+ "input_onnx": "engines/dfine-m_fp32.onnx",
+ "input_onnx_sha256": "1c2885d305ea4df3e49378d2398c42c00c54f07699e234b9ee42659bcf5ff8c0",
+ "output": "engines/FP8_onnx/dfine-m_fp8_max-n500.onnx",
+ "output_sha256": "97ea0d972e42da154cf416858660c21c87b48131165bdcc9de0a1a05b0fe4e21",
+ "calib_method": "max",
+ "calib_images": 500,
+ "seed": 0,
+ "image_list": "results/D2_image_lists/train2017_seed0_n500.json",
+ "size": 640,
+ "settings": "ModelOpt FP8 defaults, only quantize_mode=fp8, calibration_method, calibration_data_reader and output_path passed",
+ "opset": {
+  "ai.onnx": 19
+ },
+ "calibration_s": 42.44079657399561,
+ "total_s": 70.64717396898777,
+ "peak_ram_mib": 3075.61328125,
+ "calibration_providers": [
+  "CUDAExecutionProvider",
+  "CPUExecutionProvider"
+ ],
+ "ort_options": {
+  "ActivationSymmetric": true,
+  "QuantizeBias": false,
+  "AddQDQPairToWeight": true,
+  "DedicatedQDQPair": false,
+  "QDQOpTypePerChannelSupportToAxis": {
+   "Conv": 0,
+   "ConvTranspose": 1
+  },
+  "per_channel": true
+ },
+ "nodes_selected": 228,
+ "nodes_selected_by_op_type": {
+  "Conv": 93,
+  "MatMul": 68,
+  "Add": 61,
+  "Gemm": 5,
+  "LayerNormalization": 1
+ },
+ "op_types": {
+  "default_set": [
+   "Add",
+   "Conv",
+   "Gemm",
+   "MatMul"
+  ],
+  "partial_inputs_without_qdq": 67
+ },
+ "q_nodes": 364,
+ "dq_nodes": 364,
+ "q_zero_point_types": {
+  "FLOAT8E4M3FN": 364
+ },
+ "nodes_reading_dq_by_op": {
+  "Conv": 93,
+  "Concat": 10,
+  "Add": 54,
+  "MatMul": 68,
+  "Shape": 30,
+  "Gemm": 5,
+  "Reshape": 2,
+  "GatherElements": 1,
+  "Transpose": 2,
+  "Sub": 8
+ },
+ "initializer_types": {
+  "FLOAT16": 1226,
+  "FLOAT8E4M3FN": 728,
+  "INT64": 4
+ }
+}
+/home/taylan/projects/dfine-tq-worktrees/fp8/results/FP8_quantize_max-n500.json
+
+real	1m17.313s
+user	2m42.601s
+sys	0m10.326s

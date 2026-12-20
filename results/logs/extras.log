@@ -1,0 +1,21 @@
+C:\                 953G  842G      112G  89% /mnt/c
+/home/taylan/projects/dfine-tq-worktrees/fp8/results/FP8_mix_fp8-bb.json
+/home/taylan/projects/dfine-tq-worktrees/fp8/engines/FP8_dfine-m_fp8_tf32-on-fp8-bb-b1_trt-build_20261219-231308.engine 61.0 MiB, 32.2 s
+FP8_dfine-m_fp8_tf32-on-fp8-bb-b1_trt-eval_20261219-231350
+C:\                 953G  842G      112G  89% /mnt/c
+/home/taylan/projects/dfine-tq-worktrees/fp8/results/FP8_mix_fp8-attn.json
+/home/taylan/projects/dfine-tq-worktrees/fp8/engines/FP8_dfine-m_fp8_tf32-on-fp8-attn-b1_trt-build_20261219-231516.engine 66.6 MiB, 28.0 s
+FP8_dfine-m_fp8_tf32-on-fp8-attn-b1_trt-eval_20261219-231558
+C:\                 953G  842G      112G  89% /mnt/c
+[12/19/2026-23:17:06] [TRT] [W] WARNING The logger passed into createInferRuntime differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is
+[12/19/2026-23:17:06] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+engines/D1_dfine-m_fp16_tf32-on-autocast_trt-build_20261216-084515.engine total 7.664 ms {'other': 0.041, 'backbone': 2.279, 'encoder': 2.334, 'decoder': 3.01}
+engines/D2_kademeli_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-build_20261216-223540.engine total 8.167 ms {'other': 0.043, 'backbone': 2.523, 'encoder': 2.267, 'decoder': 3.334}
+engines/FP8_dfine-m_fp8_tf32-on-fp8-full-b1_trt-build_20261219-210628.engine total 8.007 ms {'other': 0.306, 'backbone': 2.392, 'encoder': 2.376, 'decoder': 2.933}
+engines/FP8_dfine-m_fp8_tf32-on-fp8-fp16-b1_trt-build_20261219-210151.engine total 5.736 ms {'other': 0.235, 'backbone': 1.766, 'encoder': 1.699, 'decoder': 2.035}
+engines/F1920c_dfine-m_fp16_tf32-on-1920x1088-f1920-autocast-b1_trt-build_20261219-015118.engine total 7.158 ms {'other': 0.095, 'backbone': 2.241, 'encoder': 2.833, 'decoder': 1.989}
+engines/F1920c_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-build_20261219-015757.engine total 7.888 ms {'other': 0.097, 'backbone': 2.497, 'encoder': 2.067, 'decoder': 3.226}
+engines/FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-full-b1_trt-build_20261219-220038.engine total 6.959 ms {'other': 0.181, 'backbone': 2.247, 'decoder': 2.444, 'encoder': 2.087}
+engines/FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-fp16-b1_trt-build_20261219-220440.engine total 6.724 ms {'other': 0.176, 'backbone': 2.22, 'decoder': 2.298, 'encoder': 2.03}
+EXTRAS-DONE
+Sat Dec 19 23:17:08 +03 2026

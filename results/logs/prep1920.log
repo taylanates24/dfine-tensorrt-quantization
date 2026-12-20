@@ -1,0 +1,41 @@
+C:\                 953G  840G      114G  89% /mnt/c
+Sat Dec 19 21:58:02 +03 2026
+  "INT64": 4
+ }
+}
+/home/taylan/projects/dfine-tq-worktrees/fp8/results/FP8_quantize_f1920-1920x1088-max-n500.json
+}
+/home/taylan/projects/dfine-tq-worktrees/fp8/results/FP8_mix_f1920-1920x1088-fp8-full.json
+}
+/home/taylan/projects/dfine-tq-worktrees/fp8/results/FP8_mix_f1920-1920x1088-fp8-full-coord.json
+}
+/home/taylan/projects/dfine-tq-worktrees/fp8/results/FP8_mix_f1920-1920x1088-fp8-fp16.json
+C:\                 953G  840G      113G  89% /mnt/c
+/home/taylan/projects/dfine-tq-worktrees/fp8/results/layers/FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-full-b1_trt-build_20261219-220038.json {"layers": {"FP8+Half": 232, "Half": 82, "FP8": 39, "Float+Half": 7}, "tf32_kernels": 0}
+/home/taylan/projects/dfine-tq-worktrees/fp8/engines/FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-full-b1_trt-build_20261219-220038.engine 223.2 MiB, 30.0 s
+C:\                 953G  840G      113G  89% /mnt/c
+/home/taylan/projects/dfine-tq-worktrees/fp8/results/layers/FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-full-b2_trt-build_20261219-220117.json {"layers": {"FP8+Half": 232, "Half": 86, "FP8": 39, "Float+Half": 7, "noop": 2}, "tf32_kernels": 0}
+/home/taylan/projects/dfine-tq-worktrees/fp8/engines/FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-full-b2_trt-build_20261219-220117.engine 223.3 MiB, 30.4 s
+C:\                 953G  840G      113G  89% /mnt/c
+/home/taylan/projects/dfine-tq-worktrees/fp8/results/layers/FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-full-b3_trt-build_20261219-220158.json {"layers": {"FP8+Half": 232, "Half": 98, "FP8": 39, "Float+Half": 7}, "tf32_kernels": 0}
+/home/taylan/projects/dfine-tq-worktrees/fp8/engines/FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-full-b3_trt-build_20261219-220158.engine 223.4 MiB, 30.7 s
+C:\                 953G  840G      113G  89% /mnt/c
+/home/taylan/projects/dfine-tq-worktrees/fp8/results/layers/FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-full-coord-b1_trt-build_20261219-220241.json {"layers": {"FP8+Half": 233, "Half": 81, "FP8": 39, "Float+Half": 6, "FP8+Float+Half": 1}, "tf32_kernels": 0}
+/home/taylan/projects/dfine-tq-worktrees/fp8/engines/FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-full-coord-b1_trt-build_20261219-220241.engine 223.2 MiB, 33.4 s
+C:\                 953G  841G      113G  89% /mnt/c
+/home/taylan/projects/dfine-tq-worktrees/fp8/results/layers/FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-full-coord-b2_trt-build_20261219-220321.json {"layers": {"FP8+Half": 232, "Half": 82, "FP8": 39, "Float+Half": 7, "noop": 2}, "tf32_kernels": 0}
+/home/taylan/projects/dfine-tq-worktrees/fp8/engines/FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-full-coord-b2_trt-build_20261219-220321.engine 223.2 MiB, 30.6 s
+C:\                 953G  841G      113G  89% /mnt/c
+/home/taylan/projects/dfine-tq-worktrees/fp8/results/layers/FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-full-coord-b3_trt-build_20261219-220401.json {"layers": {"FP8+Half": 232, "Half": 82, "FP8": 39, "Float+Half": 7, "noop": 2}, "tf32_kernels": 0}
+/home/taylan/projects/dfine-tq-worktrees/fp8/engines/FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-full-coord-b3_trt-build_20261219-220401.engine 223.2 MiB, 30.5 s
+C:\                 953G  841G      113G  89% /mnt/c
+/home/taylan/projects/dfine-tq-worktrees/fp8/results/layers/FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-fp16-b1_trt-build_20261219-220440.json {"layers": {"FP8+Half": 171, "Half": 160, "FP8": 24, "Float+Half": 7}, "tf32_kernels": 0}
+/home/taylan/projects/dfine-tq-worktrees/fp8/engines/FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-fp16-b1_trt-build_20261219-220440.engine 227.8 MiB, 29.1 s
+C:\                 953G  841G      113G  89% /mnt/c
+/home/taylan/projects/dfine-tq-worktrees/fp8/results/layers/FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-fp16-b2_trt-build_20261219-220519.json {"layers": {"FP8+Half": 171, "Half": 160, "FP8": 24, "Float+Half": 7}, "tf32_kernels": 0}
+/home/taylan/projects/dfine-tq-worktrees/fp8/engines/FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-fp16-b2_trt-build_20261219-220519.engine 227.8 MiB, 29.4 s
+C:\                 953G  841G      113G  89% /mnt/c
+/home/taylan/projects/dfine-tq-worktrees/fp8/results/layers/FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-fp16-b3_trt-build_20261219-220601.json {"layers": {"FP8+Half": 171, "Half": 160, "FP8": 24, "Float+Half": 7, "noop": 2}, "tf32_kernels": 0}
+/home/taylan/projects/dfine-tq-worktrees/fp8/engines/FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-fp16-b3_trt-build_20261219-220601.engine 227.7 MiB, 32.5 s
+PREP-DONE
+Sat Dec 19 22:06:03 +03 2026
