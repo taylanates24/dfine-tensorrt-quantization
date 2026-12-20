@@ -174,8 +174,10 @@ def verify(args):
         with Image.open(COCO_DIR / "val2017" / n) as img:
             xs.append(preprocess(img)[None].numpy())
     ort.preload_dlls()
-    sb = ort.InferenceSession(str(ROOT / rec["output"]), providers=["CUDAExecutionProvider", "CPUExecutionProvider"])
-    s1 = ort.InferenceSession(str(ROOT / rec["batch1_model"]), providers=["CUDAExecutionProvider", "CPUExecutionProvider"])
+    so = ort.SessionOptions()
+    so.graph_optimization_level = ort.GraphOptimizationLevel.ORT_DISABLE_ALL  # as d2_diag.py: the Q/DQ model is run as it is
+    sb = ort.InferenceSession(str(ROOT / rec["output"]), so, providers=["CUDAExecutionProvider", "CPUExecutionProvider"])
+    s1 = ort.InferenceSession(str(ROOT / rec["batch1_model"]), so, providers=["CUDAExecutionProvider", "CPUExecutionProvider"])
     ob = sb.run(None, {"images": np.concatenate(xs)})
     o1 = [s1.run(None, {"images": x}) for x in xs]
     from scipy.optimize import linear_sum_assignment

@@ -1,0 +1,67 @@
+{
+ "date": "2026-12-20T14:54:39+03:00",
+ "repo_commit": "e943618f576a6c502ad6b0801e80273eb3e7ef15",
+ "config": "fp16",
+ "size": 1920,
+ "batch": 4,
+ "method": "batch 1 Q/DQ model, input batch dimension set to N, no new quantization",
+ "output": "engines/EK_batch/dfine-m_fp16-1920_b4.onnx",
+ "output_sha256": "64fdef12799eaca44b73e4e0bad6c40ba0fc79f2784d57f81c97d0303c554955",
+ "batch1_model": "engines/F1920c/dfine-m_1920x1088_f1920_fp16.onnx",
+ "batch1_model_sha256": "75d5d97e6f070d4ef4adbeb3f7667ea00eecc03fb13cde141b5782ff27cb8263",
+ "check": {
+  "counts_batchN": {
+   "q_nodes": 0,
+   "dq_nodes": 0,
+   "activation_scales": 0,
+   "weight_scales": 0,
+   "nodes_reading_dq": 0
+  },
+  "counts_batch1": {
+   "q_nodes": 0,
+   "dq_nodes": 0,
+   "activation_scales": 0,
+   "weight_scales": 0,
+   "nodes_reading_dq": 0
+  },
+  "same_counts": true,
+  "all_activation_scales_equal": true,
+  "all_weight_scales_equal": true,
+  "same_quantized_inputs": true,
+  "constants_repeated": "batch 4: anchors repeated 4 times for ['model.decoder.anchors']",
+  "nodes_batchN": 2148,
+  "nodes_batch1": 2148,
+  "node_precision_differs": []
+ },
+ "verify": {
+  "date": "2026-12-20T14:54:44+03:00",
+  "repo_commit": "e943618f576a6c502ad6b0801e80273eb3e7ef15",
+  "config": "fp16",
+  "size": 1920,
+  "batch": 4,
+  "runtime": "ONNX Runtime 1.30 CUDA provider",
+  "images": 4,
+  "output_shapes": [
+   [
+    4,
+    300,
+    80
+   ],
+   [
+    4,
+    300,
+    4
+   ]
+  ],
+  "rule": "queries with a score >= 0.3, matched one to one by assignment",
+  "confident_queries": 83,
+  "max_abs_diff_logits": 0.09375,
+  "max_abs_diff_boxes": 0.0009765625,
+  "detections": {
+   "detections_batch1": 35,
+   "found_again": 35,
+   "new_detections": 1
+  },
+  "passed": true
+ }
+}

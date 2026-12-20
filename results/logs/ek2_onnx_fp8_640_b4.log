@@ -1,0 +1,57 @@
+{
+ "counts_batchN": {
+  "q_nodes": 248,
+  "dq_nodes": 248,
+  "activation_scales": 260,
+  "weight_scales": 118,
+  "nodes_reading_dq": 151
+ },
+ "counts_batch1": {
+  "q_nodes": 248,
+  "dq_nodes": 248,
+  "activation_scales": 260,
+  "weight_scales": 118,
+  "nodes_reading_dq": 151
+ },
+ "same_counts": true,
+ "all_activation_scales_equal": true,
+ "all_weight_scales_equal": true,
+ "same_quantized_inputs": true,
+ "constants_repeated": "batch 4: anchors repeated 4 times for ['model.decoder.anchors']",
+ "nodes_batchN": 2612,
+ "nodes_batch1": 2612,
+ "node_precision_differs": []
+}
+[0;93m2026-12-20 14:47:23.132383607 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/decoder/decoder/Mul_3'[m
+[0;93m2026-12-20 14:47:23.288129682 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/encoder/encoder.0/layers.0/linear2/MatMul/MatMulAddFusion_scale'[m
+[0;93m2026-12-20 14:47:23.288263488 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/decoder/decoder/layers.0/linear2/MatMul/MatMulAddFusion_scale'[m
+[0;93m2026-12-20 14:47:23.288298198 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/decoder/decoder/Mul_3'[m
+[0;93m2026-12-20 14:47:23.288335562 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/decoder/decoder/layers.1/linear2/MatMul/MatMulAddFusion_scale'[m
+[0;93m2026-12-20 14:47:23.288373115 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/decoder/decoder/layers.2/linear2/MatMul/MatMulAddFusion_scale'[m
+[0;93m2026-12-20 14:47:23.288409361 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/decoder/decoder/layers.3/linear2/MatMul/MatMulAddFusion_scale'[m
+[0;93m2026-12-20 14:47:23.288437012 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/decoder/decoder/dec_score_head.3/MatMul/MatMulAddFusion_scale'[m
+[0;93m2026-12-20 14:47:23.294177492 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/encoder/encoder.0/layers.0/linear2/MatMul/MatMulAddFusion_scale'[m
+[0;93m2026-12-20 14:47:23.294283089 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/decoder/decoder/layers.0/linear2/MatMul/MatMulAddFusion_scale'[m
+[0;93m2026-12-20 14:47:23.294316612 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/decoder/decoder/Mul_3'[m
+[0;93m2026-12-20 14:47:23.294355003 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/decoder/decoder/layers.1/linear2/MatMul/MatMulAddFusion_scale'[m
+[0;93m2026-12-20 14:47:23.294392579 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/decoder/decoder/layers.2/linear2/MatMul/MatMulAddFusion_scale'[m
+[0;93m2026-12-20 14:47:23.294430367 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/decoder/decoder/layers.3/linear2/MatMul/MatMulAddFusion_scale'[m
+[0;93m2026-12-20 14:47:23.294459574 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/decoder/decoder/dec_score_head.3/MatMul/MatMulAddFusion_scale'[m
+[0;93m2026-12-20 14:47:23.411567293 [W:onnxruntime:, transformer_memcpy.cc:111 ApplyImpl] 45 Memcpy nodes are added to the graph main_graph for CUDAExecutionProvider. It might have negative impact on performance (including unable to run CUDA graph). Set session_options.log_severity_level=1 to see the detail logs before this message.[m
+[0;93m2026-12-20 14:47:23.680959748 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/decoder/decoder/Mul_3'[m
+[0;93m2026-12-20 14:47:23.845328873 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/encoder/encoder.0/layers.0/linear2/MatMul/MatMulAddFusion_scale'[m
+[0;93m2026-12-20 14:47:23.845495721 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/decoder/decoder/layers.0/linear2/MatMul/MatMulAddFusion_scale'[m
+[0;93m2026-12-20 14:47:23.845534560 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/decoder/decoder/Mul_3'[m
+[0;93m2026-12-20 14:47:23.845577370 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/decoder/decoder/layers.1/linear2/MatMul/MatMulAddFusion_scale'[m
+[0;93m2026-12-20 14:47:23.845618344 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/decoder/decoder/layers.2/linear2/MatMul/MatMulAddFusion_scale'[m
+[0;93m2026-12-20 14:47:23.845658538 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/decoder/decoder/layers.3/linear2/MatMul/MatMulAddFusion_scale'[m
+[0;93m2026-12-20 14:47:23.845689031 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/decoder/decoder/dec_score_head.3/MatMul/MatMulAddFusion_scale'[m
+[0;93m2026-12-20 14:47:23.851009978 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/encoder/encoder.0/layers.0/linear2/MatMul/MatMulAddFusion_scale'[m
+[0;93m2026-12-20 14:47:23.851112219 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/decoder/decoder/layers.0/linear2/MatMul/MatMulAddFusion_scale'[m
+[0;93m2026-12-20 14:47:23.851145830 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/decoder/decoder/Mul_3'[m
+[0;93m2026-12-20 14:47:23.851183934 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/decoder/decoder/layers.1/linear2/MatMul/MatMulAddFusion_scale'[m
+[0;93m2026-12-20 14:47:23.851223478 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/decoder/decoder/layers.2/linear2/MatMul/MatMulAddFusion_scale'[m
+[0;93m2026-12-20 14:47:23.851260985 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/decoder/decoder/layers.3/linear2/MatMul/MatMulAddFusion_scale'[m
+[0;93m2026-12-20 14:47:23.851290464 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/decoder/decoder/dec_score_head.3/MatMul/MatMulAddFusion_scale'[m
+[0;93m2026-12-20 14:47:23.971979767 [W:onnxruntime:, transformer_memcpy.cc:111 ApplyImpl] 45 Memcpy nodes are added to the graph main_graph for CUDAExecutionProvider. It might have negative impact on performance (including unable to run CUDA graph). Set session_options.log_severity_level=1 to see the detail logs before this message.[m
+{'date': '2026-12-20T14:47:25+03:00', 'repo_commit': 'e943618f576a6c502ad6b0801e80273eb3e7ef15', 'config': 'fp8', 'size': 640, 'batch': 4, 'runtime': 'ONNX Runtime 1.30 CUDA provider', 'images': 4, 'output_shapes': [[4, 300, 80], [4, 300, 4]], 'rule': 'queries with a score >= 0.3, matched one to one by assignment', 'confident_queries': 71, 'max_abs_diff_logits': 1.18798828125, 'max_abs_diff_boxes': 0.019775390625, 'detections': {'detections_batch1': 42, 'found_again': 40, 'new_detections': 2}, 'passed': True}
