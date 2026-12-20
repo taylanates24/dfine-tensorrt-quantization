@@ -1,5 +1,5 @@
 <!--
-Draft only. Not posted anywhere.
+Draft written before filing. Filed as NVIDIA/TensorRT#5020 (https://github.com/NVIDIA/TensorRT/issues/5020); the posted text may differ from this draft.
 Form: a comment on NVIDIA/TensorRT#4826 ("TRT 11.2: Transpose of a network input folded into a fused MHA operand with
 the permutation applied to the shape but not to the strides", open), because the measurements below look like the same
 failure: a fused MHA kernel reads an operand that went through a transpose in the wrong memory order. Related, also open:
