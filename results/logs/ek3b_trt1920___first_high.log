@@ -1,0 +1,40 @@
+GPU before build: {'util_pct': '0', 'mem_used_mib': '0'}
+clock during the build: locked {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+/home/taylan/projects/dfine-tq-worktrees/ek-olcumler/results/layers/EK_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-first-high-b1_trt-build_20261220-183529.json {"layers": {"Half": 141, "Int8": 104, "Half+Int8": 66, "sync": 49, "noop": 21, "Float+Int8": 12, "Float+Half+Int8": 8, "Float+Half": 7}, "tf32_kernels": 0}
+/home/taylan/projects/dfine-tq-worktrees/ek-olcumler/engines/EK_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-first-high-b1_trt-build_20261220-183529.engine 390.1 MiB, 124.8 s
+loading annotations into memory...
+Done (t=0.33s)
+creating index...
+index created!
+0/5000
+500/5000
+1000/5000
+1500/5000
+2000/5000
+2500/5000
+3000/5000
+3500/5000
+4000/5000
+4500/5000
+Loading and preparing results...
+DONE (t=1.51s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=30.67s).
+Accumulating evaluation results...
+DONE (t=8.49s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.327
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.457
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.356
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.284
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.352
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.326
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.298
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.536
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.603
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.493
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.592
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.675
+EK_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-first-high-b1_trt-eval_20261220-183659

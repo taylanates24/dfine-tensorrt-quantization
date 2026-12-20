@@ -41,18 +41,23 @@ NOTE = re.compile(r"([a-z0-9-]+?)(?:-(640|1920))?(?:-bs(\d))?, build (\d)\. EK (
 
 
 def latency(round_id, batch=1):
-    """name -> {"plain"|"graph"|"e2e": build -> [repeat medians]}; name is the member name of the round, batch divides to time per frame."""
+    """name -> {"model" (latency.py rows) | "plain" and "graph" (graph measurement rows) | "e2e": build -> [repeat medians]}; name is the member name of the round, batch divides to time per frame."""
     out = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
     for r in jsonl("EK.jsonl"):
         m = NOTE.search(r.get("note") or "")
         if m and m.group(5) == round_id and "_trt-latency_" in r["run_id"] and r["status"] == "valid":
             name = r["note"].split(", build")[0]
-            out[name]["plain"][int(m.group(4))].append(r["lat_model_median_ms"] / batch)
+            out[name]["model"][int(m.group(4))].append(r["lat_model_median_ms"] / batch)
             out[name]["e2e"][int(m.group(4))].append(r["lat_e2e_median_ms"] / batch)
     for r in jsonl("EK_graph.jsonl"):
         if r["status"] == "valid" and r["round"] == round_id:
             out[r["config"]][r["mode"]][r["build"]].append(r["lat_model_median_ms"] / batch)
     return out
+
+
+def plain(d):
+    """Model-only without a graph: latency.py's rows when the round has them, else the plain mode of the graph measurement (1920 batch rounds)."""
+    return stats(d["model"]) or stats(d["plain"])
 
 
 def rounds():
@@ -79,10 +84,10 @@ def step1(round_id):
     print("| Yapılandırma | mAP50-95 1920 | FP16'ya göre kayıp (puan) | Model-only (ms) [build aralığı] | Graph'lı model-only (ms) [build aralığı] | "
           "Model-only, FP16'ya göre | Graph'lı, FP16'ya göre | Graph'lı, INT8 D2 final'a göre | Model-only: INT8'in kazancının korunan payı | Graph'lı: korunan pay | mAP run_id |")
     print("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|")
-    p0, g0, p1, g1 = (stats(ref["plain"]), stats(ref["graph"]), stats(int8["plain"]), stats(int8["graph"]))
+    p0, g0, p1, g1 = (plain(ref), stats(ref["graph"]), plain(int8), stats(int8["graph"]))
     for n in ("fp16-1920", "int8-d2final-1920", "fp8-fp16-1920", "diag-pan-decoder-1920"):
         d = lat[n]
-        p, g = stats(d["plain"]), stats(d["graph"])
+        p, g = plain(d), stats(d["graph"])
         m = mp[n]
         loss = f"{(mp['fp16-1920']['map50_95'] - m['map50_95']) * 100:.2f}".replace(".", ",") if m and n != "fp16-1920" else "–"
         share = lambda a, b0, b1: f"%{f((b0[0] - a[0]) / (b0[0] - b1[0]) * 100, 1)}" if a and n not in ("fp16-1920", "int8-d2final-1920") else ""
@@ -110,7 +115,7 @@ def step2(size, batch):
     lat = latency(rid, batch)
     names = [(c, f"{c}-{size}-bs{batch}") for c in ("fp16", "int8", "fp8")]
     label = {"fp16": "FP16 (AutoCast)", "int8": "INT8 D2 final", "fp8": "fp8-fp16"}
-    st = {c: (stats(lat[n]["plain"]), stats(lat[n]["graph"])) for c, n in names}
+    st = {c: (plain(lat[n]), stats(lat[n]["graph"])) for c, n in names}
     print(f"Girdi {size}{'' if size == 640 else 'x1088'}, batch {batch}, tur {rid}. Süreler kare başına (batch süresi / {batch}).\n")
     print("| Yapılandırma | Kare başına model-only (ms) [build aralığı] | Kare başına graph'lı (ms) [build aralığı] | Batch süresi, graph'lı (ms) | Model-only, FP16'ya göre | "
           "Graph'lı, FP16'ya göre | Model-only, INT8'e göre | Graph'lı, INT8'e göre |\n|---|---:|---:|---:|---:|---:|---:|---:|")
@@ -133,7 +138,7 @@ def trend():
                 print(f"| {size} | {batch} | ölçülemedi | | | | | | |")
                 continue
             lat = latency(rid, batch)
-            s = {c: (stats(lat[f"{c}-{size}-bs{batch}"]["plain"]), stats(lat[f"{c}-{size}-bs{batch}"]["graph"])) for c in ("fp16", "int8", "fp8")}
+            s = {c: (plain(lat[f"{c}-{size}-bs{batch}"]), stats(lat[f"{c}-{size}-bs{batch}"]["graph"])) for c in ("fp16", "int8", "fp8")}
             print(f"| {size} | {batch} | {pct(s['fp8'][0], s['fp16'][0])} | {pct(s['fp8'][1], s['fp16'][1])} | {pct(s['fp8'][0], s['int8'][0])} | {pct(s['fp8'][1], s['int8'][1])} | "
                   f"{f(s['fp16'][1][0])} | {f(s['fp8'][1][0])} | {f(s['int8'][1][0])} |")
 
@@ -161,7 +166,7 @@ def main():
     elif args.table == "batchcheck":
         batchcheck()
     elif args.table == "step1":
-        step1(args.round or max(r for r in (rr for s in rounds().values() for rr in s)))
+        step1(args.round or max(rounds()["step1"]))
 
 
 if __name__ == "__main__":

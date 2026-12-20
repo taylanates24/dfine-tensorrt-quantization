@@ -1,30 +1,153 @@
-16:15:19 scripts/ek_batch.py latency --engine engines/EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b1_trt-build_20261220-150823.engine --batch 4 --note fp16-640-bs4, build 1. EK batch round 20261220-161519, size 640, batch 4, engines measured in turn, latency.py then graph.
+16:18:04 scripts/ek_batch.py latency --engine engines/EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b1_trt-build_20261220-150823.engine --batch 4 --note fp16-640-bs4, build 1. EK batch round 20261220-161804, size 640, batch 4, engines measured in turn, latency.py then graph.
 GPU before start: {'util_pct': '0', 'mem_used_mib': '0'}
-lock check: {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'limits': {'max_gr_mhz': 3180, 'max_mem_mhz': 11201, 'power_limit_w': 340.0, 'event_reasons': 1, 'pstate': 0, 'current_freqs': 'nvclock=2505, nvclockmin=285, nvclockmax=3180, nvclockeditable=1, memclock=11201, memclockmin=11201, memclockmax=11201, memclockeditable=1, memTransferRate=22402, memTransferRatemin=22402, memTransferRatemax=22402, memTransferRateeditable=1', 'p0_min_max_gr_mhz': (285, 3180), 'app_clock_gr_mhz': 'not available: Not Supported'}, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
-EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b1_trt-latency_20261220-161528_r1 {'lat_model_median_ms': 4.851, 'lat_model_p95_ms': 5.089, 'lat_e2e_median_ms': 21.595, 'lat_e2e_p95_ms': 26.243, 'lat_model_graph_median_ms': 3.971, 'lat_model_graph_p95_ms': 4.058}
-EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b1_trt-latency_20261220-161528_r2 {'lat_model_median_ms': 4.806, 'lat_model_p95_ms': 5.001, 'lat_e2e_median_ms': 21.883, 'lat_e2e_p95_ms': 26.5, 'lat_model_graph_median_ms': 3.951, 'lat_model_graph_p95_ms': 4.056}
-EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b1_trt-latency_20261220-161528_r3 {'lat_model_median_ms': 4.804, 'lat_model_p95_ms': 5.529, 'lat_e2e_median_ms': 22.301, 'lat_e2e_p95_ms': 26.844, 'lat_model_graph_median_ms': 3.951, 'lat_model_graph_p95_ms': 4.034}
+lock check: {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'limits': {'max_gr_mhz': 3180, 'max_mem_mhz': 11201, 'power_limit_w': 340.0, 'event_reasons': 1, 'pstate': 0, 'current_freqs': 'nvclock=2505, nvclockmin=210, nvclockmax=3180, nvclockeditable=1, memclock=11201, memclockmin=11201, memclockmax=11201, memclockeditable=1, memTransferRate=22402, memTransferRatemin=22402, memTransferRatemax=22402, memTransferRateeditable=1', 'p0_min_max_gr_mhz': (210, 3180), 'app_clock_gr_mhz': 'not available: Not Supported'}, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b1_trt-latency_20261220-161812_r1 {'lat_model_median_ms': 4.842, 'lat_model_p95_ms': 5.049, 'lat_e2e_median_ms': 22.21, 'lat_e2e_p95_ms': 26.472, 'lat_model_graph_median_ms': 3.993, 'lat_model_graph_p95_ms': 4.068}
+EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b1_trt-latency_20261220-161812_r2 {'lat_model_median_ms': 4.812, 'lat_model_p95_ms': 5.634, 'lat_e2e_median_ms': 22.564, 'lat_e2e_p95_ms': 26.869, 'lat_model_graph_median_ms': 3.966, 'lat_model_graph_p95_ms': 4.058}
+EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b1_trt-latency_20261220-161812_r3 {'lat_model_median_ms': 4.789, 'lat_model_p95_ms': 5.33, 'lat_e2e_median_ms': 22.812, 'lat_e2e_p95_ms': 27.059, 'lat_model_graph_median_ms': 3.921, 'lat_model_graph_p95_ms': 4.023}
 CUDA Graph outputs byte-identical to the plain call on 8 of 8 inputs, max abs diff 0.0
-EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b1_trt-latency_20261220-161528_r1 off-lock samples: 0/375
-EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b1_trt-latency_20261220-161528_r2 off-lock samples: 0/374
-EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b1_trt-latency_20261220-161528_r3 off-lock samples: 0/379
-16:17:21 scripts/ek_batch.py graph --engine engines/EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b1_trt-build_20261220-150823.engine --batch 4 --config fp16-640-bs4 --build 1 --round 20261220-161519
-usage: ek_batch.py [-h] [--config {fp16,int8,fp8}] [--size {640,1920}] --batch
-                   {4,8} [--index {1,2,3}] [--engine ENGINE] [--build BUILD]
-                   [--round ROUND] [--note NOTE] [--warmup WARMUP]
-                   [--iters ITERS] [--repeats REPEATS]
-                   [--capture-mode CAPTURE_MODE]
-                   {onnx,verify,build,latency,graph,round}
-ek_batch.py: error: argument --config: invalid choice: 'fp16-640-bs4' (choose from 'fp16', 'int8', 'fp8')
-Traceback (most recent call last):
-  File "/home/taylan/projects/dfine-tq-worktrees/ek-olcumler/scripts/ek_batch.py", line 330, in <module>
-    main()
-  File "/home/taylan/projects/dfine-tq-worktrees/ek-olcumler/scripts/ek_batch.py", line 326, in main
-    {"onnx": make_onnx, "verify": verify, "build": build, "latency": latency_step, "graph": graph_step, "round": round_}[args.step](args)
-  File "/home/taylan/projects/dfine-tq-worktrees/ek-olcumler/scripts/ek_batch.py", line 307, in round_
-    py("scripts/ek_batch.py", "graph", "--engine", es[i], "--batch", args.batch, "--config", name, "--build", i + 1, "--round", rid)
-  File "/home/taylan/projects/dfine-tq-worktrees/ek-olcumler/scripts/ek_batch.py", line 296, in py
-    subprocess.run([str(PY), *map(str, cmd)], cwd=ROOT, check=True, env=os.environ | {"PYTHONNOUSERSITE": "1"})
-  File "/home/taylan/projects/dfine-tensorrt-quantization/.condaenv/lib/python3.11/subprocess.py", line 571, in run
-    raise CalledProcessError(retcode, process.args,
-subprocess.CalledProcessError: Command '['/home/taylan/projects/dfine-tensorrt-quantization/.condaenv/bin/python', 'scripts/ek_batch.py', 'graph', '--engine', 'engines/EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b1_trt-build_20261220-150823.engine', '--batch', '4', '--config', 'fp16-640-bs4', '--build', '1', '--round', '20261220-161519']' returned non-zero exit status 2.
+EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b1_trt-latency_20261220-161812_r1 off-lock samples: 0/379
+EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b1_trt-latency_20261220-161812_r2 off-lock samples: 0/382
+EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b1_trt-latency_20261220-161812_r3 off-lock samples: 0/384
+16:20:08 scripts/ek_batch.py graph --engine engines/EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b1_trt-build_20261220-150823.engine --batch 4 --config fp16-640-bs4 --build 1 --round 20261220-161804
+plain 1 4.893 off-lock 0 / 59
+graph 1 3.938 off-lock 0 / 48
+plain 2 4.819 off-lock 0 / 58
+graph 2 3.921 off-lock 0 / 47
+plain 3 4.778 off-lock 0 / 58
+graph 3 3.911 off-lock 0 / 48
+16:20:49 scripts/ek_batch.py latency --engine engines/EK_dfine-m_int8_tf32-on-int8-640-bs4-b1_trt-build_20261220-151521.engine --batch 4 --note int8-640-bs4, build 1. EK batch round 20261220-161804, size 640, batch 4, engines measured in turn, latency.py then graph.
+GPU before start: {'util_pct': '0', 'mem_used_mib': '0'}
+lock check: {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'limits': {'max_gr_mhz': 3180, 'max_mem_mhz': 11201, 'power_limit_w': 340.0, 'event_reasons': 1, 'pstate': 0, 'current_freqs': 'nvclock=2505, nvclockmin=210, nvclockmax=3180, nvclockeditable=1, memclock=11201, memclockmin=11201, memclockmax=11201, memclockeditable=1, memTransferRate=22402, memTransferRatemin=22402, memTransferRatemax=22402, memTransferRateeditable=1', 'p0_min_max_gr_mhz': (210, 3180), 'app_clock_gr_mhz': 'not available: Not Supported'}, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+EK_dfine-m_int8_tf32-on-int8-640-bs4-b1_trt-latency_20261220-162058_r1 {'lat_model_median_ms': 4.436, 'lat_model_p95_ms': 4.825, 'lat_e2e_median_ms': 21.434, 'lat_e2e_p95_ms': 26.449, 'lat_model_graph_median_ms': 3.355, 'lat_model_graph_p95_ms': 3.436}
+EK_dfine-m_int8_tf32-on-int8-640-bs4-b1_trt-latency_20261220-162058_r2 {'lat_model_median_ms': 4.382, 'lat_model_p95_ms': 4.529, 'lat_e2e_median_ms': 22.421, 'lat_e2e_p95_ms': 27.127, 'lat_model_graph_median_ms': 3.372, 'lat_model_graph_p95_ms': 3.435}
+EK_dfine-m_int8_tf32-on-int8-640-bs4-b1_trt-latency_20261220-162058_r3 {'lat_model_median_ms': 4.387, 'lat_model_p95_ms': 4.555, 'lat_e2e_median_ms': 22.697, 'lat_e2e_p95_ms': 27.5, 'lat_model_graph_median_ms': 3.375, 'lat_model_graph_p95_ms': 3.458}
+CUDA Graph outputs byte-identical to the plain call on 8 of 8 inputs, max abs diff 0.0
+EK_dfine-m_int8_tf32-on-int8-640-bs4-b1_trt-latency_20261220-162058_r1 off-lock samples: 0/361
+EK_dfine-m_int8_tf32-on-int8-640-bs4-b1_trt-latency_20261220-162058_r2 off-lock samples: 0/368
+EK_dfine-m_int8_tf32-on-int8-640-bs4-b1_trt-latency_20261220-162058_r3 off-lock samples: 0/371
+16:22:49 scripts/ek_batch.py graph --engine engines/EK_dfine-m_int8_tf32-on-int8-640-bs4-b1_trt-build_20261220-151521.engine --batch 4 --config int8-640-bs4 --build 1 --round 20261220-161804
+plain 1 4.469 off-lock 0 / 58
+graph 1 3.387 off-lock 0 / 41
+plain 2 4.393 off-lock 0 / 53
+graph 2 3.363 off-lock 0 / 41
+plain 3 4.433 off-lock 0 / 54
+graph 3 3.398 off-lock 0 / 41
+16:23:28 scripts/ek_batch.py latency --engine engines/EK_dfine-m_fp8_tf32-on-fp8-640-bs4-b1_trt-build_20261220-152047.engine --batch 4 --note fp8-640-bs4, build 1. EK batch round 20261220-161804, size 640, batch 4, engines measured in turn, latency.py then graph.
+GPU before start: {'util_pct': '0', 'mem_used_mib': '0'}
+lock check: {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'limits': {'max_gr_mhz': 3180, 'max_mem_mhz': 11201, 'power_limit_w': 340.0, 'event_reasons': 1, 'pstate': 0, 'current_freqs': 'nvclock=2505, nvclockmin=210, nvclockmax=3180, nvclockeditable=1, memclock=11201, memclockmin=11201, memclockmax=11201, memclockeditable=1, memTransferRate=22402, memTransferRatemin=22402, memTransferRatemax=22402, memTransferRateeditable=1', 'p0_min_max_gr_mhz': (210, 3180), 'app_clock_gr_mhz': 'not available: Not Supported'}, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+EK_dfine-m_fp8_tf32-on-fp8-640-bs4-b1_trt-latency_20261220-162337_r1 {'lat_model_median_ms': 4.734, 'lat_model_p95_ms': 4.921, 'lat_e2e_median_ms': 22.48, 'lat_e2e_p95_ms': 27.233, 'lat_model_graph_median_ms': 3.777, 'lat_model_graph_p95_ms': 3.878}
+EK_dfine-m_fp8_tf32-on-fp8-640-bs4-b1_trt-latency_20261220-162337_r2 {'lat_model_median_ms': 4.59, 'lat_model_p95_ms': 4.814, 'lat_e2e_median_ms': 22.447, 'lat_e2e_p95_ms': 27.355, 'lat_model_graph_median_ms': 3.761, 'lat_model_graph_p95_ms': 3.843}
+EK_dfine-m_fp8_tf32-on-fp8-640-bs4-b1_trt-latency_20261220-162337_r3 {'lat_model_median_ms': 4.606, 'lat_model_p95_ms': 5.112, 'lat_e2e_median_ms': 22.28, 'lat_e2e_p95_ms': 26.816, 'lat_model_graph_median_ms': 3.742, 'lat_model_graph_p95_ms': 3.857}
+CUDA Graph outputs byte-identical to the plain call on 8 of 8 inputs, max abs diff 0.0
+EK_dfine-m_fp8_tf32-on-fp8-640-bs4-b1_trt-latency_20261220-162337_r1 off-lock samples: 0/381
+EK_dfine-m_fp8_tf32-on-fp8-640-bs4-b1_trt-latency_20261220-162337_r2 off-lock samples: 0/377
+EK_dfine-m_fp8_tf32-on-fp8-640-bs4-b1_trt-latency_20261220-162337_r3 off-lock samples: 0/375
+16:25:31 scripts/ek_batch.py graph --engine engines/EK_dfine-m_fp8_tf32-on-fp8-640-bs4-b1_trt-build_20261220-152047.engine --batch 4 --config fp8-640-bs4 --build 1 --round 20261220-161804
+plain 1 4.734 off-lock 0 / 57
+graph 1 3.79 off-lock 0 / 46
+plain 2 4.648 off-lock 0 / 56
+graph 2 3.765 off-lock 0 / 46
+plain 3 4.627 off-lock 0 / 55
+graph 3 3.726 off-lock 0 / 46
+16:26:11 scripts/ek_batch.py latency --engine engines/EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b2_trt-build_20261220-151038.engine --batch 4 --note fp16-640-bs4, build 2. EK batch round 20261220-161804, size 640, batch 4, engines measured in turn, latency.py then graph.
+GPU before start: {'util_pct': '0', 'mem_used_mib': '0'}
+lock check: {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'limits': {'max_gr_mhz': 3180, 'max_mem_mhz': 11201, 'power_limit_w': 340.0, 'event_reasons': 1, 'pstate': 0, 'current_freqs': 'nvclock=2505, nvclockmin=210, nvclockmax=3180, nvclockeditable=1, memclock=11201, memclockmin=11201, memclockmax=11201, memclockeditable=1, memTransferRate=22402, memTransferRatemin=22402, memTransferRatemax=22402, memTransferRateeditable=1', 'p0_min_max_gr_mhz': (210, 3180), 'app_clock_gr_mhz': 'not available: Not Supported'}, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b2_trt-latency_20261220-162620_r1 {'lat_model_median_ms': 4.852, 'lat_model_p95_ms': 5.029, 'lat_e2e_median_ms': 21.929, 'lat_e2e_p95_ms': 26.603, 'lat_model_graph_median_ms': 3.936, 'lat_model_graph_p95_ms': 4.021}
+EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b2_trt-latency_20261220-162620_r2 {'lat_model_median_ms': 4.807, 'lat_model_p95_ms': 4.984, 'lat_e2e_median_ms': 22.33, 'lat_e2e_p95_ms': 26.71, 'lat_model_graph_median_ms': 3.919, 'lat_model_graph_p95_ms': 4.001}
+EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b2_trt-latency_20261220-162620_r3 {'lat_model_median_ms': 4.782, 'lat_model_p95_ms': 4.938, 'lat_e2e_median_ms': 22.718, 'lat_e2e_p95_ms': 27.396, 'lat_model_graph_median_ms': 3.9, 'lat_model_graph_p95_ms': 3.976}
+CUDA Graph outputs byte-identical to the plain call on 8 of 8 inputs, max abs diff 0.0
+EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b2_trt-latency_20261220-162620_r1 off-lock samples: 0/377
+EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b2_trt-latency_20261220-162620_r2 off-lock samples: 0/378
+EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b2_trt-latency_20261220-162620_r3 off-lock samples: 0/384
+16:28:14 scripts/ek_batch.py graph --engine engines/EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b2_trt-build_20261220-151038.engine --batch 4 --config fp16-640-bs4 --build 2 --round 20261220-161804
+plain 1 4.813 off-lock 0 / 57
+graph 1 3.894 off-lock 0 / 47
+plain 2 5.215 off-lock 0 / 63
+graph 2 3.946 off-lock 0 / 49
+plain 3 5.157 off-lock 0 / 62
+graph 3 3.979 off-lock 0 / 48
+16:28:56 scripts/ek_batch.py latency --engine engines/EK_dfine-m_int8_tf32-on-int8-640-bs4-b2_trt-build_20261220-151743.engine --batch 4 --note int8-640-bs4, build 2. EK batch round 20261220-161804, size 640, batch 4, engines measured in turn, latency.py then graph.
+GPU before start: {'util_pct': '0', 'mem_used_mib': '0'}
+lock check: {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'limits': {'max_gr_mhz': 3180, 'max_mem_mhz': 11201, 'power_limit_w': 340.0, 'event_reasons': 1, 'pstate': 0, 'current_freqs': 'nvclock=2505, nvclockmin=210, nvclockmax=3180, nvclockeditable=1, memclock=11201, memclockmin=11201, memclockmax=11201, memclockeditable=1, memTransferRate=22402, memTransferRatemin=22402, memTransferRatemax=22402, memTransferRateeditable=1', 'p0_min_max_gr_mhz': (210, 3180), 'app_clock_gr_mhz': 'not available: Not Supported'}, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+EK_dfine-m_int8_tf32-on-int8-640-bs4-b2_trt-latency_20261220-162905_r1 {'lat_model_median_ms': 4.428, 'lat_model_p95_ms': 4.625, 'lat_e2e_median_ms': 21.51, 'lat_e2e_p95_ms': 26.486, 'lat_model_graph_median_ms': 3.421, 'lat_model_graph_p95_ms': 3.493}
+EK_dfine-m_int8_tf32-on-int8-640-bs4-b2_trt-latency_20261220-162905_r2 {'lat_model_median_ms': 4.382, 'lat_model_p95_ms': 5.879, 'lat_e2e_median_ms': 22.366, 'lat_e2e_p95_ms': 27.125, 'lat_model_graph_median_ms': 3.466, 'lat_model_graph_p95_ms': 3.542}
+EK_dfine-m_int8_tf32-on-int8-640-bs4-b2_trt-latency_20261220-162905_r3 {'lat_model_median_ms': 4.453, 'lat_model_p95_ms': 4.672, 'lat_e2e_median_ms': 22.425, 'lat_e2e_p95_ms': 27.775, 'lat_model_graph_median_ms': 3.433, 'lat_model_graph_p95_ms': 3.507}
+CUDA Graph outputs byte-identical to the plain call on 8 of 8 inputs, max abs diff 0.0
+EK_dfine-m_int8_tf32-on-int8-640-bs4-b2_trt-latency_20261220-162905_r1 off-lock samples: 0/361
+EK_dfine-m_int8_tf32-on-int8-640-bs4-b2_trt-latency_20261220-162905_r2 off-lock samples: 0/372
+EK_dfine-m_int8_tf32-on-int8-640-bs4-b2_trt-latency_20261220-162905_r3 off-lock samples: 0/371
+16:30:57 scripts/ek_batch.py graph --engine engines/EK_dfine-m_int8_tf32-on-int8-640-bs4-b2_trt-build_20261220-151743.engine --batch 4 --config int8-640-bs4 --build 2 --round 20261220-161804
+plain 1 4.436 off-lock 0 / 54
+graph 1 3.398 off-lock 0 / 41
+plain 2 4.512 off-lock 0 / 55
+graph 2 3.444 off-lock 0 / 42
+plain 3 4.465 off-lock 0 / 54
+graph 3 3.409 off-lock 0 / 41
+16:31:35 scripts/ek_batch.py latency --engine engines/EK_dfine-m_fp8_tf32-on-fp8-640-bs4-b2_trt-build_20261220-152125.engine --batch 4 --note fp8-640-bs4, build 2. EK batch round 20261220-161804, size 640, batch 4, engines measured in turn, latency.py then graph.
+GPU before start: {'util_pct': '0', 'mem_used_mib': '0'}
+lock check: {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'limits': {'max_gr_mhz': 3180, 'max_mem_mhz': 11201, 'power_limit_w': 340.0, 'event_reasons': 1, 'pstate': 0, 'current_freqs': 'nvclock=2505, nvclockmin=210, nvclockmax=3180, nvclockeditable=1, memclock=11201, memclockmin=11201, memclockmax=11201, memclockeditable=1, memTransferRate=22402, memTransferRatemin=22402, memTransferRatemax=22402, memTransferRateeditable=1', 'p0_min_max_gr_mhz': (210, 3180), 'app_clock_gr_mhz': 'not available: Not Supported'}, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+EK_dfine-m_fp8_tf32-on-fp8-640-bs4-b2_trt-latency_20261220-163143_r1 {'lat_model_median_ms': 4.668, 'lat_model_p95_ms': 4.817, 'lat_e2e_median_ms': 21.933, 'lat_e2e_p95_ms': 26.558, 'lat_model_graph_median_ms': 3.741, 'lat_model_graph_p95_ms': 3.824}
+EK_dfine-m_fp8_tf32-on-fp8-640-bs4-b2_trt-latency_20261220-163143_r2 {'lat_model_median_ms': 4.74, 'lat_model_p95_ms': 4.899, 'lat_e2e_median_ms': 22.43, 'lat_e2e_p95_ms': 26.735, 'lat_model_graph_median_ms': 3.831, 'lat_model_graph_p95_ms': 3.913}
+EK_dfine-m_fp8_tf32-on-fp8-640-bs4-b2_trt-latency_20261220-163143_r3 {'lat_model_median_ms': 4.664, 'lat_model_p95_ms': 4.816, 'lat_e2e_median_ms': 22.246, 'lat_e2e_p95_ms': 27.03, 'lat_model_graph_median_ms': 3.737, 'lat_model_graph_p95_ms': 3.806}
+CUDA Graph outputs byte-identical to the plain call on 8 of 8 inputs, max abs diff 0.0
+EK_dfine-m_fp8_tf32-on-fp8-640-bs4-b2_trt-latency_20261220-163143_r1 off-lock samples: 0/373
+EK_dfine-m_fp8_tf32-on-fp8-640-bs4-b2_trt-latency_20261220-163143_r2 off-lock samples: 0/378
+EK_dfine-m_fp8_tf32-on-fp8-640-bs4-b2_trt-latency_20261220-163143_r3 off-lock samples: 0/375
+16:33:37 scripts/ek_batch.py graph --engine engines/EK_dfine-m_fp8_tf32-on-fp8-640-bs4-b2_trt-build_20261220-152125.engine --batch 4 --config fp8-640-bs4 --build 2 --round 20261220-161804
+plain 1 4.674 off-lock 0 / 56
+graph 1 3.745 off-lock 0 / 46
+plain 2 4.713 off-lock 0 / 57
+graph 2 3.806 off-lock 0 / 46
+plain 3 4.64 off-lock 0 / 56
+graph 3 3.74 off-lock 0 / 45
+16:34:17 scripts/ek_batch.py latency --engine engines/EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b3_trt-build_20261220-151255.engine --batch 4 --note fp16-640-bs4, build 3. EK batch round 20261220-161804, size 640, batch 4, engines measured in turn, latency.py then graph.
+GPU before start: {'util_pct': '0', 'mem_used_mib': '0'}
+lock check: {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'limits': {'max_gr_mhz': 3180, 'max_mem_mhz': 11201, 'power_limit_w': 340.0, 'event_reasons': 1, 'pstate': 0, 'current_freqs': 'nvclock=2505, nvclockmin=210, nvclockmax=3180, nvclockeditable=1, memclock=11201, memclockmin=11201, memclockmax=11201, memclockeditable=1, memTransferRate=22402, memTransferRatemin=22402, memTransferRatemax=22402, memTransferRateeditable=1', 'p0_min_max_gr_mhz': (210, 3180), 'app_clock_gr_mhz': 'not available: Not Supported'}, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b3_trt-latency_20261220-163426_r1 {'lat_model_median_ms': 4.795, 'lat_model_p95_ms': 4.956, 'lat_e2e_median_ms': 21.915, 'lat_e2e_p95_ms': 26.659, 'lat_model_graph_median_ms': 3.904, 'lat_model_graph_p95_ms': 3.98}
+EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b3_trt-latency_20261220-163426_r2 {'lat_model_median_ms': 4.891, 'lat_model_p95_ms': 5.05, 'lat_e2e_median_ms': 22.468, 'lat_e2e_p95_ms': 27.016, 'lat_model_graph_median_ms': 4.008, 'lat_model_graph_p95_ms': 4.081}
+EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b3_trt-latency_20261220-163426_r3 {'lat_model_median_ms': 5.026, 'lat_model_p95_ms': 5.73, 'lat_e2e_median_ms': 22.426, 'lat_e2e_p95_ms': 26.955, 'lat_model_graph_median_ms': 3.938, 'lat_model_graph_p95_ms': 4.028}
+CUDA Graph outputs byte-identical to the plain call on 8 of 8 inputs, max abs diff 0.0
+EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b3_trt-latency_20261220-163426_r1 off-lock samples: 0/377
+EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b3_trt-latency_20261220-163426_r2 off-lock samples: 0/384
+EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b3_trt-latency_20261220-163426_r3 off-lock samples: 0/385
+16:36:21 scripts/ek_batch.py graph --engine engines/EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b3_trt-build_20261220-151255.engine --batch 4 --config fp16-640-bs4 --build 3 --round 20261220-161804
+plain 1 4.798 off-lock 0 / 57
+graph 1 3.93 off-lock 0 / 48
+plain 2 4.941 off-lock 0 / 61
+graph 2 3.964 off-lock 0 / 48
+plain 3 4.889 off-lock 0 / 61
+graph 3 3.94 off-lock 0 / 47
+16:37:03 scripts/ek_batch.py latency --engine engines/EK_dfine-m_int8_tf32-on-int8-640-bs4-b3_trt-build_20261220-152008.engine --batch 4 --note int8-640-bs4, build 3. EK batch round 20261220-161804, size 640, batch 4, engines measured in turn, latency.py then graph.
+GPU before start: {'util_pct': '0', 'mem_used_mib': '0'}
+lock check: {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'limits': {'max_gr_mhz': 3180, 'max_mem_mhz': 11201, 'power_limit_w': 340.0, 'event_reasons': 1, 'pstate': 0, 'current_freqs': 'nvclock=2505, nvclockmin=210, nvclockmax=3180, nvclockeditable=1, memclock=11201, memclockmin=11201, memclockmax=11201, memclockeditable=1, memTransferRate=22402, memTransferRatemin=22402, memTransferRatemax=22402, memTransferRateeditable=1', 'p0_min_max_gr_mhz': (210, 3180), 'app_clock_gr_mhz': 'not available: Not Supported'}, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+EK_dfine-m_int8_tf32-on-int8-640-bs4-b3_trt-latency_20261220-163712_r1 {'lat_model_median_ms': 4.528, 'lat_model_p95_ms': 4.725, 'lat_e2e_median_ms': 21.788, 'lat_e2e_p95_ms': 26.835, 'lat_model_graph_median_ms': 3.47, 'lat_model_graph_p95_ms': 3.547}
+EK_dfine-m_int8_tf32-on-int8-640-bs4-b3_trt-latency_20261220-163712_r2 {'lat_model_median_ms': 4.473, 'lat_model_p95_ms': 4.657, 'lat_e2e_median_ms': 22.449, 'lat_e2e_p95_ms': 27.491, 'lat_model_graph_median_ms': 3.394, 'lat_model_graph_p95_ms': 3.487}
+EK_dfine-m_int8_tf32-on-int8-640-bs4-b3_trt-latency_20261220-163712_r3 {'lat_model_median_ms': 4.425, 'lat_model_p95_ms': 4.596, 'lat_e2e_median_ms': 22.55, 'lat_e2e_p95_ms': 27.959, 'lat_model_graph_median_ms': 3.389, 'lat_model_graph_p95_ms': 3.472}
+CUDA Graph outputs byte-identical to the plain call on 8 of 8 inputs, max abs diff 0.0
+EK_dfine-m_int8_tf32-on-int8-640-bs4-b3_trt-latency_20261220-163712_r1 off-lock samples: 0/368
+EK_dfine-m_int8_tf32-on-int8-640-bs4-b3_trt-latency_20261220-163712_r2 off-lock samples: 0/372
+EK_dfine-m_int8_tf32-on-int8-640-bs4-b3_trt-latency_20261220-163712_r3 off-lock samples: 0/373
+16:39:04 scripts/ek_batch.py graph --engine engines/EK_dfine-m_int8_tf32-on-int8-640-bs4-b3_trt-build_20261220-152008.engine --batch 4 --config int8-640-bs4 --build 3 --round 20261220-161804
+plain 1 4.419 off-lock 0 / 53
+graph 1 3.366 off-lock 0 / 41
+plain 2 4.503 off-lock 0 / 54
+graph 2 3.395 off-lock 0 / 41
+plain 3 4.43 off-lock 0 / 54
+graph 3 3.358 off-lock 0 / 40
+16:39:42 scripts/ek_batch.py latency --engine engines/EK_dfine-m_fp8_tf32-on-fp8-640-bs4-b3_trt-build_20261220-152203.engine --batch 4 --note fp8-640-bs4, build 3. EK batch round 20261220-161804, size 640, batch 4, engines measured in turn, latency.py then graph.
+GPU before start: {'util_pct': '0', 'mem_used_mib': '0'}
+lock check: {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'limits': {'max_gr_mhz': 3180, 'max_mem_mhz': 11201, 'power_limit_w': 340.0, 'event_reasons': 1, 'pstate': 0, 'current_freqs': 'nvclock=2505, nvclockmin=210, nvclockmax=3180, nvclockeditable=1, memclock=11201, memclockmin=11201, memclockmax=11201, memclockeditable=1, memTransferRate=22402, memTransferRatemin=22402, memTransferRatemax=22402, memTransferRateeditable=1', 'p0_min_max_gr_mhz': (210, 3180), 'app_clock_gr_mhz': 'not available: Not Supported'}, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+EK_dfine-m_fp8_tf32-on-fp8-640-bs4-b3_trt-latency_20261220-163950_r1 {'lat_model_median_ms': 4.7, 'lat_model_p95_ms': 4.887, 'lat_e2e_median_ms': 22.313, 'lat_e2e_p95_ms': 26.851, 'lat_model_graph_median_ms': 3.781, 'lat_model_graph_p95_ms': 4.155}
+EK_dfine-m_fp8_tf32-on-fp8-640-bs4-b3_trt-latency_20261220-163950_r2 {'lat_model_median_ms': 4.71, 'lat_model_p95_ms': 4.87, 'lat_e2e_median_ms': 22.625, 'lat_e2e_p95_ms': 27.36, 'lat_model_graph_median_ms': 3.84, 'lat_model_graph_p95_ms': 3.933}
+EK_dfine-m_fp8_tf32-on-fp8-640-bs4-b3_trt-latency_20261220-163950_r3 {'lat_model_median_ms': 4.731, 'lat_model_p95_ms': 4.896, 'lat_e2e_median_ms': 23.125, 'lat_e2e_p95_ms': 27.803, 'lat_model_graph_median_ms': 3.817, 'lat_model_graph_p95_ms': 3.89}
+CUDA Graph outputs byte-identical to the plain call on 8 of 8 inputs, max abs diff 0.0
+EK_dfine-m_fp8_tf32-on-fp8-640-bs4-b3_trt-latency_20261220-163950_r1 off-lock samples: 0/377
+EK_dfine-m_fp8_tf32-on-fp8-640-bs4-b3_trt-latency_20261220-163950_r2 off-lock samples: 0/380
+EK_dfine-m_fp8_tf32-on-fp8-640-bs4-b3_trt-latency_20261220-163950_r3 off-lock samples: 0/385
+16:41:46 scripts/ek_batch.py graph --engine engines/EK_dfine-m_fp8_tf32-on-fp8-640-bs4-b3_trt-build_20261220-152203.engine --batch 4 --config fp8-640-bs4 --build 3 --round 20261220-161804
+plain 1 4.758 off-lock 0 / 58
+graph 1 3.826 off-lock 0 / 46
+plain 2 4.779 off-lock 0 / 58
+graph 2 3.809 off-lock 0 / 46
+plain 3 4.651 off-lock 0 / 56
+graph 3 3.76 off-lock 0 / 45
