@@ -310,7 +310,7 @@ def round_(args):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("step", choices=["onnx", "verify", "build", "latency", "graph", "round"])
-    p.add_argument("--config", choices=["fp16", "int8", "fp8"])
+    p.add_argument("--config")
     p.add_argument("--size", type=int, choices=[640, 1920], default=640)
     p.add_argument("--batch", type=int, choices=[4, 8], required=True)
     p.add_argument("--index", type=int, choices=[1, 2, 3], default=1)
