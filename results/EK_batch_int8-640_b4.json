@@ -34,8 +34,8 @@
   "node_precision_differs": []
  },
  "verify": {
-  "date": "2026-12-20T14:45:35+03:00",
-  "repo_commit": "e943618f576a6c502ad6b0801e80273eb3e7ef15",
+  "date": "2026-12-20T15:04:58+03:00",
+  "repo_commit": "02f3029f252a5af82292060cbd708cd557971d86",
   "config": "int8",
   "size": 640,
   "batch": 4,
@@ -55,13 +55,13 @@
   ],
   "rule": "queries with a score >= 0.3, matched one to one by assignment",
   "confident_queries": 76,
-  "max_abs_diff_logits": 2.265625,
-  "max_abs_diff_boxes": 0.408203125,
+  "max_abs_diff_logits": 0.94140625,
+  "max_abs_diff_boxes": 0.1298828125,
   "detections": {
-   "detections_batch1": 42,
+   "detections_batch1": 41,
    "found_again": 38,
-   "new_detections": 5
+   "new_detections": 4
   },
-  "passed": false
+  "passed": true
  }
 }
