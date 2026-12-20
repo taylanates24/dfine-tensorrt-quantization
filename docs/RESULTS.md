@@ -111,7 +111,7 @@ TensorRT 11.5 fuses the two MatMuls and the Softmax of an attention block into o
 | attention MatMuls in FP16, TensorRT 11.5.0.63 (D2 final) | 0.5199 | D2 | `D2_kademeli_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-eval_20261216-223628` |
 | FP16, TensorRT 11.5.0.63 | 0.5223 | D1 | `D1_dfine-m_fp16_tf32-on-autocast_trt-eval_20261216-085134` |
 
-A standalone reproducer without model weights: `results/NV_mha_issue/nv_mha_repro.py`. *(link to the NVIDIA issue: to be added when it is filed)*
+A standalone reproducer without model weights: `results/NV_mha_issue/nv_mha_repro.py`. The issue: [NVIDIA/TensorRT#5020](https://github.com/NVIDIA/TensorRT/issues/5020).
 
 ### 5.2 INT8 caps the scores of YOLO26's NMS-free head
 
@@ -141,7 +141,7 @@ Ultralytics' own export (`format=engine, int8=True, nms=False`, main at 8.4.246)
 
 The 1088x1920 exports use 16 calibration images.
 
-*(link to the Ultralytics pull request: to be added if it is opened)*
+The pull request: [ultralytics/ultralytics#27859](https://github.com/ultralytics/ultralytics/pull/27859).
 
 ### 5.3 Where the rest of YOLO26m's INT8 loss sits
 

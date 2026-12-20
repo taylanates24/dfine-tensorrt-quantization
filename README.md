@@ -23,8 +23,8 @@ End-to-end, D-FINE-M INT8 on 1920x1080 frames: **33.3 FPS** with CPU pre- and po
 
 Two findings came out of the measurements:
 
-- **TensorRT 11.5 can compute a fused attention wrongly, without an error.** D-FINE-M with INT8 attention drops to almost zero mAP in TensorRT 11.5 and is correct in TensorRT 10.16 and ONNX Runtime. Keeping the attention MatMuls in FP16 avoids it.
-- **INT8 can cap the scores of YOLO26's NMS-free head.** An INT8 score path clips the scores at the highest score of the first image in the calibration list; in the 1920 list used here that was 0.333, and no detection reached 0.5. Keeping the score selection in float removes the limit.
+- **TensorRT 11.5 can compute a fused attention wrongly, without an error.** D-FINE-M with INT8 attention drops to almost zero mAP in TensorRT 11.5 and is correct in TensorRT 10.16 and ONNX Runtime. Keeping the attention MatMuls in FP16 avoids it. Issue: [NVIDIA/TensorRT#5020](https://github.com/NVIDIA/TensorRT/issues/5020).
+- **INT8 can cap the scores of YOLO26's NMS-free head.** An INT8 score path clips the scores at the highest score of the first image in the calibration list; in the 1920 list used here that was 0.333, and no detection reached 0.5. Keeping the score selection in float removes the limit. Pull request: [ultralytics/ultralytics#27859](https://github.com/ultralytics/ultralytics/pull/27859).
 
 The INT8 configuration of YOLO26m keeps the head's score selection and its class branch in float. Keeping the class branch in float is also what Ultralytics' current main branch does ([#27775](https://github.com/ultralytics/ultralytics/pull/27775)).
 
@@ -109,7 +109,7 @@ scripts/gpu_run.sh python scripts/latency.py --backend tensorrt --engine engines
 | D2 | INT8 variants of D-FINE-M, the attention fault | `scripts/d2_engine.py`, `scripts/d2_kademeli.py` |
 | D2b, D4, D4b | 1920x1088, CUDA Graph | `scripts/d2b_run.py`, `scripts/d4_run.py`, `scripts/d4b_run.py` |
 | D2yan | TensorRT 10.16 against 11.5 | `scripts/d2yan_run.py` |
-| NV | standalone reproducer of the attention fault, no weights needed | `results/NV_mha_issue/nv_mha_repro.py` |
+| NV | standalone reproducer of the attention fault, no weights needed ([NVIDIA/TensorRT#5020](https://github.com/NVIDIA/TensorRT/issues/5020)) | `results/NV_mha_issue/nv_mha_repro.py` |
 | D5, D5b, D5c | YOLO26m, where its INT8 loss sits | `scripts/d5_export.py`, `d5_calib.py`, `d5_fp16.py`, then `scripts/d5_gpu.py --phase d5`, `d5b`, `d5c` |
 | U1, U2, U3 | end-to-end pipeline, frames in flight, two cameras | `scripts/u1_frames.py`, `u1_run.py round`, `u1_fused.py round`, `u2_run.py round`, `u3_engines.py`, `u3_run.py round` |
 | F1920 | adapting D-FINE-M to 1920x1088 | `scripts/f1920_train.py`, `scripts/f1920b_drive.py`, `scripts/f1920b_eval.py` |

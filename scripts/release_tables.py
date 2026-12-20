@@ -17,8 +17,8 @@ from common import ROOT
 OUT, README = ROOT / "docs" / "RESULTS.md", ROOT / "README.md"
 START, END = "<!-- RESULTS:START (scripts/release_tables.py) -->", "<!-- RESULTS:END -->"
 NSTART, NEND = "<!-- NOTES:START (scripts/release_tables.py) -->", "<!-- NOTES:END -->"
-NVIDIA_ISSUE = "*(link to the NVIDIA issue: to be added when it is filed)*"
-ULTRALYTICS_PR = "*(link to the Ultralytics pull request: to be added if it is opened)*"
+NVIDIA_ISSUE = "The issue: [NVIDIA/TensorRT#5020](https://github.com/NVIDIA/TensorRT/issues/5020)."
+ULTRALYTICS_PR = "The pull request: [ultralytics/ultralytics#27859](https://github.com/ultralytics/ultralytics/pull/27859)."
 
 
 def n(v, d=3):
