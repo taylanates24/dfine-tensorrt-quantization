@@ -180,7 +180,7 @@ def build(case, tree):
                 killed.append(free)
                 os.killpg(p.pid, signal.SIGKILL)
                 return
-            time.sleep(0.2)
+            time.sleep(0.05)
 
     threading.Thread(target=watch, daemon=True).start()
     p.wait()
