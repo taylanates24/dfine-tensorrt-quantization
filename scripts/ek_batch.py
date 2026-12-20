@@ -66,8 +66,25 @@ def refs(config, size):
 def batchify(model, batch):
     """The batch 1 model with the batch dimension of its input set to N. Nothing else changes: the Q/DQ places and scales, the weights and every
     node stay as in batch 1. Stale shapes of intermediate tensors (value_info) are dropped, the parser infers them again."""
+    from onnx import numpy_helper
+
     del model.graph.value_info[:]
     model.graph.input[0].type.tensor_type.shape.dim[0].dim_value = batch
+    # GatherElements does not broadcast: its data input (the anchors, [1, A, 4]) must have the batch dimension of the indices. The anchors are a
+    # constant, so the same rows are repeated N times. Nothing else of the graph is touched.
+    init = {t.name: t for t in model.graph.initializer}
+    prod = {o: n for n in model.graph.node for o in n.output}
+    repeated = []
+    for n in model.graph.node:
+        if n.op_type == "GatherElements":
+            t = n.input[0]
+            while t not in init and t in prod and prod[t].op_type in ("Cast", "Identity"):
+                t = prod[t].input[0]
+            if t in init and init[t].dims and init[t].dims[0] == 1:
+                a = numpy_helper.to_array(init[t])
+                init[t].CopyFrom(numpy_helper.from_array(np.repeat(a, batch, axis=0), t))
+                repeated.append(t)
+    model.graph.doc_string = f"batch {batch}: anchors repeated {batch} times for {sorted(set(repeated))}"
     for o in model.graph.output:
         o.type.tensor_type.shape.dim[0].Clear()
     return model
@@ -97,7 +114,7 @@ def make_onnx(args):
     same = lambda x, y: all(k in y and np.array_equal(x[k], y[k]) for k in x) and set(x) == set(y)
     check = {"counts_batchN": a, "counts_batch1": b, "same_counts": a == b, "all_activation_scales_equal": same(act_a, act_b),
              "all_weight_scales_equal": same(w_a, w_b), "same_quantized_inputs": r_a == r_b,
-             "nodes_batchN": len(model.graph.node), "nodes_batch1": len(ref.graph.node),
+             "constants_repeated": model.graph.doc_string, "nodes_batchN": len(model.graph.node), "nodes_batch1": len(ref.graph.node),
              "node_precision_differs": [k for k, v in d2_batch.node_types(model).items() if d2_batch.node_types(ref).get(k) != v][:20]}
     if not (check["same_counts"] and check["all_activation_scales_equal"] and check["all_weight_scales_equal"] and check["same_quantized_inputs"]
             and not check["node_precision_differs"]):
