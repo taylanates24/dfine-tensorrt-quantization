@@ -1,0 +1,12 @@
+GPU before build: {'util_pct': '0', 'mem_used_mib': '0'}
+clock during the build: locked {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+/home/taylan/projects/dfine-tq-worktrees/ek-olcumler/results/layers/EK_dfine-m_int8_tf32-on-f1920-1920x1088-diag-pan-decoder-b1_trt-build_20261220-133155.json {"layers": {"Half": 191, "Int8": 60, "Half+Int8": 57, "sync": 53, "noop": 34, "Float+Int8": 11, "Float+Half": 8, "Float+Half+Int8": 8}, "tf32_kernels": 0}
+/home/taylan/projects/dfine-tq-worktrees/ek-olcumler/engines/EK_dfine-m_int8_tf32-on-f1920-1920x1088-diag-pan-decoder-b1_trt-build_20261220-133155.engine 422.5 MiB, 163.7 s
+GPU before build: {'util_pct': '0', 'mem_used_mib': '0'}
+clock during the build: locked {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+/home/taylan/projects/dfine-tq-worktrees/ek-olcumler/results/layers/EK_dfine-m_int8_tf32-on-f1920-1920x1088-diag-pan-decoder-b2_trt-build_20261220-133447.json {"layers": {"Half": 190, "Int8": 60, "Half+Int8": 57, "sync": 53, "noop": 35, "Float+Int8": 11, "Float+Half": 8, "Float+Half+Int8": 8}, "tf32_kernels": 0}
+/home/taylan/projects/dfine-tq-worktrees/ek-olcumler/engines/EK_dfine-m_int8_tf32-on-f1920-1920x1088-diag-pan-decoder-b2_trt-build_20261220-133447.engine 422.4 MiB, 166.2 s
+GPU before build: {'util_pct': '0', 'mem_used_mib': '0'}
+clock during the build: locked {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+/home/taylan/projects/dfine-tq-worktrees/ek-olcumler/results/layers/EK_dfine-m_int8_tf32-on-f1920-1920x1088-diag-pan-decoder-b3_trt-build_20261220-133737.json {"layers": {"Half": 192, "Int8": 60, "Half+Int8": 57, "sync": 53, "noop": 13, "Float+Int8": 11, "Float+Half": 8, "Float+Half+Int8": 8}, "tf32_kernels": 0}
+/home/taylan/projects/dfine-tq-worktrees/ek-olcumler/engines/EK_dfine-m_int8_tf32-on-f1920-1920x1088-diag-pan-decoder-b3_trt-build_20261220-133737.engine 422.7 MiB, 163.4 s
