@@ -130,6 +130,33 @@ def make_onnx(args):
     print(json.dumps(check, indent=1))
 
 
+def detections(l1, b1, lb, bb):
+    """D2's rule (d2_batch.check): a detection with score >= 0.5 of batch 1 is found again when the batch N output has one of the same class, IoU >= 0.9
+    and a score within 0.05. Also the other way round (new detections). Boxes are normalized cx, cy, w, h; one detection per query (best class)."""
+    import torch
+    from torchvision.ops import box_iou
+
+    def dets(l, b):
+        sc = torch.tensor(l).sigmoid()
+        s, c = sc.max(-1)
+        bx = torch.tensor(b)
+        xy = torch.cat([bx[:, :2] - bx[:, 2:] / 2, bx[:, :2] + bx[:, 2:] / 2], -1)
+        k = s >= 0.5
+        return c[k], xy[k], s[k]
+
+    def hit(a, b):
+        (c1, x1, s1), (c2, x2, s2) = a, b
+        if len(c1) == 0:
+            return torch.zeros(0, dtype=torch.bool)
+        if len(c2) == 0:
+            return torch.zeros(len(c1), dtype=torch.bool)
+        return ((box_iou(x1, x2) >= 0.9) & (c1[:, None] == c2[None]) & ((s1[:, None] - s2[None]).abs() <= 0.05)).any(1)
+
+    a, b = dets(l1, b1), dets(lb, bb)
+    h = hit(a, b)
+    return {"detections_batch1": len(a[0]), "found_again": int(h.sum()), "new_detections": int((~hit(b, a)).sum())}
+
+
 def verify(args):
     """Run the batch N model and the batch 1 model in ONNX Runtime (CUDA provider) on the same N images; the outputs of image i must agree."""
     import onnxruntime as ort
@@ -156,12 +183,16 @@ def verify(args):
     # the 300 queries of two runs agree up to a permutation of the low-score ones (ties of the top-k), so every query of the batch N output is
     # matched to one of the batch 1 output (assignment on the box and logit distance), as D2's batch check does; compared are the confident ones
     worst, conf_n = {"logits": 0.0, "boxes": 0.0}, 0
+    det = {"detections_batch1": 0, "found_again": 0, "new_detections": 0}
     for i in range(args.batch):
         lb, bb, l1, b1 = ob[0][i], ob[1][i], o1[i][0][0], o1[i][1][0]
         cost = np.abs(bb[:, None] - b1[None]).max(-1) + np.abs(lb[:, None] - l1[None]).max(-1)
         _, j = linear_sum_assignment(cost)
         conf = (1 / (1 + np.exp(-lb.max(-1)))) >= 0.3
         conf_n += int(conf.sum())
+        det_i = detections(l1, b1, lb, bb)
+        for k, v in det_i.items():
+            det[k] += v
         if conf.any():
             worst["logits"] = max(worst["logits"], float(np.abs(lb - l1[j])[conf].max()))
             worst["boxes"] = max(worst["boxes"], float(np.abs(bb - b1[j])[conf].max()))
@@ -169,7 +200,9 @@ def verify(args):
            "runtime": "ONNX Runtime 1.30 CUDA provider", "images": args.batch, "output_shapes": [list(o.shape) for o in ob],
            "rule": "queries with a score >= 0.3, matched one to one by assignment", "confident_queries": conf_n,
            "max_abs_diff_logits": worst["logits"], "max_abs_diff_boxes": worst["boxes"],
-           "passed": worst["boxes"] < 0.01 and worst["logits"] < 0.25}
+           "detections": det}
+    # quantized models are not bit-stable (D2 report 2.4: batch 1's own second build differs as much), so the pass rule is D2's detection rule
+    out["passed"] = det["found_again"] >= 0.9 * det["detections_batch1"] and det["new_detections"] <= 0.1 * max(det["detections_batch1"], 1)
     rec["verify"] = out
     record_path(args.config, args.size, args.batch).write_text(json.dumps(rec, indent=1) + "\n")
     print(out)
