@@ -114,7 +114,7 @@ def make_onnx(args):
 
 
 def verify(args):
-    """Run the batch N model and the batch 1 model in ONNX Runtime (CPU) on the same N images; the outputs of image i must agree."""
+    """Run the batch N model and the batch 1 model in ONNX Runtime (CUDA provider) on the same N images; the outputs of image i must agree."""
     import onnxruntime as ort
     from PIL import Image
 
@@ -129,13 +129,14 @@ def verify(args):
     for n in pick("val2017", args.batch, 0):
         with Image.open(COCO_DIR / "val2017" / n) as img:
             xs.append(preprocess(img)[None].numpy())
-    sb = ort.InferenceSession(str(ROOT / rec["output"]), providers=["CPUExecutionProvider"])
-    s1 = ort.InferenceSession(str(ROOT / rec["batch1_model"]), providers=["CPUExecutionProvider"])
+    ort.preload_dlls()
+    sb = ort.InferenceSession(str(ROOT / rec["output"]), providers=["CUDAExecutionProvider", "CPUExecutionProvider"])
+    s1 = ort.InferenceSession(str(ROOT / rec["batch1_model"]), providers=["CUDAExecutionProvider", "CPUExecutionProvider"])
     ob = sb.run(None, {"images": np.concatenate(xs)})
     o1 = [s1.run(None, {"images": x}) for x in xs]
     worst = [max(float(np.abs(ob[k][i] - o1[i][k][0]).max()) for i in range(args.batch)) for k in range(2)]
     out = {"date": now().isoformat(timespec="seconds"), "repo_commit": repo_commit(), "config": args.config, "size": args.size, "batch": args.batch,
-           "runtime": "ONNX Runtime CPU", "images": args.batch, "output_shapes": [list(o.shape) for o in ob],
+           "runtime": "ONNX Runtime 1.30 CUDA provider", "images": args.batch, "output_shapes": [list(o.shape) for o in ob],
            "max_abs_diff_logits": worst[0], "max_abs_diff_boxes": worst[1]}
     rec["verify"] = out
     record_path(args.config, args.size, args.batch).write_text(json.dumps(rec, indent=1) + "\n")
