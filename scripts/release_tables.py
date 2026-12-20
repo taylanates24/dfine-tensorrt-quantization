@@ -147,7 +147,35 @@ def notes():
         lo, hi = min(c["loss"].values()), max(c["loss"].values())
         out["d2c"] = (f"The INT8 loss of D-FINE-M at 640x640 is {c['loss']['D2']:.2f} points for the calibration list used here, but changing only the first image of that list "
                       f"moved it between {lo:.2f} and {hi:.2f} points; the main number did not change.")
+    d = data.fp8()
+    by = {r["name"]: r for r in d["rows"]}
+    f, q = by["fp8-fp16"], by["int8-d2final"]
+    g = lambda r, s: -data.fp8_gain(d["rows"], r["name"], s, "graph")
+    out["fp8"] = (f"FP8 (E4M3) in the layers where INT8 (D2 final) is used loses {f['loss'][640]:.2f} points at 640x640 and {f['loss'][1920]:.2f} at 1920x1088 (adapted weights), against {q['loss'][640]:.2f} and {q['loss'][1920]:.2f} for INT8. "
+                  f"With a CUDA Graph it is {g(f, 640):.1f}% faster than FP16 at 640x640 and {g(f, 1920):.1f}% at 1920x1088, against {g(q, 640):.1f}% and {g(q, 1920):.1f}% for INT8.")
+    out["fp8ada"] = ADA
     return out
+
+
+def fp8():
+    d = data.fp8()
+    rows = d["rows"]
+    cell = lambda r, k, s: f"{n(r[k][s][0])} ({signed(data.fp8_gain(rows, r['name'], s, k))})" if r[k][s] and r["name"] != "fp16" else (n(r[k][s][0]) if r[k][s] else "not measured")
+    body = [[r["label"], n(r["map"].get(640), 4), n(r["loss"].get(640), 2) if r["name"] != "fp16" else "–", n(r["map"].get(1920), 4),
+             n(r["loss"].get(1920), 2) if r["name"] != "fp16" else "–", cell(r, "plain", 640), cell(r, "graph", 640), cell(r, "plain", 1920), cell(r, "graph", 1920)]
+            for r in rows]
+    t = table(["D-FINE-M", "mAP50-95 640", "Loss vs FP16, 640 (points)", "mAP50-95 1920", "Loss vs FP16, 1920 (points)", "Model-only ms, 640",
+               "Model-only ms, 640, CUDA Graph", "Model-only ms, 1920", "Model-only ms, 1920, CUDA Graph"], body)
+    dg = d["diag"]
+    return (t + f"\n\nBatch 1, build 1 for mAP, median over three builds for latency, in brackets the change against FP16 of the same round (FP8 rounds {d['rounds'][640]} and {d['rounds'][1920]}). "
+            "The 1920 columns use the 1920x1088-adapted weights (section 6). fp8-full-coord was not measured at 1920.\n\n"
+            f"Where the FP8 loss sits (640, build 1, one build each): backbone, encoder and decoder FP8 with the attention MatMuls in FP16 (fp8-bb): {n(dg['fp8-bb']['map50_95'], 4)}; "
+            f"backbone FP16, encoder, decoder and attention MatMuls FP8 (fp8-attn): {n(dg['fp8-attn']['map50_95'], 4)}.\n\n"
+            + ADA)
+
+
+ADA = ("On the RTX 4080 (Ada), TensorRT 11.5 and 10.16 do not accept FP8 and INT8 in the same network (an error at build time; the engine builder allows it only on Blackwell and later), "
+       "so no engine mixes the two.")
 
 
 def results_md():
@@ -201,6 +229,8 @@ The GPU clock is locked at 2505 MHz for every latency value here, and sampled du
                  "The weights are not published.\n\n" + f1920() + (f"\n\n{notes()['diag']}" if "diag" in notes() else ""))
     if "d2c" in notes():
         parts.append("## 7. How much the INT8 loss depends on the calibration list\n\n" + notes()["d2c"])
+    parts.append("## 8. FP8 (E4M3)\n\nExplicit Q/DQ nodes from ModelOpt, calibrated with max on the same 500 images, TensorRT strongly typed. "
+                 "fp8-fp16 has FP8 in the same layers that D2 final has INT8 (encoder and decoder; backbone, attention MatMuls and box arithmetic FP16).\n\n" + fp8())
     return "\n\n".join(parts) + "\n"
 
 
@@ -231,7 +261,7 @@ def main():
     if NSTART in text and NEND in text:
         base = outputs.get(README, text)
         n = notes()
-        outputs[README] = base[:base.index(NSTART)] + NSTART + "\n" + "\n".join(f"- {n[k]}" for k in ("diag", "d2c") if k in n) + "\n" + base[base.index(NEND):]
+        outputs[README] = base[:base.index(NSTART)] + NSTART + "\n" + "\n".join(f"- {n[k]}" for k in ("diag", "d2c", "fp8", "fp8ada") if k in n) + "\n" + base[base.index(NEND):]
     if args.check:
         stale = [str(p.relative_to(ROOT)) for p, t in outputs.items() if not p.exists() or p.read_text() != t]
         print("stale:" if stale else "up to date", *stale)

@@ -3173,6 +3173,417 @@
      "F1920c_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-eval_20261219-020906"
     ]
    }
+  },
+  {
+   "id": "8_fp8.fp8-fp16.640.map",
+   "group": "8_fp8",
+   "value": 0.5206976285213936,
+   "unit": "mAP50-95",
+   "what": "D-FINE-M, 640x640, COCO val2017, TensorRT FP8, same layers as D2 final (fp8-fp16)",
+   "input": 640,
+   "precision": "fp8",
+   "source": {
+    "run_ids": [
+     "FP8_dfine-m_fp8_tf32-on-fp8-fp16-b1_trt-eval_20261219-211042"
+    ],
+    "report": "reports/FP8_2026-12-20.md"
+   }
+  },
+  {
+   "id": "8_fp8.fp8-fp16.640.loss",
+   "group": "8_fp8",
+   "value": 0.16172759605413978,
+   "unit": "points",
+   "what": "TensorRT FP8, same layers as D2 final (fp8-fp16): loss against FP16 at 640",
+   "derived": "(mAP FP16 - mAP) x 100",
+   "input": 640,
+   "precision": "fp8",
+   "source": {
+    "run_ids": [
+     "FP8_dfine-m_fp8_tf32-on-fp8-fp16-b1_trt-eval_20261219-211042"
+    ],
+    "report": "reports/FP8_2026-12-20.md"
+   }
+  },
+  {
+   "id": "8_fp8.fp8-fp16.1920.map",
+   "group": "8_fp8",
+   "value": 0.5131252439708544,
+   "unit": "mAP50-95",
+   "what": "D-FINE-M, 1920x1088 (adapted weights), COCO val2017, TensorRT FP8, same layers as D2 final (fp8-fp16)",
+   "input": 1920,
+   "precision": "fp8",
+   "source": {
+    "run_ids": [
+     "FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-fp16-b1_trt-eval_20261219-221127"
+    ],
+    "report": "reports/FP8_2026-12-20.md"
+   }
+  },
+  {
+   "id": "8_fp8.fp8-fp16.1920.loss",
+   "group": "8_fp8",
+   "value": 0.11150561437053286,
+   "unit": "points",
+   "what": "TensorRT FP8, same layers as D2 final (fp8-fp16): loss against FP16 at 1920",
+   "derived": "(mAP FP16 - mAP) x 100",
+   "input": 1920,
+   "precision": "fp8",
+   "source": {
+    "run_ids": [
+     "FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-fp16-b1_trt-eval_20261219-221127"
+    ],
+    "report": "reports/FP8_2026-12-20.md"
+   }
+  },
+  {
+   "id": "8_fp8.fp8-fp16.1920.graph",
+   "group": "8_fp8",
+   "value": 4.287957992346492,
+   "unit": "ms",
+   "what": "D-FINE-M, 1920x1088, batch 1, TensorRT FP8, same layers as D2 final (fp8-fp16), model-only latency with a CUDA Graph",
+   "cuda_graph": true,
+   "measured": "model-only",
+   "input": 1920,
+   "low": 4.272972502803896,
+   "high": 4.3024039987358265,
+   "source": {
+    "report": "reports/FP8_2026-12-20.md",
+    "round": "20261219-221644",
+    "files": [
+     "results/FP8.jsonl",
+     "results/FP8_graph.jsonl"
+    ],
+    "run_ids": [
+     "FP8_dfine-m_fp8_tf32-on-fp8-fp16-b1_trt-latency_20261219-214135_r1",
+     "FP8_dfine-m_fp8_tf32-on-fp8-fp16-b1_trt-latency_20261219-214135_r2",
+     "FP8_dfine-m_fp8_tf32-on-fp8-fp16-b1_trt-latency_20261219-214135_r3",
+     "FP8_dfine-m_fp8_tf32-on-fp8-fp16-b2_trt-latency_20261219-214827_r1",
+     "FP8_dfine-m_fp8_tf32-on-fp8-fp16-b2_trt-latency_20261219-214827_r2",
+     "FP8_dfine-m_fp8_tf32-on-fp8-fp16-b2_trt-latency_20261219-214827_r3",
+     "FP8_dfine-m_fp8_tf32-on-fp8-fp16-b3_trt-latency_20261219-215513_r1",
+     "FP8_dfine-m_fp8_tf32-on-fp8-fp16-b3_trt-latency_20261219-215513_r2",
+     "FP8_dfine-m_fp8_tf32-on-fp8-fp16-b3_trt-latency_20261219-215513_r3",
+     "FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-fp16-b1_trt-latency_20261219-223112_r1",
+     "FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-fp16-b1_trt-latency_20261219-223112_r2",
+     "FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-fp16-b1_trt-latency_20261219-223112_r3",
+     "FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-fp16-b2_trt-latency_20261219-224905_r1",
+     "FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-fp16-b2_trt-latency_20261219-224905_r2",
+     "FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-fp16-b2_trt-latency_20261219-224905_r3",
+     "FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-fp16-b3_trt-latency_20261219-230703_r1",
+     "FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-fp16-b3_trt-latency_20261219-230703_r2",
+     "FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-fp16-b3_trt-latency_20261219-230703_r3"
+    ]
+   }
+  },
+  {
+   "id": "8_fp8.fp8-fp16.1920.graph.vs_fp16",
+   "group": "8_fp8",
+   "value": -16.756621581760022,
+   "unit": "%",
+   "what": "TensorRT FP8, same layers as D2 final (fp8-fp16) against FP16 of the same round, 1920x1088, with a CUDA Graph",
+   "cuda_graph": true,
+   "derived": "(latency / FP16 latency - 1) x 100",
+   "input": 1920,
+   "source": {
+    "report": "reports/FP8_2026-12-20.md",
+    "round": "20261219-221644",
+    "files": [
+     "results/FP8.jsonl",
+     "results/FP8_graph.jsonl"
+    ],
+    "run_ids": [
+     "FP8_dfine-m_fp8_tf32-on-fp8-fp16-b1_trt-latency_20261219-214135_r1",
+     "FP8_dfine-m_fp8_tf32-on-fp8-fp16-b1_trt-latency_20261219-214135_r2",
+     "FP8_dfine-m_fp8_tf32-on-fp8-fp16-b1_trt-latency_20261219-214135_r3",
+     "FP8_dfine-m_fp8_tf32-on-fp8-fp16-b2_trt-latency_20261219-214827_r1",
+     "FP8_dfine-m_fp8_tf32-on-fp8-fp16-b2_trt-latency_20261219-214827_r2",
+     "FP8_dfine-m_fp8_tf32-on-fp8-fp16-b2_trt-latency_20261219-214827_r3",
+     "FP8_dfine-m_fp8_tf32-on-fp8-fp16-b3_trt-latency_20261219-215513_r1",
+     "FP8_dfine-m_fp8_tf32-on-fp8-fp16-b3_trt-latency_20261219-215513_r2",
+     "FP8_dfine-m_fp8_tf32-on-fp8-fp16-b3_trt-latency_20261219-215513_r3",
+     "FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-fp16-b1_trt-latency_20261219-223112_r1",
+     "FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-fp16-b1_trt-latency_20261219-223112_r2",
+     "FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-fp16-b1_trt-latency_20261219-223112_r3",
+     "FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-fp16-b2_trt-latency_20261219-224905_r1",
+     "FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-fp16-b2_trt-latency_20261219-224905_r2",
+     "FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-fp16-b2_trt-latency_20261219-224905_r3",
+     "FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-fp16-b3_trt-latency_20261219-230703_r1",
+     "FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-fp16-b3_trt-latency_20261219-230703_r2",
+     "FP8_dfine-m_fp8_tf32-on-f1920-1920x1088-fp8-fp16-b3_trt-latency_20261219-230703_r3"
+    ]
+   }
+  },
+  {
+   "id": "8_fp8.int8-d2final.640.map",
+   "group": "8_fp8",
+   "value": 0.5199224037555431,
+   "unit": "mAP50-95",
+   "what": "D-FINE-M, 640x640, COCO val2017, TensorRT INT8 (D2 final)",
+   "input": 640,
+   "precision": "int8",
+   "source": {
+    "run_ids": [
+     "FP8_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-eval_20261219-211329"
+    ],
+    "report": "reports/FP8_2026-12-20.md"
+   }
+  },
+  {
+   "id": "8_fp8.int8-d2final.640.loss",
+   "group": "8_fp8",
+   "value": 0.23925007263918552,
+   "unit": "points",
+   "what": "TensorRT INT8 (D2 final): loss against FP16 at 640",
+   "derived": "(mAP FP16 - mAP) x 100",
+   "input": 640,
+   "precision": "int8",
+   "source": {
+    "run_ids": [
+     "FP8_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-eval_20261219-211329"
+    ],
+    "report": "reports/FP8_2026-12-20.md"
+   }
+  },
+  {
+   "id": "8_fp8.int8-d2final.1920.map",
+   "group": "8_fp8",
+   "value": 0.5041386225298573,
+   "unit": "mAP50-95",
+   "what": "D-FINE-M, 1920x1088 (adapted weights), COCO val2017, TensorRT INT8 (D2 final)",
+   "input": 1920,
+   "precision": "int8",
+   "source": {
+    "run_ids": [
+     "FP8_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-eval_20261219-221600"
+    ],
+    "report": "reports/FP8_2026-12-20.md"
+   }
+  },
+  {
+   "id": "8_fp8.int8-d2final.1920.loss",
+   "group": "8_fp8",
+   "value": 1.0101677584702373,
+   "unit": "points",
+   "what": "TensorRT INT8 (D2 final): loss against FP16 at 1920",
+   "derived": "(mAP FP16 - mAP) x 100",
+   "input": 1920,
+   "precision": "int8",
+   "source": {
+    "run_ids": [
+     "FP8_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-eval_20261219-221600"
+    ],
+    "report": "reports/FP8_2026-12-20.md"
+   }
+  },
+  {
+   "id": "8_fp8.int8-d2final.1920.graph",
+   "group": "8_fp8",
+   "value": 3.7477930018212646,
+   "unit": "ms",
+   "what": "D-FINE-M, 1920x1088, batch 1, TensorRT INT8 (D2 final), model-only latency with a CUDA Graph",
+   "cuda_graph": true,
+   "measured": "model-only",
+   "input": 1920,
+   "low": 3.7406464980449528,
+   "high": 3.7913979977020063,
+   "source": {
+    "report": "reports/FP8_2026-12-20.md",
+    "round": "20261219-221644",
+    "files": [
+     "results/FP8.jsonl",
+     "results/FP8_graph.jsonl"
+    ],
+    "run_ids": [
+     "FP8_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-latency_20261219-213736_r1",
+     "FP8_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-latency_20261219-213736_r2",
+     "FP8_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-latency_20261219-213736_r3",
+     "FP8_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b2_trt-latency_20261219-214421_r1",
+     "FP8_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b2_trt-latency_20261219-214421_r2",
+     "FP8_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b2_trt-latency_20261219-214421_r3",
+     "FP8_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b3_trt-latency_20261219-215111_r1",
+     "FP8_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b3_trt-latency_20261219-215111_r2",
+     "FP8_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b3_trt-latency_20261219-215111_r3",
+     "FP8_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-latency_20261219-222043_r1",
+     "FP8_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-latency_20261219-222043_r2",
+     "FP8_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-latency_20261219-222043_r3",
+     "FP8_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b2_trt-latency_20261219-223835_r1",
+     "FP8_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b2_trt-latency_20261219-223835_r2",
+     "FP8_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b2_trt-latency_20261219-223835_r3",
+     "FP8_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b3_trt-latency_20261219-225628_r1",
+     "FP8_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b3_trt-latency_20261219-225628_r2",
+     "FP8_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b3_trt-latency_20261219-225628_r3"
+    ]
+   }
+  },
+  {
+   "id": "8_fp8.int8-d2final.1920.graph.vs_fp16",
+   "group": "8_fp8",
+   "value": -27.24300199752765,
+   "unit": "%",
+   "what": "TensorRT INT8 (D2 final) against FP16 of the same round, 1920x1088, with a CUDA Graph",
+   "cuda_graph": true,
+   "derived": "(latency / FP16 latency - 1) x 100",
+   "input": 1920,
+   "source": {
+    "report": "reports/FP8_2026-12-20.md",
+    "round": "20261219-221644",
+    "files": [
+     "results/FP8.jsonl",
+     "results/FP8_graph.jsonl"
+    ],
+    "run_ids": [
+     "FP8_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-latency_20261219-213736_r1",
+     "FP8_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-latency_20261219-213736_r2",
+     "FP8_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-latency_20261219-213736_r3",
+     "FP8_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b2_trt-latency_20261219-214421_r1",
+     "FP8_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b2_trt-latency_20261219-214421_r2",
+     "FP8_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b2_trt-latency_20261219-214421_r3",
+     "FP8_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b3_trt-latency_20261219-215111_r1",
+     "FP8_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b3_trt-latency_20261219-215111_r2",
+     "FP8_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-b3_trt-latency_20261219-215111_r3",
+     "FP8_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-latency_20261219-222043_r1",
+     "FP8_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-latency_20261219-222043_r2",
+     "FP8_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-latency_20261219-222043_r3",
+     "FP8_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b2_trt-latency_20261219-223835_r1",
+     "FP8_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b2_trt-latency_20261219-223835_r2",
+     "FP8_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b2_trt-latency_20261219-223835_r3",
+     "FP8_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b3_trt-latency_20261219-225628_r1",
+     "FP8_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b3_trt-latency_20261219-225628_r2",
+     "FP8_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b3_trt-latency_20261219-225628_r3"
+    ]
+   }
+  },
+  {
+   "id": "8_fp8.fp16.640.map",
+   "group": "8_fp8",
+   "value": 0.522314904481935,
+   "unit": "mAP50-95",
+   "what": "D-FINE-M, 640x640, COCO val2017, TensorRT FP16 (AutoCast)",
+   "input": 640,
+   "precision": "fp16",
+   "source": {
+    "run_ids": [
+     "FP8_dfine-m_fp16_tf32-on-autocast_trt-eval_20261219-211206"
+    ],
+    "report": "reports/FP8_2026-12-20.md"
+   }
+  },
+  {
+   "id": "8_fp8.fp16.1920.map",
+   "group": "8_fp8",
+   "value": 0.5142403001145597,
+   "unit": "mAP50-95",
+   "what": "D-FINE-M, 1920x1088 (adapted weights), COCO val2017, TensorRT FP16 (AutoCast)",
+   "input": 1920,
+   "precision": "fp16",
+   "source": {
+    "run_ids": [
+     "FP8_dfine-m_fp16_tf32-on-1920x1088-f1920-autocast-b1_trt-eval_20261219-221345"
+    ],
+    "report": "reports/FP8_2026-12-20.md"
+   }
+  },
+  {
+   "id": "8_fp8.fp16.1920.graph",
+   "group": "8_fp8",
+   "value": 5.15111000277102,
+   "unit": "ms",
+   "what": "D-FINE-M, 1920x1088, batch 1, TensorRT FP16 (AutoCast), model-only latency with a CUDA Graph",
+   "cuda_graph": true,
+   "measured": "model-only",
+   "input": 1920,
+   "low": 5.099212998175062,
+   "high": 5.220653998549096,
+   "source": {
+    "report": "reports/FP8_2026-12-20.md",
+    "round": "20261219-221644",
+    "files": [
+     "results/FP8.jsonl",
+     "results/FP8_graph.jsonl"
+    ],
+    "run_ids": [
+     "FP8_dfine-m_fp16_tf32-on-autocast_trt-latency_20261219-213614_r1",
+     "FP8_dfine-m_fp16_tf32-on-autocast_trt-latency_20261219-213614_r2",
+     "FP8_dfine-m_fp16_tf32-on-autocast_trt-latency_20261219-213614_r3",
+     "FP8_dfine-m_fp16_tf32-on-autocast-wsl2-b1_trt-latency_20261219-214259_r1",
+     "FP8_dfine-m_fp16_tf32-on-autocast-wsl2-b1_trt-latency_20261219-214259_r2",
+     "FP8_dfine-m_fp16_tf32-on-autocast-wsl2-b1_trt-latency_20261219-214259_r3",
+     "FP8_dfine-m_fp16_tf32-on-autocast-wsl2-b2_trt-latency_20261219-214949_r1",
+     "FP8_dfine-m_fp16_tf32-on-autocast-wsl2-b2_trt-latency_20261219-214949_r2",
+     "FP8_dfine-m_fp16_tf32-on-autocast-wsl2-b2_trt-latency_20261219-214949_r3",
+     "FP8_dfine-m_fp16_tf32-on-1920x1088-f1920-autocast-b1_trt-latency_20261219-221654_r1",
+     "FP8_dfine-m_fp16_tf32-on-1920x1088-f1920-autocast-b1_trt-latency_20261219-221654_r2",
+     "FP8_dfine-m_fp16_tf32-on-1920x1088-f1920-autocast-b1_trt-latency_20261219-221654_r3",
+     "FP8_dfine-m_fp16_tf32-on-1920x1088-f1920-autocast-b2_trt-latency_20261219-223445_r1",
+     "FP8_dfine-m_fp16_tf32-on-1920x1088-f1920-autocast-b2_trt-latency_20261219-223445_r2",
+     "FP8_dfine-m_fp16_tf32-on-1920x1088-f1920-autocast-b2_trt-latency_20261219-223445_r3",
+     "FP8_dfine-m_fp16_tf32-on-1920x1088-f1920-autocast-b3_trt-latency_20261219-225237_r1",
+     "FP8_dfine-m_fp16_tf32-on-1920x1088-f1920-autocast-b3_trt-latency_20261219-225237_r2",
+     "FP8_dfine-m_fp16_tf32-on-1920x1088-f1920-autocast-b3_trt-latency_20261219-225237_r3"
+    ]
+   }
+  },
+  {
+   "id": "8_fp8.fp8-full-coord.640.map",
+   "group": "8_fp8",
+   "value": 0.37712204385950476,
+   "unit": "mAP50-95",
+   "what": "D-FINE-M, 640x640, COCO val2017, TensorRT FP8, whole network and box arithmetic (fp8-full-coord)",
+   "input": 640,
+   "precision": "fp8",
+   "source": {
+    "run_ids": [
+     "FP8_dfine-m_fp8_tf32-on-fp8-full-coord-b1_trt-eval_20261219-210917"
+    ],
+    "report": "reports/FP8_2026-12-20.md"
+   }
+  },
+  {
+   "id": "8_fp8.fp8-full-coord.640.loss",
+   "group": "8_fp8",
+   "value": 14.519286062243019,
+   "unit": "points",
+   "what": "TensorRT FP8, whole network and box arithmetic (fp8-full-coord): loss against FP16 at 640",
+   "derived": "(mAP FP16 - mAP) x 100",
+   "input": 640,
+   "precision": "fp8",
+   "source": {
+    "run_ids": [
+     "FP8_dfine-m_fp8_tf32-on-fp8-full-coord-b1_trt-eval_20261219-210917"
+    ],
+    "report": "reports/FP8_2026-12-20.md"
+   }
+  },
+  {
+   "id": "8_fp8.fp8-bb.640.map",
+   "group": "8_fp8",
+   "value": 0.5126326835729055,
+   "unit": "mAP50-95",
+   "what": "D-FINE-M, 640, backbone, encoder and decoder FP8, attention MatMuls FP16, COCO val2017, one build",
+   "input": 640,
+   "precision": "fp8",
+   "source": {
+    "report": "reports/FP8_2026-12-20.md",
+    "run_ids": [
+     "FP8_dfine-m_fp8_tf32-on-fp8-bb-b1_trt-eval_20261219-231350"
+    ]
+   }
+  },
+  {
+   "id": "8_fp8.fp8-attn.640.map",
+   "group": "8_fp8",
+   "value": 0.5208435040888199,
+   "unit": "mAP50-95",
+   "what": "D-FINE-M, 640, backbone FP16, encoder, decoder and attention MatMuls FP8, COCO val2017, one build",
+   "input": 640,
+   "precision": "fp8",
+   "source": {
+    "report": "reports/FP8_2026-12-20.md",
+    "run_ids": [
+     "FP8_dfine-m_fp8_tf32-on-fp8-attn-b1_trt-eval_20261219-231558"
+    ]
+   }
   }
  ],
  "charts": {
@@ -3406,6 +3817,26 @@
    {
     "order": "first image exchanged",
     "score_limit": 0.9248466491699219
+   }
+  ],
+  "fp8": [
+   {
+    "config": "fp16",
+    "map_640": 0.522314904481935,
+    "map_1920": 0.5142403001145597,
+    "graph_1920_ms": 5.15111000277102
+   },
+   {
+    "config": "int8-d2final",
+    "map_640": 0.5199224037555431,
+    "map_1920": 0.5041386225298573,
+    "graph_1920_ms": 3.7477930018212646
+   },
+   {
+    "config": "fp8-fp16",
+    "map_640": 0.5206976285213936,
+    "map_1920": 0.5131252439708544,
+    "graph_1920_ms": 4.287957992346492
    }
   ]
  },
