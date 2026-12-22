@@ -42,6 +42,19 @@ Notes on the D-FINE-M INT8 and FP8 numbers:
 
 All tables, with the ranges over the engine builds and the rows they come from, are in [docs/RESULTS.md](docs/RESULTS.md).
 
+### Calibration order sensitivity: possible mitigations (not yet tested)
+
+None of these has been tried in this repository.
+
+- **Cause:** ONNX Runtime's entropy calibration builds each histogram from the range of the first calibration batch, so the bin width depends on which image comes first (see section 5.2 of [docs/RESULTS.md](docs/RESULTS.md)).
+- **Two-pass calibration:** collect each tensor's min/max over the whole calibration set first, then build the histogram on that fixed range and run entropy. Whether ModelOpt 0.49 exposes this has not been checked.
+- **Order-independent methods only on the sensitive tensors**, e.g. the three encoder input_proj inputs found at 640x640, and entropy elsewhere. Max is available in ModelOpt 0.49; percentile is not exposed by `quantize()` ([docs/trt_notes.md](docs/trt_notes.md), section 2).
+- **FP8 here uses max,** which does not depend on the order by construction; no order trial was run for FP8.
+- **Do not quantize ops that bring no speed-up,** e.g. TopK and Flatten on YOLO26's score path (the fix merged in [ultralytics#27859](https://github.com/ultralytics/ultralytics/pull/27859)).
+- **Larger calibration batches** reduce, but do not remove, the dependence on the first batch.
+- **QAT** removes calibration order from the picture, at the highest cost.
+- **Always check:** calibrate with two or three different orders and compare mAP.
+
 ## Hardware and software
 
 | | |
