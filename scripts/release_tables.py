@@ -18,7 +18,9 @@ OUT, README = ROOT / "docs" / "RESULTS.md", ROOT / "README.md"
 START, END = "<!-- RESULTS:START (scripts/release_tables.py) -->", "<!-- RESULTS:END -->"
 NSTART, NEND = "<!-- NOTES:START (scripts/release_tables.py) -->", "<!-- NOTES:END -->"
 NVIDIA_ISSUE = "The issue: [NVIDIA/TensorRT#5020](https://github.com/NVIDIA/TensorRT/issues/5020)."
-ULTRALYTICS_PR = "The pull request: [ultralytics/ultralytics#27859](https://github.com/ultralytics/ultralytics/pull/27859)."
+ULTRALYTICS_PR = ("The pull request, merged on 20 December 2026: [ultralytics/ultralytics#27859](https://github.com/ultralytics/ultralytics/pull/27859). "
+                  "Validation posted on the pull request page (these numbers are from that page, not from `results/`): on Blackwell the cap was 0.3330; "
+                  "COCO val2017 at 640, mAP50-95 before → after: YOLO26n 0.3894 → 0.3927, YOLO26s 0.4682 → 0.4699, YOLO26m 0.5154 → 0.5196.")
 
 
 def n(v, d=3):
@@ -141,7 +143,9 @@ def notes():
         fp16, var = diag
         main = data.f1920()[0][4][1]
         out["diag"] = (f"On the 1920x1088-adapted D-FINE-M, INT8 (D2 final) reaches mAP50-95 {main['map50_95']:.4f} against {fp16['map50_95']:.4f} for FP16, a loss of {(fp16['map50_95'] - main['map50_95']) * 100:.2f} points. "
-                       f"A diagnostic variant that leaves the first half of the encoder in FP16 reaches {var['map50_95']:.4f}, a loss of {(fp16['map50_95'] - var['map50_95']) * 100:.2f} points; its speed was not measured.")
+                       f"A diagnostic variant that leaves the first half of the encoder in FP16 reaches {var['map50_95']:.4f}, a loss of {(fp16['map50_95'] - var['map50_95']) * 100:.2f} points"
+                       + diag_speed() + ".")
+        out["warn1920"] = ek_warning()
     c = data.d2c()
     if c:
         lo, hi = min(c["loss"].values()), max(c["loss"].values())
@@ -154,7 +158,17 @@ def notes():
     out["fp8"] = (f"FP8 (E4M3) in the layers where INT8 (D2 final) is used loses {f['loss'][640]:.2f} points at 640x640 and {f['loss'][1920]:.2f} at 1920x1088 (adapted weights), against {q['loss'][640]:.2f} and {q['loss'][1920]:.2f} for INT8. "
                   f"With a CUDA Graph it is {g(f, 640):.1f}% faster than FP16 at 640x640 and {g(f, 1920):.1f}% at 1920x1088, against {g(q, 640):.1f}% and {g(q, 1920):.1f}% for INT8.")
     out["fp8ada"] = ADA
+    out["swap"] = ek_swap_note()
+    out["method"] = ek_method_note()
     return out
+
+
+def diag_speed():
+    d = data.ek()["diag"]
+    g = d["graph"]
+    keep = (g["fp16"][0] - g["diag-pan-decoder"][0]) / (g["fp16"][0] - g["int8-d2final"][0]) * 100
+    return (f"; with a CUDA Graph it takes {g['diag-pan-decoder'][0]:.3f} ms against {g['fp16'][0]:.3f} ms for FP16 and {g['int8-d2final'][0]:.3f} ms for INT8, "
+            f"which is {keep:.0f}% of INT8's gain")
 
 
 def fp8():
@@ -176,6 +190,70 @@ def fp8():
 
 ADA = ("On the RTX 4080 (Ada), TensorRT 11.5 and 10.16 do not accept FP8 and INT8 in the same network (an error at build time; the engine builder allows it only on Blackwell and later), "
        "so no engine mixes the two.")
+
+
+def ek_tables():
+    """Section 9: the extra measurements. Time per frame is the batch time divided by the batch."""
+    e = data.ek()
+    pc = lambda a, b: signed((a[0] / b[0] - 1) * 100) if a and b else "–"
+    cell = lambda v, ref: n(v[0]) if ref is v else f"{n(v[0])} ({pc(v, ref)})"
+    body, miss = [], []
+    for t in e["trend"]:
+        if not t["round"]:
+            miss.append(f"{t['size']} batch {t['batch']}")
+            continue
+        st = t["st"]
+        row = [str(t["size"]) if t["size"] == 640 else "1920x1088", str(t["batch"])]
+        for k in ("graph", "plain"):
+            ref = st["fp16"][k]
+            row += [cell(st[c][k], ref) for c in ("fp16", "fp8", "int8")]
+        body.append(row)
+    trend = table(["Input", "Batch", "FP16, CUDA Graph", "fp8-fp16, CUDA Graph", "INT8 (D2 final), CUDA Graph", "FP16", "fp8-fp16", "INT8 (D2 final)"], body, 2)
+    rounds = "; ".join(f"{t['size']} batch {t['batch']}: {t['round']}" for t in e["trend"] if t["round"])
+    d = e["diag"]
+    g, pl = d["graph"], d["plain"]
+    keep = lambda x, b0, b1: (b0[0] - x[0]) / (b0[0] - b1[0]) * 100
+    dg = table(["D-FINE-M at 1920x1088 (adapted weights), batch 1", "mAP50-95", "Model-only ms", "Model-only ms, CUDA Graph", "Share of INT8's gain kept, CUDA Graph"],
+               [["FP16 (AutoCast)", n(d["fp16_map"], 4), span(pl["fp16"]), span(g["fp16"]), "–"],
+                ["INT8 (D2 final)", n(data.f1920()[0][4][1]["map50_95"], 4), span(pl["int8-d2final"]), span(g["int8-d2final"]), "100%"],
+                ["FP8, same layers as D2 final (fp8-fp16)", n(data.fp8()["rows"][2]["map"][1920], 4), span(pl["fp8-fp16"]), span(g["fp8-fp16"]), f"{keep(g['fp8-fp16'], g['fp16'], g['int8-d2final']):.0f}%"],
+                ["INT8, first half of the encoder in FP16 (diagnosis variant)", n(d["map"], 4), span(pl["diag-pan-decoder"]), span(g["diag-pan-decoder"]),
+                 f"{keep(g['diag-pan-decoder'], g['fp16'], g['int8-d2final']):.0f}%"]])
+    refs = e["swap_refs"]
+    sw = table(["Scales taken from the first-typical model into the first-high model", "Tensors", "mAP50-95, ONNX Runtime", "mAP50-95, TensorRT (build 1)", "Row"],
+               [["none (the first-high model)", "0", n(refs["high"]["ort"], 4), n(refs["high"]["trt"], 4), f"`{refs['high']['trt_run']}`"],
+                *([x["label"], str(x["tensors"]), n(x["ort"], 4), n(x["trt"], 4) if x["trt"] else "not measured", f"`results/{x['file']}`" + (f", `{x['trt_run']}`" if x["trt_run"] else "")]
+                  for x in e["swaps"]),
+                ["all (the first-typical model)", "–", n(refs["typical"]["ort"], 4), n(refs["typical"]["trt"], 4), f"`{refs['typical']['trt_run']}`"]], 1)
+    fi = table(["First image of the 1920x1088 calibration list", "File", "mAP50-95, TensorRT (build 1)", "Loss vs FP16 (points)", "AP small", "mAP50-95, ONNX Runtime", "Row"],
+               [[x["name"], x["file"], n(x["trt"], 4), n((e["first_fp16"] - x["trt"]) * 100, 2), n(x["ap_small"], 4), n(x["ort"], 4) if x["ort"] else "not measured", f"`{x['run']}`"]
+                for x in e["first"]], 2)
+    nz = e["noise"]
+    return {"trend": trend, "rounds": rounds, "missing": miss, "diag": dg, "swaps": sw, "first": fi, "noise": nz, "images": e["images"], "e": e}
+
+
+def ek_warning():
+    """The caveat that goes next to every 1920x1088 INT8 (D2 final) mAP; numbers from results/."""
+    f = data.ek()["first"]
+    return (f"The 1920x1088 INT8 result depends strongly on the first image of the calibration list: changing only the first image moved mAP50-95 from {f[0]['trt']:.4f} "
+            f"to {f[1]['trt']:.4f} (typical image) and {f[2]['trt']:.4f} (highest-score image); each is one build, and ONNX Runtime agrees within 0.002 (section 9).")
+
+
+def ek_swap_note():
+    e = data.ek()
+    bb = next(x for x in e["swaps"] if x["name"] == "bb")
+    r = e["swap_refs"]
+    return (f"At 640x640 the loss points to the scales of the three backbone outputs that feed the encoder's input_proj convolutions: replacing only these three scales of the first-high model "
+            f"with those of the first-typical model moves TensorRT mAP50-95 from {r['high']['trt']:.4f} to {bb['trt']:.4f} (ONNX Runtime {r['high']['ort']:.4f} to {bb['ort']:.4f}). "
+            "It is one build, no single tensor was swapped alone, and it was not tested at 1920x1088. Next step: calibrate these three tensors independently of the first image (max or percentile).")
+
+
+def ek_method_note():
+    e = data.ek()
+    nz = e["noise"]
+    lo, hi = min(nz["int8"] + nz["fp8"]), max(nz["int8"] + nz["fp8"])
+    return (f"Two builds of the same INT8 or FP8 ONNX differ in {lo} to {hi} detections (score at least 0.5) on {e['images']} images (FP16: {min(nz['fp16'])} to {max(nz['fp16'])}), "
+            "so every configuration is measured with three builds.")
 
 
 def results_md():
@@ -226,12 +304,32 @@ The GPU clock is locked at 2505 MHz for every latency value here, and sampled du
     if b:
         parts.append("### 5.3 Where the rest of YOLO26m's INT8 loss sits\n\n" + b)
     parts.append("## 6. D-FINE-M adapted to 1920x1088\n\nFine-tune of the 640x640 weights on COCO images resized to 1920x1088. COCO images are about 640 pixels wide, so this is upscaled data, not real high-resolution data. "
-                 "The weights are not published.\n\n" + f1920() + (f"\n\n{notes()['diag']}" if "diag" in notes() else ""))
+                 "The weights are not published.\n\n" + f1920() + (f"\n\n{notes()['diag']}" if "diag" in notes() else "") + (f"\n\n**{notes()['warn1920']}**" if "warn1920" in notes() else ""))
     if "d2c" in notes():
         parts.append("## 7. How much the INT8 loss depends on the calibration list\n\n" + notes()["d2c"])
     parts.append("## 8. FP8 (E4M3)\n\nExplicit Q/DQ nodes from ModelOpt, calibrated with max on the same 500 images, TensorRT strongly typed. "
-                 "fp8-fp16 has FP8 in the same layers that D2 final has INT8 (encoder and decoder; backbone, attention MatMuls and box arithmetic FP16).\n\n" + fp8())
+                 "fp8-fp16 has FP8 in the same layers that D2 final has INT8 (encoder and decoder; backbone, attention MatMuls and box arithmetic FP16).\n\n" + fp8()
+                 + (f"\n\n**{notes()['warn1920']}**" if "warn1920" in notes() else ""))
+    parts.append(ek_section())
     return "\n\n".join(parts) + "\n"
+
+
+def ek_section():
+    t = ek_tables()
+    miss = f"\n\nNot measured: {', '.join(t['missing'])}." if t["missing"] else ""
+    nz = notes()
+    return ("## 9. Extra measurements\n\nReport: [reports/ek_olcumler_2026-12-22.md](../reports/ek_olcumler_2026-12-22.md) (Turkish). Rows: `results/EK*.jsonl`, `results/EK_*.json`.\n\n"
+            "### 9.1 Time per frame at batch 1, 4 and 8\n\n"
+            "The same Q/DQ ONNX as at batch 1, with only the input batch size changed (the Q/DQ pairs and all scales are equal to batch 1; checked, `reports/ek_olcumler_2026-12-22.md`), engines built three times each. "
+            "Median over three builds of the time per frame (batch time divided by the batch), in brackets the change against FP16 of the same round (negative: faster). "
+            "The batch 4 and 8 measurements used 8 distinct input images at every size, so that batch 8 at 1920x1088 fits in GPU memory. At 1920x1088 and batch 4 and 8 only the graph measurement was run "
+            "(it gives the values without and with a CUDA Graph; the end-to-end measurement was not run), so the no-graph column there is from that measurement and not from latency.py.\n\n" + t["trend"] + f"\n\nRounds: {t['rounds']}.{miss}\n\n"
+            "Measured: the advantage of fp8-fp16 over FP16 shrinks as the batch grows, that of INT8 does not. The cause (the share of kernel launch time) is an inference, not measured.\n\n"
+            "### 9.2 The diagnosis variant at 1920x1088\n\n" + t["diag"] + f"\n\nBatch 1, one round ({t['e']['diag']['round']}), the speed of the F1920c variant that was not measured before.\n\n"
+            "### 9.3 Where the 640x640 loss of the first-high model sits\n\nThe D2c models calibrated with the first-high and first-typical lists, scale of each Q/DQ tensor compared "
+            f"({t['e']['tensors_compared']} tensors in both), then scales of chosen tensors in the first-high model replaced by those of the first-typical model.\n\n" + t["swaps"] + f"\n\n{nz['swap']}\n\n"
+            "### 9.4 The first image of the 1920x1088 calibration list\n\nAdapted weights, INT8 D2 final placement, the calibration list of F1920c with only the first image changed; TensorRT build 1, all of val2017.\n\n"
+            + t["first"] + f"\n\n**{nz['warn1920']}**\n\n{nz['method']}")
 
 
 def readme_block():
@@ -261,7 +359,7 @@ def main():
     if NSTART in text and NEND in text:
         base = outputs.get(README, text)
         n = notes()
-        outputs[README] = base[:base.index(NSTART)] + NSTART + "\n" + "\n".join(f"- {n[k]}" for k in ("diag", "d2c", "fp8", "fp8ada") if k in n) + "\n" + base[base.index(NEND):]
+        outputs[README] = base[:base.index(NSTART)] + NSTART + "\n" + "\n".join(f"- {n[k]}" for k in ("diag", "warn1920", "d2c", "swap", "fp8", "fp8ada", "method") if k in n) + "\n" + base[base.index(NEND):]
     if args.check:
         stale = [str(p.relative_to(ROOT)) for p, t in outputs.items() if not p.exists() or p.read_text() != t]
         print("stale:" if stale else "up to date", *stale)

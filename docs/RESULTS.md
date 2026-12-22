@@ -141,7 +141,7 @@ Ultralytics' own export (`format=engine, int8=True, nms=False`, main at 8.4.246)
 
 The 1088x1920 exports use 16 calibration images.
 
-The pull request: [ultralytics/ultralytics#27859](https://github.com/ultralytics/ultralytics/pull/27859).
+The pull request, merged on 20 December 2026: [ultralytics/ultralytics#27859](https://github.com/ultralytics/ultralytics/pull/27859). Validation posted on the pull request page (these numbers are from that page, not from `results/`): on Blackwell the cap was 0.3330; COCO val2017 at 640, mAP50-95 before → after: YOLO26n 0.3894 → 0.3927, YOLO26s 0.4682 → 0.4699, YOLO26m 0.5154 → 0.5196.
 
 ### 5.3 Where the rest of YOLO26m's INT8 loss sits
 
@@ -174,7 +174,9 @@ Fine-tune of the 640x640 weights on COCO images resized to 1920x1088. COCO image
 | adapted weights, FP16 | 6.140 [6.136–6.172] | 5.153 [5.111–5.219] |
 | adapted weights, INT8 | 4.805 [4.761–4.818] | 3.723 [3.719–3.789] |
 
-On the 1920x1088-adapted D-FINE-M, INT8 (D2 final) reaches mAP50-95 0.5041 against 0.5142 for FP16, a loss of 1.01 points. A diagnostic variant that leaves the first half of the encoder in FP16 reaches 0.5124, a loss of 0.19 points; its speed was not measured.
+On the 1920x1088-adapted D-FINE-M, INT8 (D2 final) reaches mAP50-95 0.5041 against 0.5142 for FP16, a loss of 1.01 points. A diagnostic variant that leaves the first half of the encoder in FP16 reaches 0.5124, a loss of 0.19 points; with a CUDA Graph it takes 4.335 ms against 5.207 ms for FP16 and 3.796 ms for INT8, which is 62% of INT8's gain.
+
+**The 1920x1088 INT8 result depends strongly on the first image of the calibration list: changing only the first image moved mAP50-95 from 0.5041 to 0.4465 (typical image) and 0.3266 (highest-score image); each is one build, and ONNX Runtime agrees within 0.002 (section 9).**
 
 ## 7. How much the INT8 loss depends on the calibration list
 
@@ -197,3 +199,68 @@ Batch 1, build 1 for mAP, median over three builds for latency, in brackets the 
 Where the FP8 loss sits (640, build 1, one build each): backbone, encoder and decoder FP8 with the attention MatMuls in FP16 (fp8-bb): 0.5126; backbone FP16, encoder, decoder and attention MatMuls FP8 (fp8-attn): 0.5208.
 
 On the RTX 4080 (Ada), TensorRT 11.5 and 10.16 do not accept FP8 and INT8 in the same network (an error at build time; the engine builder allows it only on Blackwell and later), so no engine mixes the two.
+
+**The 1920x1088 INT8 result depends strongly on the first image of the calibration list: changing only the first image moved mAP50-95 from 0.5041 to 0.4465 (typical image) and 0.3266 (highest-score image); each is one build, and ONNX Runtime agrees within 0.002 (section 9).**
+
+## 9. Extra measurements
+
+Report: [reports/ek_olcumler_2026-12-22.md](../reports/ek_olcumler_2026-12-22.md) (Turkish). Rows: `results/EK*.jsonl`, `results/EK_*.json`.
+
+### 9.1 Time per frame at batch 1, 4 and 8
+
+The same Q/DQ ONNX as at batch 1, with only the input batch size changed (the Q/DQ pairs and all scales are equal to batch 1; checked, `reports/ek_olcumler_2026-12-22.md`), engines built three times each. Median over three builds of the time per frame (batch time divided by the batch), in brackets the change against FP16 of the same round (negative: faster). The batch 4 and 8 measurements used 8 distinct input images at every size, so that batch 8 at 1920x1088 fits in GPU memory. At 1920x1088 and batch 4 and 8 only the graph measurement was run (it gives the values without and with a CUDA Graph; the end-to-end measurement was not run), so the no-graph column there is from that measurement and not from latency.py.
+
+| Input | Batch | FP16, CUDA Graph | fp8-fp16, CUDA Graph | INT8 (D2 final), CUDA Graph | FP16 | fp8-fp16 | INT8 (D2 final) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 640 | 1 | 1.750 | 1.574 (-10.1%) | 1.455 (-16.8%) | 2.825 | 2.926 (+3.6%) | 2.637 (-6.6%) |
+| 640 | 4 | 0.985 | 0.941 (-4.4%) | 0.847 (-14.0%) | 1.222 | 1.168 (-4.4%) | 1.108 (-9.3%) |
+| 640 | 8 | 0.938 | 0.926 (-1.3%) | 0.772 (-17.8%) | 1.031 | 1.017 (-1.3%) | 0.889 (-13.7%) |
+| 1920x1088 | 1 | 5.151 | 4.288 (-16.8%) | 3.748 (-27.2%) | 6.154 | 5.188 (-15.7%) | 4.793 (-22.1%) |
+| 1920x1088 | 4 | 5.598 | 5.205 (-7.0%) | 3.988 (-28.8%) | 5.805 | 5.428 (-6.5%) | 4.204 (-27.6%) |
+| 1920x1088 | 8 | 5.498 | 5.405 (-1.7%) | 4.034 (-26.6%) | 5.587 | 5.490 (-1.7%) | 4.139 (-25.9%) |
+
+Rounds: 640 batch 1: 20261219-213603; 640 batch 4: 20261220-161804; 640 batch 8: 20261220-164226; 1920 batch 1: 20261219-221644; 1920 batch 4: 20261222-082635; 1920 batch 8: 20261222-084918.
+
+Measured: the advantage of fp8-fp16 over FP16 shrinks as the batch grows, that of INT8 does not. The cause (the share of kernel launch time) is an inference, not measured.
+
+### 9.2 The diagnosis variant at 1920x1088
+
+| D-FINE-M at 1920x1088 (adapted weights), batch 1 | mAP50-95 | Model-only ms | Model-only ms, CUDA Graph | Share of INT8's gain kept, CUDA Graph |
+|---|---:|---:|---:|---:|
+| FP16 (AutoCast) | 0.5142 | 6.301 [6.263–6.343] | 5.207 [5.107–5.368] | – |
+| INT8 (D2 final) | 0.5041 | 4.928 [4.921–4.985] | 3.796 [3.776–3.798] | 100% |
+| FP8, same layers as D2 final (fp8-fp16) | 0.5131 | 5.319 [5.123–5.339] | 4.395 [4.358–4.418] | 58% |
+| INT8, first half of the encoder in FP16 (diagnosis variant) | 0.5124 | 5.503 [5.397–5.521] | 4.335 [4.285–4.336] | 62% |
+
+Batch 1, one round (20261220-133753), the speed of the F1920c variant that was not measured before.
+
+### 9.3 Where the 640x640 loss of the first-high model sits
+
+The D2c models calibrated with the first-high and first-typical lists, scale of each Q/DQ tensor compared (140 tensors in both), then scales of chosen tensors in the first-high model replaced by those of the first-typical model.
+
+| Scales taken from the first-typical model into the first-high model | Tensors | mAP50-95, ONNX Runtime | mAP50-95, TensorRT (build 1) | Row |
+|---|---:|---:|---:|---|
+| none (the first-high model) | 0 | 0.5121 | 0.5124 | `D2c_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-first-high-b1_trt-eval_20261219-035304` |
+| all compared tensors (control) | 140 | 0.5202 | not measured | `results/EK_d2c_swap_all.json` |
+| the 10 tensors whose scale changed most | 10 | 0.5131 | not measured | `results/EK_d2c_swap_top10.json` |
+| the 30 tensors whose scale changed most | 30 | 0.5211 | 0.5208 | `results/EK_d2c_swap_top30.json`, `EK_dfine-m_int8_tf32-on-d2c-swap-top30-b1_trt-eval_20261222-161641` |
+| decoder tensors | 67 | 0.5134 | not measured | `results/EK_d2c_swap_dec.json` |
+| encoder tensors | 70 | 0.5132 | not measured | `results/EK_d2c_swap_enc.json` |
+| backbone outputs (inputs of the encoder's input_proj) | 3 | 0.5204 | 0.5211 | `results/EK_d2c_swap_bb.json`, `EK_dfine-m_int8_tf32-on-d2c-swap-bb-b1_trt-eval_20261222-161326` |
+| all (the first-typical model) | – | 0.5202 | 0.5204 | `D2c_dfine-m_int8_tf32-on-encoder-decoder-noattn-nocoord-entropy-n500-first-typical-b1_trt-eval_20261219-041349` |
+
+At 640x640 the loss points to the scales of the three backbone outputs that feed the encoder's input_proj convolutions: replacing only these three scales of the first-high model with those of the first-typical model moves TensorRT mAP50-95 from 0.5124 to 0.5211 (ONNX Runtime 0.5121 to 0.5204). It is one build, no single tensor was swapped alone, and it was not tested at 1920x1088. Next step: calibrate these three tensors independently of the first image (max or percentile).
+
+### 9.4 The first image of the 1920x1088 calibration list
+
+Adapted weights, INT8 D2 final placement, the calibration list of F1920c with only the first image changed; TensorRT build 1, all of val2017.
+
+| First image of the 1920x1088 calibration list | File | mAP50-95, TensorRT (build 1) | Loss vs FP16 (points) | AP small | mAP50-95, ONNX Runtime | Row |
+|---|---|---:|---:|---:|---:|---|
+| list's own first image | 000000522195.jpg | 0.5041 | 1.01 | 0.3693 | not measured | `F1920c_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-b1_trt-eval_20261219-020906` |
+| typical image (median score) | 000000187914.jpg | 0.4465 | 6.77 | 0.3478 | 0.4446 | `EK_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-first-typical-b1_trt-eval_20261222-104223` |
+| highest-score image | 000000009478.jpg | 0.3266 | 18.76 | 0.2839 | 0.3279 | `EK_dfine-m_int8_tf32-on-f1920-1920x1088-encoder-decoder-noattn-nocoord-entropy-n500-first-high-b1_trt-eval_20261220-183659` |
+
+**The 1920x1088 INT8 result depends strongly on the first image of the calibration list: changing only the first image moved mAP50-95 from 0.5041 to 0.4465 (typical image) and 0.3266 (highest-score image); each is one build, and ONNX Runtime agrees within 0.002 (section 9).**
+
+Two builds of the same INT8 or FP8 ONNX differ in 39 to 92 detections (score at least 0.5) on 64 images (FP16: 1 to 3), so every configuration is measured with three builds.

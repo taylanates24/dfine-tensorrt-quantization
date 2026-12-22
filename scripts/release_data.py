@@ -332,3 +332,65 @@ def fp8_gain(rows, name, size, k):
     by = {r["name"]: r for r in rows}
     a, b = by[name][k][size], by["fp16"][k][size]
     return (a[0] / b[0] - 1) * 100 if a and b else None
+
+
+def ek():
+    """EK round (reports/ek_olcumler_2026-12-22.md): speed of F1920c's diagnosis variant, FP8 and INT8 at batch 1, 4 and 8 (time per frame),
+    D2c scale swaps at 640x640 and the first-image trial at 1920x1088. Everything is read from results/ through ek_report.
+    Latency values are (median, lowest, highest) over three builds."""
+    import ek_report as ek_
+    f8 = fp8()
+    by = {r["name"]: r for r in f8["rows"]}
+    cfg = (("fp16", "fp16"), ("int8", "int8-d2final"), ("fp8", "fp8-fp16"))
+    trend = []
+    for size in (640, 1920):
+        for batch in (1, 4, 8):
+            if batch == 1:
+                rid = f8["rounds"][size]
+                st = {c: {"plain": by[n]["plain"][size], "graph": by[n]["graph"][size]} for c, n in cfg}
+            else:
+                rid = ek_.find_round(size, batch)
+                if not rid:
+                    trend.append({"size": size, "batch": batch, "round": None})
+                    continue
+                lat = ek_.latency(rid, batch)
+                st = {c: {"plain": ek_.plain(lat[f"{c}-{size}-bs{batch}"]), "graph": ek_.stats(lat[f"{c}-{size}-bs{batch}"]["graph"])} for c, _ in cfg}
+            trend.append({"size": size, "batch": batch, "round": rid, "st": st})
+    # diagnosis variant at 1920x1088, batch 1
+    rid1 = max(ek_.rounds()["step1"])
+    lat = ek_.latency(rid1)
+    g = {n: ek_.stats(lat[f"{n}-1920"]["graph"]) for n in ("fp16", "int8-d2final", "fp8-fp16", "diag-pan-decoder")}
+    p = {n: ek_.plain(lat[f"{n}-1920"]) for n in g}
+    diag = f1920_diag()
+    # D2c scale swaps at 640x640
+    refs = {k: (t, o) for k, t, o in d2c_report_maps() if k in ("high", "typical")}
+    ort = {r["label"]: r for r in jsonl("EK_d2c_ort.jsonl")}
+    trt = {r["run_id"].split("d2c-swap-")[1].split("-b1")[0]: r for r in jsonl("EK.jsonl")
+           if "d2c-swap-" in r["run_id"] and "_trt-eval_" in r["run_id"] and r["status"] == "valid"}
+    swaps = []
+    for name, label in (("all", "all compared tensors (control)"), ("top10", "the 10 tensors whose scale changed most"), ("top30", "the 30 tensors whose scale changed most"),
+                        ("dec", "decoder tensors"), ("enc", "encoder tensors"), ("bb", "backbone outputs (inputs of the encoder's input_proj)")):
+        s = json.loads((RESULTS_DIR / f"EK_d2c_swap_{name}.json").read_text())
+        swaps.append({"name": name, "label": label, "tensors": s["tensors_swapped"], "ort": ort[f"onnxruntime swap-{name}"]["map50_95"],
+                      "trt": trt[name]["map50_95"] if name in trt else None, "trt_run": trt[name]["run_id"] if name in trt else None, "file": f"EK_d2c_swap_{name}.json"})
+    sc = json.loads((RESULTS_DIR / "EK_d2c_scales.json").read_text())
+    # first image at 1920x1088
+    ch = json.loads((RESULTS_DIR / "EK_d2c1920_first_images.json").read_text())
+    ort1920 = {r["label"]: r for r in jsonl("EK_d2c1920_ort.jsonl")}
+    runs = {r["run_id"].split("first-")[1].split("-b1")[0]: r for r in jsonl("EK.jsonl")
+            if "first-" in r["run_id"] and "_trt-eval_" in r["run_id"] and r["status"] == "valid" and "1920" in r["run_id"]}
+    fp16, int8 = f1920_diag()[0], f1920()[0][4][1]
+    first = [{"name": "list's own first image", "file": ch["f1920c_first"]["file"], "trt": int8["map50_95"], "ap_small": int8["ap_small"], "ort": None, "run": int8["run_id"]}]
+    for k, name in (("typical", "typical image (median score)"), ("high", "highest-score image")):
+        first.append({"name": name, "file": ch[k]["file"], "trt": runs[k]["map50_95"], "ap_small": runs[k]["ap_small"],
+                      "ort": ort1920[f"onnxruntime first-{k} 1920"]["map50_95"], "run": runs[k]["run_id"]})
+    chk = [r for r in jsonl("EK_batch_check.jsonl") if r["status"] == "valid"]
+    noise = {c: [r["batch1_build2_against_batch1"]["new_detections"] for r in chk if r["config"] == c] for c in ("fp16", "int8", "fp8")}
+    return {"trend": trend, "diag": {"round": rid1, "graph": g, "plain": p, "map": diag[1]["map50_95"], "map_run": diag[1]["run_id"], "fp16_map": diag[0]["map50_95"]},
+            "swaps": swaps, "swap_refs": {k: {"trt": t["map50_95"], "ort": o["map50_95"], "trt_run": t["run_id"]} for k, (t, o) in refs.items()},
+            "tensors_compared": sc["compared"], "first": first, "first_fp16": fp16["map50_95"], "images": chk[0]["images"], "noise": noise}
+
+
+def d2c_report_maps():
+    import d2c_report
+    return d2c_report.maps()
