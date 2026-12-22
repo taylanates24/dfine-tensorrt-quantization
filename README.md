@@ -24,17 +24,20 @@ End-to-end, D-FINE-M INT8 on 1920x1080 frames: **33.3 FPS** with CPU pre- and po
 Two findings came out of the measurements:
 
 - **TensorRT 11.5 can compute a fused attention wrongly, without an error.** D-FINE-M with INT8 attention drops to almost zero mAP in TensorRT 11.5 and is correct in TensorRT 10.16 and ONNX Runtime. Keeping the attention MatMuls in FP16 avoids it. Issue: [NVIDIA/TensorRT#5020](https://github.com/NVIDIA/TensorRT/issues/5020).
-- **INT8 can cap the scores of YOLO26's NMS-free head.** An INT8 score path clips the scores at the highest score of the first image in the calibration list; in the 1920 list used here that was 0.333, and no detection reached 0.5. Keeping the score selection in float removes the limit. Pull request: [ultralytics/ultralytics#27859](https://github.com/ultralytics/ultralytics/pull/27859).
+- **INT8 can cap the scores of YOLO26's NMS-free head.** An INT8 score path clips the scores at the highest score of the first image in the calibration list; in the 1920 list used here that was 0.333, and no detection reached 0.5. Keeping the score selection in float removes the limit. Pull request, merged on 20 December 2026: [ultralytics/ultralytics#27859](https://github.com/ultralytics/ultralytics/pull/27859). The validation posted on the pull request page (numbers from that page, not from `results/`): on Blackwell the cap was 0.3330; COCO val2017 at 640, mAP50-95 before → after: YOLO26n 0.3894 → 0.3927, YOLO26s 0.4682 → 0.4699, YOLO26m 0.5154 → 0.5196.
 
 The INT8 configuration of YOLO26m keeps the head's score selection and its class branch in float. Keeping the class branch in float is also what Ultralytics' current main branch does ([#27775](https://github.com/ultralytics/ultralytics/pull/27775)).
 
-Two notes on the D-FINE-M INT8 numbers:
+Notes on the D-FINE-M INT8 and FP8 numbers:
 
 <!-- NOTES:START (scripts/release_tables.py) -->
-- On the 1920x1088-adapted D-FINE-M, INT8 (D2 final) reaches mAP50-95 0.5041 against 0.5142 for FP16, a loss of 1.01 points. A diagnostic variant that leaves the first half of the encoder in FP16 reaches 0.5124, a loss of 0.19 points; its speed was not measured.
+- On the 1920x1088-adapted D-FINE-M, INT8 (D2 final) reaches mAP50-95 0.5041 against 0.5142 for FP16, a loss of 1.01 points. A diagnostic variant that leaves the first half of the encoder in FP16 reaches 0.5124, a loss of 0.19 points; with a CUDA Graph it takes 4.335 ms against 5.207 ms for FP16 and 3.796 ms for INT8, which is 62% of INT8's gain.
+- The 1920x1088 INT8 result depends strongly on the first image of the calibration list: changing only the first image moved mAP50-95 from 0.5041 to 0.4465 (typical image) and 0.3266 (highest-score image); each is one build, and ONNX Runtime agrees within 0.002 (section 9).
 - The INT8 loss of D-FINE-M at 640x640 is 0.24 points for the calibration list used here, but changing only the first image of that list moved it between 0.19 and 0.99 points; the main number did not change.
+- At 640x640 the loss points to the scales of the three backbone outputs that feed the encoder's input_proj convolutions: replacing only these three scales of the first-high model with those of the first-typical model moves TensorRT mAP50-95 from 0.5124 to 0.5211 (ONNX Runtime 0.5121 to 0.5204). It is one build, no single tensor was swapped alone, and it was not tested at 1920x1088. Next step: calibrate these three tensors independently of the first image (max or percentile).
 - FP8 (E4M3) in the layers where INT8 (D2 final) is used loses 0.16 points at 640x640 and 0.11 at 1920x1088 (adapted weights), against 0.24 and 1.01 for INT8. With a CUDA Graph it is 10.1% faster than FP16 at 640x640 and 16.8% at 1920x1088, against 16.8% and 27.2% for INT8.
 - On the RTX 4080 (Ada), TensorRT 11.5 and 10.16 do not accept FP8 and INT8 in the same network (an error at build time; the engine builder allows it only on Blackwell and later), so no engine mixes the two.
+- Two builds of the same INT8 or FP8 ONNX differ in 39 to 92 detections (score at least 0.5) on 64 images (FP16: 1 to 3), so every configuration is measured with three builds.
 <!-- NOTES:END -->
 
 All tables, with the ranges over the engine builds and the rows they come from, are in [docs/RESULTS.md](docs/RESULTS.md).
