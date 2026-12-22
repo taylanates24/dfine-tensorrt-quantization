@@ -66,6 +66,9 @@ def rounds():
         m = NOTE.search(r.get("note") or "")
         if m and "_trt-latency_" in r["run_id"]:
             ids[(r["note"].split(", build")[0].rsplit("-bs", 1)[-1] if "-bs" in r["note"].split(", build")[0] else "step1")].add(m.group(5))
+    for r in jsonl("EK_graph.jsonl"):
+        if r["status"] == "valid" and "-bs" in r["config"]:
+            ids[r["config"].rsplit("-bs", 1)[-1]].add(r["round"])
     return ids
 
 
@@ -103,6 +106,10 @@ def find_round(size, batch):
         m = re.search(rf"(fp16|int8|fp8)-{size}-bs{batch}, build (\d)\. EK batch round (\d{{8}}-\d{{6}})", r.get("note") or "")
         if m and "_trt-latency_" in r["run_id"] and r["status"] == "valid":
             seen[m.group(3)][m.group(1)].add(int(m.group(2)))
+    for r in jsonl("EK_graph.jsonl"):
+        m = re.fullmatch(rf"(fp16|int8|fp8)-{size}-bs{batch}", r["config"])
+        if m and r["status"] == "valid":
+            seen[r["round"]][m.group(1)].add(r["build"])
     ok = [k for k, v in seen.items() if len(v) == 3 and all(len(b) == 3 for b in v.values())]
     return max(ok) if ok else None
 
