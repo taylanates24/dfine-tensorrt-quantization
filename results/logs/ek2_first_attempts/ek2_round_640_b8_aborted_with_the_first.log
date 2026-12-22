@@ -1,0 +1,1 @@
+16:17:22 scripts/ek_batch.py latency --engine engines/EK_dfine-m_fp16_tf32-on-fp16-640-bs8-b1_trt-build_20261220-152422.engine --batch 8 --note fp16-640-bs8, build 1. EK batch round 20261220-161722, size 640, batch 8, engines measured in turn, latency.py then graph.

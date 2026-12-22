@@ -1,0 +1,4 @@
+GPU before build: {'util_pct': '0', 'mem_used_mib': '0'}
+clock during the build: locked {'expected_gr_mhz': 2505, 'expected_mem_mhz': None, 'light_gr_mhz_min_max': [2505, 2505], 'light_mem_mhz_min_max': [10801, 10801], 'heavy_gr_mhz_min_max': [2505, 2505], 'heavy_mem_mhz_min_max': [10801, 10801]}
+/home/taylan/projects/dfine-tq-worktrees/ek-olcumler/results/layers/EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b2_trt-build_20261220-151038.json {"layers": {"Half": 307, "Float+Half": 23, "noop": 21, "Float": 2}, "tf32_kernels": 1}
+/home/taylan/projects/dfine-tq-worktrees/ek-olcumler/engines/EK_dfine-m_fp16_tf32-on-fp16-640-bs4-b2_trt-build_20261220-151038.engine 61.9 MiB, 126.0 s

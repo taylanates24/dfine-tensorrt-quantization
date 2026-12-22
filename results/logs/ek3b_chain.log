@@ -1,0 +1,6 @@
+gpu_run: lock is held by another job, waiting
+17:27:25 choose1920 free=97G
+17:27:55 quantize1920 --first high free=97G
+18:33:14 derive1920 --first high free=97G
+18:33:15 trt1920 --first high free=97G
+18:37:45 quantize1920 --first typical free=98G

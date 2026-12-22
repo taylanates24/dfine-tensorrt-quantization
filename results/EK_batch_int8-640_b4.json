@@ -1,0 +1,67 @@
+{
+ "date": "2026-12-20T14:45:30+03:00",
+ "repo_commit": "e943618f576a6c502ad6b0801e80273eb3e7ef15",
+ "config": "int8",
+ "size": 640,
+ "batch": 4,
+ "method": "batch 1 Q/DQ model, input batch dimension set to N, no new quantization",
+ "output": "engines/EK_batch/dfine-m_int8-640_b4.onnx",
+ "output_sha256": "632ab9ce420da97d08e6e8b4cab7ed7f813f683c24a5e411c58fe8d69d633fea",
+ "batch1_model": "engines/D2_onnx/dfine-m_int8_encoder-decoder-noattn-nocoord-entropy-n500.onnx",
+ "batch1_model_sha256": "f95a0a89fe22974dc03a6f15fdd7269084d86f97f1c2f5b70b64bddf2d6a8b84",
+ "check": {
+  "counts_batchN": {
+   "q_nodes": 263,
+   "dq_nodes": 263,
+   "activation_scales": 280,
+   "weight_scales": 123,
+   "nodes_reading_dq": 163
+  },
+  "counts_batch1": {
+   "q_nodes": 263,
+   "dq_nodes": 263,
+   "activation_scales": 280,
+   "weight_scales": 123,
+   "nodes_reading_dq": 163
+  },
+  "same_counts": true,
+  "all_activation_scales_equal": true,
+  "all_weight_scales_equal": true,
+  "same_quantized_inputs": true,
+  "constants_repeated": "batch 4: anchors repeated 4 times for ['model.decoder.anchors']",
+  "nodes_batchN": 2642,
+  "nodes_batch1": 2642,
+  "node_precision_differs": []
+ },
+ "verify": {
+  "date": "2026-12-20T15:04:58+03:00",
+  "repo_commit": "02f3029f252a5af82292060cbd708cd557971d86",
+  "config": "int8",
+  "size": 640,
+  "batch": 4,
+  "runtime": "ONNX Runtime 1.30 CUDA provider",
+  "images": 4,
+  "output_shapes": [
+   [
+    4,
+    300,
+    80
+   ],
+   [
+    4,
+    300,
+    4
+   ]
+  ],
+  "rule": "queries with a score >= 0.3, matched one to one by assignment",
+  "confident_queries": 76,
+  "max_abs_diff_logits": 0.94140625,
+  "max_abs_diff_boxes": 0.1298828125,
+  "detections": {
+   "detections_batch1": 41,
+   "found_again": 38,
+   "new_detections": 4
+  },
+  "passed": true
+ }
+}

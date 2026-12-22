@@ -1,0 +1,33 @@
+{
+ "counts_batchN": {
+  "q_nodes": 0,
+  "dq_nodes": 0,
+  "activation_scales": 0,
+  "weight_scales": 0,
+  "nodes_reading_dq": 0
+ },
+ "counts_batch1": {
+  "q_nodes": 0,
+  "dq_nodes": 0,
+  "activation_scales": 0,
+  "weight_scales": 0,
+  "nodes_reading_dq": 0
+ },
+ "same_counts": true,
+ "all_activation_scales_equal": true,
+ "all_weight_scales_equal": true,
+ "same_quantized_inputs": true,
+ "constants_repeated": "batch 4: anchors repeated 4 times for ['model.decoder.anchors']",
+ "nodes_batchN": 2148,
+ "nodes_batch1": 2148,
+ "node_precision_differs": []
+}
+[0;93m2026-12-20 14:43:38.696959814 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/decoder/decoder/Mul_3'[m
+[0;93m2026-12-20 14:43:38.727541663 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/decoder/decoder/Mul_3'[m
+[0;93m2026-12-20 14:43:38.729727616 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/decoder/decoder/Mul_3'[m
+[0;93m2026-12-20 14:43:38.809588751 [W:onnxruntime:, transformer_memcpy.cc:111 ApplyImpl] 27 Memcpy nodes are added to the graph main_graph for CUDAExecutionProvider. It might have negative impact on performance (including unable to run CUDA graph). Set session_options.log_severity_level=1 to see the detail logs before this message.[m
+[0;93m2026-12-20 14:43:38.922131734 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/decoder/decoder/Mul_3'[m
+[0;93m2026-12-20 14:43:38.955665503 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/decoder/decoder/Mul_3'[m
+[0;93m2026-12-20 14:43:38.958032255 [W:onnxruntime:, constant_folding.cc:581 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Mul node '/model/decoder/decoder/Mul_3'[m
+[0;93m2026-12-20 14:43:39.037901962 [W:onnxruntime:, transformer_memcpy.cc:111 ApplyImpl] 27 Memcpy nodes are added to the graph main_graph for CUDAExecutionProvider. It might have negative impact on performance (including unable to run CUDA graph). Set session_options.log_severity_level=1 to see the detail logs before this message.[m
+{'date': '2026-12-20T14:43:41+03:00', 'repo_commit': 'e943618f576a6c502ad6b0801e80273eb3e7ef15', 'config': 'fp16', 'size': 640, 'batch': 4, 'runtime': 'ONNX Runtime 1.30 CUDA provider', 'images': 4, 'output_shapes': [[4, 300, 80], [4, 300, 4]], 'rule': 'queries with a score >= 0.3, matched one to one by assignment', 'confident_queries': 73, 'max_abs_diff_logits': 0.103515625, 'max_abs_diff_boxes': 0.000732421875, 'detections': {'detections_batch1': 43, 'found_again': 43, 'new_detections': 0}, 'passed': True}

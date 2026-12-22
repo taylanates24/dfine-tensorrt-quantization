@@ -1,0 +1,63 @@
+08:49:18 scripts/ek_batch.py graph --engine engines/EK_dfine-m_fp16_tf32-on-fp16-1920-bs8-b1_trt-build_20261220-155821.engine --batch 8 --config fp16-1920-bs8 --build 1 --round 20261222-084918
+plain 1 44.747 off-lock 0 / 538
+graph 1 44.017 off-lock 0 / 529
+plain 2 44.804 off-lock 0 / 538
+graph 2 44.035 off-lock 0 / 529
+plain 3 44.738 off-lock 0 / 537
+graph 3 44.066 off-lock 0 / 529
+08:54:38 scripts/ek_batch.py graph --engine engines/EK_dfine-m_int8_tf32-on-int8-1920-bs8-b1_trt-build_20261220-160643.engine --batch 8 --config int8-1920-bs8 --build 1 --round 20261222-084918
+plain 1 33.256 off-lock 0 / 399
+graph 1 32.442 off-lock 0 / 390
+plain 2 33.354 off-lock 0 / 401
+graph 2 32.403 off-lock 0 / 389
+plain 3 33.195 off-lock 0 / 399
+graph 3 32.377 off-lock 0 / 389
+08:58:38 scripts/ek_batch.py graph --engine engines/EK_dfine-m_fp8_tf32-on-fp8-1920-bs8-b1_trt-build_20261220-161257.engine --batch 8 --config fp8-1920-bs8 --build 1 --round 20261222-084918
+plain 1 44.21 off-lock 0 / 530
+graph 1 43.461 off-lock 0 / 522
+plain 2 44.255 off-lock 0 / 531
+graph 2 43.448 off-lock 0 / 522
+plain 3 44.142 off-lock 0 / 530
+graph 3 43.412 off-lock 0 / 521
+09:03:54 scripts/ek_batch.py graph --engine engines/EK_dfine-m_fp16_tf32-on-fp16-1920-bs8-b2_trt-build_20261220-160109.engine --batch 8 --config fp16-1920-bs8 --build 2 --round 20261222-084918
+plain 1 44.793 off-lock 0 / 538
+graph 1 43.99 off-lock 0 / 528
+plain 2 44.697 off-lock 0 / 536
+graph 2 43.982 off-lock 0 / 529
+plain 3 44.669 off-lock 0 / 537
+graph 3 43.976 off-lock 0 / 527
+09:09:13 scripts/ek_batch.py graph --engine engines/EK_dfine-m_int8_tf32-on-int8-1920-bs8-b2_trt-build_20261220-160922.engine --batch 8 --config int8-1920-bs8 --build 2 --round 20261222-084918
+plain 1 33.116 off-lock 0 / 398
+graph 1 32.228 off-lock 0 / 387
+plain 2 33.111 off-lock 0 / 398
+graph 2 32.315 off-lock 0 / 386
+plain 3 33.062 off-lock 0 / 397
+graph 3 32.275 off-lock 0 / 388
+09:13:15 scripts/ek_batch.py graph --engine engines/EK_dfine-m_fp8_tf32-on-fp8-1920-bs8-b2_trt-build_20261220-161349.engine --batch 8 --config fp8-1920-bs8 --build 2 --round 20261222-084918
+plain 1 44.04 off-lock 0 / 527
+graph 1 43.238 off-lock 0 / 518
+plain 2 43.922 off-lock 0 / 527
+graph 2 43.182 off-lock 0 / 516
+plain 3 43.9 off-lock 0 / 526
+graph 3 43.237 off-lock 0 / 518
+09:18:31 scripts/ek_batch.py graph --engine engines/EK_dfine-m_fp16_tf32-on-fp16-1920-bs8-b3_trt-build_20261220-160359.engine --batch 8 --config fp16-1920-bs8 --build 3 --round 20261222-084918
+plain 1 44.408 off-lock 0 / 533
+graph 1 43.665 off-lock 0 / 525
+plain 2 44.319 off-lock 0 / 532
+graph 2 43.631 off-lock 0 / 524
+plain 3 44.381 off-lock 0 / 531
+graph 3 43.621 off-lock 0 / 524
+09:23:51 scripts/ek_batch.py graph --engine engines/EK_dfine-m_int8_tf32-on-int8-1920-bs8-b3_trt-build_20261220-161207.engine --batch 8 --config int8-1920-bs8 --build 3 --round 20261222-084918
+plain 1 32.887 off-lock 0 / 395
+graph 1 32.038 off-lock 0 / 385
+plain 2 32.908 off-lock 0 / 394
+graph 2 32.032 off-lock 0 / 385
+plain 3 32.846 off-lock 0 / 394
+graph 3 31.999 off-lock 0 / 385
+09:27:51 scripts/ek_batch.py graph --engine engines/EK_dfine-m_fp8_tf32-on-fp8-1920-bs8-b3_trt-build_20261220-161440.engine --batch 8 --config fp8-1920-bs8 --build 3 --round 20261222-084918
+plain 1 43.627 off-lock 0 / 523
+graph 1 42.848 off-lock 0 / 513
+plain 2 43.575 off-lock 0 / 523
+graph 2 42.861 off-lock 0 / 515
+plain 3 43.62 off-lock 0 / 524
+graph 3 42.842 off-lock 0 / 512

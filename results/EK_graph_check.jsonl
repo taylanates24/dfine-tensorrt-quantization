@@ -1,0 +1,1 @@
+{"date": "2026-12-20T14:21:46+03:00", "repo_commit": "746463800fc39b32d97d7f2d851b8e6e155dea36", "engine": "engines/EK_dfine-m_int8_tf32-on-f1920-1920x1088-diag-pan-decoder-b1_trt-build_20261220-133155.engine", "inputs": 64, "byte_identical_inputs": 64, "max_abs_diff": {"pred_logits": 0.0, "pred_boxes": 0.0}, "capture_mode": "global", "status": "valid"}

@@ -1,0 +1,67 @@
+{
+ "date": "2026-12-20T14:52:48+03:00",
+ "repo_commit": "e943618f576a6c502ad6b0801e80273eb3e7ef15",
+ "config": "fp8",
+ "size": 640,
+ "batch": 8,
+ "method": "batch 1 Q/DQ model, input batch dimension set to N, no new quantization",
+ "output": "engines/EK_batch/dfine-m_fp8-640_b8.onnx",
+ "output_sha256": "d9250da686a09c405a54635331d564cfbf7286eb6740b8abdddae41e12d846ae",
+ "batch1_model": "engines/FP8_onnx/dfine-m_fp8-fp16.onnx",
+ "batch1_model_sha256": "ce27550bba2c5e310f005e33b2b4c194293cdb1a7780aa0011c4fdc791304f78",
+ "check": {
+  "counts_batchN": {
+   "q_nodes": 248,
+   "dq_nodes": 248,
+   "activation_scales": 260,
+   "weight_scales": 118,
+   "nodes_reading_dq": 151
+  },
+  "counts_batch1": {
+   "q_nodes": 248,
+   "dq_nodes": 248,
+   "activation_scales": 260,
+   "weight_scales": 118,
+   "nodes_reading_dq": 151
+  },
+  "same_counts": true,
+  "all_activation_scales_equal": true,
+  "all_weight_scales_equal": true,
+  "same_quantized_inputs": true,
+  "constants_repeated": "batch 8: anchors repeated 8 times for ['model.decoder.anchors']",
+  "nodes_batchN": 2612,
+  "nodes_batch1": 2612,
+  "node_precision_differs": []
+ },
+ "verify": {
+  "date": "2026-12-20T15:05:21+03:00",
+  "repo_commit": "02f3029f252a5af82292060cbd708cd557971d86",
+  "config": "fp8",
+  "size": 640,
+  "batch": 8,
+  "runtime": "ONNX Runtime 1.30 CUDA provider",
+  "images": 8,
+  "output_shapes": [
+   [
+    8,
+    300,
+    80
+   ],
+   [
+    8,
+    300,
+    4
+   ]
+  ],
+  "rule": "queries with a score >= 0.3, matched one to one by assignment",
+  "confident_queries": 151,
+  "max_abs_diff_logits": 1.1328125,
+  "max_abs_diff_boxes": 0.10205078125,
+  "detections": {
+   "detections_batch1": 75,
+   "found_again": 71,
+   "new_detections": 6
+  },
+  "passed": true
+ }
+}

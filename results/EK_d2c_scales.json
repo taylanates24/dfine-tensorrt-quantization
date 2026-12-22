@@ -1,0 +1,1263 @@
+{
+ "date": "2026-12-22T13:43:27+03:00",
+ "repo_commit": "43be5f24692b0db02f78923ff8556efb8d9d43e2",
+ "models": {
+  "high": "engines/D2_onnx/dfine-m_int8_encoder-decoder-noattn-nocoord-entropy-n500-first-high.onnx",
+  "typical": "engines/D2_onnx/dfine-m_int8_encoder-decoder-noattn-nocoord-entropy-n500-first-typical.onnx"
+ },
+ "tensors_high": 140,
+ "tensors_typical": 140,
+ "only_in_high": [],
+ "only_in_typical": [],
+ "compared": 140,
+ "relative_change": "|typical - high| / max(typical, high), per-tensor activation scale",
+ "ranked": [
+  {
+   "tensor": "/model/decoder/decoder/dec_bbox_head.0/act_1/Relu_output_0",
+   "block": "decoder/decoder/dec_bbox_head.N",
+   "scale_high": 0.1842041015625,
+   "scale_typical": 0.053558349609375,
+   "ratio_typical_over_high": 0.2907554671968191,
+   "relative_change": 0.7092445328031809
+  },
+  {
+   "tensor": "/model/decoder/decoder/dec_bbox_head.3/act_1/Relu_output_0",
+   "block": "decoder/decoder/dec_bbox_head.N",
+   "scale_high": 0.013763427734375,
+   "scale_typical": 0.035980224609375,
+   "ratio_typical_over_high": 2.614190687361419,
+   "relative_change": 0.6174724342663274
+  },
+  {
+   "tensor": "/model/decoder/decoder/dec_bbox_head.0/act/Relu_output_0",
+   "block": "decoder/decoder/dec_bbox_head.N",
+   "scale_high": 0.0745849609375,
+   "scale_typical": 0.0310516357421875,
+   "ratio_typical_over_high": 0.41632569558101473,
+   "relative_change": 0.5836743044189853
+  },
+  {
+   "tensor": "/model/encoder/pan_blocks.1/cv2/cv2.0/conv2/act/Mul_output_0",
+   "block": "encoder/pan_blocks.N/cvN",
+   "scale_high": 0.0767822265625,
+   "scale_typical": 0.042877197265625,
+   "ratio_typical_over_high": 0.5584260731319555,
+   "relative_change": 0.44157392686804453
+  },
+  {
+   "tensor": "/model/encoder/fpn_blocks.1/cv2/cv2.0/bottlenecks/bottlenecks.0/act/Mul_output_0",
+   "block": "encoder/fpn_blocks.N/cvN",
+   "scale_high": 0.052886962890625,
+   "scale_typical": 0.093994140625,
+   "ratio_typical_over_high": 1.777264858626659,
+   "relative_change": 0.43733766233766236
+  },
+  {
+   "tensor": "/model/encoder/fpn_blocks.1/cv2/cv2.0/conv1/act/Mul_output_0",
+   "block": "encoder/fpn_blocks.N/cvN",
+   "scale_high": 0.051177978515625,
+   "scale_typical": 0.0894775390625,
+   "ratio_typical_over_high": 1.748360166964818,
+   "relative_change": 0.4280354706684857
+  },
+  {
+   "tensor": "/model/encoder/fpn_blocks.0/Concat_output_0",
+   "block": "encoder/fpn_blocks.N/Concat_output_N",
+   "scale_high": 0.06451416015625,
+   "scale_typical": 0.11273193359375,
+   "ratio_typical_over_high": 1.7473982970671713,
+   "relative_change": 0.42772062804547917
+  },
+  {
+   "tensor": "/model/encoder/fpn_blocks.0/Split_output_1",
+   "block": "encoder/fpn_blocks.N/Split_output_N",
+   "scale_high": 0.06451416015625,
+   "scale_typical": 0.11273193359375,
+   "ratio_typical_over_high": 1.7473982970671713,
+   "relative_change": 0.42772062804547917
+  },
+  {
+   "tensor": "/model/encoder/fpn_blocks.0/cv2/cv2.1/act/Mul_output_0",
+   "block": "encoder/fpn_blocks.N/cvN",
+   "scale_high": 0.06451416015625,
+   "scale_typical": 0.11273193359375,
+   "ratio_typical_over_high": 1.7473982970671713,
+   "relative_change": 0.42772062804547917
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.1/gateway/Mul_2_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.01776123046875,
+   "scale_typical": 0.01030731201171875,
+   "ratio_typical_over_high": 0.5803264604810997,
+   "relative_change": 0.41967353951890035
+  },
+  {
+   "tensor": "/model/encoder/pan_blocks.1/cv3/cv3.0/conv1/act/Mul_output_0",
+   "block": "encoder/pan_blocks.N/cvN",
+   "scale_high": 0.037750244140625,
+   "scale_typical": 0.06494140625,
+   "ratio_typical_over_high": 1.7202910266774454,
+   "relative_change": 0.41870300751879697
+  },
+  {
+   "tensor": "/model/encoder/encoder.0/layers.0/linear2/Add_output_0",
+   "block": "encoder/encoder.N/layers.N",
+   "scale_high": 0.0845947265625,
+   "scale_typical": 0.049591064453125,
+   "ratio_typical_over_high": 0.5862193362193362,
+   "relative_change": 0.4137806637806638
+  },
+  {
+   "tensor": "/model/encoder/pan_blocks.0/cv2/cv2.0/Add_output_0",
+   "block": "encoder/pan_blocks.N/cvN",
+   "scale_high": 0.064453125,
+   "scale_typical": 0.10968017578125,
+   "ratio_typical_over_high": 1.7017045454545454,
+   "relative_change": 0.41235392320534225
+  },
+  {
+   "tensor": "/model/decoder/decoder/Add_32_output_0",
+   "block": "decoder/decoder/Add_N_output_N",
+   "scale_high": 0.06793212890625,
+   "scale_typical": 0.11492919921875,
+   "ratio_typical_over_high": 1.6918238993710693,
+   "relative_change": 0.40892193308550184
+  },
+  {
+   "tensor": "/model/encoder/fpn_blocks.1/cv3/cv3.0/bottlenecks/bottlenecks.0/act/Mul_output_0",
+   "block": "encoder/fpn_blocks.N/cvN",
+   "scale_high": 0.042144775390625,
+   "scale_typical": 0.07122802734375,
+   "ratio_typical_over_high": 1.6900796524257784,
+   "relative_change": 0.408311910882605
+  },
+  {
+   "tensor": "/model/encoder/encoder.0/layers.0/self_attn/Reshape_3_output_0",
+   "block": "encoder/encoder.N/layers.N",
+   "scale_high": 0.044189453125,
+   "scale_typical": 0.02642822265625,
+   "ratio_typical_over_high": 0.5980662983425414,
+   "relative_change": 0.40193370165745856
+  },
+  {
+   "tensor": "/model/encoder/pan_blocks.0/cv2/cv2.0/bottlenecks/bottlenecks.1/act/Mul_output_0",
+   "block": "encoder/pan_blocks.N/cvN",
+   "scale_high": 0.057647705078125,
+   "scale_typical": 0.09637451171875,
+   "ratio_typical_over_high": 1.671784012705135,
+   "relative_change": 0.40183660544648514
+  },
+  {
+   "tensor": "/model/decoder/decoder/pre_bbox_head/act/Relu_output_0",
+   "block": "decoder/decoder/pre_bbox_head",
+   "scale_high": 0.02960205078125,
+   "scale_typical": 0.0179290771484375,
+   "ratio_typical_over_high": 0.6056701030927835,
+   "relative_change": 0.3943298969072165
+  },
+  {
+   "tensor": "/model/encoder/fpn_blocks.0/cv2/cv2.0/bottlenecks/bottlenecks.0/act/Mul_output_0",
+   "block": "encoder/fpn_blocks.N/cvN",
+   "scale_high": 0.0650634765625,
+   "scale_typical": 0.1070556640625,
+   "ratio_typical_over_high": 1.6454033771106942,
+   "relative_change": 0.3922462941847206
+  },
+  {
+   "tensor": "/model/encoder/fpn_blocks.0/cv4/act/Mul_output_0",
+   "block": "encoder/fpn_blocks.N/cvN",
+   "scale_high": 0.0516357421875,
+   "scale_typical": 0.08477783203125,
+   "ratio_typical_over_high": 1.6418439716312057,
+   "relative_change": 0.39092872570194387
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.3/norm3/LayerNormalization_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.0338134765625,
+   "scale_typical": 0.055511474609375,
+   "ratio_typical_over_high": 1.641696750902527,
+   "relative_change": 0.3908741066520066
+  },
+  {
+   "tensor": "/model/backbone/stages.3/blocks/blocks.0/aggregation/aggregation.1/lab/Add_output_0",
+   "block": "backbone/stages.N/blocks",
+   "scale_high": 0.51611328125,
+   "scale_typical": 0.323486328125,
+   "ratio_typical_over_high": 0.6267738883632923,
+   "relative_change": 0.37322611163670766
+  },
+  {
+   "tensor": "/model/encoder/Concat_4_output_0",
+   "block": "encoder/Concat_N_output_N",
+   "scale_high": 0.0728759765625,
+   "scale_typical": 0.11590576171875,
+   "ratio_typical_over_high": 1.5904522613065326,
+   "relative_change": 0.3712480252764613
+  },
+  {
+   "tensor": "/model/encoder/lateral_convs.1/conv_bn_fused/Conv_output_0",
+   "block": "encoder/lateral_convs.N/conv_bn_fused",
+   "scale_high": 0.0728759765625,
+   "scale_typical": 0.11590576171875,
+   "ratio_typical_over_high": 1.5904522613065326,
+   "relative_change": 0.3712480252764613
+  },
+  {
+   "tensor": "/model/encoder/pan_blocks.1/cv3/cv3.0/bottlenecks/bottlenecks.0/act/Mul_output_0",
+   "block": "encoder/pan_blocks.N/cvN",
+   "scale_high": 0.07623291015625,
+   "scale_typical": 0.11614990234375,
+   "ratio_typical_over_high": 1.523618895116093,
+   "relative_change": 0.34366789280084076
+  },
+  {
+   "tensor": "/model/decoder/decoder/lqe_layers.3/Reshape_1_output_0",
+   "block": "decoder/decoder/lqe_layers.N",
+   "scale_high": 0.00787353515625,
+   "scale_typical": 0.0052642822265625,
+   "ratio_typical_over_high": 0.6686046511627907,
+   "relative_change": 0.3313953488372093
+  },
+  {
+   "tensor": "/model/encoder/pan_blocks.0/cv4/act/Mul_output_0",
+   "block": "encoder/pan_blocks.N/cvN",
+   "scale_high": 0.0643310546875,
+   "scale_typical": 0.043182373046875,
+   "ratio_typical_over_high": 0.6712523719165086,
+   "relative_change": 0.32874762808349145
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.3/linear2/Add_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.81982421875,
+   "scale_typical": 0.55126953125,
+   "ratio_typical_over_high": 0.672424061941632,
+   "relative_change": 0.3275759380583681
+  },
+  {
+   "tensor": "/model/encoder/fpn_blocks.0/cv3/cv3.0/conv1/act/Mul_output_0",
+   "block": "encoder/fpn_blocks.N/cvN",
+   "scale_high": 0.05511474609375,
+   "scale_typical": 0.0809326171875,
+   "ratio_typical_over_high": 1.4684385382059801,
+   "relative_change": 0.3190045248868778
+  },
+  {
+   "tensor": "/model/encoder/Concat_5_output_0",
+   "block": "encoder/Concat_N_output_N",
+   "scale_high": 0.08935546875,
+   "scale_typical": 0.060943603515625,
+   "ratio_typical_over_high": 0.682035519125683,
+   "relative_change": 0.31796448087431695
+  },
+  {
+   "tensor": "/model/encoder/lateral_convs.0/conv_bn_fused/Conv_output_0",
+   "block": "encoder/lateral_convs.N/conv_bn_fused",
+   "scale_high": 0.08935546875,
+   "scale_typical": 0.060943603515625,
+   "ratio_typical_over_high": 0.682035519125683,
+   "relative_change": 0.31796448087431695
+  },
+  {
+   "tensor": "/model/encoder/fpn_blocks.0/cv3/cv3.0/conv2/act/Mul_output_0",
+   "block": "encoder/fpn_blocks.N/cvN",
+   "scale_high": 0.03973388671875,
+   "scale_typical": 0.058197021484375,
+   "ratio_typical_over_high": 1.4646697388632872,
+   "relative_change": 0.31725222863135816
+  },
+  {
+   "tensor": "/model/encoder/fpn_blocks.0/cv2/cv2.0/conv1/act/Mul_output_0",
+   "block": "encoder/fpn_blocks.N/cvN",
+   "scale_high": 0.060333251953125,
+   "scale_typical": 0.08685302734375,
+   "ratio_typical_over_high": 1.4395548811330299,
+   "relative_change": 0.3053408292340126
+  },
+  {
+   "tensor": "/model/encoder/pan_blocks.0/cv2/cv2.0/bottlenecks/bottlenecks.0/act/Mul_output_0",
+   "block": "encoder/pan_blocks.N/cvN",
+   "scale_high": 0.048309326171875,
+   "scale_typical": 0.06951904296875,
+   "ratio_typical_over_high": 1.4390397978521794,
+   "relative_change": 0.3050921861281826
+  },
+  {
+   "tensor": "/model/decoder/decoder/dec_bbox_head.3/act/Relu_output_0",
+   "block": "decoder/decoder/dec_bbox_head.N",
+   "scale_high": 0.066162109375,
+   "scale_typical": 0.046539306640625,
+   "ratio_typical_over_high": 0.7034132841328413,
+   "relative_change": 0.2965867158671587
+  },
+  {
+   "tensor": "/model/backbone/stages.1/blocks/blocks.0/aggregation/aggregation.1/lab/Add_output_0",
+   "block": "backbone/stages.N/blocks",
+   "scale_high": 0.04400634765625,
+   "scale_typical": 0.0625,
+   "ratio_typical_over_high": 1.420249653259362,
+   "relative_change": 0.2958984375
+  },
+  {
+   "tensor": "/model/encoder/fpn_blocks.1/cv3/cv3.0/Add_output_0",
+   "block": "encoder/fpn_blocks.N/cvN",
+   "scale_high": 0.0672607421875,
+   "scale_typical": 0.09417724609375,
+   "ratio_typical_over_high": 1.4001814882032668,
+   "relative_change": 0.2858068697342839
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.0/gateway/Mul_3_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.01200103759765625,
+   "scale_typical": 0.00859832763671875,
+   "ratio_typical_over_high": 0.7164653528289892,
+   "relative_change": 0.2835346471710108
+  },
+  {
+   "tensor": "/model/encoder/Concat_3_output_0",
+   "block": "encoder/Concat_N_output_N",
+   "scale_high": 0.0831298828125,
+   "scale_typical": 0.11590576171875,
+   "ratio_typical_over_high": 1.394273127753304,
+   "relative_change": 0.28278041074249605
+  },
+  {
+   "tensor": "/model/encoder/downsample_convs.1/downsample_convs.1.0/cv1/conv_bn_fused/Conv_output_0",
+   "block": "encoder/downsample_convs.N/downsample_convs.N.N",
+   "scale_high": 0.079345703125,
+   "scale_typical": 0.0570068359375,
+   "ratio_typical_over_high": 0.7184615384615385,
+   "relative_change": 0.2815384615384615
+  },
+  {
+   "tensor": "/model/encoder/fpn_blocks.1/cv3/cv3.0/bottlenecks/bottlenecks.1/act/Mul_output_0",
+   "block": "encoder/fpn_blocks.N/cvN",
+   "scale_high": 0.06011962890625,
+   "scale_typical": 0.08349609375,
+   "ratio_typical_over_high": 1.3888324873096447,
+   "relative_change": 0.27997076023391815
+  },
+  {
+   "tensor": "/model/encoder/encoder.0/layers.0/self_attn/Transpose_1_output_0",
+   "block": "encoder/encoder.N/layers.N",
+   "scale_high": 0.06243896484375,
+   "scale_typical": 0.04522705078125,
+   "ratio_typical_over_high": 0.7243401759530792,
+   "relative_change": 0.2756598240469208
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.3/gateway/Mul_3_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.01493072509765625,
+   "scale_typical": 0.01085662841796875,
+   "ratio_typical_over_high": 0.7271333673990802,
+   "relative_change": 0.27286663260091976
+  },
+  {
+   "tensor": "/model/encoder/pan_blocks.0/cv2/cv2.0/conv1/act/Mul_output_0",
+   "block": "encoder/pan_blocks.N/cvN",
+   "scale_high": 0.05810546875,
+   "scale_typical": 0.07952880859375,
+   "ratio_typical_over_high": 1.3686974789915967,
+   "relative_change": 0.2693783576362241
+  },
+  {
+   "tensor": "/model/encoder/pan_blocks.0/cv3/cv3.0/bottlenecks/bottlenecks.0/act/Mul_output_0",
+   "block": "encoder/pan_blocks.N/cvN",
+   "scale_high": 0.061767578125,
+   "scale_typical": 0.08447265625,
+   "ratio_typical_over_high": 1.3675889328063242,
+   "relative_change": 0.26878612716763006
+  },
+  {
+   "tensor": "/model/encoder/fpn_blocks.1/cv2/cv2.0/bottlenecks/bottlenecks.1/act/Mul_output_0",
+   "block": "encoder/fpn_blocks.N/cvN",
+   "scale_high": 0.05181884765625,
+   "scale_typical": 0.0704345703125,
+   "ratio_typical_over_high": 1.3592461719670201,
+   "relative_change": 0.26429809358752165
+  },
+  {
+   "tensor": "/model/encoder/pan_blocks.0/cv2/cv2.0/conv2/act/Mul_output_0",
+   "block": "encoder/pan_blocks.N/cvN",
+   "scale_high": 0.044830322265625,
+   "scale_typical": 0.060699462890625,
+   "ratio_typical_over_high": 1.3539823008849559,
+   "relative_change": 0.26143790849673204
+  },
+  {
+   "tensor": "/model/encoder/encoder.0/layers.0/self_attn/Transpose_output_0",
+   "block": "encoder/encoder.N/layers.N",
+   "scale_high": 0.059600830078125,
+   "scale_typical": 0.08050537109375,
+   "ratio_typical_over_high": 1.350742447516641,
+   "relative_change": 0.2596664139499621
+  },
+  {
+   "tensor": "/model/encoder/fpn_blocks.1/cv3/cv3.0/conv1/act/Mul_output_0",
+   "block": "encoder/fpn_blocks.N/cvN",
+   "scale_high": 0.04083251953125,
+   "scale_typical": 0.054656982421875,
+   "ratio_typical_over_high": 1.3385650224215246,
+   "relative_change": 0.2529313232830821
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.2/activation/Relu_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.1302490234375,
+   "scale_typical": 0.0975341796875,
+   "ratio_typical_over_high": 0.7488284910965324,
+   "relative_change": 0.2511715089034677
+  },
+  {
+   "tensor": "/model/encoder/pan_blocks.0/cv3/cv3.0/conv2/act/Mul_output_0",
+   "block": "encoder/pan_blocks.N/cvN",
+   "scale_high": 0.039642333984375,
+   "scale_typical": 0.05291748046875,
+   "ratio_typical_over_high": 1.3348729792147807,
+   "relative_change": 0.2508650519031142
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.1/self_attn/Reshape_3_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.049285888671875,
+   "scale_typical": 0.036956787109375,
+   "ratio_typical_over_high": 0.74984520123839,
+   "relative_change": 0.2501547987616099
+  },
+  {
+   "tensor": "/model/encoder/pan_blocks.0/cv3/cv3.0/conv1/act/Mul_output_0",
+   "block": "encoder/pan_blocks.N/cvN",
+   "scale_high": 0.043975830078125,
+   "scale_typical": 0.05780029296875,
+   "ratio_typical_over_high": 1.3143650242886884,
+   "relative_change": 0.2391763463569166
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.3/self_attn/Transpose_1_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.04510498046875,
+   "scale_typical": 0.057891845703125,
+   "ratio_typical_over_high": 1.2834912043301758,
+   "relative_change": 0.22087506589351608
+  },
+  {
+   "tensor": "/model/decoder/decoder/query_pos_head/act/Relu_output_0",
+   "block": "decoder/decoder/query_pos_head",
+   "scale_high": 0.0028972625732421875,
+   "scale_typical": 0.0022678375244140625,
+   "ratio_typical_over_high": 0.78275181040158,
+   "relative_change": 0.21724818959842002
+  },
+  {
+   "tensor": "/model/encoder/fpn_blocks.0/cv3/cv3.0/bottlenecks/bottlenecks.0/act/Mul_output_0",
+   "block": "encoder/fpn_blocks.N/cvN",
+   "scale_high": 0.0784912109375,
+   "scale_typical": 0.09967041015625,
+   "ratio_typical_over_high": 1.2698289269051322,
+   "relative_change": 0.21249234537660747
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.3/self_attn/Transpose_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.046783447265625,
+   "scale_typical": 0.059234619140625,
+   "ratio_typical_over_high": 1.2661448140900196,
+   "relative_change": 0.21020092735703247
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.1/self_attn/Transpose_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.054229736328125,
+   "scale_typical": 0.043212890625,
+   "ratio_typical_over_high": 0.7968486212718064,
+   "relative_change": 0.20315137872819358
+  },
+  {
+   "tensor": "/model/encoder/fpn_blocks.0/cv2/cv2.0/conv2/act/Mul_output_0",
+   "block": "encoder/fpn_blocks.N/cvN",
+   "scale_high": 0.057342529296875,
+   "scale_typical": 0.0716552734375,
+   "ratio_typical_over_high": 1.2496008515167643,
+   "relative_change": 0.19974446337308346
+  },
+  {
+   "tensor": "/model/decoder/decoder/query_pos_head/act_3/Relu_output_0",
+   "block": "decoder/decoder/query_pos_head",
+   "scale_high": 0.0028438568115234375,
+   "scale_typical": 0.0022792816162109375,
+   "ratio_typical_over_high": 0.8014755197853789,
+   "relative_change": 0.19852448021462105
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.2/linear2/Add_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 1.3095703125,
+   "scale_typical": 1.0595703125,
+   "ratio_typical_over_high": 0.8090976882923192,
+   "relative_change": 0.19090231170768082
+  },
+  {
+   "tensor": "/model/decoder/decoder/query_pos_head/act_1/Relu_output_0",
+   "block": "decoder/decoder/query_pos_head",
+   "scale_high": 0.0028018951416015625,
+   "scale_typical": 0.0022754669189453125,
+   "ratio_typical_over_high": 0.8121170864533697,
+   "relative_change": 0.18788291354663036
+  },
+  {
+   "tensor": "/model/decoder/decoder/query_pos_head/act_2/Relu_output_0",
+   "block": "decoder/decoder/query_pos_head",
+   "scale_high": 0.0027923583984375,
+   "scale_typical": 0.0022792816162109375,
+   "ratio_typical_over_high": 0.8162568306010929,
+   "relative_change": 0.1837431693989071
+  },
+  {
+   "tensor": "/model/encoder/pan_blocks.0/cv3/cv3.0/bottlenecks/bottlenecks.1/act/Mul_output_0",
+   "block": "encoder/pan_blocks.N/cvN",
+   "scale_high": 0.0953369140625,
+   "scale_typical": 0.07830810546875,
+   "ratio_typical_over_high": 0.821382842509603,
+   "relative_change": 0.17861715749039692
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.3/self_attn/Reshape_3_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.038177490234375,
+   "scale_typical": 0.03143310546875,
+   "ratio_typical_over_high": 0.8233413269384492,
+   "relative_change": 0.17665867306155075
+  },
+  {
+   "tensor": "/model/decoder/decoder/dec_bbox_head.1/act_1/Relu_output_0",
+   "block": "decoder/decoder/dec_bbox_head.N",
+   "scale_high": 0.089111328125,
+   "scale_typical": 0.07354736328125,
+   "ratio_typical_over_high": 0.8253424657534246,
+   "relative_change": 0.17465753424657535
+  },
+  {
+   "tensor": "/model/encoder/Concat_2_output_0",
+   "block": "encoder/Concat_N_output_N",
+   "scale_high": 0.07867431640625,
+   "scale_typical": 0.09527587890625,
+   "ratio_typical_over_high": 1.2110162916989915,
+   "relative_change": 0.17424727738629084
+  },
+  {
+   "tensor": "/model/decoder/decoder/dec_bbox_head.2/act_1/Relu_output_0",
+   "block": "decoder/decoder/dec_bbox_head.N",
+   "scale_high": 0.068115234375,
+   "scale_typical": 0.056304931640625,
+   "ratio_typical_over_high": 0.8266129032258065,
+   "relative_change": 0.17338709677419356
+  },
+  {
+   "tensor": "/model/decoder/decoder/dec_bbox_head.1/act/Relu_output_0",
+   "block": "decoder/decoder/dec_bbox_head.N",
+   "scale_high": 0.08502197265625,
+   "scale_typical": 0.0703125,
+   "ratio_typical_over_high": 0.826992103374013,
+   "relative_change": 0.1730078966259871
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.0/self_attn/Reshape_3_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.048583984375,
+   "scale_typical": 0.058685302734375,
+   "ratio_typical_over_high": 1.2079145728643217,
+   "relative_change": 0.17212688507540302
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.2/gateway/Concat_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.0301361083984375,
+   "scale_typical": 0.02496337890625,
+   "ratio_typical_over_high": 0.8283544303797469,
+   "relative_change": 0.17164556962025315
+  },
+  {
+   "tensor": "/model/encoder/fpn_blocks.1/cv4/act/Mul_output_0",
+   "block": "encoder/fpn_blocks.N/cvN",
+   "scale_high": 0.053436279296875,
+   "scale_typical": 0.06427001953125,
+   "ratio_typical_over_high": 1.2027412906910337,
+   "relative_change": 0.16856600189933524
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.0/norm3/LayerNormalization_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.051971435546875,
+   "scale_typical": 0.043426513671875,
+   "ratio_typical_over_high": 0.8355842630651791,
+   "relative_change": 0.1644157369348209
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.1/self_attn/Transpose_1_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.051971435546875,
+   "scale_typical": 0.043426513671875,
+   "ratio_typical_over_high": 0.8355842630651791,
+   "relative_change": 0.1644157369348209
+  },
+  {
+   "tensor": "/model/encoder/pan_blocks.0/Concat_output_0",
+   "block": "encoder/pan_blocks.N/Concat_output_N",
+   "scale_high": 0.09393310546875,
+   "scale_typical": 0.078857421875,
+   "ratio_typical_over_high": 0.8395061728395061,
+   "relative_change": 0.16049382716049382
+  },
+  {
+   "tensor": "/model/encoder/pan_blocks.0/Split_output_1",
+   "block": "encoder/pan_blocks.N/Split_output_N",
+   "scale_high": 0.09393310546875,
+   "scale_typical": 0.078857421875,
+   "ratio_typical_over_high": 0.8395061728395061,
+   "relative_change": 0.16049382716049382
+  },
+  {
+   "tensor": "/model/encoder/pan_blocks.0/cv2/cv2.1/act/Mul_output_0",
+   "block": "encoder/pan_blocks.N/cvN",
+   "scale_high": 0.09393310546875,
+   "scale_typical": 0.078857421875,
+   "ratio_typical_over_high": 0.8395061728395061,
+   "relative_change": 0.16049382716049382
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.1/linear2/Add_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.77392578125,
+   "scale_typical": 0.650390625,
+   "ratio_typical_over_high": 0.840378548895899,
+   "relative_change": 0.15962145110410095
+  },
+  {
+   "tensor": "/model/encoder/pan_blocks.1/cv3/cv3.0/conv2/act/Mul_output_0",
+   "block": "encoder/pan_blocks.N/cvN",
+   "scale_high": 0.0535888671875,
+   "scale_typical": 0.045440673828125,
+   "ratio_typical_over_high": 0.8479498861047836,
+   "relative_change": 0.1520501138952164
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.0/linear2/Add_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.4853515625,
+   "scale_typical": 0.572265625,
+   "ratio_typical_over_high": 1.1790744466800804,
+   "relative_change": 0.15187713310580206
+  },
+  {
+   "tensor": "/model/encoder/fpn_blocks.1/cv2/cv2.0/Add_output_0",
+   "block": "encoder/fpn_blocks.N/cvN",
+   "scale_high": 0.0740966796875,
+   "scale_typical": 0.087158203125,
+   "ratio_typical_over_high": 1.1762767710049424,
+   "relative_change": 0.14985994397759103
+  },
+  {
+   "tensor": "/model/decoder/decoder/Add_12_output_0",
+   "block": "decoder/decoder/Add_N_output_N",
+   "scale_high": 0.0833740234375,
+   "scale_typical": 0.0714111328125,
+   "ratio_typical_over_high": 0.8565153733528551,
+   "relative_change": 0.14348462664714495
+  },
+  {
+   "tensor": "/model/encoder/fpn_blocks.0/cv2/cv2.0/Add_output_0",
+   "block": "encoder/fpn_blocks.N/cvN",
+   "scale_high": 0.10162353515625,
+   "scale_typical": 0.11810302734375,
+   "ratio_typical_over_high": 1.162162162162162,
+   "relative_change": 0.13953488372093023
+  },
+  {
+   "tensor": "/model/decoder/enc_bbox_head/act/Relu_output_0",
+   "block": "decoder/enc_bbox_head/act",
+   "scale_high": 0.058624267578125,
+   "scale_typical": 0.050445556640625,
+   "ratio_typical_over_high": 0.8604893284747527,
+   "relative_change": 0.13951067152524727
+  },
+  {
+   "tensor": "/model/encoder/fpn_blocks.0/cv3/cv3.0/bottlenecks/bottlenecks.1/act/Mul_output_0",
+   "block": "encoder/fpn_blocks.N/cvN",
+   "scale_high": 0.08575439453125,
+   "scale_typical": 0.0738525390625,
+   "ratio_typical_over_high": 0.8612099644128114,
+   "relative_change": 0.1387900355871886
+  },
+  {
+   "tensor": "/model/encoder/pan_blocks.1/cv2/cv2.0/Add_output_0",
+   "block": "encoder/pan_blocks.N/cvN",
+   "scale_high": 0.0791015625,
+   "scale_typical": 0.09088134765625,
+   "ratio_typical_over_high": 1.1489197530864197,
+   "relative_change": 0.12961719274680994
+  },
+  {
+   "tensor": "/model/encoder/pan_blocks.1/cv3/cv3.0/Add_output_0",
+   "block": "encoder/pan_blocks.N/cvN",
+   "scale_high": 0.15625,
+   "scale_typical": 0.17919921875,
+   "ratio_typical_over_high": 1.146875,
+   "relative_change": 0.12806539509536785
+  },
+  {
+   "tensor": "/model/encoder/pan_blocks.1/cv2/cv2.0/bottlenecks/bottlenecks.1/act/Mul_output_0",
+   "block": "encoder/pan_blocks.N/cvN",
+   "scale_high": 0.07000732421875,
+   "scale_typical": 0.0797119140625,
+   "ratio_typical_over_high": 1.138622493461203,
+   "relative_change": 0.1217457886676876
+  },
+  {
+   "tensor": "/model/encoder/pan_blocks.1/cv3/cv3.0/bottlenecks/bottlenecks.1/act/Mul_output_0",
+   "block": "encoder/pan_blocks.N/cvN",
+   "scale_high": 0.15771484375,
+   "scale_typical": 0.17822265625,
+   "ratio_typical_over_high": 1.130030959752322,
+   "relative_change": 0.11506849315068493
+  },
+  {
+   "tensor": "/model/decoder/Mul_output_0",
+   "block": "decoder/Mul_output_N",
+   "scale_high": 0.17236328125,
+   "scale_typical": 0.1943359375,
+   "ratio_typical_over_high": 1.1274787535410764,
+   "relative_change": 0.11306532663316583
+  },
+  {
+   "tensor": "/model/encoder/fpn_blocks.0/cv2/cv2.0/bottlenecks/bottlenecks.1/act/Mul_output_0",
+   "block": "encoder/fpn_blocks.N/cvN",
+   "scale_high": 0.06683349609375,
+   "scale_typical": 0.0753173828125,
+   "ratio_typical_over_high": 1.1269406392694064,
+   "relative_change": 0.1126418152350081
+  },
+  {
+   "tensor": "/model/decoder/enc_output/proj/Add_output_0",
+   "block": "decoder/enc_output/proj",
+   "scale_high": 0.28857421875,
+   "scale_typical": 0.3251953125,
+   "ratio_typical_over_high": 1.1269035532994924,
+   "relative_change": 0.11261261261261261
+  },
+  {
+   "tensor": "/model/backbone/stages.2/blocks/blocks.2/Add_output_0",
+   "block": "backbone/stages.N/blocks",
+   "scale_high": 0.1854248046875,
+   "scale_typical": 0.2086181640625,
+   "ratio_typical_over_high": 1.1250822909809084,
+   "relative_change": 0.11117612638970158
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.2/gateway/Mul_2_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.0256195068359375,
+   "scale_typical": 0.022918701171875,
+   "ratio_typical_over_high": 0.8945801072066706,
+   "relative_change": 0.10541989279332936
+  },
+  {
+   "tensor": "/model/encoder/pan_blocks.1/Concat_output_0",
+   "block": "encoder/pan_blocks.N/Concat_output_N",
+   "scale_high": 0.1221923828125,
+   "scale_typical": 0.136474609375,
+   "ratio_typical_over_high": 1.1168831168831168,
+   "relative_change": 0.10465116279069768
+  },
+  {
+   "tensor": "/model/encoder/pan_blocks.1/Split_output_1",
+   "block": "encoder/pan_blocks.N/Split_output_N",
+   "scale_high": 0.1221923828125,
+   "scale_typical": 0.136474609375,
+   "ratio_typical_over_high": 1.1168831168831168,
+   "relative_change": 0.10465116279069768
+  },
+  {
+   "tensor": "/model/encoder/pan_blocks.1/cv2/cv2.1/act/Mul_output_0",
+   "block": "encoder/pan_blocks.N/cvN",
+   "scale_high": 0.1221923828125,
+   "scale_typical": 0.136474609375,
+   "ratio_typical_over_high": 1.1168831168831168,
+   "relative_change": 0.10465116279069768
+  },
+  {
+   "tensor": "/model/decoder/decoder/dec_bbox_head.2/act/Relu_output_0",
+   "block": "decoder/decoder/dec_bbox_head.N",
+   "scale_high": 0.07049560546875,
+   "scale_typical": 0.06317138671875,
+   "ratio_typical_over_high": 0.8961038961038961,
+   "relative_change": 0.1038961038961039
+  },
+  {
+   "tensor": "/model/encoder/encoder.0/layers.0/activation/Mul_1_output_0",
+   "block": "encoder/encoder.N/layers.N",
+   "scale_high": 0.044647216796875,
+   "scale_typical": 0.049163818359375,
+   "ratio_typical_over_high": 1.101161995898838,
+   "relative_change": 0.09186840471756673
+  },
+  {
+   "tensor": "/model/encoder/pan_blocks.0/cv3/cv3.0/Add_output_0",
+   "block": "encoder/pan_blocks.N/cvN",
+   "scale_high": 0.0931396484375,
+   "scale_typical": 0.1019287109375,
+   "ratio_typical_over_high": 1.0943643512450851,
+   "relative_change": 0.08622754491017964
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.2/Add_2_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.0238189697265625,
+   "scale_typical": 0.0257568359375,
+   "ratio_typical_over_high": 1.0813581037796285,
+   "relative_change": 0.07523696682464455
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.1/activation/Relu_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.099365234375,
+   "scale_typical": 0.1068115234375,
+   "ratio_typical_over_high": 1.074938574938575,
+   "relative_change": 0.06971428571428571
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.1/gateway/norm/LayerNormalization_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.07257080078125,
+   "scale_typical": 0.0777587890625,
+   "ratio_typical_over_high": 1.071488645920942,
+   "relative_change": 0.06671899529042387
+  },
+  {
+   "tensor": "/model/decoder/GatherElements_1_output_0",
+   "block": "decoder/GatherElements_N_output_N",
+   "scale_high": 0.0400390625,
+   "scale_typical": 0.03741455078125,
+   "ratio_typical_over_high": 0.9344512195121951,
+   "relative_change": 0.06554878048780488
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.0/self_attn/Transpose_1_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.0400390625,
+   "scale_typical": 0.03741455078125,
+   "ratio_typical_over_high": 0.9344512195121951,
+   "relative_change": 0.06554878048780488
+  },
+  {
+   "tensor": "/model/encoder/fpn_blocks.1/Concat_output_0",
+   "block": "encoder/fpn_blocks.N/Concat_output_N",
+   "scale_high": 0.09259033203125,
+   "scale_typical": 0.0867919921875,
+   "ratio_typical_over_high": 0.9373764007910349,
+   "relative_change": 0.06262359920896507
+  },
+  {
+   "tensor": "/model/encoder/fpn_blocks.1/Split_output_1",
+   "block": "encoder/fpn_blocks.N/Split_output_N",
+   "scale_high": 0.09259033203125,
+   "scale_typical": 0.0867919921875,
+   "ratio_typical_over_high": 0.9373764007910349,
+   "relative_change": 0.06262359920896507
+  },
+  {
+   "tensor": "/model/encoder/fpn_blocks.1/cv2/cv2.1/act/Mul_output_0",
+   "block": "encoder/fpn_blocks.N/cvN",
+   "scale_high": 0.09259033203125,
+   "scale_typical": 0.0867919921875,
+   "ratio_typical_over_high": 0.9373764007910349,
+   "relative_change": 0.06262359920896507
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.2/self_attn/Reshape_3_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.08782958984375,
+   "scale_typical": 0.08282470703125,
+   "ratio_typical_over_high": 0.9430159833217512,
+   "relative_change": 0.05698401667824878
+  },
+  {
+   "tensor": "/model/decoder/decoder/Add_22_output_0",
+   "block": "decoder/decoder/Add_N_output_N",
+   "scale_high": 0.130859375,
+   "scale_typical": 0.1243896484375,
+   "ratio_typical_over_high": 0.9505597014925373,
+   "relative_change": 0.049440298507462684
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.0/self_attn/Transpose_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.039703369140625,
+   "scale_typical": 0.037750244140625,
+   "ratio_typical_over_high": 0.9508070714834742,
+   "relative_change": 0.04919292851652575
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.1/gateway/Mul_3_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.00916290283203125,
+   "scale_typical": 0.00873565673828125,
+   "ratio_typical_over_high": 0.9533721898417985,
+   "relative_change": 0.0466278101582015
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.3/gateway/Mul_2_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.059539794921875,
+   "scale_typical": 0.062408447265625,
+   "ratio_typical_over_high": 1.0481804202972835,
+   "relative_change": 0.045965770171149146
+  },
+  {
+   "tensor": "/model/encoder/Reshape_1_output_0",
+   "block": "encoder/Reshape_N_output_N",
+   "scale_high": 0.0562744140625,
+   "scale_typical": 0.0589599609375,
+   "ratio_typical_over_high": 1.0477223427331888,
+   "relative_change": 0.045548654244306416
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.2/self_attn/Transpose_1_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.08477783203125,
+   "scale_typical": 0.08111572265625,
+   "ratio_typical_over_high": 0.9568034557235421,
+   "relative_change": 0.04319654427645788
+  },
+  {
+   "tensor": "/model/encoder/downsample_convs.0/downsample_convs.0.0/cv1/conv_bn_fused/Conv_output_0",
+   "block": "encoder/downsample_convs.N/downsample_convs.N.N",
+   "scale_high": 0.047393798828125,
+   "scale_typical": 0.049530029296875,
+   "ratio_typical_over_high": 1.0450740502253701,
+   "relative_change": 0.04313000616142945
+  },
+  {
+   "tensor": "/model/encoder/encoder.0/layers.0/norm1/LayerNormalization_output_0",
+   "block": "encoder/encoder.N/layers.N",
+   "scale_high": 0.04913330078125,
+   "scale_typical": 0.051239013671875,
+   "ratio_typical_over_high": 1.042857142857143,
+   "relative_change": 0.0410958904109589
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.3/activation/Relu_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.097900390625,
+   "scale_typical": 0.101806640625,
+   "ratio_typical_over_high": 1.0399002493765586,
+   "relative_change": 0.03836930455635491
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.3/Add_2_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.059600830078125,
+   "scale_typical": 0.06182861328125,
+   "ratio_typical_over_high": 1.0373783922171018,
+   "relative_change": 0.03603158933859822
+  },
+  {
+   "tensor": "/model/encoder/fpn_blocks.1/cv2/cv2.0/conv2/act/Mul_output_0",
+   "block": "encoder/fpn_blocks.N/cvN",
+   "scale_high": 0.048095703125,
+   "scale_typical": 0.049774169921875,
+   "ratio_typical_over_high": 1.0348984771573604,
+   "relative_change": 0.03372164316370325
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.3/gateway/norm/LayerNormalization_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.11846923828125,
+   "scale_typical": 0.12200927734375,
+   "ratio_typical_over_high": 1.029881504379186,
+   "relative_change": 0.029014507253626812
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.3/gateway/Concat_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.055999755859375,
+   "scale_typical": 0.054534912109375,
+   "ratio_typical_over_high": 0.973841961852861,
+   "relative_change": 0.026158038147138966
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.0/gateway/norm/LayerNormalization_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.07952880859375,
+   "scale_typical": 0.0777587890625,
+   "ratio_typical_over_high": 0.977743668457406,
+   "relative_change": 0.022256331542594012
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.2/self_attn/Transpose_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.084716796875,
+   "scale_typical": 0.0831298828125,
+   "ratio_typical_over_high": 0.9812680115273775,
+   "relative_change": 0.018731988472622477
+  },
+  {
+   "tensor": "/model/encoder/pan_blocks.1/cv2/cv2.0/conv1/act/Mul_output_0",
+   "block": "encoder/pan_blocks.N/cvN",
+   "scale_high": 0.052825927734375,
+   "scale_typical": 0.051910400390625,
+   "ratio_typical_over_high": 0.9826689774696707,
+   "relative_change": 0.01733102253032929
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.0/activation/Relu_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.081298828125,
+   "scale_typical": 0.08013916015625,
+   "ratio_typical_over_high": 0.9857357357357357,
+   "relative_change": 0.014264264264264264
+  },
+  {
+   "tensor": "/model/encoder/fpn_blocks.0/cv3/cv3.0/Add_output_0",
+   "block": "encoder/fpn_blocks.N/cvN",
+   "scale_high": 0.0849609375,
+   "scale_typical": 0.086181640625,
+   "ratio_typical_over_high": 1.014367816091954,
+   "relative_change": 0.014164305949008499
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.2/gateway/Mul_3_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.0087738037109375,
+   "scale_typical": 0.0088653564453125,
+   "ratio_typical_over_high": 1.0104347826086957,
+   "relative_change": 0.010327022375215147
+  },
+  {
+   "tensor": "/model/encoder/pan_blocks.1/cv2/cv2.0/bottlenecks/bottlenecks.0/act/Mul_output_0",
+   "block": "encoder/pan_blocks.N/cvN",
+   "scale_high": 0.0841064453125,
+   "scale_typical": 0.0849609375,
+   "ratio_typical_over_high": 1.0101596516690856,
+   "relative_change": 0.010057471264367816
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.0/Add_2_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.041290283203125,
+   "scale_typical": 0.0408935546875,
+   "ratio_typical_over_high": 0.9903917220990391,
+   "relative_change": 0.009608277900960829
+  },
+  {
+   "tensor": "/model/decoder/enc_output/norm/LayerNormalization_output_0",
+   "block": "decoder/enc_output/norm",
+   "scale_high": 0.0423583984375,
+   "scale_typical": 0.0421142578125,
+   "ratio_typical_over_high": 0.9942363112391931,
+   "relative_change": 0.005763688760806916
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.0/gateway/Concat_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.039581298828125,
+   "scale_typical": 0.039459228515625,
+   "ratio_typical_over_high": 0.9969159599074788,
+   "relative_change": 0.0030840400925212026
+  },
+  {
+   "tensor": "/model/encoder/fpn_blocks.1/cv3/cv3.0/conv2/act/Mul_output_0",
+   "block": "encoder/fpn_blocks.N/cvN",
+   "scale_high": 0.038116455078125,
+   "scale_typical": 0.0382080078125,
+   "ratio_typical_over_high": 1.0024019215372297,
+   "relative_change": 0.0023961661341853034
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.1/gateway/Concat_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.072021484375,
+   "scale_typical": 0.0721435546875,
+   "ratio_typical_over_high": 1.0016949152542374,
+   "relative_change": 0.001692047377326565
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.0/gateway/Mul_2_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.0117645263671875,
+   "scale_typical": 0.01177978515625,
+   "ratio_typical_over_high": 1.0012970168612192,
+   "relative_change": 0.0012953367875647669
+  },
+  {
+   "tensor": "/model/decoder/ReduceMax_output_0",
+   "block": "decoder/ReduceMax_output_N",
+   "scale_high": 0.09613037109375,
+   "scale_typical": 0.09613037109375,
+   "ratio_typical_over_high": 1.0,
+   "relative_change": 0.0
+  },
+  {
+   "tensor": "/model/decoder/decoder/dec_score_head.3/Add_output_0",
+   "block": "decoder/decoder/dec_score_head.N",
+   "scale_high": 0.07958984375,
+   "scale_typical": 0.07958984375,
+   "ratio_typical_over_high": 1.0,
+   "relative_change": 0.0
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.1/Add_2_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.0736083984375,
+   "scale_typical": 0.0736083984375,
+   "ratio_typical_over_high": 1.0,
+   "relative_change": 0.0
+  },
+  {
+   "tensor": "/model/decoder/decoder/layers.2/gateway/norm/LayerNormalization_output_0",
+   "block": "decoder/decoder/layers.N",
+   "scale_high": 0.12176513671875,
+   "scale_typical": 0.12176513671875,
+   "ratio_typical_over_high": 1.0,
+   "relative_change": 0.0
+  },
+  {
+   "tensor": "/model/decoder/decoder/lqe_layers.3/Softmax_output_0",
+   "block": "decoder/decoder/lqe_layers.N",
+   "scale_high": 0.00787353515625,
+   "scale_typical": 0.00787353515625,
+   "ratio_typical_over_high": 1.0,
+   "relative_change": 0.0
+  }
+ ],
+ "blocks": {
+  "decoder/decoder/pre_bbox_head": {
+   "tensors": 1,
+   "mean": 0.3943298969072165,
+   "max": 0.3943298969072165
+  },
+  "decoder/decoder/dec_bbox_head.N": {
+   "tensors": 8,
+   "mean": 0.353990827362314,
+   "max": 0.7092445328031809
+  },
+  "encoder/lateral_convs.N/conv_bn_fused": {
+   "tensors": 2,
+   "mean": 0.3446062530753891,
+   "max": 0.3712480252764613
+  },
+  "encoder/Concat_N_output_N": {
+   "tensors": 4,
+   "mean": 0.28656004856989126,
+   "max": 0.3712480252764613
+  },
+  "backbone/stages.N/blocks": {
+   "tensors": 3,
+   "mean": 0.26010022517546977,
+   "max": 0.37322611163670766
+  },
+  "encoder/encoder.N/layers.N": {
+   "tensors": 6,
+   "mean": 0.24733414976058846,
+   "max": 0.4137806637806638
+  },
+  "encoder/fpn_blocks.N/Concat_output_N": {
+   "tensors": 2,
+   "mean": 0.24517211362722213,
+   "max": 0.42772062804547917
+  },
+  "encoder/fpn_blocks.N/Split_output_N": {
+   "tensors": 2,
+   "mean": 0.24517211362722213,
+   "max": 0.42772062804547917
+  },
+  "encoder/fpn_blocks.N/cvN": {
+   "tensors": 24,
+   "mean": 0.23932168854323158,
+   "max": 0.43733766233766236
+  },
+  "encoder/pan_blocks.N/cvN": {
+   "tensors": 23,
+   "mean": 0.2237193100571318,
+   "max": 0.44157392686804453
+  },
+  "decoder/decoder/Add_N_output_N": {
+   "tensors": 3,
+   "mean": 0.20061561941336983,
+   "max": 0.40892193308550184
+  },
+  "decoder/decoder/query_pos_head": {
+   "tensors": 4,
+   "mean": 0.19684968818964463,
+   "max": 0.21724818959842002
+  },
+  "decoder/decoder/lqe_layers.N": {
+   "tensors": 2,
+   "mean": 0.16569767441860464,
+   "max": 0.3313953488372093
+  },
+  "encoder/downsample_convs.N/downsample_convs.N.N": {
+   "tensors": 2,
+   "mean": 0.1623342338499455,
+   "max": 0.2815384615384615
+  },
+  "decoder/enc_bbox_head/act": {
+   "tensors": 1,
+   "mean": 0.13951067152524727,
+   "max": 0.13951067152524727
+  },
+  "encoder/pan_blocks.N/Concat_output_N": {
+   "tensors": 2,
+   "mean": 0.13257249497559576,
+   "max": 0.16049382716049382
+  },
+  "encoder/pan_blocks.N/Split_output_N": {
+   "tensors": 2,
+   "mean": 0.13257249497559576,
+   "max": 0.16049382716049382
+  },
+  "decoder/decoder/layers.N": {
+   "tensors": 42,
+   "mean": 0.11945668524307898,
+   "max": 0.41967353951890035
+  },
+  "decoder/Mul_output_N": {
+   "tensors": 1,
+   "mean": 0.11306532663316583,
+   "max": 0.11306532663316583
+  },
+  "decoder/enc_output/proj": {
+   "tensors": 1,
+   "mean": 0.11261261261261261,
+   "max": 0.11261261261261261
+  },
+  "decoder/GatherElements_N_output_N": {
+   "tensors": 1,
+   "mean": 0.06554878048780488,
+   "max": 0.06554878048780488
+  },
+  "encoder/Reshape_N_output_N": {
+   "tensors": 1,
+   "mean": 0.045548654244306416,
+   "max": 0.045548654244306416
+  },
+  "decoder/enc_output/norm": {
+   "tensors": 1,
+   "mean": 0.005763688760806916,
+   "max": 0.005763688760806916
+  },
+  "decoder/ReduceMax_output_N": {
+   "tensors": 1,
+   "mean": 0.0,
+   "max": 0.0
+  },
+  "decoder/decoder/dec_score_head.N": {
+   "tensors": 1,
+   "mean": 0.0,
+   "max": 0.0
+  }
+ }
+}
