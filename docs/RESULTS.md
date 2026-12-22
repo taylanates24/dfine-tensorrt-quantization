@@ -141,7 +141,7 @@ Ultralytics' own export (`format=engine, int8=True, nms=False`, main at 8.4.246)
 
 The 1088x1920 exports use 16 calibration images.
 
-The pull request, merged on 20 December 2026: [ultralytics/ultralytics#27859](https://github.com/ultralytics/ultralytics/pull/27859). Validation posted on the pull request page (these numbers are from that page, not from `results/`): on Blackwell the cap was 0.3330; COCO val2017 at 640, mAP50-95 before → after: YOLO26n 0.3894 → 0.3927, YOLO26s 0.4682 → 0.4699, YOLO26m 0.5154 → 0.5196.
+The pull request, merged on 20 December 2026: [ultralytics/ultralytics#27859](https://github.com/ultralytics/ultralytics/pull/27859). Validation posted on the pull request page by Glenn Jocher (Ultralytics) (these numbers are from that page, not from `results/`): on Blackwell the cap was 0.3330; COCO val2017 at 640, mAP50-95 before → after: YOLO26n 0.3894 → 0.3927, YOLO26s 0.4682 → 0.4699, YOLO26m 0.5154 → 0.5196.
 
 ### 5.3 Where the rest of YOLO26m's INT8 loss sits
 
