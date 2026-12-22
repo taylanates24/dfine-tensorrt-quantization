@@ -1,0 +1,8 @@
+08:26:34 step2-1920 free=97G
+08:26:34 round 1920 b4 free=97G
+08:49:17 round 1920 b8 free=96G
+09:33:07 quantize1920 --first typical free=106G
+10:38:42 derive1920 --first typical free=97G
+10:38:43 trt1920 --first typical free=97G
+10:43:06 batchcheck free=103G
+10:43:49 chain done
